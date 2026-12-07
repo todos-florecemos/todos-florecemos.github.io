@@ -32,11 +32,11 @@ contacto: ""
 # Firebase (gratis) para guardar el avance de los alumnos y el panel de la maestra.
 # Pegar aquí el firebaseConfig de la consola. No es secreto. Vacío = el sitio funciona sin códigos.
 firebase:
-  apiKey: ""
-  authDomain: ""
-  databaseURL: ""
-  projectId: ""
-  appId: ""
+  apiKey: "AIzaSyAVy4-oJWFjuZbpXsI44Dxd24sL3xjZmy8"
+  authDomain: "todos-florecemos.firebaseapp.com"
+  databaseURL: "https://todos-florecemos-default-rtdb.firebaseio.com"
+  projectId: "todos-florecemos"
+  appId: "1:326862974875:web:27121bc92427898fc97b3e"
 
 # Secciones de la portada. estado: listo | pronto
 secciones:
