@@ -15,3 +15,27 @@ materiales:
     materia: Privacidad
     tipo: formato
     archivo: consentimiento-familias.pdf
+  - titulo: Cuento y trazo
+    descripcion: Contar pelotitas del 1 al 5, repasar el número y escribirlo solo. Al final, un reto de dibujo.
+    nivel: preescolar
+    materia: Matemáticas
+    tipo: ficha
+    archivo: ficha-cuento-y-trazo.pdf
+  - titulo: Mi agenda del día
+    descripcion: Agenda visual para anotar la hora, lo que toca hacer y palomear lo terminado. Ayuda a niños que se angustian con los cambios.
+    nivel: primaria
+    materia: Vida diaria
+    tipo: ficha
+    archivo: ficha-agenda-del-dia.pdf
+  - titulo: Mi plan para estudiar
+    descripcion: Hoja para organizar el estudio antes de un examen, con sesiones cortas, técnicas que sí funcionan y una reflexión al final.
+    nivel: secundaria
+    materia: Aprender a aprender
+    tipo: ficha
+    archivo: ficha-plan-de-estudio.pdf
+  - titulo: Termómetro de emociones
+    descripcion: Para pegar en casa. El niño señala en qué número está y la familia lo ayuda a calmarse antes de platicar.
+    nivel: familias
+    materia: Emociones
+    tipo: ficha
+    archivo: ficha-termometro-emociones.pdf

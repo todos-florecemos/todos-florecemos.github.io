@@ -33,6 +33,14 @@ memorama:
      pares: [["💻", Computadora], ["📱", Celular], ["🎮", Control], ["🖨️", Impresora], ["⌨️", Teclado], ["🖱️", Ratón], ["🎧", Audífonos], ["📷", Cámara]]}
   - {id: cine, titulo: Cine y caricaturas, nivel: secundaria, gusto: koala,
      pares: [["🎬", Claqueta], ["🍿", Palomitas], ["🎥", Cámara de cine], ["🎟️", Boleto], ["📺", Televisión], ["🎭", Teatro], ["🦸", Superhéroe], ["🤖", Robot]]}
+  - {id: vocales, titulo: Las vocales, nivel: preescolar,
+     pares: [["🐝", A de abeja], ["🐘", E de elefante], ["🏝️", I de isla], ["🐻", O de oso], ["🍇", U de uva], ["⭐", E de estrella], ["🌳", A de árbol], ["👁️", O de ojo]]}
+  - {id: oficios, titulo: Oficios, nivel: primaria,
+     pares: [["👩‍⚕️", Doctora], ["👨‍🚒", Bombero], ["👩‍🏫", Maestra], ["👨‍🍳", Cocinero], ["👩‍🌾", Campesina], ["👮", Policía], ["👨‍🔧", Mecánico], ["👩‍🚀", Astronauta]]}
+  - {id: clima, titulo: El clima, nivel: primaria,
+     pares: [["☀️", Soleado], ["🌧️", Lluvioso], ["⛈️", Tormenta], ["❄️", Nieve], ["🌬️", Viento], ["☁️", Nublado], ["🌈", Arcoíris], ["🌫️", Niebla]]}
+  - {id: espacio, titulo: El espacio, nivel: secundaria, gusto: dinosaurio,
+     pares: [["☀️", Sol], ["🌕", Luna], ["🌍", Tierra], ["🪐", Saturno], ["☄️", Cometa], ["🌌", Galaxia], ["🛰️", Satélite], ["🔭", Telescopio]]}
 
 trivia:
   - id: sonidos
@@ -176,6 +184,66 @@ trivia:
       - {p: "Cada nivel da 150 puntos. ¿Cuántos puntos dan 4 niveles?", e: "⭐", o: ["600", "450", "540"], r: 0}
       - {p: "Sigue el patrón: 🔴🔵🔴🔵🔴 ...", o: ["🔴", "🔵", "🟢"], r: 1}
       - {p: "Si la partida empieza a las 4:45 y dura 30 minutos, ¿a qué hora termina?", e: "⏰", o: ["5:15", "5:05", "4:75"], r: 0}
+  - id: lectura-luna
+    titulo: "Leo y entiendo: la luna de Mía"
+    nivel: preescolar
+    gusto: unicornio
+    lectura: >-
+      Mía mira por la ventana. En el cielo hay una luna grande y redonda. Mía le dice
+      buenas noches a la luna y se va a dormir con su osito.
+    preguntas:
+      - {p: "¿Qué mira Mía en el cielo?", o: ["🌕", "☀️", "🌈"], r: 0}
+      - {p: "¿Cómo es la luna?", o: ["Grande y redonda", "Chiquita y cuadrada"], r: 0}
+      - {p: "¿Con quién duerme Mía?", o: ["🧸", "🐶", "🐱"], r: 0}
+  - id: seguridad
+    titulo: Me cuido
+    nivel: preescolar
+    preguntas:
+      - {p: "Si me pierdo en la tienda, ¿a quién le pido ayuda?", o: ["A una cajera o un policía", "A nadie, me escondo"], r: 0}
+      - {p: "¿Qué hago antes de cruzar la calle?", e: "🚦", o: ["Me fijo a los dos lados y voy de la mano", "Corro rápido"], r: 0}
+      - {p: "¿Con qué me lavo las manos?", o: ["🧼", "🍫", "🪨"], r: 0}
+      - {p: "¿Qué se usa en el carro para ir seguro?", o: ["El cinturón", "Ir parado"], r: 0}
+  - id: lectura-mercado
+    titulo: "Leo y entiendo: el mercado"
+    nivel: primaria
+    gusto: cocodrilo
+    lectura: >-
+      El sábado, Rosa fue al mercado con su abuelo. Compraron un kilo de jitomate, medio kilo de
+      cebolla y un ramo de cilantro. El abuelo pagó con un billete de cien pesos y le dieron
+      treinta y cinco de cambio. De regreso, Rosa cargó la bolsa del cilantro porque era la más ligera.
+    preguntas:
+      - {p: "¿Qué día fueron al mercado?", o: ["Sábado", "Lunes", "Domingo"], r: 0}
+      - {p: "¿Con quién fue Rosa?", o: ["Con su abuelo", "Con su mamá", "Sola"], r: 0}
+      - {p: "¿Cuánto gastaron?", o: ["$65", "$35", "$100"], r: 0, x: "Pagaron con $100 y les regresaron $35: 100 − 35 = 65."}
+      - {p: "¿Por qué Rosa cargó el cilantro?", o: ["Porque era lo más ligero", "Porque le gusta mucho", "Porque era lo más caro"], r: 0}
+  - id: medidas
+    titulo: Medir y pesar
+    nivel: primaria
+    preguntas:
+      - {p: "¿Con qué medimos cuánto mide una mesa?", o: ["📏", "⚖️", "⏰"], r: 0}
+      - {p: "¿Cuántos centímetros tiene un metro?", o: ["10", "100", "1000"], r: 1}
+      - {p: "¿Qué pesa más?", o: ["Un kilo de frijol", "Medio kilo de frijol"], r: 0}
+      - {p: "¿Cuántos minutos tiene una hora?", e: "⏰", o: ["60", "100", "30"], r: 0}
+      - {p: "¿Cuántos días tiene una semana?", e: "📅", o: ["5", "7", "10"], r: 1}
+  - id: sinonimos
+    titulo: Palabras parecidas
+    nivel: secundaria
+    gusto: loro
+    preguntas:
+      - {p: "¿Qué palabra significa lo mismo que «feliz»?", o: ["Contento", "Enojado", "Cansado"], r: 0}
+      - {p: "¿Qué palabra es lo contrario de «valiente»?", o: ["Miedoso", "Fuerte", "Alegre"], r: 0}
+      - {p: "¿Qué palabra significa lo mismo que «empezar»?", o: ["Iniciar", "Terminar", "Descansar"], r: 0}
+      - {p: "¿Cuál está bien escrita?", o: ["Vaca", "Baca", "Vacca"], r: 0}
+      - {p: "¿Qué palabra es lo contrario de «subir»?", o: ["Bajar", "Correr", "Saltar"], r: 0}
+  - id: emociones-mias
+    titulo: Entiendo lo que siento
+    nivel: secundaria
+    preguntas:
+      - {p: "Mañana tienes examen y te sudan las manos. ¿Qué sientes, probablemente?", o: ["Nervios", "Aburrimiento", "Orgullo"], r: 0}
+      - {p: "¿Qué ayuda cuando estás muy nervioso?", o: ["Respirar lento y hacer un plan", "No dormir y estudiar toda la noche", "No decirle a nadie"], r: 0}
+      - {p: "Un amigo se burló de ti frente a todos. ¿Qué es una buena reacción?", o: ["Decirle con calma que no te gustó", "Pegarle", "Burlarte más fuerte"], r: 0}
+      - {p: "¿Qué es la empatía?", o: ["Ponerse en el lugar del otro", "Ganar siempre", "Pensar solo en mí"], r: 0}
+      - {p: "Si alguien de tu grupo está triste, ¿qué puedes hacer?", o: ["Preguntarle si quiere platicar", "Ignorarlo", "Contárselo a todos"], r: 0}
 
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
@@ -185,6 +253,9 @@ sopa:
   - {id: emociones, titulo: Emociones, nivel: secundaria, palabras: [ALEGRIA, MIEDO, ENOJO, CALMA, AMOR, SORPRESA, TRISTEZA]}
   - {id: ciencia, titulo: Ciencia, nivel: secundaria, gusto: dinosaurio, palabras: [ATOMO, CELULA, ENERGIA, PLANETA, FOSIL, VOLCAN, IMAN]}
   - {id: zacatecas, titulo: Zacatecas, nivel: secundaria, palabras: [BUFA, PLATA, MINA, CANTERA, NOPAL, GUADALUPE]}
+  - {id: cuerpo, titulo: Mi cuerpo, nivel: primaria, palabras: [MANO, PIE, OJO, BOCA, NARIZ, CODO, PELO]}
+  - {id: colores, titulo: Colores, nivel: primaria, gusto: pulpo, palabras: [ROJO, AZUL, VERDE, ROSA, NEGRO, CAFE, GRIS]}
+  - {id: espacio, titulo: El espacio, nivel: secundaria, gusto: dinosaurio, palabras: [SOL, LUNA, TIERRA, MARTE, COMETA, ORBITA, ESTRELLA]}
 
 clasifica:
   - id: vivo
@@ -231,6 +302,22 @@ clasifica:
     gusto: dinosaurio
     grupos: [["🧊", Sólido], ["💧", Líquido], ["💨", Gas]]
     items: [["🧊", Hielo, 0], ["🥛", Leche, 1], ["💨", Vapor, 2], ["🪨", Roca, 0], ["🧃", Jugo, 1], ["🎈", Aire del globo, 2], ["🪙", Moneda, 0], ["🌊", Agua de mar, 1]]
+  - id: seguro
+    titulo: ¿Seguro o peligroso?
+    nivel: preescolar
+    grupos: [["✅", Seguro], ["⚠️", Peligroso]]
+    items: [["🧸", Jugar con mi peluche, 0], ["🔌", Meter los dedos al enchufe, 1], ["🚸", Cruzar de la mano, 0], ["🔥", Tocar el fuego, 1], ["🧃", Tomar jugo, 0], ["💊", Tomar medicina sin un adulto, 1], ["🪥", Lavarme los dientes, 0], ["🔪", Agarrar un cuchillo, 1]]
+  - id: sentidos
+    titulo: ¿Con qué sentido?
+    nivel: primaria
+    grupos: [["👁️", Vista], ["👂", Oído], ["👃", Olfato]]
+    items: [["🌈", El arcoíris, 0], ["🎵", Una canción, 1], ["🌹", El aroma de una flor, 2], ["📖", Leer un cuento, 0], ["🔔", La campana, 1], ["🍞", El pan recién hecho, 2], ["🌙", La luna, 0], ["🐦", Un pájaro que canta, 1]]
+  - id: energia
+    titulo: ¿Renovable o no renovable?
+    nivel: secundaria
+    gusto: catarina
+    grupos: [["♻️", Renovable], ["🛢️", No renovable]]
+    items: [["☀️", Energía solar, 0], ["🛢️", Petróleo, 1], ["🌬️", Energía del viento, 0], ["⛽", Gasolina, 1], ["💧", Energía del agua, 0], ["🪨", Carbón, 1], ["🌋", Calor de la tierra, 0], ["🔥", Gas natural, 1]]
 
 ordena:
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
@@ -249,10 +336,17 @@ ordena:
      pasos: [["📖", Leo con calma el problema], ["🔍", Subrayo los datos], ["🤔", Pienso qué operación usar], ["✏️", Hago la operación], ["✅", Reviso si mi respuesta tiene sentido]]}
   - {id: calma, titulo: Cuando me enojo, nivel: todos,
      pasos: [["✋", Me detengo], ["😮‍💨", Respiro hondo tres veces], ["🔢", Cuento hasta diez], ["🗣️", Digo cómo me siento], ["🤝", Busco una solución]]}
+  - {id: manana, titulo: Mi mañana, nivel: preescolar,
+     pasos: [["⏰", Me despierto], ["🚽", Voy al baño], ["👕", Me visto], ["🥣", Desayuno], ["🎒", Me voy a la escuela]]}
+  - {id: carta, titulo: Escribo una carta, nivel: primaria, gusto: loro,
+     pasos: [["📅", Pongo la fecha], ["👋", Escribo el saludo], ["✍️", Cuento lo que quiero decir], ["💌", Me despido], ["🖊️", Firmo con mi nombre]]}
+  - {id: experimento, titulo: Hago un experimento, nivel: secundaria, gusto: dinosaurio,
+     pasos: [["❓", Hago una pregunta], ["💡", Escribo mi hipótesis], ["🧪", Hago el experimento], ["📝", Anoto lo que pasó], ["✅", Saco mi conclusión]]}
 
 cuenta:
   - {id: contar-5, titulo: Cuento hasta 5, nivel: preescolar, max: 5, emojis: ["🍎", "⭐", "🐟", "🎈", "🐞"]}
   - {id: contar-10, titulo: Cuento hasta 10, nivel: preescolar, max: 10, emojis: ["🍓", "🌻", "🚗", "⚽", "🦋"]}
+  - {id: contar-dedos, titulo: Cuento con mis dedos, nivel: preescolar, gusto: mono, max: 10, emojis: ["✋", "🎵", "🥁", "🎈"]}
 
 misiones:
   - id: chef
@@ -364,3 +458,35 @@ misiones:
       - Busquen los precios (en la tienda, en volantes o preguntando).
       - Suma el total. ¿Alcanza con el dinero que hay?
       - Si no alcanza, decidan qué se puede quitar.
+  - id: tesoro
+    titulo: Búsqueda del tesoro
+    emoji: "🗺️"
+    nivel: preescolar
+    gusto: unicornio
+    resumen: El adulto esconde un juguete y da pistas para encontrarlo.
+    pasos:
+      - El adulto esconde un juguete sin que el niño vea.
+      - Den pistas con palabras de lugar (arriba, abajo, dentro, junto a).
+      - Cuando lo encuentre, que diga dónde estaba.
+      - Cambien los papeles. Ahora él lo esconde y da las pistas.
+  - id: medir-casa
+    titulo: Medimos la casa
+    emoji: "📏"
+    nivel: primaria
+    resumen: Midan cosas de la casa con pasos, cuartas o una cinta.
+    pasos:
+      - Midan una mesa con cuartas (la mano abierta).
+      - Midan el cuarto con pasos. ¿El del adulto y el del niño dan igual?
+      - Si tienen cinta métrica, midan lo mismo en centímetros.
+      - Anoten los resultados en una hoja y comparen.
+  - id: noticia
+    titulo: Reporteros de la familia
+    emoji: "📰"
+    nivel: secundaria
+    gusto: loro
+    resumen: Escribe una noticia corta sobre algo que pasó en tu casa o tu colonia.
+    pasos:
+      - Elige algo que pasó esta semana en tu casa o tu colonia.
+      - Pregunta a un familiar qué vio y qué opina.
+      - Escribe la noticia contestando qué, quién, cuándo y dónde.
+      - Léela en voz alta a tu familia como si fuera el noticiero.

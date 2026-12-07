@@ -1,0 +1,81 @@
+% Ficha de preescolar: contar y trazar números del 1 al 5. Compilar con xelatex.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{limonf}{HTML}{C99A06}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+
+\begin{document}
+{\huge\bfseries Cuento y trazo}\\[1pt]
+{\color{suave}Para preescolar}
+
+\datos
+\caja{menta}{\large Cuenta las pelotitas de cada fila con tu dedo. Luego \textbf{repasa con tu lápiz} los números grises y escribe el número tú solo en la rayita.}
+\vspace{2mm}
+\begin{tikzpicture}
+\draw[rosaf!40,line width=1.2pt,rounded corners=4mm] (-0.7,-1.0) rectangle (17.3,1.0);
+\fill[rosaf!70] (0.0,0) circle (0.5); \fill[white,opacity=.6] (-0.13,0.14) circle (0.1);
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (8.4,0) {1};
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (10.4,0) {1};
+\draw[gray!60,dashed,line width=1pt] (12.0,-0.45) -- (16.8,-0.45);
+\end{tikzpicture}\par\vspace{4mm}
+\begin{tikzpicture}
+\draw[mentaf!40,line width=1.2pt,rounded corners=4mm] (-0.7,-1.0) rectangle (17.3,1.0);
+\fill[mentaf!70] (0.0,0) circle (0.5); \fill[white,opacity=.6] (-0.13,0.14) circle (0.1);\fill[mentaf!70] (1.15,0) circle (0.5); \fill[white,opacity=.6] (1.02,0.14) circle (0.1);
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (8.4,0) {2};
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (10.4,0) {2};
+\draw[gray!60,dashed,line width=1pt] (12.0,-0.45) -- (16.8,-0.45);
+\end{tikzpicture}\par\vspace{4mm}
+\begin{tikzpicture}
+\draw[cielof!40,line width=1.2pt,rounded corners=4mm] (-0.7,-1.0) rectangle (17.3,1.0);
+\fill[cielof!70] (0.0,0) circle (0.5); \fill[white,opacity=.6] (-0.13,0.14) circle (0.1);\fill[cielof!70] (1.15,0) circle (0.5); \fill[white,opacity=.6] (1.02,0.14) circle (0.1);\fill[cielof!70] (2.3,0) circle (0.5); \fill[white,opacity=.6] (2.17,0.14) circle (0.1);
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (8.4,0) {3};
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (10.4,0) {3};
+\draw[gray!60,dashed,line width=1pt] (12.0,-0.45) -- (16.8,-0.45);
+\end{tikzpicture}\par\vspace{4mm}
+\begin{tikzpicture}
+\draw[lavandaf!40,line width=1.2pt,rounded corners=4mm] (-0.7,-1.0) rectangle (17.3,1.0);
+\fill[lavandaf!70] (0.0,0) circle (0.5); \fill[white,opacity=.6] (-0.13,0.14) circle (0.1);\fill[lavandaf!70] (1.15,0) circle (0.5); \fill[white,opacity=.6] (1.02,0.14) circle (0.1);\fill[lavandaf!70] (2.3,0) circle (0.5); \fill[white,opacity=.6] (2.17,0.14) circle (0.1);\fill[lavandaf!70] (3.4499999999999997,0) circle (0.5); \fill[white,opacity=.6] (3.32,0.14) circle (0.1);
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (8.4,0) {4};
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (10.4,0) {4};
+\draw[gray!60,dashed,line width=1pt] (12.0,-0.45) -- (16.8,-0.45);
+\end{tikzpicture}\par\vspace{4mm}
+\begin{tikzpicture}
+\draw[limonf!40,line width=1.2pt,rounded corners=4mm] (-0.7,-1.0) rectangle (17.3,1.0);
+\fill[limonf!70] (0.0,0) circle (0.5); \fill[white,opacity=.6] (-0.13,0.14) circle (0.1);\fill[limonf!70] (1.15,0) circle (0.5); \fill[white,opacity=.6] (1.02,0.14) circle (0.1);\fill[limonf!70] (2.3,0) circle (0.5); \fill[white,opacity=.6] (2.17,0.14) circle (0.1);\fill[limonf!70] (3.4499999999999997,0) circle (0.5); \fill[white,opacity=.6] (3.32,0.14) circle (0.1);\fill[limonf!70] (4.6,0) circle (0.5); \fill[white,opacity=.6] (4.47,0.14) circle (0.1);
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (8.4,0) {5};
+\node[font=\fontsize{40}{40}\selectfont\bfseries,text=gray!35] at (10.4,0) {5};
+\draw[gray!60,dashed,line width=1pt] (12.0,-0.45) -- (16.8,-0.45);
+\end{tikzpicture}\par\vspace{4mm}
+
+\caja{limon}{\large\textbf{Reto:} dibuja en el recuadro tantas estrellas como años tienes.}
+\begin{tikzpicture}\draw[limonf,line width=1.2pt,rounded corners=4mm] (0,0) rectangle (18,5.2);\end{tikzpicture}
+
+\end{document}

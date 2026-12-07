@@ -1,0 +1,73 @@
+% Ficha para familias: termómetro de emociones. Compilar con xelatex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{limonf}{HTML}{C99A06}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{naranja}{HTML}{E8894B}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+
+\begin{document}
+{\huge\bfseries Termómetro de emociones}\\[1pt]
+{\color{suave}Para usar en casa con mamá, papá o tutor}
+
+\caja{rosa}{A muchos niños, y más a quienes les cuesta hablar o regular lo que sienten, les ayuda \textbf{señalar} cómo están antes de explicarlo. Peguen esta hoja en un lugar visible. Cuando lo vea alterado, pregúntele: \textit{«¿En qué número estás?»}. Primero ayúdele a bajar de número y después platiquen.}
+
+\vspace{1mm}
+\begin{center}
+\begin{tikzpicture}[yscale=1.25]
+\draw[tinta,line width=1.5pt,rounded corners=8mm] (0,-0.2) rectangle (1.6,10.2);
+\fill[tinta!8] (0.8,-1.0) ellipse (1.1 and 0.88); \draw[tinta,line width=1.5pt] (0.8,-1.0) ellipse (1.1 and 0.88);
+\fill[cielof] (0.8,-1.0) ellipse (0.85 and 0.68);
+\fill[cielof,rounded corners=2mm] (0.25,0.1) rectangle (1.35,1.8);
+\node[font=\Large\bfseries,white] at (0.8,0.95) {1};
+\node[anchor=west,text width=13.5cm] at (2.2,0.95) {{\large\bfseries Tranquilo}\\ Puedo jugar, aprender y platicar.};
+\fill[mentaf,rounded corners=2mm] (0.25,2.1) rectangle (1.35,3.8);
+\node[font=\Large\bfseries,white] at (0.8,2.95) {2};
+\node[anchor=west,text width=13.5cm] at (2.2,2.95) {{\large\bfseries Un poco molesto}\\ Digo qué me pasa con palabras.};
+\fill[limonf,rounded corners=2mm] (0.25,4.1) rectangle (1.35,5.8);
+\node[font=\Large\bfseries,white] at (0.8,4.95) {3};
+\node[anchor=west,text width=13.5cm] at (2.2,4.95) {{\large\bfseries Inquieto o nervioso}\\ Tomo agua, me muevo, cuento hasta diez.};
+\fill[naranja,rounded corners=2mm] (0.25,6.1) rectangle (1.35,7.8);
+\node[font=\Large\bfseries,white] at (0.8,6.95) {4};
+\node[anchor=west,text width=13.5cm] at (2.2,6.95) {{\large\bfseries Muy enojado o muy triste}\\ Respiro lento, aprieto un cojín, pido un abrazo.};
+\fill[rosaf,rounded corners=2mm] (0.25,8.1) rectangle (1.35,9.8);
+\node[font=\Large\bfseries,white] at (0.8,8.95) {5};
+\node[anchor=west,text width=13.5cm] at (2.2,8.95) {{\large\bfseries Explotando}\\ Necesito alejarme y que alguien me acompañe.};
+\end{tikzpicture}
+\end{center}
+
+\caja{menta}{\textbf{Ideas para la familia}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+\item Úsenlo también cuando todo está bien, para que lo conozca sin presión. Ustedes también pueden decir en qué número están.
+\item Cambien las acciones de cada número por las que le sirvan a su hijo. Pueden pegar dibujos o fotos.
+\item En los números 4 y 5 no es momento de regañar ni de dar explicaciones largas. Primero calma, luego palabras.
+\end{itemize}}
+
+\end{document}
