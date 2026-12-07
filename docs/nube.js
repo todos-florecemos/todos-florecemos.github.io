@@ -104,13 +104,44 @@ window.TFNube = (function () {
       if (!a) return Promise.reject(new Error("sin alumno"));
       return db.set("perfiles/" + a.c + "/e", e).then(function () { a.e = e; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); });
     },
+    // Cada avance se guarda primero en el celular (tf-pendientes) y luego se sube.
+    // Si no hay señal, se queda en la fila y se sube cuando vuelva el internet.
     registrar: function (d) {
       var a = alumno.actual();
       if (!a || !configurado) return Promise.resolve(false);
       d.t = Date.now();
-      return db.push("progreso/" + a.c, d).then(function () { return true; });
-    }
+      var fila = pendientes();
+      fila.push({ c: a.c, k: "q" + d.t.toString(36) + Math.random().toString(36).slice(2, 6), d: d });
+      guardaPendientes(fila);
+      return subir();
+    },
+    pendientes: function () { return pendientes().length; }
   };
+
+  var CLAVE_PEND = "tf-pendientes", subiendo = null;
+  function pendientes() { try { return JSON.parse(localStorage.getItem(CLAVE_PEND) || "[]"); } catch (e) { return []; } }
+  function guardaPendientes(f) { try { localStorage.setItem(CLAVE_PEND, JSON.stringify(f.slice(-300))); } catch (e) {} }
+  function conTiempo(p, ms) { return Promise.race([p, new Promise(function (_, mal) { setTimeout(function () { mal(new Error("tiempo")); }, ms); })]); }
+  function subir() {
+    if (subiendo) return subiendo;
+    if (!configurado || !pendientes().length || navigator.onLine === false) return Promise.resolve(false);
+    subiendo = (function siguiente() {
+      var fila = pendientes();
+      if (!fila.length) return Promise.resolve(true);
+      var x = fila[0];
+      return conTiempo(db.set("progreso/" + x.c + "/" + x.k, x.d), 10000).then(function () { return true; }, function (e) {
+        // Permiso negado = ya estaba subido o el código ya no existe: se quita de la fila.
+        if (/permission|PERMISSION/.test(String(e && (e.code || e.message)))) return true;
+        throw e;
+      }).then(function () {
+        guardaPendientes(pendientes().filter(function (y) { return y.k !== x.k; }));
+        return siguiente();
+      });
+    })().catch(function () { return false; }).then(function (r) { subiendo = null; return r; });
+    return subiendo;
+  }
+  window.addEventListener("online", function () { subir(); });
+  setTimeout(subir, 1500);
 
   /* ---------- Maestra ---------- */
   var docente = {

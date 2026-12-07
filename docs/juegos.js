@@ -208,7 +208,7 @@
       if (i) fin.appendChild(el("p", { class: "insignia-nueva" }, [el("span", { "aria-hidden": "true", texto: i.emoji + " " }), "Nueva insignia: ", el("strong", { texto: i.nombre })]));
     });
     var a = window.TFNube && TFNube.alumno.actual();
-    if (a) fin.appendChild(el("p", { class: "suave", texto: "Tu maestra ya puede ver este avance." }));
+    if (a) fin.appendChild(el("p", { class: "suave", texto: navigator.onLine === false ? "📶 Sin internet: tu avance se le enviará a tu maestra cuando vuelva la señal." : "Tu maestra ya puede ver este avance." }));
     fin.appendChild(el("div", { class: "botones centro" }, [
       el("button", { type: "button", class: "boton", onclick: function () { abrirJuego(actActual.id, modoActual); } }, ["🔁 Otra vez"]),
       el("a", { class: "boton sec", href: "#" }, ["🌷 Elegir otra"])
