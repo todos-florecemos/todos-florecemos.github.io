@@ -1,0 +1,107 @@
+% Lista de cotejo DUA de Todos Florecemos. Compilar con xelatex.
+% El PDF va en contenido/material/lista-cotejo-dua.pdf
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.4cm,top=1.2cm,bottom=1.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\tcbuselibrary{skins}
+
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{D1527D}
+\definecolor{cielo}{HTML}{D8EEFF}
+\definecolor{cielof}{HTML}{2E6E9E}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{23795A}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+
+\newcommand{\bloque}[4]{%
+\begin{tcolorbox}[colback=#1,colframe=#1,arc=5mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]
+{\large\bfseries\color{#2}#3}\\[2pt]
+{\footnotesize\color{suave}#4}
+\end{tcolorbox}}
+
+\newcommand{\casilla}{\raisebox{-1pt}{\color{suave}\framebox[3.4mm]{\rule{0pt}{3mm}}}\hspace{2mm}}
+
+\begin{document}
+\small
+
+{\LARGE\bfseries Lista de cotejo DUA}\\[2pt]
+{\color{suave}\large Para revisar una clase antes de darla}
+
+\vspace{3mm}
+\begin{tcolorbox}[colback=white,colframe=lavanda,arc=4mm,boxrule=1.2pt,left=3mm,right=3mm,top=2mm,bottom=2mm]
+\footnotesize
+\textbf{Clase o tema:} \rule{6.2cm}{0.4pt} \hfill \textbf{Nivel:} \rule{3cm}{0.4pt} \hfill \textbf{Fecha:} \rule{2.6cm}{0.4pt}
+\vspace{2mm}
+
+\textbf{Meta de aprendizaje} (qué quiero que aprendan, sin decir todavía cómo lo van a mostrar):\\[2mm]
+\rule{\linewidth}{0.4pt}\\[3mm]
+\rule{\linewidth}{0.4pt}
+\end{tcolorbox}
+
+\vspace{1mm}
+{\small No tienes que marcar todo. Con dos opciones en cada bloque la clase ya abre caminos distintos.}
+
+\bloque{rosa}{rosaf}{\normalsize 1. Motivar de varias formas}{El porqué: las ganas de empezar y de seguir.}
+\vspace{-3mm}
+\begin{itemize}[leftmargin=0mm,label={},itemsep=1.5pt,topsep=3pt]
+\item \casilla Los alumnos pueden elegir algo (el tema del ejemplo, el material, con quién trabajan o el orden).
+\item \casilla La actividad se conecta con algo que les interesa o con su vida diaria.
+\item \casilla La meta está dicha con palabras que ellos entienden y saben cuándo terminan.
+\item \casilla El trabajo está partido en pasos cortos, con pausas.
+\item \casilla Hay una forma de reconocer el esfuerzo, no solo el resultado.
+\item \casilla Quien se frustra o se cansa rápido tiene una salida prevista (menos cantidad, más tiempo, un lugar tranquilo).
+\end{itemize}
+
+\bloque{cielo}{cielof}{\normalsize 2. Presentar de varias formas}{El qué: cómo les llega la información.}
+\vspace{-3mm}
+\begin{itemize}[leftmargin=0mm,label={},itemsep=1.5pt,topsep=3pt]
+\item \casilla La información está en más de un canal (se oye, se ve y se toca).
+\item \casilla Hay imágenes, pictogramas, objetos reales o un esquema, no solo texto hablado.
+\item \casilla Las palabras nuevas están explicadas con ejemplos o dibujos.
+\item \casilla El texto se ve bien: letra grande, buen contraste, poco texto por hoja.
+\item \casilla Si hay video, tiene subtítulos; si hay audio, hay una versión escrita.
+\item \casilla Hay un ejemplo ya resuelto que pueden mirar mientras trabajan.
+\end{itemize}
+
+\bloque{menta}{mentaf}{\normalsize 3. Dejar que lo muestren de varias formas}{El cómo: de qué manera demuestran lo que saben.}
+\vspace{-3mm}
+\begin{itemize}[leftmargin=0mm,label={},itemsep=1.5pt,topsep=3pt]
+\item \casilla Pueden responder de más de una forma (hablando, escribiendo, dibujando, señalando, construyendo o grabando).
+\item \casilla Quien no escribe o no habla tiene una forma clara de participar.
+\item \casilla Pueden usar apoyos: tarjetas con palabras, calculadora, plantillas, regletas, el celular.
+\item \casilla Lo que voy a evaluar es la meta, no el formato en que la entregaron.
+\item \casilla Saben de antemano qué voy a tomar en cuenta.
+\item \casilla Hay un momento para corregir y volver a intentar.
+\end{itemize}
+
+\vspace{1mm}
+\begin{tcolorbox}[colback=white,colframe=lavanda,arc=4mm,boxrule=1.2pt,left=3mm,right=3mm,top=2mm,bottom=2mm]
+\footnotesize
+\textbf{\color{lavandaf}Antes de guardar la planeación, pregúntate:}\\[1mm]
+\casilla ¿Quién de mi grupo se podría quedar fuera en esta clase, y en qué momento?\\[1.5mm]
+\casilla ¿Qué barrera puedo quitar de una vez, en lugar de adaptar después?
+
+\vspace{2mm}
+\textbf{Notas:}\\[2mm]
+\rule{\linewidth}{0.4pt}\\[3mm]
+\rule{\linewidth}{0.4pt}
+\end{tcolorbox}
+
+\end{document}

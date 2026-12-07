@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de la maestra · Todos Florecemos</title>
+<meta name="description" content="Panel privado.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://todos-florecemos.github.io/panel.html">
+<meta property="og:site_name" content="Todos Florecemos">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Panel de la maestra">
+<meta property="og:description" content="Panel privado.">
+<meta name="theme-color" content="#ffd9e4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h=document.documentElement;if(a.tam===1)h.classList.add("letra-grande");if(a.tam===2)h.classList.add("letra-enorme");if(a.contraste)h.classList.add("contraste");if(a.facil)h.classList.add("facil");if(a.calma)h.classList.add("calma")}catch(e){}</script>
+<link rel="stylesheet" href="estilos.css?v=7cb5d0a1">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="38" height="38">Todos Florecemos</a>
+    <nav aria-label="Menú principal">
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+      <ul class="menu" id="menu"><li><a href="index.html">Inicio</a></li><li><a href="actividades.html">Actividades</a></li><li><a href="juegos.html">Juegos</a></li><li><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><a href="familias.html">Familias</a></li><li><a href="dua.html">DUA</a></li><li><a href="acerca.html">Conóceme</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="contenedor">
+<div id="panel" class="panel"><p class="suave">Cargando…</p></div>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>🌷 Todos Florecemos · Pamela Gaytán Macías, Guadalupe, Zacatecas · 2026</p>
+    <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
+  </div>
+</footer>
+
+<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>
+<div class="acc-panel" id="acc-panel" role="dialog" aria-label="Ajustes para ver y escuchar mejor" hidden>
+  <h2>Ajustes para ver y escuchar mejor</h2>
+  <div class="acc-tam" role="group" aria-label="Tamaño de letra">
+    <button type="button" data-tam="0" aria-label="Letra normal">A</button>
+    <button type="button" data-tam="1" aria-label="Letra grande" style="font-size:1.2em">A</button>
+    <button type="button" data-tam="2" aria-label="Letra muy grande" style="font-size:1.45em">A</button>
+  </div>
+  <button type="button" class="opcion" data-opcion="contraste">🌓 Alto contraste</button>
+  <button type="button" class="opcion" data-opcion="facil">🔤 Letra fácil de leer</button>
+  <button type="button" class="opcion" data-opcion="calma">🍃 Sin movimiento</button>
+  <button type="button" class="opcion" id="acc-leer" aria-pressed="false">🔊 Escuchar esta página</button>
+  <button type="button" class="opcion" id="acc-reiniciar">↩️ Volver a como estaba</button>
+</div>
+<script src="sitio.js?v=4669702c" defer></script>
+<script>window.TF_FIREBASE=null;window.TF_CONTEXTOS={"contexto": [{"emoji": "🦉", "animal": "Búho", "texto": "Tiene apoyo en casa, internet y materiales.", "id": "buho"}, {"emoji": "🐝", "animal": "Abeja", "texto": "Tiene apoyo familiar, pero pocos recursos materiales.", "id": "abeja"}, {"emoji": "🐢", "animal": "Tortuga", "texto": "Sus papás trabajan todo el día; actividades cortas que pueda hacer solo.", "id": "tortuga"}, {"emoji": "🐿️", "animal": "Ardilla", "texto": "Sin internet en casa; material para descargar o imprimir.", "id": "ardilla"}, {"emoji": "🐑", "animal": "Borrego", "texto": "Vive en el campo o en una comunidad rural; ejemplos de su entorno.", "id": "borrego"}, {"emoji": "🐧", "animal": "Pingüino", "texto": "Lo cuidan sus abuelos u otro tutor; guías más sencillas para el adulto.", "id": "pinguino"}, {"emoji": "🐬", "animal": "Delfín", "texto": "En casa se habla otra lengua (indígena o de señas); más imágenes y menos texto.", "id": "delfin"}, {"emoji": "🦋", "animal": "Mariposa", "texto": "Pasa por un momento difícil (mudanza, duelo, separación); actividades suaves y sin presión.", "id": "mariposa"}, {"emoji": "🐘", "animal": "Elefante", "texto": "Familia numerosa; comparte el celular o el espacio para estudiar.", "id": "elefante"}, {"emoji": "🦊", "animal": "Zorro", "texto": "Cambia seguido de casa o de escuela (familia migrante o jornalera).", "id": "zorro"}, {"emoji": "🐻", "animal": "Oso", "texto": "Falta seguido por salud o citas médicas.", "id": "oso"}, {"emoji": "🐎", "animal": "Caballo", "texto": "Ayuda en el trabajo o el negocio de la familia.", "id": "caballo"}, {"emoji": "🐇", "animal": "Conejo", "texto": "Se cansa rápido o le cuesta concentrarse; sesiones muy cortas.", "id": "conejo"}, {"emoji": "🦁", "animal": "León", "texto": "Le cuesta regular sus emociones; necesita pausas y reglas claras.", "id": "leon"}, {"emoji": "🐱", "animal": "Gato", "texto": "Le cuesta convivir en grupo; prefiere trabajar solo.", "id": "gato"}, {"emoji": "🦒", "animal": "Jirafa", "texto": "Avanza rápido o tiene aptitudes sobresalientes; retos extra.", "id": "jirafa"}], "gustos": [{"emoji": "🐒", "animal": "Mono", "texto": "Música y baile.", "id": "mono"}, {"emoji": "🦜", "animal": "Loro", "texto": "Platicar, cantar y contar historias.", "id": "loro"}, {"emoji": "🐙", "animal": "Pulpo", "texto": "Dibujar, colorear y manualidades.", "id": "pulpo"}, {"emoji": "🐕", "animal": "Perro", "texto": "Deportes y moverse.", "id": "perro"}, {"emoji": "🦖", "animal": "Dinosaurio", "texto": "Ciencia y experimentos.", "id": "dinosaurio"}, {"emoji": "🐞", "animal": "Catarina", "texto": "Plantas, animales y naturaleza.", "id": "catarina"}, {"emoji": "🦄", "animal": "Unicornio", "texto": "Fantasía, cuentos y superhéroes.", "id": "unicornio"}, {"emoji": "🐼", "animal": "Panda", "texto": "Videojuegos y tecnología.", "id": "panda"}, {"emoji": "🐨", "animal": "Koala", "texto": "Caricaturas y películas.", "id": "koala"}, {"emoji": "🐊", "animal": "Cocodrilo", "texto": "Carros, máquinas y construir.", "id": "cocodrilo"}], "identidad": ["⭐", "🚀", "🌈", "⚽", "🎈", "🍓", "🌻", "🎨", "🎸", "🍀", "🌙", "🔥", "💎", "🍩", "🪁", "🧁", "🌍", "🎯", "🍉", "☀️"]};window.TF_ACTIVIDADES={"memorama:granja": {"t": "Animales de la granja", "n": "preescolar", "k": "memorama"}, "memorama:frutas": {"t": "Frutas", "n": "preescolar", "k": "memorama"}, "memorama:colores": {"t": "Colores", "n": "preescolar", "k": "memorama"}, "memorama:emociones": {"t": "Emociones", "n": "todos", "k": "memorama"}, "memorama:casa": {"t": "Cosas de la casa", "n": "preescolar", "k": "memorama"}, "memorama:cuerpo": {"t": "Mi cuerpo", "n": "primaria", "k": "memorama"}, "memorama:deportes": {"t": "Deportes", "n": "primaria", "k": "memorama"}, "memorama:musica": {"t": "Instrumentos musicales", "n": "primaria", "k": "memorama"}, "memorama:transporte": {"t": "Transportes", "n": "primaria", "k": "memorama"}, "memorama:naturaleza": {"t": "Naturaleza", "n": "primaria", "k": "memorama"}, "memorama:fantasia": {"t": "Cuentos y fantasía", "n": "primaria", "k": "memorama"}, "memorama:laboratorio": {"t": "El laboratorio", "n": "secundaria", "k": "memorama"}, "memorama:tecnologia": {"t": "Tecnología", "n": "secundaria", "k": "memorama"}, "memorama:cine": {"t": "Cine y caricaturas", "n": "secundaria", "k": "memorama"}, "trivia:sonidos": {"t": "¿Quién hace ese ruido?", "n": "preescolar", "k": "trivia"}, "trivia:formas": {"t": "Formas y tamaños", "n": "preescolar", "k": "trivia"}, "trivia:como-me-siento": {"t": "¿Cómo se siente?", "n": "todos", "k": "trivia"}, "trivia:futbol-sumas": {"t": "Sumas con balones", "n": "primaria", "k": "trivia"}, "trivia:tablas": {"t": "Tablas de multiplicar", "n": "primaria", "k": "trivia"}, "trivia:plantas": {"t": "Las plantas", "n": "primaria", "k": "trivia"}, "trivia:cuidado-planeta": {"t": "Cuidemos el planeta", "n": "primaria", "k": "trivia"}, "trivia:lectura-perrito": {"t": "Leo y entiendo: Canela", "n": "primaria", "k": "trivia"}, "trivia:fracciones": {"t": "Fracciones y porcentajes", "n": "secundaria", "k": "trivia"}, "trivia:cuerpo-humano": {"t": "El cuerpo humano", "n": "secundaria", "k": "trivia"}, "trivia:zacatecas": {"t": "Conozco Zacatecas", "n": "secundaria", "k": "trivia"}, "trivia:dinero": {"t": "La tiendita", "n": "secundaria", "k": "trivia"}, "trivia:videojuegos": {"t": "Gamer de la lógica", "n": "secundaria", "k": "trivia"}, "sopa:animales": {"t": "Animales", "n": "primaria", "k": "sopa"}, "sopa:frutas": {"t": "Frutas", "n": "primaria", "k": "sopa"}, "sopa:deportes": {"t": "Deportes", "n": "primaria", "k": "sopa"}, "sopa:musica": {"t": "Música", "n": "primaria", "k": "sopa"}, "sopa:emociones": {"t": "Emociones", "n": "secundaria", "k": "sopa"}, "sopa:ciencia": {"t": "Ciencia", "n": "secundaria", "k": "sopa"}, "sopa:zacatecas": {"t": "Zacatecas", "n": "secundaria", "k": "sopa"}, "clasifica:vivo": {"t": "¿Tiene vida o no?", "n": "preescolar", "k": "clasifica"}, "clasifica:frio-caliente": {"t": "¿Frío o caliente?", "n": "preescolar", "k": "clasifica"}, "clasifica:frutas-verduras": {"t": "Frutas y verduras", "n": "primaria", "k": "clasifica"}, "clasifica:basura": {"t": "¿A qué bote va?", "n": "primaria", "k": "clasifica"}, "clasifica:animales-grupos": {"t": "¿Mamífero, ave o pez?", "n": "primaria", "k": "clasifica"}, "clasifica:par-impar": {"t": "¿Par o impar?", "n": "primaria", "k": "clasifica"}, "clasifica:sano": {"t": "Para crecer sano", "n": "todos", "k": "clasifica"}, "clasifica:estados-materia": {"t": "Sólido, líquido o gas", "n": "secundaria", "k": "clasifica"}, "ordena:manos": {"t": "Me lavo las manos", "n": "preescolar", "k": "ordena"}, "ordena:dientes": {"t": "Me cepillo los dientes", "n": "preescolar", "k": "ordena"}, "ordena:semilla": {"t": "Planto una semilla", "n": "primaria", "k": "ordena"}, "ordena:mariposa": {"t": "Así nace una mariposa", "n": "primaria", "k": "ordena"}, "ordena:agua-limon": {"t": "Hago agua de limón", "n": "primaria", "k": "ordena"}, "ordena:ciclo-agua": {"t": "El ciclo del agua", "n": "secundaria", "k": "ordena"}, "ordena:problema": {"t": "Resuelvo un problema", "n": "secundaria", "k": "ordena"}, "ordena:calma": {"t": "Cuando me enojo", "n": "todos", "k": "ordena"}, "cuenta:contar-5": {"t": "Cuento hasta 5", "n": "preescolar", "k": "cuenta"}, "cuenta:contar-10": {"t": "Cuento hasta 10", "n": "preescolar", "k": "cuenta"}, "misiones:chef": {"t": "Chef en casa", "n": "todos", "k": "misiones"}, "misiones:formas": {"t": "Cazadores de formas", "n": "preescolar", "k": "misiones"}, "misiones:tiendita": {"t": "La tiendita", "n": "primaria", "k": "misiones"}, "misiones:cuento": {"t": "Cuento en familia", "n": "todos", "k": "misiones"}, "misiones:jardin": {"t": "Un jardín en un vaso", "n": "todos", "k": "misiones"}, "misiones:baile": {"t": "Baile de los números", "n": "preescolar", "k": "misiones"}, "misiones:reciclaje": {"t": "Detectives del reciclaje", "n": "primaria", "k": "misiones"}, "misiones:emociones": {"t": "El termómetro de las emociones", "n": "todos", "k": "misiones"}, "misiones:entrevista": {"t": "Entrevista a mi familia", "n": "secundaria", "k": "misiones"}, "misiones:presupuesto": {"t": "Presupuesto de la semana", "n": "secundaria", "k": "misiones"}};</script><script src="nube.js?v=e4bbaf10"></script>
+<script src="panel.js?v=8dc6244d"></script>
+</body>
+</html>

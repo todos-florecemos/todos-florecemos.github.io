@@ -6,7 +6,10 @@ Requiere: pip install markdown pyyaml
 """
 import hashlib
 import html
+import json
+import re
 import shutil
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -18,12 +21,29 @@ CONTENIDO = RAIZ / "contenido"
 ESTATICOS = RAIZ / "estaticos"
 SALIDA = RAIZ / "docs"
 
-SITIO = yaml.safe_load((CONTENIDO / "sitio.yaml").read_text(encoding="utf-8"))
-DOCENTE = SITIO["docente"]
 
-MENU = [("index.html", "Inicio"), ("juegos.html", "Juegos"), ("actividades.html", "Actividades"),
+def cargar(nombre):
+    return yaml.safe_load((CONTENIDO / nombre).read_text(encoding="utf-8")) or {}
+
+
+SITIO = cargar("sitio.yaml")
+DOCENTE = SITIO["docente"]
+CONTEXTOS = cargar("contextos.yaml")
+JUEGOS = cargar("juegos.yaml")
+MATERIAL = cargar("material.yaml").get("materiales") or []
+AVISOS = cargar("avisos.yaml").get("avisos") or []
+FAMILIAS = cargar("familias.yaml")
+
+MENU = [("index.html", "Inicio"), ("actividades.html", "Actividades"), ("juegos.html", "Juegos"),
         ("material.html", "Material"), ("avisos.html", "Avisos"), ("familias.html", "Familias"),
         ("dua.html", "DUA"), ("acerca.html", "Conóceme")]
+
+NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Secundaria",
+           "familias": "Familias", "maestros": "Maestros", "todos": "Todos"}
+TIPOS_MATERIAL = {"ficha": "Ficha", "cuadernillo": "Cuadernillo", "guia": "Guía",
+                  "juego-imprimible": "Juego para imprimir", "lista": "Lista de cotejo", "formato": "Formato"}
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+         "octubre", "noviembre", "diciembre"]
 
 
 def esc(t):
@@ -31,7 +51,18 @@ def esc(t):
 
 
 def md(t):
-    return markdown.markdown(str(t or ""), extensions=["extra", "sane_lists"])
+    return markdown.markdown(str(t or ""), extensions=["extra", "sane_lists", "md_in_html", "attr_list"])
+
+
+def slug(t):
+    t = unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-zA-Z0-9]+", "-", t).strip("-").lower()
+
+
+def fecha_larga(d):
+    if isinstance(d, str):
+        d = date.fromisoformat(d)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
 def v(nombre):
@@ -39,9 +70,22 @@ def v(nombre):
     return hashlib.md5((ESTATICOS / nombre).read_bytes()).hexdigest()[:8]
 
 
+def leer_md(nombre):
+    texto = (CONTENIDO / nombre).read_text(encoding="utf-8")
+    if texto.startswith("---"):
+        _, meta, cuerpo = texto.split("---", 2)
+        return yaml.safe_load(meta) or {}, cuerpo.strip()
+    return {}, texto
+
+
 def foto():
     archivo = DOCENTE.get("foto") or "foto-provisional.svg"
     return f'<img class="foto" src="{esc(archivo)}" alt="Foto de la maestra {esc(DOCENTE["nombre"])}" width="200" height="200">'
+
+
+def firebase_listo():
+    fb = SITIO.get("firebase") or {}
+    return bool(fb.get("apiKey"))
 
 
 PANEL_ACC = """
@@ -67,13 +111,15 @@ PRE = ('<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h
        'if(a.calma)h.classList.add("calma")}catch(e){}</script>')
 
 
-def pagina(archivo, titulo, cuerpo, descripcion=""):
+def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pagina_id=""):
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
     menu = "".join(f'<li><a href="{h}"{actual if h == archivo else ""}>{esc(t)}</a></li>' for h, t in MENU)
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
+    robots = "" if indexar else '<meta name="robots" content="noindex, nofollow">\n'
+    datos_pagina = f' data-pagina="{pagina_id}"' if pagina_id else ""
     return f"""<!DOCTYPE html>
 <html lang="es-MX">
 <head>
@@ -81,7 +127,7 @@ def pagina(archivo, titulo, cuerpo, descripcion=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(titulo_completo)}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{SITIO['url']}/{ruta}">
+{robots}<link rel="canonical" href="{SITIO['url']}/{ruta}">
 <meta property="og:site_name" content="{esc(SITIO['nombre'])}">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="{esc(titulo or titulo_completo)}">
@@ -103,19 +149,55 @@ def pagina(archivo, titulo, cuerpo, descripcion=""):
     </nav>
   </div>
 </header>
-<main id="contenido" class="contenedor">
+<main id="contenido" class="contenedor"{datos_pagina}>
 {cuerpo}
 </main>
 <footer class="pie">
   <div class="contenedor">
     <p>🌷 {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}, {esc(DOCENTE['lugar'])} · {date.today().year}</p>
+    <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
   </div>
 </footer>
 {PANEL_ACC}
 <script src="sitio.js?v={v('sitio.js')}" defer></script>
+{scripts}
 </body>
 </html>
 """
+
+
+def datos_js(con_juegos=False, con_panel=False):
+    """Datos que necesitan los scripts de juegos y del panel."""
+    def j(x):
+        return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+    fb = SITIO.get("firebase") or {}
+    partes = [f"window.TF_FIREBASE={j(fb if firebase_listo() else None)};"]
+    contexto = [dict(x, id=slug(x["animal"])) for x in CONTEXTOS.get("contexto", [])]
+    gustos = [dict(x, id=slug(x["animal"])) for x in CONTEXTOS.get("gustos", [])]
+    if con_juegos:
+        partes.append(f"window.TF_JUEGOS={j(JUEGOS)};")
+        partes.append(f"window.TF_GUSTOS={j(gustos)};")
+        partes.append(f"window.TF_IDENTIDAD={j(CONTEXTOS.get('identidad', []))};")
+    if con_panel:
+        partes.append(f"window.TF_CONTEXTOS={j({'contexto': contexto, 'gustos': gustos, 'identidad': CONTEXTOS.get('identidad', [])})};")
+        act = {}
+        for tipo, bancos in JUEGOS.items():
+            for b in bancos:
+                act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
+        partes.append(f"window.TF_ACTIVIDADES={j(act)};")
+    return "<script>" + "".join(partes) + "</script>"
+
+
+def scripts_nube(*extra):
+    s = f'<script src="nube.js?v={v("nube.js")}"></script>'
+    for e in extra:
+        s += f'\n<script src="{e}?v={v(e)}"></script>'
+    return s
+
+
+def cabeza(emoji, titulo, texto, color="lavanda"):
+    return (f'<section class="tarjeta {color} cabeza-seccion"><span class="emoji" aria-hidden="true">{emoji}</span>'
+            f'<div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div></section>')
 
 
 def portada():
@@ -127,6 +209,12 @@ def portada():
             f'<span class="emoji" aria-hidden="true">{s["emoji"]}</span><strong>{esc(s["titulo"])}</strong>'
             f'<small>{esc(s["texto"])}</small></a>')
     nombre = SITIO["nombre"].split(" ", 1)
+    aviso = ""
+    if AVISOS:
+        a = AVISOS[0]
+        aviso = (f'<h2>📣 Último aviso</h2><a class="tarjeta aviso-portada" href="avisos.html">'
+                 f'<span class="emoji" aria-hidden="true">{a.get("emoji", "📣")}</span><div><strong>{esc(a["titulo"])}</strong>'
+                 f'<small>{esc(fecha_larga(a["fecha"]))} · {esc(a.get("grupo", "Todos"))}</small></div></a>')
     cuerpo = f"""
 <section class="portada">
   <div>
@@ -134,7 +222,7 @@ def portada():
     <p class="lema">{esc(SITIO['lema'])}</p>
     <div class="burbuja">{foto()}<p>{esc(DOCENTE['saludo'])}</p></div>
     <div class="botones">
-      <a class="boton" href="juegos.html">🎲 Quiero jugar</a>
+      <a class="boton" href="actividades.html">🌷 Mis actividades</a>
       <a class="boton sec" href="familias.html">🏡 Soy mamá, papá o tutor</a>
     </div>
   </div>
@@ -142,6 +230,7 @@ def portada():
 </section>
 <h2>¿Qué quieres hacer hoy?</h2>
 <div class="rejilla">{''.join(tarjetas)}</div>
+{aviso}
 """
     return pagina("index.html", "", cuerpo)
 
@@ -156,20 +245,108 @@ def acerca():
     {md(DOCENTE['presentacion'])}
   </div>
 </section>"""
-    return pagina("acerca.html", "Conóceme", cuerpo,
-                  f"{DOCENTE['nombre']}, {DOCENTE['titulo']} en {DOCENTE['lugar']}.")
+    return pagina("acerca.html", "Conóceme", cuerpo, f"{DOCENTE['nombre']}, {DOCENTE['titulo']} en {DOCENTE['lugar']}.")
 
 
-def pronto(s):
-    cuerpo = f"""
-<section class="tarjeta vacio {esc(s['color'])}" style="margin-top:2rem">
-  <span class="emoji" aria-hidden="true">{s['emoji']}</span>
-  <h1>{esc(s['titulo'])}</h1>
-  <p>{esc(s['texto'])}</p>
-  <p><strong>Esta sección está floreciendo. ¡Muy pronto estará lista!</strong></p>
-  <a class="boton sec" href="index.html">🌷 Volver al inicio</a>
-</section>"""
-    return pagina(f"{s['id']}.html", s["titulo"], cuerpo, s["texto"])
+def filtros(nombre, opciones):
+    botones = '<button type="button" data-valor="" aria-pressed="true">Todos</button>' + "".join(
+        f'<button type="button" data-valor="{esc(k)}" aria-pressed="false">{esc(t)}</button>' for k, t in opciones)
+    return f'<div class="chips-filtro" role="group" aria-label="Filtrar por {esc(nombre)}" data-filtros="{esc(nombre)}">{botones}</div>'
+
+
+def material():
+    niveles = [k for k in NIVELES if any(m.get("nivel") == k for m in MATERIAL)]
+    tarjetas = []
+    for m in MATERIAL:
+        nivel = m.get("nivel", "todos")
+        tarjetas.append(
+            f'<article class="tarjeta material" data-nivel="{esc(nivel)}">'
+            f'<div class="etiquetas"><span class="pastilla">{esc(NIVELES.get(nivel, nivel))}</span>'
+            f'<span class="pastilla">{esc(m.get("materia", ""))}</span>'
+            f'<span class="pastilla">{esc(TIPOS_MATERIAL.get(m.get("tipo"), m.get("tipo", "")))}</span></div>'
+            f'<h2>📄 {esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>'
+            f'<a class="boton" href="material/{esc(m["archivo"])}" download>⬇️ Descargar PDF</a></article>')
+    vacio = '<p class="tarjeta">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
+    cuerpo = (cabeza("📚", "Material", "Fichas, cuadernillos y formatos para descargar e imprimir.", "menta")
+              + filtros("nivel", [(k, NIVELES[k]) for k in niveles])
+              + f'<div class="lista-material" data-filtrable="nivel">{"".join(tarjetas)}</div>{vacio}')
+    return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.")
+
+
+def avisos():
+    grupos = sorted({a.get("grupo", "Todos") for a in AVISOS} - {"Todos"})
+    items = []
+    for a in AVISOS:
+        g = a.get("grupo", "Todos")
+        items.append(
+            f'<article class="tarjeta aviso" data-grupo="{esc(g)}"><div class="fila">'
+            f'<span class="emoji" aria-hidden="true">{a.get("emoji", "📣")}</span>'
+            f'<div><h2>{esc(a["titulo"])}</h2><small class="suave">{esc(fecha_larga(a["fecha"]))} · Para: {esc(g)}</small></div></div>'
+            f'{md(a.get("texto", ""))}</article>')
+    filtro = filtros("grupo", [(g, g) for g in grupos]) if grupos else ""
+    cuerpo = (cabeza("📣", "Avisos", "Noticias y recordatorios para cada grupo.", "cielo") + filtro
+              + f'<div data-filtrable="grupo">{"".join(items) or "<p>No hay avisos por ahora.</p>"}</div>')
+    return pagina("avisos.html", "Avisos", cuerpo, "Avisos y recordatorios de la maestra para sus grupos.")
+
+
+def dua():
+    meta, cuerpo = leer_md("dua.md")
+    return pagina("dua.html", meta.get("titulo", "DUA"), f'<div class="pagina-dua">{md(cuerpo)}</div>', meta.get("descripcion", ""))
+
+
+def familias():
+    guias = FAMILIAS.get("guias", [])
+    tarjetas = "".join(
+        f'<a class="seccion {esc(g["color"])}" href="familias-{esc(g["id"])}.html"><span class="emoji" aria-hidden="true">{g["emoji"]}</span>'
+        f'<strong>{esc(g["titulo"])}</strong><small>{esc(g["resumen"])}</small></a>' for g in guias)
+    necesidades = "".join(
+        f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
+        f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in n["ideas"])}</ul></details>' for n in FAMILIAS.get("necesidades", []))
+    cuerpo = (cabeza("🏡", "Para familias", "Guías sencillas para mamás, papás y tutores sobre cómo apoyar en casa.", "durazno")
+              + f'<h2>Guías</h2><div class="rejilla">{tarjetas}</div>'
+              + '<h2>Ideas según la necesidad</h2><p class="suave">Toca cada una para ver ideas rápidas para la casa. Cada niño es distinto: pruebe y quédese con lo que le funcione.</p>'
+              + f'<div class="necesidades">{necesidades}</div>'
+              + '<div class="tarjeta lavanda"><h2>🧩 ¿Ha oído hablar del DUA?</h2><p>Es la forma en que planeamos las clases para que todos puedan aprender. '
+              + '<a href="dua.html#familias">Aquí le explicamos qué significa para su hijo.</a></p></div>')
+    return pagina("familias.html", "Para familias", cuerpo, "Guías para mamás, papás y tutores sobre cómo apoyar en casa a niños con discapacidad.")
+
+
+def guia_familia(g):
+    secciones = "".join(
+        f'<section class="tarjeta"><h2>{esc(s["titulo"])}</h2><ul>{"".join(f"<li>{esc(p)}</li>" for p in s["puntos"])}</ul></section>'
+        for s in g["secciones"])
+    cuerpo = (f'<p class="migas"><a href="familias.html">← Todas las guías</a></p>'
+              + cabeza(g["emoji"], g["titulo"], g["entrada"], g["color"])
+              + secciones
+              + '<div class="botones no-imprimir"><button type="button" class="boton sec" onclick="print()">🖨️ Imprimir esta guía</button>'
+              + '<a class="boton sec" href="familias.html">🏡 Ver más guías</a></div>')
+    return pagina(f"familias-{g['id']}.html", g["titulo"], cuerpo, g["resumen"])
+
+
+def juegos_pagina():
+    cuerpo = cabeza("🎲", "Juegos", "Memorama, trivia, sopa de letras y más. Sin prisa y sin tiempo límite.", "rosa")
+    return pagina("juegos.html", "Juegos", cuerpo, "Juegos educativos para celular: memorama, trivia, sopa de letras y más.",
+                  scripts=datos_js(con_juegos=True) + scripts_nube("juegos.js"), pagina_id="juegos")
+
+
+def actividades_pagina():
+    cuerpo = cabeza("⭐", "Mis actividades", "En clase, en casa con tu familia o tú solo. ¡Haz crecer tu jardín!", "amarillo")
+    return pagina("actividades.html", "Actividades", cuerpo, "Actividades para la clase y para la casa, con estrellas e insignias.",
+                  scripts=datos_js(con_juegos=True) + scripts_nube("juegos.js"), pagina_id="actividades")
+
+
+def panel_pagina():
+    cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
+    return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
+                  scripts=datos_js(con_panel=True) + scripts_nube("panel.js"))
+
+
+def pagina_md(nombre, archivo, reemplazos=None):
+    meta, cuerpo = leer_md(nombre)
+    for k, val in (reemplazos or {}).items():
+        cuerpo = cuerpo.replace("{{" + k + "}}", val)
+    return pagina(archivo, meta.get("titulo", ""), f'<article class="tarjeta texto-largo">{md(cuerpo)}</article>',
+                  meta.get("descripcion", ""), indexar=meta.get("indexar", True) is not False and meta.get("indexar") != "no")
 
 
 def main():
@@ -179,20 +356,36 @@ def main():
     for f in ESTATICOS.iterdir():
         if f.is_file():
             shutil.copy(f, SALIDA / f.name)
+    (SALIDA / "material").mkdir()
+    for f in (CONTENIDO / "material").glob("*.pdf"):
+        shutil.copy(f, SALIDA / "material" / f.name)
     (SALIDA / ".nojekyll").write_text("")
-    paginas = {"index.html": portada(), "acerca.html": acerca()}
+    contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
+    paginas = {
+        "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
+        "dua.html": dua(), "familias.html": familias(), "juegos.html": juegos_pagina(),
+        "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
+        "guia.html": pagina_md("guia.md", "guia.html"),
+        "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
+            "fecha": fecha_larga(date.today()), "docente": DOCENTE["nombre"], "titulo": DOCENTE["titulo"].lower(),
+            "lugar": DOCENTE["lugar"], "contacto": contacto}),
+    }
+    for g in FAMILIAS.get("guias", []):
+        paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for s in SITIO["secciones"]:
-        if s.get("estado") != "listo":
-            paginas[f"{s['id']}.html"] = pronto(s)
+        if s.get("estado") != "listo" and f"{s['id']}.html" not in paginas:
+            paginas[f"{s['id']}.html"] = pagina(f"{s['id']}.html", s["titulo"], f'<p>{esc(s["texto"])}</p>')
     for nombre, contenido in paginas.items():
         (SALIDA / nombre).write_text(contenido, encoding="utf-8")
     hoy = date.today().isoformat()
-    urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>"
-                   for n in paginas)
+    publicas = [n for n in paginas if n not in ("panel.html", "guia.html")]
+    urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>" for n in publicas)
     (SALIDA / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-    (SALIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITIO['url']}/sitemap.xml\n")
-    print(f"Listo: {len(paginas)} páginas en {SALIDA}")
+    (SALIDA / "robots.txt").write_text(
+        f"User-agent: *\nDisallow: /panel.html\nDisallow: /guia.html\nAllow: /\nSitemap: {SITIO['url']}/sitemap.xml\n")
+    aviso = "" if firebase_listo() else " (Firebase sin configurar: el sitio funciona sin códigos)"
+    print(f"Listo: {len(paginas)} páginas en {SALIDA}{aviso}")
 
 
 if __name__ == "__main__":

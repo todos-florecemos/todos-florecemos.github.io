@@ -1,0 +1,379 @@
+/* Todos Florecemos: panel privado de la maestra.
+   Alumnos con código + emoji, contexto por animales, gustos, tareas, observaciones y progreso.
+   Los nombres reales NO se suben: si la maestra quiere, se guardan solo en este dispositivo. */
+(function () {
+  var N = window.TFNube;
+  var CTX = window.TF_CONTEXTOS || { contexto: [], gustos: [], identidad: [] };
+  var ACT = window.TF_ACTIVIDADES || {}; // id -> {t: título, n: nivel, k: tipo}
+  var raiz = document.getElementById("panel");
+  if (!raiz || !N) return;
+
+  var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
+  var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", misiones: "Misión en familia" };
+  // Ajustes que se sugieren según el contexto (la maestra puede cambiarlos).
+  var SUGERIR = { corta: ["tortuga", "conejo", "mariposa", "leon", "oso"], voz: ["delfin", "pinguino"] };
+
+  var datos = { alumnos: {}, perfiles: {}, progreso: {} };
+  function nombres() { try { return JSON.parse(localStorage.getItem("tf-nombres") || "{}"); } catch (e) { return {}; } }
+  function ponNombre(c, n) { var o = nombres(); if (n) o[c] = n; else delete o[c]; localStorage.setItem("tf-nombres", JSON.stringify(o)); }
+
+  function el(tag, attrs, hijos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "texto") n.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    });
+    (hijos || []).forEach(function (h) { if (h != null && h !== false) n.appendChild(typeof h === "string" ? document.createTextNode(h) : h); });
+    return n;
+  }
+  function fecha(t) { return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }); }
+  function fechaHora(t) { return new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function animal(lista, id) { return CTX[lista].find(function (x) { return x.id === id; }); }
+  function lista(obj) { return obj ? Object.keys(obj).map(function (k) { var v = obj[k]; v._k = k; return v; }) : []; }
+  function msg(texto, mal) { var m = el("p", { class: "retro flotante " + (mal ? "mal" : "ok"), role: "status", texto: texto }); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 4000); }
+  function dosToques(btn, texto, accion) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.seguro) { accion(); return; }
+      btn.dataset.seguro = "1"; var antes = btn.textContent; btn.textContent = texto;
+      setTimeout(function () { delete btn.dataset.seguro; btn.textContent = antes; }, 3500);
+    });
+    return btn;
+  }
+  function marcados(cont) { return Array.prototype.map.call(cont.querySelectorAll("input:checked"), function (x) { return x.value; }); }
+
+  /* ---------- entrada ---------- */
+  function sinConfigurar() {
+    raiz.innerHTML = "";
+    raiz.appendChild(el("div", { class: "tarjeta" }, [
+      el("h1", { texto: "🔐 Panel de la maestra" }),
+      el("p", { texto: "El panel necesita una base de datos de Firebase (gratis). Todavía no está conectada." }),
+      el("p", {}, ["Mientras tanto puedes ", el("a", { href: "panel.html?local=1", texto: "probar el panel en modo demostración" }), ". En ese modo todo se guarda solo en este navegador."]),
+      el("p", {}, [el("a", { href: "guia.html", texto: "Ver la guía de uso" })])
+    ]));
+  }
+  function entrada() {
+    raiz.innerHTML = "";
+    var b = el("button", { type: "button", class: "boton", onclick: function () {
+      b.disabled = true;
+      N.docente.google().then(cargar).catch(function () { b.disabled = false; msg("No se pudo entrar. Intenta otra vez.", true); });
+    } }, ["Entrar con Google"]);
+    raiz.appendChild(el("div", { class: "tarjeta centro" }, [
+      el("h1", { texto: "🔐 Panel de la maestra" }),
+      el("p", { texto: "Solo la cuenta de Google de la maestra puede ver a los alumnos." }),
+      N.local ? el("p", { class: "suave", texto: "Modo demostración: los datos se guardan solo en este navegador." }) : null,
+      b
+    ]));
+  }
+  function cargar() {
+    raiz.innerHTML = "";
+    raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
+    return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso()]).then(function (r) {
+      datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2];
+      ruta();
+    }).catch(function () {
+      raiz.innerHTML = "";
+      raiz.appendChild(el("div", { class: "tarjeta" }, [
+        el("h1", { texto: "Esta cuenta no tiene permiso" }),
+        el("p", { texto: "Solo la cuenta de la maestra puede abrir el panel. Si es la correcta, revisa que su UID esté en las reglas de Firebase." }),
+        el("button", { type: "button", class: "boton sec", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"])
+      ]));
+    });
+  }
+
+  function barra(actual) {
+    var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
+    [["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+      nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
+    });
+    nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
+    return nav;
+  }
+
+  function registros(c) { return lista(datos.progreso[c]).sort(function (a, b) { return b.t - a.t; }); }
+  function resumen(regs) {
+    var ok = 0, tot = 0, est = 0;
+    regs.forEach(function (r) { ok += r.ok || 0; tot += r.tot || 0; est += r.s || 0; });
+    return { n: regs.length, pct: tot ? Math.round(ok * 100 / tot) : null, est: regs.length ? (est / regs.length).toFixed(1) : "–", ultimo: regs[0] ? regs[0].t : null };
+  }
+
+  /* ---------- lista de alumnos ---------- */
+  function vistaAlumnos() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#alumnos"));
+    var codigos = Object.keys(datos.alumnos);
+    raiz.appendChild(el("h1", { texto: "Mis alumnos" }));
+    if (!codigos.length) {
+      raiz.appendChild(el("div", { class: "tarjeta" }, [el("p", { texto: "Todavía no hay alumnos. Crea el primero y dale su código." }), el("a", { class: "boton", href: "#nuevo", texto: "➕ Nuevo alumno" })]));
+      return;
+    }
+    var grupos = {}; codigos.forEach(function (c) { grupos[datos.alumnos[c].grupo || "Sin grupo"] = 1; });
+    var filtro = { g: "", q: "" };
+    var buscador = el("input", { type: "search", placeholder: "Buscar por código o nombre", "aria-label": "Buscar alumno", oninput: function () { filtro.q = this.value.toLowerCase(); pinta(); } });
+    var sel = el("select", { "aria-label": "Grupo", onchange: function () { filtro.g = this.value; pinta(); } }, [el("option", { value: "", texto: "Todos los grupos" })].concat(Object.keys(grupos).sort().map(function (g) { return el("option", { value: g, texto: g }); })));
+    raiz.appendChild(el("div", { class: "fila filtros" }, [buscador, sel]));
+    var rej = el("div", { class: "rejilla-alumnos" });
+    raiz.appendChild(rej);
+    function pinta() {
+      rej.innerHTML = "";
+      var nom = nombres();
+      codigos.sort(function (a, b) { return (nom[a] || a).localeCompare(nom[b] || b); }).forEach(function (c) {
+        var a = datos.alumnos[c], p = datos.perfiles[c] || {};
+        if (filtro.g && (a.grupo || "Sin grupo") !== filtro.g) return;
+        if (filtro.q && (c + " " + (nom[c] || "")).toLowerCase().indexOf(filtro.q) < 0) return;
+        var r = resumen(registros(c));
+        rej.appendChild(el("a", { class: "tarjeta alumno", href: "#alumno/" + c }, [
+          el("span", { class: "yo-emoji", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
+          el("strong", { texto: nom[c] || c }),
+          el("small", { texto: (nom[c] ? c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") }),
+          el("span", { class: "animales", title: "Contexto y gustos", texto: (a.ctx || []).map(function (id) { var x = animal("contexto", id); return x ? x.emoji : ""; }).join("") + " " + (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? x.emoji : ""; }).join("") }),
+          el("small", { class: "suave", texto: r.n ? r.n + " actividades" + (r.pct != null ? " · " + r.pct + " % aciertos" : "") + " · última " + fecha(r.ultimo) : "Sin actividades todavía" })
+        ]));
+      });
+      if (!rej.children.length) rej.appendChild(el("p", { texto: "Nadie coincide con la búsqueda." }));
+    }
+    pinta();
+  }
+
+  /* ---------- formulario ---------- */
+  function casillas(nombre, opciones, marcadas, max) {
+    var cont = el("div", { class: "animales-elige", role: "group" });
+    opciones.forEach(function (o) {
+      var id = nombre + "-" + o.id;
+      var inp = el("input", { type: "checkbox", id: id, name: nombre, value: o.id, checked: marcadas.indexOf(o.id) >= 0 });
+      if (max) inp.addEventListener("change", function () {
+        if (cont.querySelectorAll("input:checked").length > max) { this.checked = false; msg("Elige máximo " + max + ".", true); }
+      });
+      cont.appendChild(el("label", { for: id, class: "animal-op", title: o.texto }, [inp, el("span", { class: "a-emoji", "aria-hidden": "true", texto: o.emoji }), el("span", {}, [el("strong", { texto: o.animal }), el("small", { texto: o.texto })])]));
+    });
+    return cont;
+  }
+  function vistaFormulario(c) {
+    var editar = !!c;
+    var a = editar ? datos.alumnos[c] : {}, p = editar ? (datos.perfiles[c] || {}) : {};
+    if (editar && !a) { location.hash = "#alumnos"; return; }
+    var codigo = c || N.nuevoCodigo();
+    raiz.innerHTML = ""; raiz.appendChild(barra(editar ? "" : "#nuevo"));
+    raiz.appendChild(el("h1", { texto: editar ? "Editar alumno " + codigo : "Nuevo alumno" }));
+    var emojiSel = p.e || a.e || "";
+    var emojis = el("div", { class: "emojis-elige", role: "radiogroup", "aria-label": "Emoji del alumno" });
+    [""].concat(CTX.identidad).forEach(function (e) {
+      emojis.appendChild(el("button", { type: "button", role: "radio", "aria-checked": String(e === emojiSel), "aria-label": e || "Que lo elija el alumno", onclick: function () {
+        emojiSel = e; emojis.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", "false"); }); this.setAttribute("aria-checked", "true");
+      } }, [e || "❔"]));
+    });
+    var nom = el("input", { type: "text", id: "f-nombre", value: nombres()[codigo] || "", maxlength: "40", autocomplete: "off" });
+    var nivel = el("select", { id: "f-nivel" }, Object.keys(NIVELES).map(function (k) { return el("option", { value: k, selected: a.nivel === k, texto: NIVELES[k] }); }));
+    var grupo = el("input", { type: "text", id: "f-grupo", value: a.grupo || "", maxlength: "30", placeholder: "Ej. 2.º A" });
+    var ctx = casillas("ctx", CTX.contexto, a.ctx || []);
+    var gus = casillas("gus", CTX.gustos, a.gus || [], 3);
+    var nota = el("textarea", { id: "f-nota", rows: "3", maxlength: "600", placeholder: "Lo que necesitas recordar de su contexto, sin datos que lo identifiquen." });
+    nota.value = a.nota || "";
+    var aj = p.ajustes || {};
+    var corta = el("input", { type: "checkbox", id: "f-corta", checked: !!aj.corta });
+    var voz = el("input", { type: "checkbox", id: "f-voz", checked: !!aj.voz });
+    ctx.addEventListener("change", function () {
+      var m = marcados(ctx);
+      if (m.some(function (x) { return SUGERIR.corta.indexOf(x) >= 0; })) corta.checked = true;
+      if (m.some(function (x) { return SUGERIR.voz.indexOf(x) >= 0; })) voz.checked = true;
+    });
+    var form = el("form", { class: "tarjeta formulario", onsubmit: function (ev) {
+      ev.preventDefault();
+      var privado = { e: emojiSel, nivel: nivel.value, grupo: grupo.value.trim(), ctx: marcados(ctx), gus: marcados(gus), nota: nota.value.trim() };
+      if (!editar) privado.creado = Date.now();
+      var publico = { nivel: privado.nivel, gus: privado.gus, ajustes: { corta: corta.checked, voz: voz.checked } };
+      if (emojiSel) publico.e = emojiSel;
+      (editar ? Promise.resolve(false) : N.panel.existe(codigo)).then(function (ya) {
+        if (ya) codigo = N.nuevoCodigo();
+        return N.panel.guardar(codigo, privado, publico);
+      }).then(function () {
+        ponNombre(codigo, nom.value.trim());
+        datos.alumnos[codigo] = Object.assign({}, a, privado);
+        datos.perfiles[codigo] = Object.assign({}, p, publico);
+        location.hash = "#alumno/" + codigo;
+        msg(editar ? "Cambios guardados." : "Alumno creado. Su código es " + codigo + ".");
+      }).catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
+    } }, [
+      el("p", {}, ["Código: ", el("strong", { class: "codigo", texto: codigo })]),
+      el("label", { for: "f-nombre", texto: "Nombre (opcional, solo se guarda en este dispositivo)" }), nom,
+      el("div", { class: "dos" }, [el("div", {}, [el("label", { for: "f-nivel", texto: "Nivel" }), nivel]), el("div", {}, [el("label", { for: "f-grupo", texto: "Grupo" }), grupo])]),
+      el("fieldset", {}, [el("legend", { texto: "Emoji del alumno" }), el("small", { class: "suave", texto: "❔ deja que el alumno lo elija la primera vez que entre." }), emojis]),
+      el("fieldset", {}, [el("legend", { texto: "🐾 Contexto de vida (puedes elegir varios)" }), ctx]),
+      el("fieldset", {}, [el("legend", { texto: "💖 Gustos (máximo 3)" }), gus]),
+      el("label", { for: "f-nota", texto: "Nota específica de su contexto" }), nota,
+      el("fieldset", {}, [el("legend", { texto: "Ajustes en sus actividades" }),
+        el("label", { class: "check", for: "f-corta" }, [corta, " Actividades más cortas"]),
+        el("label", { class: "check", for: "f-voz" }, [voz, " Leer en voz alta automáticamente"])]),
+      el("div", { class: "botones" }, [el("button", { type: "submit", class: "boton" }, [editar ? "Guardar cambios" : "Crear alumno"]), el("a", { class: "boton sec", href: editar ? "#alumno/" + codigo : "#alumnos", texto: "Cancelar" })])
+    ]);
+    raiz.appendChild(form);
+  }
+
+  /* ---------- detalle ---------- */
+  function grafica(regs) {
+    // Actividades y % de aciertos de las últimas 8 semanas.
+    var semanas = [], ahora = Date.now(), SEM = 7 * 864e5;
+    for (var i = 7; i >= 0; i--) semanas.push({ desde: ahora - (i + 1) * SEM, hasta: ahora - i * SEM, n: 0, ok: 0, tot: 0 });
+    regs.forEach(function (r) { semanas.forEach(function (s) { if (r.t > s.desde && r.t <= s.hasta) { s.n++; s.ok += r.ok || 0; s.tot += r.tot || 0; } }); });
+    var max = Math.max.apply(null, semanas.map(function (s) { return s.n; }).concat([1]));
+    var W = 320, H = 150, bw = 30, gap = (W - 8 * bw) / 9;
+    var svg = '<svg viewBox="0 0 ' + W + " " + (H + 34) + '" role="img" aria-label="Actividades por semana en las últimas 8 semanas">';
+    semanas.forEach(function (s, k) {
+      var h = s.n ? Math.max(6, s.n / max * (H - 20)) : 0, x = gap + k * (bw + gap), y = H - h;
+      var pct = s.tot ? Math.round(s.ok * 100 / s.tot) : null;
+      var color = pct == null ? "#e8dcff" : pct >= 80 ? "#8fd8b8" : pct >= 60 ? "#ffd27a" : "#ff9ebb";
+      svg += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="7" fill="' + color + '"><title>' + s.n + " actividades" + (pct != null ? ", " + pct + " % aciertos" : "") + "</title></rect>";
+      if (s.n) svg += '<text x="' + (x + bw / 2) + '" y="' + (y - 4) + '" font-size="11" text-anchor="middle" fill="currentColor">' + s.n + "</text>";
+      svg += '<text x="' + (x + bw / 2) + '" y="' + (H + 14) + '" font-size="9" text-anchor="middle" fill="currentColor">' + new Date(s.hasta).toLocaleDateString("es-MX", { day: "numeric", month: "short" }) + "</text>";
+    });
+    svg += '<text x="' + W / 2 + '" y="' + (H + 30) + '" font-size="8.5" text-anchor="middle" fill="currentColor">Verde: 80 % o más de aciertos · Amarillo: 60 a 79 % · Rosa: menos de 60 %</text></svg>';
+    var d = el("div", { class: "grafica" }); d.innerHTML = svg; return d;
+  }
+  function vistaAlumno(c) {
+    var a = datos.alumnos[c];
+    if (!a) { location.hash = "#alumnos"; return; }
+    var p = datos.perfiles[c] || {}, nom = nombres()[c], regs = registros(c), r = resumen(regs);
+    raiz.innerHTML = ""; raiz.appendChild(barra(""));
+    raiz.appendChild(el("div", { class: "fila cab-alumno" }, [
+      el("span", { class: "yo-emoji grande", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
+      el("div", {}, [el("h1", { texto: nom || c }), el("p", { class: "suave", texto: (nom ? "Código " + c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") + (a.creado ? " · alta " + fecha(a.creado) : "") })])
+    ]));
+    raiz.appendChild(el("div", { class: "botones" }, [
+      el("a", { class: "boton sec", href: "#editar/" + c, texto: "✏️ Editar" }),
+      el("button", { type: "button", class: "boton sec", onclick: function () { tarjetaAcceso(c, p.e || a.e); } }, ["🖨️ Tarjeta con su código"]),
+      dosToques(el("button", { type: "button", class: "boton sec peligro" }, ["🗑️ Borrar alumno"]), "Toca otra vez para borrar todo", function () {
+        N.panel.borrar(c).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); });
+      })
+    ]));
+    var ctxBox = el("div", { class: "tarjeta" }, [el("h2", { texto: "🐾 Contexto" })]);
+    (a.ctx || []).forEach(function (id) { var x = animal("contexto", id); if (x) ctxBox.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto])); });
+    if (!(a.ctx || []).length) ctxBox.appendChild(el("p", { class: "suave", texto: "Sin contexto asignado." }));
+    var gus = (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? x.emoji + " " + x.texto : ""; }).filter(Boolean);
+    ctxBox.appendChild(el("p", {}, [el("strong", { texto: "💖 Gustos: " }), gus.length ? gus.join(" · ") : "sin elegir"]));
+    if (a.nota) ctxBox.appendChild(el("p", {}, [el("strong", { texto: "📝 Nota: " }), a.nota]));
+    var aj = p.ajustes || {};
+    ctxBox.appendChild(el("p", { class: "suave", texto: "Ajustes: " + ([aj.corta ? "actividades cortas" : "", aj.voz ? "lectura en voz alta" : ""].filter(Boolean).join(", ") || "ninguno") }));
+    raiz.appendChild(ctxBox);
+    var porModo = {}, porTipo = {};
+    regs.forEach(function (x) {
+      porModo[x.m] = (porModo[x.m] || 0) + 1;
+      var k = (x.a || "").split(":")[0]; porTipo[k] = porTipo[k] || { n: 0, ok: 0, tot: 0 };
+      porTipo[k].n++; porTipo[k].ok += x.ok || 0; porTipo[k].tot += x.tot || 0;
+    });
+    var prog = el("div", { class: "tarjeta" }, [el("h2", { texto: "📈 Evolución" }),
+      el("div", { class: "stats" }, [
+        el("div", { class: "tarjeta rosa" }, [el("strong", { texto: String(r.n) }), el("small", { texto: "actividades" })]),
+        el("div", { class: "tarjeta menta" }, [el("strong", { texto: r.pct != null ? r.pct + " %" : "–" }), el("small", { texto: "aciertos" })]),
+        el("div", { class: "tarjeta amarillo" }, [el("strong", { texto: String(r.est) }), el("small", { texto: "estrellas en promedio" })])
+      ])]);
+    if (regs.length) {
+      prog.appendChild(grafica(regs));
+      prog.appendChild(el("p", {}, Object.keys(MODOS).map(function (m) { return el("span", { class: "pastilla", texto: MODOS[m] + ": " + (porModo[m] || 0) }); })));
+      var tabla = el("table", { class: "tabla" }, [el("thead", {}, [el("tr", {}, ["Tipo de juego", "Veces", "Aciertos"].map(function (t) { return el("th", { texto: t }); }))])]);
+      var tb = el("tbody");
+      Object.keys(porTipo).forEach(function (k) { var t = porTipo[k]; tb.appendChild(el("tr", {}, [el("td", { texto: TIPOS[k] || k }), el("td", { texto: String(t.n) }), el("td", { texto: t.tot ? Math.round(t.ok * 100 / t.tot) + " %" : "–" })])); });
+      tabla.appendChild(tb); prog.appendChild(tabla);
+    } else prog.appendChild(el("p", { class: "suave", texto: "Cuando el alumno termine actividades con su código, aquí verás su avance." }));
+    raiz.appendChild(prog);
+    var tareas = el("div", { class: "tarjeta" }, [el("h2", { texto: "📌 Tareas asignadas" })]);
+    var actuales = lista(p.tareas).sort(function (x, y) { return y.t - x.t; });
+    if (!actuales.length) tareas.appendChild(el("p", { class: "suave", texto: "No tiene tareas. Las que asignes le aparecen arriba en su página de Actividades." }));
+    var ul = el("ul", { class: "lista-tareas" });
+    actuales.forEach(function (t) {
+      var hecha = regs.some(function (x) { return x.a === t.a && x.t > t.t; });
+      ul.appendChild(el("li", {}, [(hecha ? "✅ " : "⏳ ") + ((ACT[t.a] || {}).t || t.a) + " · " + (MODOS[t.m] || "") + " ",
+        el("button", { type: "button", class: "boton sec chico", onclick: function () { N.panel.quitarTarea(c, t._k).then(function () { delete p.tareas[t._k]; vistaAlumno(c); }); } }, ["Quitar"])]));
+    });
+    tareas.appendChild(ul);
+    var selAct = el("select", { "aria-label": "Actividad" });
+    var porTipoAct = {};
+    Object.keys(ACT).forEach(function (id) { var x = ACT[id]; if (x.n === "todos" || x.n === a.nivel) (porTipoAct[x.k] = porTipoAct[x.k] || []).push([id, x.t]); });
+    Object.keys(porTipoAct).forEach(function (k) { selAct.appendChild(el("optgroup", { label: TIPOS[k] || k }, porTipoAct[k].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }))); });
+    var selModo = el("select", { "aria-label": "Dónde" }, Object.keys(MODOS).map(function (m) { return el("option", { value: m, texto: MODOS[m] }); }));
+    selAct.addEventListener("change", function () { if (selAct.value.indexOf("misiones:") === 0) selModo.value = "familia"; });
+    tareas.appendChild(el("div", { class: "fila asignar" }, [selAct, selModo, el("button", { type: "button", class: "boton", onclick: function () {
+      if (!selAct.value) return;
+      N.panel.asignar(c, selAct.value, selModo.value).then(function () { return N.panel.perfiles(); }).then(function (pp) { datos.perfiles = pp; vistaAlumno(c); msg("Tarea asignada."); });
+    } }, ["Asignar"])]));
+    raiz.appendChild(tareas);
+    var obs = el("div", { class: "tarjeta" }, [el("h2", { texto: "🗒️ Observaciones" }), el("p", { class: "suave", texto: "Tu bitácora de cómo va: logros, dificultades y acuerdos con la familia." })]);
+    var txt = el("textarea", { rows: "3", maxlength: "1000", "aria-label": "Nueva observación" });
+    obs.appendChild(txt);
+    obs.appendChild(el("button", { type: "button", class: "boton", onclick: function () {
+      var v = txt.value.trim(); if (!v) return;
+      N.panel.observar(c, v).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); });
+    } }, ["Guardar observación"]));
+    lista(a.obs).sort(function (x, y) { return y.t - x.t; }).forEach(function (o) {
+      obs.appendChild(el("div", { class: "obs" }, [el("small", { class: "suave", texto: fechaHora(o.t) }), el("p", { texto: o.x }),
+        dosToques(el("button", { type: "button", class: "boton sec chico" }, ["Borrar"]), "¿Seguro?", function () { N.panel.borrarObservacion(c, o._k).then(function () { delete a.obs[o._k]; vistaAlumno(c); }); })]));
+    });
+    raiz.appendChild(obs);
+    if (regs.length) {
+      var hist = el("div", { class: "tarjeta" }, [el("h2", { texto: "🕑 Últimas actividades" })]);
+      var t2 = el("table", { class: "tabla" }, [el("thead", {}, [el("tr", {}, ["Fecha", "Actividad", "Dónde", "Aciertos", "Estrellas"].map(function (t) { return el("th", { texto: t }); }))])]);
+      var tb2 = el("tbody");
+      regs.slice(0, 30).forEach(function (x) {
+        tb2.appendChild(el("tr", {}, [el("td", { texto: fechaHora(x.t) }), el("td", { texto: (ACT[x.a] || {}).t || x.a }), el("td", { texto: MODOS[x.m] || "" }), el("td", { texto: x.ok + "/" + x.tot }), el("td", { texto: "★".repeat(x.s || 0) })]));
+      });
+      t2.appendChild(tb2); hist.appendChild(el("div", { class: "tabla-scroll" }, [t2])); raiz.appendChild(hist);
+    }
+    raiz.appendChild(el("div", { class: "tarjeta lavanda" }, [el("h2", { texto: "📝 Calificaciones" }), el("p", { texto: "Este apartado se agregará más adelante." })]));
+  }
+
+  function tarjetaAcceso(c, e) {
+    var v = window.open("", "_blank");
+    if (!v) { msg("Permite las ventanas emergentes para imprimir la tarjeta.", true); return; }
+    var url = (location.origin + location.pathname.replace(/panel\.html$/, "actividades.html")).replace(/^https?:\/\//, "");
+    var t = '<div class="t"><div>🌷 Todos Florecemos</div><div class="e">' + (e || "🌱") + '</div><div class="c">' + c + "</div><small>Entra a " + url + " y escribe tu código.</small></div>";
+    v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Tarjeta ' + c + '</title><style>body{font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;padding:12px}.t{width:8.5cm;height:5.4cm;border:2px dashed #b9a6e6;border-radius:16px;padding:12px;box-sizing:border-box;text-align:center;background:#fff4f7}.e{font-size:40px}.c{font-size:30px;font-weight:800;letter-spacing:4px;margin:4px 0}small{color:#555}</style>' + t + t + t + t + "<script>print()<\/script></html>");
+    v.document.close();
+  }
+
+  /* ---------- contextos ---------- */
+  function vistaContextos() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#contextos"));
+    raiz.appendChild(el("h1", { texto: "🐾 Animales de contexto y de gustos" }));
+    raiz.appendChild(el("p", { texto: "Solo tú los ves. Al alumno nunca le aparece su animal: el sitio usa sus gustos para recomendarle actividades y aplica los ajustes que elijas." }));
+    [["contexto", "Contexto de vida", "ctx"], ["gustos", "Gustos", "gus"]].forEach(function (g) {
+      var cuenta = {};
+      Object.keys(datos.alumnos).forEach(function (c) { (datos.alumnos[c][g[2]] || []).forEach(function (id) { cuenta[id] = (cuenta[id] || 0) + 1; }); });
+      var t = el("div", { class: "tarjeta" }, [el("h2", { texto: g[1] })]);
+      CTX[g[0]].forEach(function (x) { t.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto + " ", cuenta[x.id] ? el("span", { class: "pastilla", texto: cuenta[x.id] + " alumno" + (cuenta[x.id] > 1 ? "s" : "") }) : null])); });
+      raiz.appendChild(t);
+    });
+  }
+
+  /* ---------- datos ---------- */
+  function vistaDatos() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#datos"));
+    raiz.appendChild(el("h1", { texto: "📥 Descargar datos" }));
+    raiz.appendChild(el("p", { texto: "Descarga para Excel (CSV) todas las actividades de tus alumnos. La columna de nombre solo se llena con los nombres guardados en este dispositivo." }));
+    raiz.appendChild(el("button", { type: "button", class: "boton", onclick: function () {
+      var nom = nombres(), filas = [["codigo", "nombre", "nivel", "grupo", "fecha", "actividad", "titulo", "donde", "aciertos", "total", "estrellas"]];
+      Object.keys(datos.progreso).forEach(function (c) {
+        var a = datos.alumnos[c] || {};
+        registros(c).forEach(function (r) { filas.push([c, nom[c] || "", a.nivel || "", a.grupo || "", new Date(r.t).toISOString().replace("T", " ").slice(0, 16), r.a, (ACT[r.a] || {}).t || "", r.m || "", r.ok, r.tot, r.s]); });
+      });
+      var csv = "﻿" + filas.map(function (f) { return f.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\n");
+      var link = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "todos-florecemos-progreso-" + new Date().toISOString().slice(0, 10) + ".csv" });
+      document.body.appendChild(link); link.click(); link.remove();
+    } }, ["Descargar CSV"]));
+  }
+
+  function ruta() {
+    var h = location.hash, m;
+    if ((m = h.match(/^#alumno\/([A-Z0-9]{6})/))) vistaAlumno(m[1]);
+    else if ((m = h.match(/^#editar\/([A-Z0-9]{6})/))) vistaFormulario(m[1]);
+    else if (h === "#nuevo") vistaFormulario(null);
+    else if (h === "#contextos") vistaContextos();
+    else if (h === "#datos") vistaDatos();
+    else vistaAlumnos();
+    window.scrollTo(0, 0);
+  }
+
+  if (!N.configurado) { sinConfigurar(); return; }
+  N.docente.actual().then(function (u) {
+    window.addEventListener("hashchange", function () { N.docente.actual().then(function (u2) { if (u2) ruta(); }); });
+    if (u) cargar(); else entrada();
+  }).catch(function () { entrada(); });
+})();

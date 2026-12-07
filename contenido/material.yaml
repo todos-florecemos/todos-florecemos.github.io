@@ -1,0 +1,17 @@
+# Material didáctico para descargar. Los PDF van en contenido/material/.
+# nivel: preescolar | primaria | secundaria | familias | maestros | todos
+# tipo: ficha | cuadernillo | guia | juego-imprimible | lista
+# materia: texto libre (Lenguaje, Matemáticas, Ciencias, Emociones, Vida diaria, DUA...)
+materiales:
+  - titulo: Lista de cotejo DUA para planear una clase
+    descripcion: Una hoja para revisar, antes de dar la clase, si tu planeación ofrece varias formas de motivar, presentar y dejar que los alumnos muestren lo que aprendieron.
+    nivel: maestros
+    materia: DUA
+    tipo: lista
+    archivo: lista-cotejo-dua.pdf
+  - titulo: Permiso para usar Todos Florecemos
+    descripcion: Formato para que mamá, papá o tutor autoricen que su hijo use un código y que la maestra vea su avance.
+    nivel: familias
+    materia: Privacidad
+    tipo: formato
+    archivo: consentimiento-familias.pdf

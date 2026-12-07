@@ -9,11 +9,20 @@ Sitio estático en GitHub Pages (todos-florecemos.github.io) de la maestra Pamel
 - `estaticos/`: CSS (`estilos.css`), JS (`sitio.js`: menú y accesibilidad), SVG propios.
 - `python3 build.py` genera `docs/`. Hacer commit de fuentes y `docs/` juntos.
 - Accesibilidad (botón ♿): tamaño de letra, alto contraste, letra fácil de leer, sin movimiento y lectura en voz alta; se guarda en `localStorage` `tf-ajustes` y un script en el `<head>` aplica las clases. Usar variables CSS (`var(--tarjeta)`, `var(--texto)`, etc.) para que el alto contraste funcione.
+- Páginas: portada, Actividades (`actividades.html`), Juegos, Material, Avisos, Familias (+ `familias-<id>.html`), DUA, Conóceme, Aviso de privacidad, Panel (`panel.html`, noindex) y Guía de uso (`guia.html`, noindex).
+- Material: `contenido/material.yaml` + PDF en `contenido/material/` (se copian a `docs/material/`). Los PDF propios se hacen en LaTeX (`contenido/plantillas/*.tex`, compilar con xelatex) y se revisan antes de subir.
+- Avisos: `contenido/avisos.yaml` (el más reciente arriba; `grupo` = "Todos" o nombre de grupo). El último sale en la portada.
+- DUA: `contenido/dua.md` (Markdown con HTML, `markdown="1"`). Familias: `contenido/familias.yaml` (guías y "necesidades"). Cuidado con ": " dentro de listas YAML: entrecomillar.
+- Juegos: bancos en `contenido/juegos.yaml` (memorama, trivia, sopa, clasifica, ordena, cuenta, misiones). Cada banco es una actividad con id `<tipo>:<id>`; `gusto` liga con los animales de gustos para "Para ti". Lógica en `estaticos/juegos.js` (sin límite de tiempo, botón 🔊 en cada pregunta, reintentos sin castigo). Progreso local en `tf-progreso` (estrellas, jardín, insignias, racha).
+- Actividades: pestañas En clase / Con mi familia / Yo solo / Mi jardín. El alumno entra con código de 6 caracteres (una vez, se guarda en `tf-alumno`) y elige emoji si la maestra no le asignó. Sin Firebase se juega sin código.
+- Firebase (`estaticos/nube.js`, SDK en `estaticos/firebase.js` copiado de Raíces y Alas): config en `firebase:` de `sitio.yaml`. Rutas: `perfiles/<C>` (público con código: e, nivel, gus, ajustes {corta, voz}, tareas), `alumnos/<C>` (solo maestra: ctx, gus, nota, obs), `progreso/<C>/<id>` ({a, m, ok, tot, s, t}). Reglas en `herramientas/firebase/reglas.json` (cambiar `UID_DE_LA_MAESTRA`). Probar sin Firebase con `?local=1` en panel.html y actividades.html.
+- Panel: alumnos, nuevo/editar (contexto por animales, gustos máx. 3, nota, ajustes sugeridos), ficha con evolución (gráfica 8 semanas), tareas, observaciones, tarjeta imprimible con el código, CSV. El nombre del alumno solo se guarda en el dispositivo de la maestra (`tf-nombres`). Calificaciones: pospuesto.
+- Lo que falta del usuario está en `PENDIENTES.md`.
 - Referencia de código reutilizable (juegos, Firebase, panel docente): repositorio público raices-y-alas/raices-y-alas.github.io.
 
 ## Etapas
 
-1. Base (hecha). 2. Material, avisos y DUA. 3. Familias. 4. Contextos por animal. 5. Actividades gamificadas. 6. Control docente (calificaciones después). 7. Aviso de privacidad, consentimiento, pruebas y guía.
+Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y datos de la maestra, calificaciones.
 
 ## Reglas
 

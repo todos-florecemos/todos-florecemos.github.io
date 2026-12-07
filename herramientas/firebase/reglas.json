@@ -1,0 +1,30 @@
+{
+  "rules": {
+    "perfiles": {
+      ".read": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'",
+      "$c": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'",
+        ".validate": "$c.matches(/^[A-Z0-9]{6}$/)",
+        "e": {
+          ".write": "auth != null && !data.exists() && root.child('perfiles').child($c).exists()",
+          ".validate": "newData.isString() && newData.val().length <= 8"
+        }
+      }
+    },
+    "alumnos": {
+      ".read": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'",
+      ".write": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'"
+    },
+    "progreso": {
+      ".read": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'",
+      "$c": {
+        ".write": "auth != null && auth.uid === 'UID_DE_LA_MAESTRA'",
+        "$r": {
+          ".write": "auth != null && !data.exists() && root.child('perfiles').child($c).exists()",
+          ".validate": "newData.hasChildren(['a', 'm', 'ok', 'tot', 's', 't']) && newData.child('a').isString() && newData.child('a').val().length <= 60 && newData.child('m').val().matches(/^(clase|familia|solo)$/) && newData.child('ok').isNumber() && newData.child('tot').isNumber() && newData.child('s').isNumber() && newData.child('t').isNumber()"
+        }
+      }
+    }
+  }
+}

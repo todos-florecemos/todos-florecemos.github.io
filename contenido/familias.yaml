@@ -1,0 +1,215 @@
+# Guías para mamás, papás y tutores. Lenguaje sencillo, sin tecnicismos.
+# Cada guía: id, emoji, color (rosa|lavanda|menta|cielo|durazno|amarillo), titulo, resumen, entrada y secciones.
+# "necesidades" son guías cortas por tipo de discapacidad o condición.
+guias:
+  - id: primeros-pasos
+    emoji: "🌱"
+    color: menta
+    titulo: Acaban de decirme que mi hijo tiene una discapacidad
+    resumen: Qué hacer en los primeros meses, sin agobiarse.
+    entrada: >-
+      Recibir un diagnóstico mueve muchas cosas de golpe. Es normal sentir miedo, tristeza o enojo,
+      y también es normal que cada quien en la casa lo tome distinto. Nada de eso quiere decir que
+      usted esté haciendo algo mal.
+    secciones:
+      - titulo: Lo primero
+        puntos:
+          - Pida el diagnóstico por escrito y guarde una copia de todo en una carpeta. La va a necesitar muchas veces.
+          - Pregunte sin pena qué quiere decir cada palabra. Si no le explican claro, pida que se lo repitan de otra forma.
+          - Un diagnóstico dice cómo aprende y cómo funciona su hijo. No dice hasta dónde va a llegar.
+      - titulo: En la escuela
+        puntos:
+          - Avise en la escuela y pida hablar con el maestro o la maestra de grupo.
+          - Pregunte si hay apoyo de USAER o de un CAM en su zona.
+          - Pida que los acuerdos queden por escrito, aunque sea en una libreta firmada por los dos.
+      - titulo: Cuídese usted también
+        puntos:
+          - Busque a otras familias que estén pasando por lo mismo. Ayuda más de lo que parece.
+          - Repártanse las citas y los trámites entre los adultos de la casa.
+          - No tiene que convertirse en terapeuta. Usted es mamá, papá o tutor, y eso es lo que más necesita su hijo.
+
+  - id: en-casa
+    emoji: "🏡"
+    color: durazno
+    titulo: Cómo apoyar en casa sin pelear
+    resumen: Rutinas, tareas y límites que sí funcionan.
+    entrada: >-
+      La casa no tiene que volverse otra escuela. Lo que más ayuda es que las cosas sean
+      predecibles y que haya ratos buenos juntos.
+    secciones:
+      - titulo: La rutina
+        puntos:
+          - Que el día tenga un orden parecido (despertar, comer, tarea, juego y dormir) a horas más o menos iguales.
+          - Avise los cambios antes de que pasen. "Cuando acabe esta caricatura, nos bañamos."
+          - Use dibujos o fotos pegados en la pared para mostrar el orden del día. Sirve mucho si todavía no lee.
+      - titulo: La tarea
+        puntos:
+          - Mejor diez minutos con atención que una hora peleando.
+          - Siempre en el mismo lugar, sin tele y con la mesa despejada.
+          - Si se atora, haga usted el primer ejemplo en voz alta y deje que él o ella siga.
+          - Si no termina, escriba en la libreta hasta dónde llegó. La maestra necesita saberlo.
+      - titulo: Los límites
+        puntos:
+          - Pocas reglas, siempre las mismas, dichas en pocas palabras.
+          - Diga lo que sí quiere que haga, no solo lo que no. "Camina" funciona mejor que "no corras".
+          - Avise qué pasa si no cumple, y cumpla usted lo que dijo, sin gritos.
+      - titulo: Cuando se enoja o se frustra
+        puntos:
+          - Primero baje el ruido y las luces, y espere. Con la crisis encima no entiende explicaciones.
+          - Acompañe sin sermón. Ya que esté tranquilo, platiquen de lo que pasó.
+          - Busque qué lo disparó. Casi siempre hay algo que se repite, como hambre, sueño, ruido o un cambio.
+
+  - id: hablar-con-la-escuela
+    emoji: "🗣️"
+    color: cielo
+    titulo: Cómo hablar con la escuela
+    resumen: Qué pedir, cómo pedirlo y qué hacer si le dicen que no.
+    entrada: >-
+      Usted conoce a su hijo mejor que nadie. Esa información le sirve a la maestra para planear,
+      y pedir apoyos no es pedir un favor: es un derecho.
+    secciones:
+      - titulo: Antes de la reunión
+        puntos:
+          - Anote tres cosas que le funcionan en casa y tres que le cuestan, con ejemplos concretos.
+          - Lleve los papeles del diagnóstico y de las terapias, si las hay.
+          - Escriba lo que quiere pedir. En la reunión es fácil que se le olvide.
+      - titulo: Qué puede pedir
+        puntos:
+          - Más tiempo en los exámenes, o contestarlos hablando en lugar de escribiendo.
+          - Sentarse adelante, lejos de la puerta o del ruido.
+          - Tareas más cortas o con menos ejercicios, pero del mismo tema.
+          - Material con letra grande, con dibujos o con audio.
+          - Que le avisen antes de los cambios de rutina.
+      - titulo: Si le dicen que no
+        puntos:
+          - Pida que le expliquen el motivo por escrito.
+          - Hable con la dirección de la escuela y, si no se resuelve, con la supervisión de zona.
+          - También puede acudir a la Secretaría de Educación de Zacatecas o a la Comisión de Derechos Humanos del estado.
+          - Guarde copia de todo lo que entregue y pida acuse de recibido.
+
+  - id: jugar-es-aprender
+    emoji: "🎈"
+    color: rosa
+    titulo: Jugar también es aprender
+    resumen: Ideas para el lenguaje, la atención y la vida diaria, con cosas de la casa.
+    entrada: >-
+      No hace falta comprar material. La cocina, el patio y el camino a la tienda sirven para
+      aprender a contar, a esperar turnos y a platicar.
+    secciones:
+      - titulo: Para el lenguaje
+        puntos:
+          - Nombre lo que hacen mientras lo hacen. "Estoy lavando la manzana roja."
+          - Dele tiempo para responder. Cuente hasta diez antes de contestar usted por él.
+          - Si dice una palabra, devuélvasela en una frase. Si dice "agua", usted dice "¿quieres agua?".
+          - Lean o inventen cuentos, y deje que él invente el final.
+      - titulo: Para la atención
+        puntos:
+          - Juegos de esperar turno, como la lotería o los juegos de mesa sencillos.
+          - Buscar objetos de un color o de una forma mientras caminan.
+          - Memorama con tarjetas o con fotos de la familia.
+      - titulo: Para la vida diaria
+        puntos:
+          - Cocinar juntos para medir, contar y seguir pasos en orden.
+          - Darle un trabajo fijo en la casa, aunque sea pequeño. Sentirse útil levanta mucho el ánimo.
+          - Ir a la tienda y dejar que él pague y cuente el cambio.
+
+  - id: derechos
+    emoji: "⚖️"
+    color: lavanda
+    titulo: Los derechos de su hijo en la escuela
+    resumen: Lo básico de la ley mexicana, en palabras sencillas.
+    entrada: >-
+      En México la educación inclusiva es un derecho. Esto es lo que dice la ley, en corto.
+    secciones:
+      - titulo: Lo que la ley reconoce
+        puntos:
+          - Ninguna escuela puede negar la inscripción por una discapacidad.
+          - La escuela debe hacer ajustes para que su hijo pueda participar y aprender con los demás.
+          - Su hijo tiene derecho a estudiar en un grupo regular, con los apoyos que necesite.
+          - Usted tiene derecho a que le informen y a participar en las decisiones sobre su educación.
+      - titulo: Dónde lo dice
+        puntos:
+          - El artículo 3.º de la Constitución, que reconoce la educación inclusiva.
+          - La Ley General de Educación, en su capítulo sobre educación inclusiva.
+          - La Ley General para la Inclusión de las Personas con Discapacidad.
+          - La Convención sobre los Derechos de las Personas con Discapacidad, que México firmó.
+      - titulo: A dónde acudir
+        puntos:
+          - La dirección de la escuela y la supervisión de zona.
+          - La Secretaría de Educación de Zacatecas.
+          - La Comisión de Derechos Humanos del Estado de Zacatecas.
+          - El CONAPRED, si cree que hubo discriminación.
+
+necesidades:
+  - id: visual
+    emoji: "👁️"
+    titulo: Discapacidad visual
+    ideas:
+      - Diga en voz alta lo que está haciendo y dónde están las cosas. "El vaso está a tu derecha."
+      - Deje cada cosa siempre en el mismo lugar.
+      - Use letra muy grande, buena luz y colores que contrasten (negro sobre amarillo, por ejemplo).
+      - Deje que toque, huela y escuche para conocer objetos nuevos.
+  - id: auditiva
+    emoji: "👂"
+    titulo: Discapacidad auditiva
+    ideas:
+      - Háblele de frente, sin taparse la boca y sin gritar.
+      - Llame su atención antes de hablar, con una seña o tocándole el hombro.
+      - Use dibujos, gestos y señas. Aprender lengua de señas mexicana en familia ayuda mucho.
+      - Ponga subtítulos en los videos y en la tele.
+  - id: motriz
+    emoji: "🦽"
+    titulo: Discapacidad motriz
+    ideas:
+      - Revise que pueda alcanzar y usar sus cosas sin ayuda.
+      - Engrose lápices y cucharas con cinta o esponja si le cuesta agarrarlos.
+      - Dele tiempo extra para moverse y para terminar.
+      - Pregúntele antes de ayudar. A veces quiere intentarlo solo.
+  - id: intelectual
+    emoji: "🧠"
+    titulo: Discapacidad intelectual
+    ideas:
+      - Una instrucción a la vez, con palabras cortas y un ejemplo.
+      - Repita las mismas actividades varios días. La práctica le da seguridad.
+      - Use objetos reales y dibujos antes que explicaciones largas.
+      - Celebre cada avance, aunque parezca pequeño.
+  - id: tea
+    emoji: "🧩"
+    titulo: Autismo (TEA)
+    ideas:
+      - Anticipe los cambios con tiempo y, si se puede, con dibujos o fotos.
+      - Cuide el ruido, las luces fuertes y las texturas que le molestan.
+      - Use sus temas favoritos para enseñarle cosas nuevas.
+      - Hable claro y directo. Las bromas o frases con doble sentido pueden confundirlo.
+  - id: tdah
+    emoji: "⚡"
+    titulo: TDAH (déficit de atención)
+    ideas:
+      - Tareas cortas, con pausas para moverse entre una y otra.
+      - Un lugar de estudio sin distracciones a la vista.
+      - Un reloj o temporizador que le muestre cuánto falta.
+      - Felicite lo que hace bien en el momento, no solo al final.
+  - id: aprendizaje
+    emoji: "📖"
+    titulo: Dificultades para leer, escribir o hacer cuentas
+    ideas:
+      - Lean juntos en voz alta, turnándose, sin presión.
+      - Deje que conteste oralmente o con dibujos cuando escribir le cuesta.
+      - Use objetos (frijoles, tapitas, dinero de juguete) para las cuentas.
+      - Dígale que no es flojera. Su cerebro aprende por otro camino y con práctica sí se puede.
+  - id: lenguaje
+    emoji: "💬"
+    titulo: Dificultades del lenguaje
+    ideas:
+      - Háblele mucho, despacio y con frases completas.
+      - No lo corrija a cada rato. Repita bien la palabra en su respuesta, sin hacer burla.
+      - Canten, rimen y jueguen con sonidos.
+      - Si no le entiende, pídale que se lo muestre o lo señale.
+  - id: sobresalientes
+    emoji: "🚀"
+    titulo: Aptitudes sobresalientes
+    ideas:
+      - Déjele investigar a fondo lo que le apasiona.
+      - Ofrezca retos nuevos en lugar de más ejercicios iguales.
+      - Cuide también lo emocional. Aprender rápido no quita que se frustre o se sienta diferente.
+      - Busque talleres, clubes o concursos de su interés.

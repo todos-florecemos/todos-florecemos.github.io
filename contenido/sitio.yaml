@@ -7,7 +7,7 @@ descripcion: >-
   en Guadalupe, Zacatecas: material, juegos, actividades y guías para familias.
 
 # Franja de aviso arriba de la portada (vacía = no se muestra).
-aviso: "🌷 ¡Bienvenidos! El sitio está creciendo: muy pronto habrá juegos, material y guías para familias."
+aviso: "🌷 ¡Bienvenidos a Todos Florecemos! Ya puedes jugar, descargar material y leer las guías para familias."
 
 docente:
   nombre: Pamela Gaytán Macías
@@ -26,6 +26,18 @@ docente:
     para que las familias sepan cómo apoyar en casa y para compartir con otros maestros
     lo que funciona en el aula.
 
+# Correo para dudas o para pedir que se borren datos (aviso de privacidad). Vacío = "con la maestra".
+contacto: ""
+
+# Firebase (gratis) para guardar el avance de los alumnos y el panel de la maestra.
+# Pegar aquí el firebaseConfig de la consola. No es secreto. Vacío = el sitio funciona sin códigos.
+firebase:
+  apiKey: ""
+  authDomain: ""
+  databaseURL: ""
+  projectId: ""
+  appId: ""
+
 # Secciones de la portada. estado: listo | pronto
 secciones:
   - id: juegos
@@ -33,34 +45,34 @@ secciones:
     emoji: "🎲"
     color: rosa
     texto: Memorama, sopa de letras, trivia y más, para jugar en el celular.
-    estado: pronto
+    estado: listo
   - id: actividades
     titulo: Actividades
     emoji: "⭐"
     color: amarillo
     texto: Retos para la clase y para la casa, solo o con tu familia. ¡Gana insignias!
-    estado: pronto
+    estado: listo
   - id: material
     titulo: Material
     emoji: "📚"
     color: menta
     texto: Fichas y cuadernillos para descargar e imprimir, ordenados por materia.
-    estado: pronto
+    estado: listo
   - id: avisos
     titulo: Avisos
     emoji: "📣"
     color: cielo
     texto: Noticias y recordatorios para cada grupo.
-    estado: pronto
+    estado: listo
   - id: familias
     titulo: Familias
     emoji: "🏡"
     color: durazno
     texto: Guías sencillas para mamás, papás y tutores sobre cómo apoyar en casa.
-    estado: pronto
+    estado: listo
   - id: dua
     titulo: DUA
     emoji: "🧩"
     color: lavanda
     texto: El Diseño Universal para el Aprendizaje explicado con ejemplos, para maestros y familias.
-    estado: pronto
+    estado: listo

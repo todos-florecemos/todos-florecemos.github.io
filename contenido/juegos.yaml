@@ -1,0 +1,366 @@
+# Bancos de juegos y actividades de Todos Florecemos.
+# nivel: preescolar | primaria | secundaria | todos
+# gusto (opcional): id de un animal de gustos de contextos.yaml (mono, loro, pulpo, perro, dinosaurio,
+# catarina, unicornio, panda, koala, cocodrilo). Sirve para recomendar "Para ti".
+# Cada banco es una actividad. Su id completo es "<tipo>:<id>" (por ejemplo "memorama:granja").
+
+memorama:
+  - {id: granja, titulo: Animales de la granja, nivel: preescolar, gusto: catarina,
+     pares: [["🐶", Perro], ["🐱", Gato], ["🐮", Vaca], ["🐔", Gallina], ["🐴", Caballo], ["🐷", Cerdo], ["🐑", Borrego], ["🦆", Pato]]}
+  - {id: frutas, titulo: Frutas, nivel: preescolar,
+     pares: [["🍎", Manzana], ["🍌", Plátano], ["🍇", Uvas], ["🍉", Sandía], ["🍓", Fresa], ["🍊", Naranja], ["🍍", Piña], ["🥭", Mango]]}
+  - {id: colores, titulo: Colores, nivel: preescolar, gusto: pulpo,
+     pares: [["🟥", Rojo], ["🟦", Azul], ["🟨", Amarillo], ["🟩", Verde], ["🟧", Naranja], ["🟪", Morado], ["🟫", Café], ["⬛", Negro]]}
+  - {id: emociones, titulo: Emociones, nivel: todos,
+     pares: [["😀", Alegría], ["😢", Tristeza], ["😠", Enojo], ["😨", Miedo], ["😲", Sorpresa], ["😴", Cansancio], ["🥰", Cariño], ["😕", Confusión]]}
+  - {id: casa, titulo: Cosas de la casa, nivel: preescolar,
+     pares: [["🛏️", Cama], ["🪥", Cepillo], ["🧼", Jabón], ["🍽️", Plato], ["🚿", Regadera], ["🧹", Escoba], ["👕", Playera], ["👟", Tenis]]}
+  - {id: cuerpo, titulo: Mi cuerpo, nivel: primaria,
+     pares: [["👁️", Ojo], ["👂", Oreja], ["👃", Nariz], ["👄", Boca], ["✋", Mano], ["🦶", Pie], ["🦷", Diente], ["🫀", Corazón]]}
+  - {id: deportes, titulo: Deportes, nivel: primaria, gusto: perro,
+     pares: [["⚽", Fútbol], ["🏀", Básquetbol], ["⚾", Béisbol], ["🏊", Natación], ["🚴", Ciclismo], ["🎾", Tenis], ["🏐", Voleibol], ["🥊", Box]]}
+  - {id: musica, titulo: Instrumentos musicales, nivel: primaria, gusto: mono,
+     pares: [["🎸", Guitarra], ["🎹", Piano], ["🥁", Tambor], ["🎺", Trompeta], ["🎻", Violín], ["🪇", Maracas], ["🎷", Saxofón], ["🪗", Acordeón]]}
+  - {id: transporte, titulo: Transportes, nivel: primaria, gusto: cocodrilo,
+     pares: [["🚗", Carro], ["🚌", Camión], ["🚲", Bicicleta], ["✈️", Avión], ["🚂", Tren], ["🚜", Tractor], ["🚑", Ambulancia], ["🚀", Cohete]]}
+  - {id: naturaleza, titulo: Naturaleza, nivel: primaria, gusto: catarina,
+     pares: [["🌻", Girasol], ["🌵", Nopal], ["🌳", Árbol], ["🐝", Abeja], ["🦋", Mariposa], ["🐞", Catarina], ["🍄", Hongo], ["🌧️", Lluvia]]}
+  - {id: fantasia, titulo: Cuentos y fantasía, nivel: primaria, gusto: unicornio,
+     pares: [["🦄", Unicornio], ["🐉", Dragón], ["🧚", Hada], ["🧙", Mago], ["👑", Corona], ["🏰", Castillo], ["🦸", Superhéroe], ["🧜", Sirena]]}
+  - {id: laboratorio, titulo: El laboratorio, nivel: secundaria, gusto: dinosaurio,
+     pares: [["🔬", Microscopio], ["🧪", Tubo de ensayo], ["🧲", Imán], ["🌋", Volcán], ["🪐", Planeta], ["🦠", Bacteria], ["🧬", ADN], ["⚗️", Matraz]]}
+  - {id: tecnologia, titulo: Tecnología, nivel: secundaria, gusto: panda,
+     pares: [["💻", Computadora], ["📱", Celular], ["🎮", Control], ["🖨️", Impresora], ["⌨️", Teclado], ["🖱️", Ratón], ["🎧", Audífonos], ["📷", Cámara]]}
+  - {id: cine, titulo: Cine y caricaturas, nivel: secundaria, gusto: koala,
+     pares: [["🎬", Claqueta], ["🍿", Palomitas], ["🎥", Cámara de cine], ["🎟️", Boleto], ["📺", Televisión], ["🎭", Teatro], ["🦸", Superhéroe], ["🤖", Robot]]}
+
+trivia:
+  - id: sonidos
+    titulo: ¿Quién hace ese ruido?
+    nivel: preescolar
+    gusto: catarina
+    preguntas:
+      - {p: "¿Quién dice miau?", o: ["🐱", "🐶", "🐮"], r: 0}
+      - {p: "¿Quién dice guau?", o: ["🐔", "🐶", "🐷"], r: 1}
+      - {p: "¿Quién dice muu?", o: ["🐮", "🐴", "🐑"], r: 0}
+      - {p: "¿Quién dice pío pío?", o: ["🐷", "🐱", "🐤"], r: 2}
+      - {p: "¿Quién dice cuac?", o: ["🦆", "🐶", "🐮"], r: 0}
+      - {p: "¿Quién dice bee?", o: ["🐴", "🐑", "🐔"], r: 1}
+  - id: formas
+    titulo: Formas y tamaños
+    nivel: preescolar
+    gusto: pulpo
+    preguntas:
+      - {p: "¿Cuál es un círculo?", o: ["🔺", "⚪", "🟦"], r: 1}
+      - {p: "¿Cuál es un triángulo?", o: ["🔺", "⬜", "⚪"], r: 0}
+      - {p: "¿Cuál es un cuadrado?", o: ["⚪", "🔺", "🟦"], r: 2}
+      - {p: "¿Cuál es más grande?", o: ["🐭", "🐘"], r: 1}
+      - {p: "¿Cuál es más chico?", o: ["🐜", "🦒"], r: 0}
+      - {p: "¿Cuál es una estrella?", o: ["⭐", "❤️", "🔷"], r: 0}
+  - id: como-me-siento
+    titulo: ¿Cómo se siente?
+    nivel: todos
+    preguntas:
+      - {p: "Ana ganó un premio. ¿Cómo se siente?", o: ["😀", "😢", "😠"], r: 0, x: "Cuando nos pasa algo bueno sentimos alegría."}
+      - {p: "A Luis se le rompió su juguete favorito. ¿Cómo se siente?", o: ["😀", "😢", "😴"], r: 1, x: "Perder algo que queremos da tristeza. Está bien llorar."}
+      - {p: "Alguien le quitó su lugar a Mateo en la fila. ¿Cómo se siente?", o: ["🥰", "😠", "😲"], r: 1, x: "Es normal sentir enojo. Lo importante es decirlo sin lastimar."}
+      - {p: "Sofía escucha un trueno muy fuerte en la noche. ¿Cómo se siente?", o: ["😨", "😀", "😴"], r: 0, x: "El miedo nos avisa que algo nos preocupa. Ayuda buscar a un adulto."}
+      - {p: "A Diego le hicieron una fiesta sorpresa. ¿Cómo se siente?", o: ["😢", "😲", "😠"], r: 1}
+      - {p: "Valeria jugó toda la tarde y ya es de noche. ¿Cómo se siente?", o: ["😴", "😠", "😨"], r: 0}
+      - {p: "La abuelita abraza a Pedro. ¿Cómo se siente?", o: ["😠", "🥰", "😨"], r: 1}
+      - {p: "Si me siento enojado, ¿qué puedo hacer?", o: ["Pegarle a alguien", "Respirar hondo y contar hasta diez", "Romper mis cosas"], r: 1, x: "Respirar despacio ayuda a que el enojo baje."}
+  - id: futbol-sumas
+    titulo: Sumas con balones
+    nivel: primaria
+    gusto: perro
+    preguntas:
+      - {p: "Tu equipo metió 2 goles y luego 3 más. ¿Cuántos goles en total?", e: "⚽", o: ["4", "5", "6"], r: 1}
+      - {p: "Hay 6 balones y se poncharon 2. ¿Cuántos quedan?", e: "⚽", o: ["4", "3", "8"], r: 0}
+      - {p: "En un equipo de fútbol juegan 11. ¿Cuántos juegan en dos equipos?", e: "👕", o: ["21", "22", "12"], r: 1}
+      - {p: "Corriste 5 vueltas el lunes y 4 el martes. ¿Cuántas en total?", e: "🏃", o: ["9", "8", "10"], r: 0}
+      - {p: "Tienes 10 estampas y regalas 3. ¿Cuántas te quedan?", e: "🃏", o: ["6", "7", "13"], r: 1}
+      - {p: "El partido dura 2 tiempos de 45 minutos. ¿Cuántos minutos son?", e: "⏱️", o: ["80", "90", "100"], r: 1}
+  - id: tablas
+    titulo: Tablas de multiplicar
+    nivel: primaria
+    preguntas:
+      - {p: "2 × 4 =", o: ["6", "8", "10"], r: 1}
+      - {p: "3 × 5 =", o: ["15", "12", "18"], r: 0}
+      - {p: "5 × 5 =", o: ["20", "25", "30"], r: 1}
+      - {p: "4 × 3 =", o: ["7", "12", "14"], r: 1, x: "4 × 3 es sumar 4 tres veces: 4 + 4 + 4 = 12."}
+      - {p: "6 × 2 =", o: ["12", "8", "62"], r: 0}
+      - {p: "10 × 7 =", o: ["17", "70", "77"], r: 1, x: "Multiplicar por 10 es ponerle un cero al número."}
+      - {p: "Una araña tiene 8 patas. ¿Cuántas patas tienen 2 arañas?", e: "🕷️", o: ["10", "16", "18"], r: 1}
+      - {p: "Cada mano tiene 5 dedos. ¿Cuántos dedos hay en 3 manos?", e: "✋", o: ["15", "8", "10"], r: 0}
+  - id: plantas
+    titulo: Las plantas
+    nivel: primaria
+    gusto: catarina
+    preguntas:
+      - {p: "¿Qué necesita una planta para vivir?", e: "🌱", o: ["Agua, luz y tierra", "Solo dulces", "Estar en la oscuridad"], r: 0}
+      - {p: "¿Por dónde toma agua la planta?", e: "🌱", o: ["Por las hojas", "Por la raíz", "Por la flor"], r: 1}
+      - {p: "¿De dónde sale una planta nueva?", o: ["🪨", "🌰", "🧱"], r: 1, x: "Las plantas nacen de semillas."}
+      - {p: "¿Cuál de estas es una planta del semidesierto de Zacatecas?", o: ["🌵 Nopal", "🌴 Palmera de playa", "🍁 Arce"], r: 0}
+      - {p: "¿Qué parte de la planta se convierte en fruto?", o: ["La flor", "La raíz", "El tallo"], r: 0}
+  - id: cuidado-planeta
+    titulo: Cuidemos el planeta
+    nivel: primaria
+    gusto: catarina
+    preguntas:
+      - {p: "¿Dónde va la cáscara de plátano?", o: ["Basura orgánica", "Basura inorgánica", "Al suelo"], r: 0}
+      - {p: "¿Cómo ahorramos agua?", e: "🚰", o: ["Dejar la llave abierta", "Cerrar la llave al enjabonarnos", "Lavar la banqueta con manguera"], r: 1}
+      - {p: "¿Qué podemos hacer con una botella de plástico?", e: "🧴", o: ["Tirarla al río", "Reutilizarla o reciclarla", "Quemarla"], r: 1}
+      - {p: "¿Qué gasta menos luz?", e: "💡", o: ["Apagar la luz al salir", "Dejar todo prendido", "Dormir con la tele encendida"], r: 0}
+  - id: lectura-perrito
+    titulo: "Leo y entiendo: Canela"
+    nivel: primaria
+    gusto: perro
+    lectura: >-
+      Canela es una perrita café con una mancha blanca en la oreja. Vive con Toño en una casa con
+      patio. Todas las mañanas, Toño le sirve croquetas y agua fresca. A Canela le encanta correr
+      detrás de una pelota roja. Un día la pelota cayó en el techo, y Toño subió con su papá para
+      bajarla. Canela movió la cola muy contenta.
+    preguntas:
+      - {p: "¿De qué color es Canela?", o: ["Negra", "Café", "Gris"], r: 1}
+      - {p: "¿Dónde tiene la mancha blanca?", o: ["En la cola", "En la pata", "En la oreja"], r: 2}
+      - {p: "¿Qué le sirve Toño en las mañanas?", o: ["Croquetas y agua", "Leche y pan", "Nada"], r: 0}
+      - {p: "¿De qué color es la pelota?", o: ["Roja", "Azul", "Verde"], r: 0}
+      - {p: "¿Cómo se sintió Canela al final?", o: ["😢", "😀", "😠"], r: 1}
+  - id: fracciones
+    titulo: Fracciones y porcentajes
+    nivel: secundaria
+    preguntas:
+      - {p: "Una pizza tiene 8 rebanadas y te comes 2. ¿Qué fracción comiste?", e: "🍕", o: ["1/4", "1/2", "2/6"], r: 0, x: "2/8 se simplifica a 1/4."}
+      - {p: "¿Cuánto es el 50 % de 80?", o: ["40", "50", "30"], r: 0}
+      - {p: "¿Qué fracción es igual a 0.5?", o: ["1/5", "1/2", "5/1"], r: 1}
+      - {p: "Unos tenis de $600 tienen 10 % de descuento. ¿Cuánto descuentan?", e: "👟", o: ["$6", "$60", "$100"], r: 1}
+      - {p: "¿Cuál es mayor?", o: ["3/4", "2/3", "1/2"], r: 0, x: "3/4 = 0.75, 2/3 ≈ 0.67 y 1/2 = 0.5."}
+      - {p: "1/3 + 1/3 =", o: ["2/6", "2/3", "1/9"], r: 1}
+  - id: cuerpo-humano
+    titulo: El cuerpo humano
+    nivel: secundaria
+    gusto: dinosaurio
+    preguntas:
+      - {p: "¿Qué órgano bombea la sangre?", e: "🫀", o: ["El corazón", "El hígado", "El estómago"], r: 0}
+      - {p: "¿Con qué órgano respiramos?", e: "🫁", o: ["Riñones", "Pulmones", "Intestino"], r: 1}
+      - {p: "¿Cuál es el hueso más largo del cuerpo?", e: "🦴", o: ["Fémur", "Costilla", "Cráneo"], r: 0}
+      - {p: "¿Qué sentido usamos con la nariz?", e: "👃", o: ["Gusto", "Olfato", "Tacto"], r: 1}
+      - {p: "¿Qué sistema se encarga de la digestión?", o: ["Digestivo", "Nervioso", "Óseo"], r: 0}
+      - {p: "¿Qué nos protege de los microbios?", e: "🦠", o: ["El sistema inmunológico", "El cabello", "Las uñas"], r: 0}
+  - id: zacatecas
+    titulo: Conozco Zacatecas
+    nivel: secundaria
+    preguntas:
+      - {p: "¿Cuál es la capital del estado de Zacatecas?", o: ["Fresnillo", "Zacatecas", "Guadalupe"], r: 1}
+      - {p: "¿Qué cerro famoso está junto a la ciudad de Zacatecas?", e: "⛰️", o: ["Cerro de la Bufa", "Cerro de la Silla", "Cerro del Cubilete"], r: 0}
+      - {p: "¿Qué metal se ha sacado de las minas de Zacatecas por siglos?", e: "⛏️", o: ["Plata", "Aluminio", "Uranio"], r: 0}
+      - {p: "¿Qué ciudad está pegada a la capital y forma una zona conurbada con ella?", o: ["Guadalupe", "Jerez", "Sombrerete"], r: 0}
+      - {p: "El centro histórico de Zacatecas es Patrimonio de la Humanidad. ¿Qué organismo le dio ese nombramiento?", o: ["UNESCO", "FIFA", "ONU Mujeres"], r: 0}
+  - id: dinero
+    titulo: La tiendita
+    nivel: secundaria
+    gusto: cocodrilo
+    preguntas:
+      - {p: "Compras un refresco de $18 y pagas con $50. ¿Cuánto te dan de cambio?", e: "🥤", o: ["$32", "$22", "$38"], r: 0}
+      - {p: "Tres paletas a $7 cada una. ¿Cuánto pagas?", e: "🍭", o: ["$14", "$21", "$27"], r: 1}
+      - {p: "Ahorras $20 cada semana. ¿Cuánto juntas en 5 semanas?", e: "🐷", o: ["$100", "$25", "$120"], r: 0}
+      - {p: "¿Qué conviene más?", o: ["1 kg de tortillas a $24", "Medio kg a $14"], r: 0, x: "Medio kilo a $14 sería $28 el kilo, más caro que $24."}
+      - {p: "Tienes $100. Gastas $45 y luego $30. ¿Cuánto te queda?", o: ["$25", "$35", "$15"], r: 0}
+  - id: videojuegos
+    titulo: Gamer de la lógica
+    nivel: secundaria
+    gusto: panda
+    preguntas:
+      - {p: "Un personaje tiene 3 vidas y gana 2 más, pero pierde 1. ¿Cuántas tiene?", e: "❤️", o: ["4", "5", "6"], r: 0}
+      - {p: "Sigue el patrón: 2, 4, 8, 16, ...", e: "🎮", o: ["18", "24", "32"], r: 2, x: "Cada número es el doble del anterior."}
+      - {p: "Cada nivel da 150 puntos. ¿Cuántos puntos dan 4 niveles?", e: "⭐", o: ["600", "450", "540"], r: 0}
+      - {p: "Sigue el patrón: 🔴🔵🔴🔵🔴 ...", o: ["🔴", "🔵", "🟢"], r: 1}
+      - {p: "Si la partida empieza a las 4:45 y dura 30 minutos, ¿a qué hora termina?", e: "⏰", o: ["5:15", "5:05", "4:75"], r: 0}
+
+sopa:
+  - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
+  - {id: frutas, titulo: Frutas, nivel: primaria, palabras: [PERA, UVA, MANGO, FRESA, PIÑA, KIWI, LIMON]}
+  - {id: deportes, titulo: Deportes, nivel: primaria, gusto: perro, palabras: [GOL, BALON, RED, CANCHA, EQUIPO, PORRA]}
+  - {id: musica, titulo: Música, nivel: primaria, gusto: mono, palabras: [RITMO, PIANO, TAMBOR, CANTO, BAILE, NOTA]}
+  - {id: emociones, titulo: Emociones, nivel: secundaria, palabras: [ALEGRIA, MIEDO, ENOJO, CALMA, AMOR, SORPRESA, TRISTEZA]}
+  - {id: ciencia, titulo: Ciencia, nivel: secundaria, gusto: dinosaurio, palabras: [ATOMO, CELULA, ENERGIA, PLANETA, FOSIL, VOLCAN, IMAN]}
+  - {id: zacatecas, titulo: Zacatecas, nivel: secundaria, palabras: [BUFA, PLATA, MINA, CANTERA, NOPAL, GUADALUPE]}
+
+clasifica:
+  - id: vivo
+    titulo: ¿Tiene vida o no?
+    nivel: preescolar
+    gusto: catarina
+    grupos: [["🌱", Tiene vida], ["🪨", No tiene vida]]
+    items: [["🐶", Perro, 0], ["🌳", Árbol, 0], ["🪨", Piedra, 1], ["🐟", Pez, 0], ["🚗", Carro, 1], ["🌻", Flor, 0], ["🧸", Peluche, 1], ["🐦", Pájaro, 0], ["🥄", Cuchara, 1], ["🐛", Gusano, 0]]
+  - id: frio-caliente
+    titulo: ¿Frío o caliente?
+    nivel: preescolar
+    grupos: [["🧊", Frío], ["🔥", Caliente]]
+    items: [["🍦", Helado, 0], ["☕", Café, 1], ["⛄", Muñeco de nieve, 0], ["☀️", Sol, 1], ["🧊", Hielo, 0], ["🍲", Sopa, 1], ["🥶", Invierno, 0], ["🌋", Volcán, 1]]
+  - id: frutas-verduras
+    titulo: Frutas y verduras
+    nivel: primaria
+    grupos: [["🍎", Fruta], ["🥕", Verdura]]
+    items: [["🍌", Plátano, 0], ["🥕", Zanahoria, 1], ["🍇", Uvas, 0], ["🥦", Brócoli, 1], ["🍉", Sandía, 0], ["🥬", Lechuga, 1], ["🍓", Fresa, 0], ["🥒", Pepino, 1], ["🌽", Elote, 1], ["🍊", Naranja, 0]]
+  - id: basura
+    titulo: ¿A qué bote va?
+    nivel: primaria
+    gusto: catarina
+    grupos: [["🍂", Orgánica], ["🧴", Inorgánica]]
+    items: [["🍌", Cáscara de plátano, 0], ["🧴", Botella de plástico, 1], ["🥚", Cascarón de huevo, 0], ["🥫", Lata, 1], ["🍂", Hojas secas, 0], ["🛍️", Bolsa de plástico, 1], ["🍎", Corazón de manzana, 0], ["🔋", Pila, 1]]
+  - id: animales-grupos
+    titulo: ¿Mamífero, ave o pez?
+    nivel: primaria
+    gusto: dinosaurio
+    grupos: [["🐄", Mamífero], ["🐦", Ave], ["🐟", Pez]]
+    items: [["🐄", Vaca, 0], ["🦅", Águila, 1], ["🐠", Pez payaso, 2], ["🐬", Delfín, 0], ["🐧", Pingüino, 1], ["🦈", Tiburón, 2], ["🦇", Murciélago, 0], ["🦉", Búho, 1], ["🐟", Mojarra, 2]]
+  - id: par-impar
+    titulo: ¿Par o impar?
+    nivel: primaria
+    grupos: [["2️⃣", Par], ["1️⃣", Impar]]
+    items: [["🔢", "4", 0], ["🔢", "7", 1], ["🔢", "10", 0], ["🔢", "3", 1], ["🔢", "12", 0], ["🔢", "15", 1], ["🔢", "8", 0], ["🔢", "21", 1]]
+  - id: sano
+    titulo: Para crecer sano
+    nivel: todos
+    grupos: [["💪", Diario], ["🍬", De vez en cuando]]
+    items: [["💧", Agua, 0], ["🥤", Refresco, 1], ["🍎", Fruta, 0], ["🍟", Papas fritas, 1], ["🥦", Verduras, 0], ["🍩", Dona, 1], ["🫘", Frijoles, 0], ["🍭", Paleta, 1]]
+  - id: estados-materia
+    titulo: Sólido, líquido o gas
+    nivel: secundaria
+    gusto: dinosaurio
+    grupos: [["🧊", Sólido], ["💧", Líquido], ["💨", Gas]]
+    items: [["🧊", Hielo, 0], ["🥛", Leche, 1], ["💨", Vapor, 2], ["🪨", Roca, 0], ["🧃", Jugo, 1], ["🎈", Aire del globo, 2], ["🪙", Moneda, 0], ["🌊", Agua de mar, 1]]
+
+ordena:
+  - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
+     pasos: [["🚰", Mojo mis manos], ["🧼", Pongo jabón], ["👐", Tallo bien], ["💦", Me enjuago], ["🧻", Me seco]]}
+  - {id: dientes, titulo: Me cepillo los dientes, nivel: preescolar,
+     pasos: [["🪥", Tomo mi cepillo], ["🧴", Pongo pasta], ["😁", Cepillo arriba y abajo], ["💧", Me enjuago la boca], ["✨", Guardo el cepillo]]}
+  - {id: semilla, titulo: Planto una semilla, nivel: primaria, gusto: catarina,
+     pasos: [["🪴", Pongo tierra en un vaso], ["🌰", Entierro la semilla], ["💧", La riego], ["☀️", La pongo al sol], ["🌱", Sale la plantita]]}
+  - {id: mariposa, titulo: Así nace una mariposa, nivel: primaria, gusto: catarina,
+     pasos: [["🥚", Huevo], ["🐛", Oruga], ["🫘", Crisálida], ["🦋", Mariposa]]}
+  - {id: agua-limon, titulo: Hago agua de limón, nivel: primaria,
+     pasos: [["🍋", Parto los limones], ["🫗", Exprimo el jugo en la jarra], ["💧", Agrego agua], ["🥄", Pongo azúcar y revuelvo], ["🧊", Sirvo con hielo]]}
+  - {id: ciclo-agua, titulo: El ciclo del agua, nivel: secundaria, gusto: dinosaurio,
+     pasos: [["☀️", El sol calienta el agua], ["💨", El agua se evapora], ["☁️", Se forman nubes], ["🌧️", Llueve], ["🌊", El agua vuelve a ríos y mares]]}
+  - {id: problema, titulo: Resuelvo un problema, nivel: secundaria,
+     pasos: [["📖", Leo con calma el problema], ["🔍", Subrayo los datos], ["🤔", Pienso qué operación usar], ["✏️", Hago la operación], ["✅", Reviso si mi respuesta tiene sentido]]}
+  - {id: calma, titulo: Cuando me enojo, nivel: todos,
+     pasos: [["✋", Me detengo], ["😮‍💨", Respiro hondo tres veces], ["🔢", Cuento hasta diez], ["🗣️", Digo cómo me siento], ["🤝", Busco una solución]]}
+
+cuenta:
+  - {id: contar-5, titulo: Cuento hasta 5, nivel: preescolar, max: 5, emojis: ["🍎", "⭐", "🐟", "🎈", "🐞"]}
+  - {id: contar-10, titulo: Cuento hasta 10, nivel: preescolar, max: 10, emojis: ["🍓", "🌻", "🚗", "⚽", "🦋"]}
+
+misiones:
+  - id: chef
+    titulo: Chef en casa
+    emoji: "👩‍🍳"
+    nivel: todos
+    resumen: Preparen juntos algo sencillo de comer.
+    pasos:
+      - Elijan una receta fácil (agua de fruta, quesadillas, un sándwich).
+      - Lávense las manos.
+      - El niño o la niña cuenta y mide los ingredientes, con ayuda.
+      - Sigan los pasos en orden. Pregúntele qué sigue.
+      - ¡A comer! Platiquen qué fue lo más divertido.
+  - id: formas
+    titulo: Cazadores de formas
+    emoji: "🔍"
+    nivel: preescolar
+    gusto: pulpo
+    resumen: Busquen círculos, cuadrados y triángulos por la casa.
+    pasos:
+      - Busquen 3 cosas redondas (un plato, un reloj, una tapa).
+      - Busquen 3 cosas cuadradas o rectangulares.
+      - Busquen algo con forma de triángulo.
+      - Dibujen en una hoja lo que encontraron.
+  - id: tiendita
+    titulo: La tiendita
+    emoji: "🛒"
+    nivel: primaria
+    gusto: cocodrilo
+    resumen: Jueguen a comprar y vender con monedas de verdad o de papel.
+    pasos:
+      - Pongan precio a 5 cosas de la cocina (por ejemplo $3, $5, $10).
+      - El niño compra con monedas y el adulto vende.
+      - Cambien los papeles. Ahora él da el cambio.
+      - Al final cuenten cuánto dinero juntó la tienda.
+  - id: cuento
+    titulo: Cuento en familia
+    emoji: "📚"
+    nivel: todos
+    gusto: unicornio
+    resumen: Lean o inventen un cuento juntos.
+    pasos:
+      - Escojan un cuento o inventen uno con un personaje que le guste.
+      - Léanlo juntos o túrnense para contarlo.
+      - Pregúntenle qué pasó primero, qué pasó después y cómo terminó.
+      - Que dibuje su parte favorita.
+  - id: jardin
+    titulo: Un jardín en un vaso
+    emoji: "🌱"
+    nivel: todos
+    gusto: catarina
+    resumen: Planten un frijol y vean cómo crece.
+    pasos:
+      - Pongan algodón húmedo en un vaso transparente.
+      - Acomoden 2 o 3 frijoles entre el algodón y el vaso.
+      - Pónganlo donde le dé luz y no dejen que se seque.
+      - Cada día miren qué cambió. Pueden tomar fotos o dibujarlo.
+  - id: baile
+    titulo: Baile de los números
+    emoji: "💃"
+    nivel: preescolar
+    gusto: mono
+    resumen: Pongan música y muévanse según el número.
+    pasos:
+      - Pongan su canción favorita.
+      - Cuando el adulto diga un número, el niño da esos saltos o aplausos.
+      - Cambien de papeles. Ahora él dice el número.
+      - Terminen con 3 respiraciones lentas para descansar.
+  - id: reciclaje
+    titulo: Detectives del reciclaje
+    emoji: "♻️"
+    nivel: primaria
+    gusto: catarina
+    resumen: Separen la basura de un día en orgánica e inorgánica.
+    pasos:
+      - Pongan dos botes o bolsas, uno para cada tipo.
+      - Durante el día, el niño decide dónde va cada cosa.
+      - En la noche revisen juntos si quedó bien separado.
+      - Platiquen por qué es importante.
+  - id: emociones
+    titulo: El termómetro de las emociones
+    emoji: "🌡️"
+    nivel: todos
+    resumen: Platiquen cómo se sintió cada quien hoy.
+    pasos:
+      - Cada quien elige una carita que diga cómo se sintió hoy (😀 😢 😠 😨 😴).
+      - Cuenten qué pasó para sentirse así.
+      - Piensen juntos qué ayuda cuando uno se siente mal.
+      - Terminen con un abrazo o un choque de manos.
+  - id: entrevista
+    titulo: Entrevista a mi familia
+    emoji: "🎤"
+    nivel: secundaria
+    gusto: loro
+    resumen: Hazle 5 preguntas a un familiar sobre cuando era niño.
+    pasos:
+      - Escribe 5 preguntas (a qué jugaba, qué comía, cómo era su escuela...).
+      - Haz la entrevista y graba un audio o toma notas.
+      - Compara su infancia con la tuya. ¿Qué cambió?
+      - Cuéntale a la maestra lo que más te sorprendió.
+  - id: presupuesto
+    titulo: Presupuesto de la semana
+    emoji: "🧾"
+    nivel: secundaria
+    gusto: cocodrilo
+    resumen: Ayuda a planear las compras de la semana.
+    pasos:
+      - Junto con un adulto, hagan la lista del mandado.
+      - Busquen los precios (en la tienda, en volantes o preguntando).
+      - Suma el total. ¿Alcanza con el dinero que hay?
+      - Si no alcanza, decidan qué se puede quitar.

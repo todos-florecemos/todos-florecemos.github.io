@@ -1,0 +1,159 @@
+/* Todos Florecemos: conexión con Firebase Realtime Database.
+   window.TF_FIREBASE trae la configuración (la pone build.py desde contenido/sitio.yaml).
+   Con ?local=1 todo se guarda en este navegador, para probar sin Firebase.
+
+   Rutas:
+   - perfiles/<CÓDIGO>: lo que el celular del alumno necesita (emoji, nivel, gustos, ajustes, tareas).
+     Se lee con el código. Nunca lleva nombre ni animales de contexto.
+   - alumnos/<CÓDIGO>: ficha privada (contexto, nota, observaciones). Solo la maestra.
+   - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; solo la maestra lee. */
+window.TFNube = (function () {
+  var local = /[?&]local=1/.test(location.search);
+  var configurado = local || !!(window.TF_FIREBASE && window.TF_FIREBASE.apiKey);
+
+  /* ---------- Modo local (pruebas) ---------- */
+  var CLAVE_LOCAL = "tf-local-db";
+  function lLee() { try { return JSON.parse(localStorage.getItem(CLAVE_LOCAL) || "{}"); } catch (e) { return {}; } }
+  function lGuarda(d) { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(d)); }
+  function partes(ruta) { return ruta.split("/").filter(Boolean); }
+  function lGet(ruta) {
+    var n = lLee();
+    partes(ruta).forEach(function (p) { n = n == null ? null : n[p]; });
+    return n === undefined ? null : n;
+  }
+  function lSet(ruta, v) {
+    var raiz = lLee(), n = raiz, ps = partes(ruta);
+    ps.slice(0, -1).forEach(function (p) { if (typeof n[p] !== "object" || n[p] === null) n[p] = {}; n = n[p]; });
+    if (v === null) delete n[ps[ps.length - 1]]; else n[ps[ps.length - 1]] = v;
+    lGuarda(raiz);
+  }
+  var backLocal = {
+    get: function (r) { return Promise.resolve(lGet(r)); },
+    set: function (r, v) { lSet(r, v); return Promise.resolve(); },
+    update: function (r, o) { Object.keys(o).forEach(function (k) { lSet(r + "/" + k, o[k]); }); return Promise.resolve(); },
+    push: function (r, v) { var id = "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); lSet(r + "/" + id, v); return Promise.resolve(id); },
+    remove: function (r) { lSet(r, null); return Promise.resolve(); }
+  };
+
+  /* ---------- Firebase ---------- */
+  var base = null, anonimo = null;
+  function cargar() {
+    if (base) return base;
+    base = new Promise(function (ok, mal) {
+      if (!configurado || local) return mal(new Error("sin configuración"));
+      var listo = function () {
+        var F = window.RAFirebase, app = F.initializeApp(window.TF_FIREBASE), auth = F.getAuth(app);
+        auth.authStateReady().then(function () { ok({ F: F, auth: auth, db: F.getDatabase(app) }); }).catch(mal);
+      };
+      if (window.RAFirebase) return listo();
+      var sc = document.createElement("script");
+      sc.src = "firebase.js"; sc.onload = listo; sc.onerror = function () { mal(new Error("sin conexión")); };
+      document.head.appendChild(sc);
+    });
+    base.catch(function () { base = null; });
+    return base;
+  }
+  // El alumno entra como anónimo; la maestra, con su cuenta de Google.
+  function conectar() {
+    if (anonimo) return anonimo;
+    anonimo = cargar().then(function (B) {
+      if (B.auth.currentUser) return B;
+      return B.F.signInAnonymously(B.auth).then(function () { return B; });
+    });
+    anonimo.catch(function () { anonimo = null; });
+    return anonimo;
+  }
+  var backFire = {
+    get: function (r) { return conectar().then(function (B) { return B.F.get(B.F.ref(B.db, r)).then(function (x) { return x.val(); }); }); },
+    set: function (r, v) { return conectar().then(function (B) { return B.F.set(B.F.ref(B.db, r), v); }); },
+    update: function (r, o) { return conectar().then(function (B) { return B.F.update(B.F.ref(B.db, r), o); }); },
+    push: function (r, v) { return conectar().then(function (B) { var p = B.F.push(B.F.ref(B.db, r)); return B.F.set(p, v).then(function () { return p.key; }); }); },
+    remove: function (r) { return conectar().then(function (B) { return B.F.remove(B.F.ref(B.db, r)); }); }
+  };
+  var db = local ? backLocal : backFire;
+
+  function limpiaCodigo(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
+
+  /* ---------- Alumno ---------- */
+  var CLAVE_ALUMNO = "tf-alumno";
+  var alumno = {
+    // Lo que está guardado en este celular: { c: código, e: emoji }
+    actual: function () { try { return JSON.parse(localStorage.getItem(CLAVE_ALUMNO) || "null"); } catch (e) { return null; } },
+    salir: function () { localStorage.removeItem(CLAVE_ALUMNO); },
+    entrar: function (codigo) {
+      var c = limpiaCodigo(codigo);
+      if (c.length !== 6) return Promise.reject(new Error("formato"));
+      if (!configurado) return Promise.reject(new Error("sin configuración"));
+      return db.get("perfiles/" + c).then(function (p) {
+        if (!p) throw new Error("no existe");
+        localStorage.setItem(CLAVE_ALUMNO, JSON.stringify({ c: c, e: p.e || "" }));
+        return p;
+      });
+    },
+    perfil: function () {
+      var a = alumno.actual();
+      if (!a || !configurado) return Promise.resolve(null);
+      return db.get("perfiles/" + a.c).then(function (p) {
+        if (p && p.e && p.e !== a.e) { a.e = p.e; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); }
+        return p;
+      });
+    },
+    // El alumno elige su emoji solo si la maestra no le asignó uno.
+    ponEmoji: function (e) {
+      var a = alumno.actual();
+      if (!a) return Promise.reject(new Error("sin alumno"));
+      return db.set("perfiles/" + a.c + "/e", e).then(function () { a.e = e; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); });
+    },
+    registrar: function (d) {
+      var a = alumno.actual();
+      if (!a || !configurado) return Promise.resolve(false);
+      d.t = Date.now();
+      return db.push("progreso/" + a.c, d).then(function () { return true; });
+    }
+  };
+
+  /* ---------- Maestra ---------- */
+  var docente = {
+    actual: function () {
+      if (local) return Promise.resolve(sessionStorage.getItem("tf-docente-local") ? { correo: "prueba@local", uid: "local" } : null);
+      return cargar().then(function (B) { var u = B.auth.currentUser; return u && !u.isAnonymous ? { correo: u.email, uid: u.uid } : null; });
+    },
+    google: function () {
+      if (local) { sessionStorage.setItem("tf-docente-local", "1"); return Promise.resolve({ correo: "prueba@local", uid: "local" }); }
+      return cargar().then(function (B) {
+        anonimo = null;
+        return B.F.signInWithPopup(B.auth, new B.F.GoogleAuthProvider()).then(function (c) { return { correo: c.user.email, uid: c.user.uid }; });
+      });
+    },
+    salir: function () {
+      if (local) { sessionStorage.removeItem("tf-docente-local"); return Promise.resolve(); }
+      return cargar().then(function (B) { anonimo = null; return B.F.signOut(B.auth); });
+    }
+  };
+
+  var panel = {
+    alumnos: function () { return db.get("alumnos").then(function (x) { return x || {}; }); },
+    perfiles: function () { return db.get("perfiles").then(function (x) { return x || {}; }); },
+    progreso: function () { return db.get("progreso").then(function (x) { return x || {}; }); },
+    // Crea o actualiza: privado va a alumnos/<C>, publico a perfiles/<C> (sin borrar tareas ni emoji).
+    guardar: function (c, privado, publico) {
+      return Promise.all([db.update("alumnos/" + c, privado), db.update("perfiles/" + c, publico)]);
+    },
+    borrar: function (c) { return Promise.all([db.remove("alumnos/" + c), db.remove("perfiles/" + c), db.remove("progreso/" + c)]); },
+    asignar: function (c, id, modo) { return db.set("perfiles/" + c + "/tareas/" + id.replace(/[.#$\[\]\/:]/g, "_"), { a: id, m: modo, t: Date.now() }); },
+    quitarTarea: function (c, k) { return db.remove("perfiles/" + c + "/tareas/" + k); },
+    observar: function (c, texto) { return db.push("alumnos/" + c + "/obs", { x: texto, t: Date.now() }); },
+    borrarObservacion: function (c, k) { return db.remove("alumnos/" + c + "/obs/" + k); },
+    existe: function (c) { return db.get("perfiles/" + c).then(function (p) { return !!p; }); }
+  };
+
+  // Código de 6 letras y números, sin los que se confunden (0/O, 1/I/L).
+  function nuevoCodigo() {
+    var A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", s = "";
+    var r = new Uint32Array(6); (window.crypto || window.msCrypto).getRandomValues(r);
+    for (var i = 0; i < 6; i++) s += A[r[i] % A.length];
+    return s;
+  }
+
+  return { local: local, configurado: configurado, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+})();

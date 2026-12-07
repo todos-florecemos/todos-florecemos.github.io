@@ -1,0 +1,657 @@
+/* Todos Florecemos: juegos, actividades y jardín de logros.
+   Datos: window.TF_JUEGOS (de contenido/juegos.yaml) y window.TF_GUSTOS (de contextos.yaml).
+   La página dice qué mostrar con <main data-pagina="juegos|actividades">. */
+(function () {
+  var D = window.TF_JUEGOS || {};
+  var GUSTOS = window.TF_GUSTOS || [];
+  var IDENTIDAD = window.TF_IDENTIDAD || ["⭐", "🚀", "🌈"];
+  var main = document.getElementById("contenido");
+  var PAGINA = main ? main.getAttribute("data-pagina") : "";
+  var html = document.documentElement;
+
+  var TIPOS = {
+    memorama: { nombre: "Memorama", emoji: "🃏", color: "rosa" },
+    trivia: { nombre: "Trivia", emoji: "❓", color: "cielo" },
+    sopa: { nombre: "Sopa de letras", emoji: "🔤", color: "amarillo" },
+    clasifica: { nombre: "Clasifica", emoji: "🧺", color: "menta" },
+    ordena: { nombre: "Pon en orden", emoji: "🔢", color: "lavanda" },
+    cuenta: { nombre: "Cuenta", emoji: "🖐️", color: "durazno" },
+    misiones: { nombre: "Misión en familia", emoji: "🏡", color: "durazno" }
+  };
+  var NIVELES = [["todos", "Todos"], ["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"]];
+  var MODOS = { clase: "🏫 En clase", familia: "🏡 Con mi familia", solo: "🧒 Yo solo" };
+
+  /* ---------- utilidades ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function el(tag, attrs, hijos) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "texto") n.textContent = attrs[k];
+      else if (k === "html") n.innerHTML = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (hijos || []).forEach(function (h) { if (h) n.appendChild(typeof h === "string" ? document.createTextNode(h) : h); });
+    return n;
+  }
+  function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function hoy() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function leerJSON(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+  function guardarJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function calma() { return html.classList.contains("calma") || matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+  /* ---------- voz y sonido ---------- */
+  function hablar(texto) {
+    if (!("speechSynthesis" in window) || !texto) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = "es-MX"; u.rate = 0.9;
+    var v = speechSynthesis.getVoices().filter(function (x) { return /^es/i.test(x.lang); });
+    if (v.length) u.voice = v.find(function (x) { return /MX|419|US/.test(x.lang); }) || v[0];
+    speechSynthesis.speak(u);
+  }
+  function botonVoz(textoFn) {
+    if (!("speechSynthesis" in window)) return null;
+    return el("button", { type: "button", class: "voz", "aria-label": "Escuchar", onclick: function () { hablar(typeof textoFn === "function" ? textoFn() : textoFn); } }, ["🔊"]);
+  }
+  var audio = null;
+  function sonido(tipo) {
+    var aj = leerJSON("tf-ajustes", {});
+    if (aj.silencio) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      var notas = tipo === "bien" ? [660, 880] : tipo === "gana" ? [523, 659, 784, 1046] : [300, 220];
+      notas.forEach(function (f, i) {
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.12;
+        o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.2);
+      });
+    } catch (e) {}
+  }
+  function confeti() {
+    if (calma()) return;
+    var cont = el("div", { class: "confeti", "aria-hidden": "true" });
+    var cosas = ["🌷", "🌸", "🌼", "⭐", "🌻", "💮"];
+    for (var i = 0; i < 24; i++) {
+      var s = el("span", { texto: cosas[i % cosas.length] });
+      s.style.left = Math.random() * 100 + "%"; s.style.animationDelay = Math.random() * 0.6 + "s";
+      s.style.fontSize = (18 + Math.random() * 18) + "px";
+      cont.appendChild(s);
+    }
+    document.body.appendChild(cont);
+    setTimeout(function () { cont.remove(); }, 2600);
+  }
+
+  /* ---------- progreso guardado en el celular ---------- */
+  var CLAVE = "tf-progreso";
+  function progreso() { return leerJSON(CLAVE, { estrellas: {}, hechas: [], dias: [], insignias: {}, tipos: {} }); }
+  var INSIGNIAS = [
+    { id: "primera", emoji: "🌱", nombre: "Primera flor", texto: "Terminaste tu primera actividad." },
+    { id: "cinco", emoji: "🌷", nombre: "Jardín creciendo", texto: "Terminaste 5 actividades." },
+    { id: "veinte", emoji: "🌳", nombre: "Gran jardín", texto: "Terminaste 20 actividades." },
+    { id: "perfecto", emoji: "⭐", nombre: "Tres estrellas", texto: "Sacaste 3 estrellas en una actividad." },
+    { id: "racha3", emoji: "🔥", nombre: "Tres días seguidos", texto: "Jugaste 3 días seguidos." },
+    { id: "familia", emoji: "🏡", nombre: "Equipo familiar", texto: "Hiciste una misión con tu familia." },
+    { id: "explorador", emoji: "🧭", nombre: "Explorador", texto: "Probaste 5 tipos de juego distintos." },
+    { id: "persistente", emoji: "💪", nombre: "No me rindo", texto: "Repetiste una actividad para mejorar." }
+  ];
+  function racha(dias) {
+    var set = {}; dias.forEach(function (d) { set[d] = 1; });
+    var n = 0, d = new Date();
+    while (set[d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function anotar(id, tipo, modo, ok, tot, s) {
+    var p = progreso(), nuevas = [];
+    var antes = p.estrellas[id] || 0;
+    p.estrellas[id] = Math.max(antes, s);
+    p.hechas.unshift({ a: id, m: modo, ok: ok, tot: tot, s: s, t: Date.now() });
+    p.hechas = p.hechas.slice(0, 200);
+    if (p.dias.indexOf(hoy()) < 0) p.dias.push(hoy());
+    p.dias = p.dias.slice(-60);
+    p.tipos[tipo] = 1;
+    function gana(k) { if (!p.insignias[k]) { p.insignias[k] = Date.now(); nuevas.push(k); } }
+    gana("primera");
+    if (p.hechas.length >= 5) gana("cinco");
+    if (p.hechas.length >= 20) gana("veinte");
+    if (s === 3) gana("perfecto");
+    if (racha(p.dias) >= 3) gana("racha3");
+    if (tipo === "misiones") gana("familia");
+    if (Object.keys(p.tipos).length >= 5) gana("explorador");
+    if (antes && s > antes) gana("persistente");
+    guardarJSON(CLAVE, p);
+    window.TFNube && TFNube.alumno.registrar({ a: id, m: modo, ok: ok, tot: tot, s: s });
+    return nuevas;
+  }
+  function estrellasDe(ok, tot) { var r = tot ? ok / tot : 1; return r >= 0.9 ? 3 : r >= 0.6 ? 2 : 1; }
+
+  /* ---------- catálogo ---------- */
+  function todas() {
+    var lista = [];
+    Object.keys(TIPOS).forEach(function (t) {
+      (D[t] || []).forEach(function (b) { lista.push({ id: t + ":" + b.id, tipo: t, b: b }); });
+    });
+    return lista;
+  }
+  function busca(id) { return todas().find(function (x) { return x.id === id; }); }
+  function sirveNivel(b, nivel) { return !nivel || nivel === "todos" || b.nivel === "todos" || b.nivel === nivel; }
+
+  var perfil = null; // de Firebase, si el alumno entró con código
+  function ajustes() { return (perfil && perfil.ajustes) || {}; }
+
+  function tarjeta(act, modo) {
+    var t = TIPOS[act.tipo], s = progreso().estrellas[act.id] || 0;
+    var g = act.b.gusto && GUSTOS.find(function (x) { return x.id === act.b.gusto; });
+    return el("a", { class: "act " + t.color, href: "#jugar/" + act.id + "/" + (modo || "solo") }, [
+      el("span", { class: "act-emoji", "aria-hidden": "true", texto: act.b.emoji || t.emoji }),
+      el("strong", { texto: act.b.titulo }),
+      el("small", { texto: t.nombre + (act.b.nivel && act.b.nivel !== "todos" ? " · " + act.b.nivel : "") }),
+      el("span", { class: "act-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
+      g ? el("span", { class: "act-gusto", title: g.texto, texto: g.emoji }) : null
+    ]);
+  }
+
+  function chips(opciones, actual, alElegir, etiqueta) {
+    var c = el("div", { class: "chips-filtro", role: "group", "aria-label": etiqueta });
+    opciones.forEach(function (o) {
+      c.appendChild(el("button", { type: "button", "aria-pressed": String(o[0] === actual), onclick: function () { alElegir(o[0]); } }, [o[1]]));
+    });
+    return c;
+  }
+
+  /* ---------- pantalla de juego ---------- */
+  var zona = null, modoActual = "solo", actActual = null;
+  function abrirJuego(id, modo) {
+    var act = busca(id);
+    if (!act) { location.hash = ""; return; }
+    actActual = act; modoActual = MODOS[modo] ? modo : "solo";
+    if (!zona) { zona = el("section", { class: "zona-juego", "aria-live": "polite" }); }
+    main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = true; });
+    if (!zona.parentNode) main.appendChild(zona);
+    zona.hidden = false; zona.innerHTML = "";
+    var aj = leerJSON("tf-ajustes", {});
+    var cab = el("div", { class: "juego-cab" }, [
+      el("a", { class: "boton sec", href: "#", texto: "← Volver" }),
+      el("div", { class: "juego-titulo" }, [el("strong", { texto: act.b.titulo }), el("small", { texto: TIPOS[act.tipo].nombre + " · " + MODOS[modoActual] })]),
+      el("button", { type: "button", class: "voz", "aria-label": aj.silencio ? "Activar sonidos" : "Silenciar sonidos", onclick: function () {
+        var a = leerJSON("tf-ajustes", {}); a.silencio = !a.silencio; guardarJSON("tf-ajustes", a);
+        this.textContent = a.silencio ? "🔕" : "🔔"; this.setAttribute("aria-label", a.silencio ? "Activar sonidos" : "Silenciar sonidos");
+      } }, [aj.silencio ? "🔕" : "🔔"])
+    ]);
+    var cuerpo = el("div", { class: "juego-cuerpo" });
+    zona.appendChild(cab); zona.appendChild(cuerpo);
+    window.scrollTo(0, 0);
+    JUEGOS[act.tipo](act.b, cuerpo, function (ok, tot) { terminar(cuerpo, ok, tot); });
+  }
+  function cerrarJuego() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (zona) zona.hidden = true;
+    main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = false; });
+    pintar();
+  }
+  function terminar(cuerpo, ok, tot) {
+    var s = actActual.tipo === "misiones" ? 3 : estrellasDe(ok, tot);
+    var nuevas = anotar(actActual.id, actActual.tipo, modoActual, ok, tot, s);
+    sonido("gana"); confeti();
+    var frases = ["¡Lo lograste!", "¡Muy bien hecho!", "¡Tu jardín creció!", "¡Excelente trabajo!"];
+    cuerpo.innerHTML = "";
+    var fin = el("div", { class: "fin tarjeta" }, [
+      el("div", { class: "fin-flor", "aria-hidden": "true", texto: ["🌱", "🌷", "🌻", "🌸"][s] }),
+      el("h2", { texto: frases[Math.floor(Math.random() * frases.length)] }),
+      el("p", { class: "fin-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
+      actActual.tipo !== "misiones" ? el("p", { texto: "Aciertos: " + ok + " de " + tot }) : el("p", { texto: "Misión cumplida. ¡Gracias por hacerla en familia!" }),
+      s < 3 && actActual.tipo !== "misiones" ? el("p", { class: "suave", texto: "Si lo intentas otra vez, puedes ganar más estrellas." }) : null
+    ]);
+    nuevas.forEach(function (k) {
+      var i = INSIGNIAS.find(function (x) { return x.id === k; });
+      if (i) fin.appendChild(el("p", { class: "insignia-nueva" }, [el("span", { "aria-hidden": "true", texto: i.emoji + " " }), "Nueva insignia: ", el("strong", { texto: i.nombre })]));
+    });
+    var a = window.TFNube && TFNube.alumno.actual();
+    if (a) fin.appendChild(el("p", { class: "suave", texto: "Tu maestra ya puede ver este avance." }));
+    fin.appendChild(el("div", { class: "botones centro" }, [
+      el("button", { type: "button", class: "boton", onclick: function () { abrirJuego(actActual.id, modoActual); } }, ["🔁 Otra vez"]),
+      el("a", { class: "boton sec", href: "#" }, ["🌷 Elegir otra"])
+    ]));
+    cuerpo.appendChild(fin);
+    hablar(fin.querySelector("h2").textContent);
+  }
+
+  function aviso(cuerpo, texto, bien) {
+    var n = $(".retro", cuerpo);
+    if (!n) { n = el("p", { class: "retro", role: "status" }); cuerpo.appendChild(n); }
+    n.className = "retro " + (bien ? "ok" : "mal"); n.textContent = texto;
+  }
+  var ANIMO_BIEN = ["¡Muy bien!", "¡Correcto!", "¡Eso es!", "¡Súper!"];
+  var ANIMO_MAL = ["¡Casi! Inténtalo otra vez.", "No pasa nada, sigue intentando.", "Ups, prueba otra opción."];
+  function azar(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  /* ---------- los juegos ---------- */
+  var JUEGOS = {};
+
+  JUEGOS.memorama = function (b, cuerpo, fin) {
+    var n = ajustes().corta || b.nivel === "preescolar" ? 4 : b.nivel === "secundaria" ? 8 : 6;
+    var pares = mezcla(b.pares).slice(0, n), cartas = [];
+    var soloImagen = b.nivel === "preescolar";
+    pares.forEach(function (p, i) {
+      cartas.push({ par: i, cara: p[0], texto: p[1], img: true });
+      cartas.push({ par: i, cara: soloImagen ? p[0] : p[1], texto: p[1], img: soloImagen });
+    });
+    cartas = mezcla(cartas);
+    var abiertas = [], hallados = 0, intentos = 0, bloqueo = false;
+    var info = el("p", { class: "juego-info", texto: "Encuentra las parejas. Toca dos cartas." });
+    var rejilla = el("div", { class: "memo memo-" + n });
+    cartas.forEach(function (c) {
+      var btn = el("button", { type: "button", class: "carta", "aria-label": "Carta tapada" }, [
+        el("span", { class: "dorso", "aria-hidden": "true", texto: "🌷" }),
+        el("span", { class: "frente" + (c.img ? " img" : ""), "aria-hidden": "true" }, [c.img ? el("span", { texto: c.cara }) : null, el("small", { texto: c.img && !soloImagen ? "" : c.texto })])
+      ]);
+      if (!c.img) btn.querySelector(".frente").firstChild.textContent = c.cara;
+      btn.addEventListener("click", function () {
+        if (bloqueo || btn.classList.contains("vuelta") || btn.classList.contains("hecha")) return;
+        btn.classList.add("vuelta"); btn.setAttribute("aria-label", c.texto);
+        if (leerJSON("tf-ajustes", {}).leerCartas !== false && soloImagen) hablar(c.texto);
+        abiertas.push({ c: c, b: btn });
+        if (abiertas.length === 2) {
+          intentos++;
+          var a = abiertas[0], z = abiertas[1];
+          if (a.c.par === z.c.par) {
+            a.b.classList.add("hecha"); z.b.classList.add("hecha"); hallados++; sonido("bien");
+            info.textContent = azar(ANIMO_BIEN) + " " + a.c.texto + ". Llevas " + hallados + " de " + n + ".";
+            abiertas = [];
+            if (hallados === n) setTimeout(function () { fin(n, Math.max(n, intentos)); }, 700);
+          } else {
+            bloqueo = true; sonido("mal");
+            setTimeout(function () {
+              [a, z].forEach(function (x) { x.b.classList.remove("vuelta"); x.b.setAttribute("aria-label", "Carta tapada"); });
+              abiertas = []; bloqueo = false;
+            }, 1100);
+          }
+        }
+      });
+      rejilla.appendChild(btn);
+    });
+    cuerpo.appendChild(info); cuerpo.appendChild(rejilla);
+  };
+
+  JUEGOS.trivia = function (b, cuerpo, fin) {
+    var preguntas = mezcla(b.preguntas);
+    if (ajustes().corta) preguntas = preguntas.slice(0, 4);
+    var i = 0, ok = 0;
+    function lectura() {
+      cuerpo.innerHTML = "";
+      cuerpo.appendChild(el("div", { class: "tarjeta lectura" }, [
+        el("div", { class: "fila" }, [el("h2", { texto: "📖 Primero lee" }), botonVoz(b.lectura)]),
+        el("p", { texto: b.lectura }),
+        el("button", { type: "button", class: "boton", onclick: pregunta }, ["Ya leí, ¡a contestar!"])
+      ]));
+      if (ajustes().voz) hablar(b.lectura);
+    }
+    function pregunta() {
+      cuerpo.innerHTML = "";
+      var q = preguntas[i], intentado = false;
+      var orden = mezcla(q.o.map(function (o, k) { return k; }));
+      var texto = q.p + " " + orden.map(function (k) { return q.o[k]; }).join(", ");
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Pregunta " + (i + 1) + " de " + preguntas.length }));
+      cuerpo.appendChild(el("div", { class: "pregunta" }, [
+        q.e ? el("span", { class: "p-emoji", "aria-hidden": "true", texto: q.e }) : null,
+        el("h2", { texto: q.p }), botonVoz(texto)
+      ]));
+      var ops = el("div", { class: "opciones" });
+      orden.forEach(function (k) {
+        var corto = q.o[k].length <= 3 && /\p{Extended_Pictographic}/u.test(q.o[k]);
+        ops.appendChild(el("button", { type: "button", class: "opcion" + (corto ? " grande" : ""), onclick: function () {
+          if (this.disabled) return;
+          if (k === q.r) {
+            this.classList.add("correcta"); sonido("bien");
+            if (!intentado) ok++;
+            ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+            aviso(cuerpo, azar(ANIMO_BIEN) + (q.x ? " " + q.x : ""), true);
+            var sig = el("button", { type: "button", class: "boton siguiente", onclick: function () { i++; if (i < preguntas.length) pregunta(); else fin(ok, preguntas.length); } }, [i + 1 < preguntas.length ? "Siguiente →" : "Terminar 🌷"]);
+            cuerpo.appendChild(sig); sig.focus();
+          } else {
+            intentado = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal");
+            aviso(cuerpo, azar(ANIMO_MAL), false);
+          }
+        } }, [q.o[k]]));
+      });
+      cuerpo.appendChild(ops);
+      if (ajustes().voz) hablar(texto);
+    }
+    if (b.lectura) lectura(); else pregunta();
+  };
+
+  JUEGOS.sopa = function (b, cuerpo, fin) {
+    var palabras = b.palabras.map(function (p) { return p.toUpperCase(); });
+    if (ajustes().corta) palabras = palabras.slice(0, 4);
+    var tam = Math.max(b.nivel === "secundaria" ? 10 : 8, Math.max.apply(null, palabras.map(function (p) { return p.length; })));
+    var dirs = b.nivel === "secundaria" ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0]];
+    var g, puestas;
+    for (var intento = 0; intento < 50; intento++) {
+      g = []; for (var r = 0; r < tam; r++) g.push(new Array(tam).fill(""));
+      puestas = {};
+      var bien = mezcla(palabras).every(function (p) {
+        for (var k = 0; k < 200; k++) {
+          var d = dirs[Math.floor(Math.random() * dirs.length)];
+          var f = Math.floor(Math.random() * (tam - d[0] * (p.length - 1)));
+          var c = Math.floor(Math.random() * (tam - d[1] * (p.length - 1)));
+          var cabe = true;
+          for (var x = 0; x < p.length; x++) { var l = g[f + d[0] * x][c + d[1] * x]; if (l && l !== p[x]) { cabe = false; break; } }
+          if (cabe) {
+            for (x = 0; x < p.length; x++) g[f + d[0] * x][c + d[1] * x] = p[x];
+            puestas[p] = { f: f, c: c, d: d }; return true;
+          }
+        }
+        return false;
+      });
+      if (bien) break;
+    }
+    var LETRAS = "ABCDEFGHIJLMNOPRSTUVZ";
+    for (r = 0; r < tam; r++) for (var c2 = 0; c2 < tam; c2++) if (!g[r][c2]) g[r][c2] = LETRAS[Math.floor(Math.random() * LETRAS.length)];
+    var halladas = {}, inicio = null;
+    var info = el("p", { class: "juego-info", texto: "Toca la primera letra de la palabra y luego la última." });
+    var lista = el("ul", { class: "sopa-lista" });
+    palabras.forEach(function (p) { lista.appendChild(el("li", { "data-p": p, texto: p })); });
+    var rej = el("div", { class: "sopa", role: "grid", "aria-label": "Sopa de letras" });
+    rej.style.gridTemplateColumns = "repeat(" + tam + ", 1fr)";
+    var celdas = [];
+    for (r = 0; r < tam; r++) {
+      celdas.push([]);
+      for (c2 = 0; c2 < tam; c2++) {
+        (function (f, c) {
+          var b2 = el("button", { type: "button", class: "letra", "aria-label": "Letra " + g[f][c] + ", fila " + (f + 1) + ", columna " + (c + 1), texto: g[f][c] });
+          b2.addEventListener("click", function () { toca(f, c); });
+          celdas[f].push(b2); rej.appendChild(b2);
+        })(r, c2);
+      }
+    }
+    function toca(f, c) {
+      if (!inicio) { inicio = [f, c]; celdas[f][c].classList.add("marcada"); return; }
+      var a = inicio; inicio = null; celdas[a[0]][a[1]].classList.remove("marcada");
+      var encontrada = null;
+      Object.keys(puestas).forEach(function (p) {
+        if (halladas[p]) return;
+        var s = puestas[p], ff = s.f + s.d[0] * (p.length - 1), fc = s.c + s.d[1] * (p.length - 1);
+        if ((a[0] === s.f && a[1] === s.c && f === ff && c === fc) || (f === s.f && c === s.c && a[0] === ff && a[1] === fc)) encontrada = p;
+      });
+      if (encontrada) {
+        halladas[encontrada] = 1; sonido("bien");
+        var s = puestas[encontrada];
+        for (var x = 0; x < encontrada.length; x++) celdas[s.f + s.d[0] * x][s.c + s.d[1] * x].classList.add("hallada");
+        lista.querySelector('[data-p="' + encontrada + '"]').classList.add("hallada");
+        aviso(cuerpo, azar(ANIMO_BIEN) + " Encontraste " + encontrada + ".", true);
+        if (Object.keys(halladas).length === palabras.length) setTimeout(function () { fin(palabras.length, palabras.length); }, 700);
+      } else { sonido("mal"); aviso(cuerpo, azar(ANIMO_MAL), false); }
+    }
+    var rendir = el("button", { type: "button", class: "boton sec", onclick: function () {
+      Object.keys(puestas).forEach(function (p) { if (!halladas[p]) { var s = puestas[p]; for (var x = 0; x < p.length; x++) celdas[s.f + s.d[0] * x][s.c + s.d[1] * x].classList.add("pista"); } });
+      setTimeout(function () { fin(Object.keys(halladas).length, palabras.length); }, 1800);
+    } }, ["🏳️ Ya no encuentro más"]);
+    cuerpo.appendChild(info); cuerpo.appendChild(lista); cuerpo.appendChild(rej); cuerpo.appendChild(el("div", { class: "botones centro" }, [rendir]));
+  };
+
+  JUEGOS.clasifica = function (b, cuerpo, fin) {
+    var items = mezcla(b.items);
+    if (ajustes().corta) items = items.slice(0, 5);
+    var i = 0, ok = 0;
+    function siguiente() {
+      cuerpo.innerHTML = "";
+      var it = items[i], fallo = false;
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: (i + 1) + " de " + items.length + ". ¿A dónde va?" }));
+      cuerpo.appendChild(el("div", { class: "pregunta" }, [el("span", { class: "p-emoji grande", "aria-hidden": "true", texto: it[0] }), el("h2", { texto: it[1] }), botonVoz(it[1] + ". ¿A dónde va?")]));
+      var cestas = el("div", { class: "cestas" });
+      b.grupos.forEach(function (gr, k) {
+        cestas.appendChild(el("button", { type: "button", class: "cesta", onclick: function () {
+          if (this.disabled) return;
+          if (k === it[2]) {
+            this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++;
+            cestas.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+            aviso(cuerpo, azar(ANIMO_BIEN), true);
+            setTimeout(function () { i++; if (i < items.length) siguiente(); else fin(ok, items.length); }, 900);
+          } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, azar(ANIMO_MAL), false); }
+        } }, [el("span", { "aria-hidden": "true", texto: gr[0] }), gr[1]]));
+      });
+      cuerpo.appendChild(cestas);
+      if (ajustes().voz) hablar(it[1]);
+    }
+    siguiente();
+  };
+
+  JUEGOS.ordena = function (b, cuerpo, fin) {
+    var pasos = b.pasos, puestos = 0, errores = 0;
+    var info = el("p", { class: "juego-info", texto: "Toca los pasos en el orden correcto." });
+    var linea = el("ol", { class: "linea" });
+    var monton = el("div", { class: "monton" });
+    mezcla(pasos.map(function (p, k) { return k; })).forEach(function (k) {
+      monton.appendChild(el("button", { type: "button", class: "paso", onclick: function () {
+        if (k === puestos) {
+          sonido("bien"); this.remove(); puestos++;
+          linea.appendChild(el("li", {}, [el("span", { "aria-hidden": "true", texto: pasos[k][0] + " " }), pasos[k][1]]));
+          aviso(cuerpo, azar(ANIMO_BIEN), true);
+          if (puestos === pasos.length) setTimeout(function () { fin(Math.max(0, pasos.length - errores), pasos.length); }, 800);
+        } else {
+          errores++; sonido("mal"); var yo = this; yo.classList.add("sacude"); setTimeout(function () { yo.classList.remove("sacude"); }, 500);
+          aviso(cuerpo, "Ese no va todavía. ¿Qué pasa primero?", false);
+        }
+      } }, [el("span", { "aria-hidden": "true", texto: pasos[k][0] }), pasos[k][1]]));
+    });
+    cuerpo.appendChild(info);
+    cuerpo.appendChild(el("div", { class: "fila" }, [el("h3", { texto: "Tu orden" }), botonVoz(function () { return "Pasos: " + Array.prototype.map.call(monton.querySelectorAll(".paso"), function (x) { return x.textContent; }).join(". "); })]));
+    cuerpo.appendChild(linea); cuerpo.appendChild(monton);
+  };
+
+  JUEGOS.cuenta = function (b, cuerpo, fin) {
+    var rondas = ajustes().corta ? 4 : 6, i = 0, ok = 0;
+    function ronda() {
+      cuerpo.innerHTML = "";
+      var n = 1 + Math.floor(Math.random() * b.max), e = b.emojis[Math.floor(Math.random() * b.emojis.length)], fallo = false;
+      var opciones = [n];
+      while (opciones.length < 3) { var x = 1 + Math.floor(Math.random() * b.max); if (opciones.indexOf(x) < 0) opciones.push(x); }
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Ronda " + (i + 1) + " de " + rondas }));
+      cuerpo.appendChild(el("div", { class: "fila centro" }, [el("h2", { texto: "¿Cuántos hay?" }), botonVoz("¿Cuántos hay?")]));
+      var caja = el("div", { class: "conteo", "aria-label": "Hay " + n });
+      for (var k = 0; k < n; k++) caja.appendChild(el("span", { texto: e }));
+      cuerpo.appendChild(caja);
+      var ops = el("div", { class: "opciones numeros" });
+      mezcla(opciones).forEach(function (o) {
+        ops.appendChild(el("button", { type: "button", class: "opcion grande", onclick: function () {
+          if (this.disabled) return;
+          if (o === n) {
+            this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++; hablar(String(n));
+            ops.querySelectorAll("button").forEach(function (z) { z.disabled = true; });
+            aviso(cuerpo, azar(ANIMO_BIEN) + " Son " + n + ".", true);
+            setTimeout(function () { i++; if (i < rondas) ronda(); else fin(ok, rondas); }, 1100);
+          } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, "Cuenta otra vez, despacito, con tu dedo.", false); }
+        } }, [String(o)]));
+      });
+      cuerpo.appendChild(ops);
+      if (ajustes().voz) hablar("¿Cuántos hay?");
+    }
+    ronda();
+  };
+
+  JUEGOS.misiones = function (b, cuerpo, fin) {
+    var hechos = 0;
+    var listo = el("button", { type: "button", class: "boton", disabled: "disabled", onclick: function () { caras(); } }, ["✅ ¡Lo hicimos!"]);
+    var lista = el("ul", { class: "mision-pasos" });
+    b.pasos.forEach(function (p, k) {
+      var id = "m" + k;
+      lista.appendChild(el("li", {}, [
+        el("input", { type: "checkbox", id: id, onchange: function () {
+          hechos += this.checked ? 1 : -1;
+          if (this.checked) sonido("bien");
+          if (hechos === b.pasos.length) listo.removeAttribute("disabled"); else listo.setAttribute("disabled", "disabled");
+        } }),
+        el("label", { for: id, texto: p })
+      ]));
+    });
+    cuerpo.appendChild(el("div", { class: "tarjeta mision" }, [
+      el("div", { class: "fila" }, [el("span", { class: "p-emoji", "aria-hidden": "true", texto: b.emoji }), el("h2", { texto: b.titulo }), botonVoz(b.resumen + ". " + b.pasos.join(". "))]),
+      el("p", { texto: b.resumen }),
+      el("p", { class: "suave", texto: "Para hacer con un adulto de la casa. Marquen cada paso cuando lo terminen." }),
+      lista, listo
+    ]));
+    function caras() {
+      cuerpo.innerHTML = "";
+      cuerpo.appendChild(el("div", { class: "tarjeta centro" }, [el("h2", { texto: "¿Cómo les fue?" }), botonVoz("¿Cómo les fue?"),
+        el("div", { class: "opciones" }, ["😀 Muy bien", "🙂 Bien", "😐 Más o menos"].map(function (t) {
+          return el("button", { type: "button", class: "opcion", onclick: function () { fin(1, 1); } }, [t]);
+        }))]));
+    }
+  };
+  JUEGOS.misiones.esMision = true;
+
+  /* ---------- páginas ---------- */
+  var filtroNivel = leerJSON("tf-nivel", "todos"), filtroTipo = "todos", pestana = "clase";
+
+  function agrupada(cont, lista, modoDe) {
+    if (!lista.length) { cont.appendChild(el("p", { texto: "No hay actividades con ese filtro todavía." })); return; }
+    var orden = Object.keys(TIPOS);
+    orden.forEach(function (t) {
+      var de = lista.filter(function (a) { return a.tipo === t; });
+      if (!de.length) return;
+      cont.appendChild(el("h3", { class: "grupo-tipo", texto: TIPOS[t].emoji + " " + TIPOS[t].nombre }));
+      var rej = el("div", { class: "rejilla-act" });
+      de.forEach(function (a) { rej.appendChild(tarjeta(a, typeof modoDe === "function" ? modoDe(a) : modoDe)); });
+      cont.appendChild(rej);
+    });
+  }
+
+  function catalogoJuegos(cont) {
+    cont.appendChild(chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; guardarJSON("tf-nivel", v); pintar(); }, "Nivel"));
+    var tipos = [["todos", "Todos los juegos"]].concat(Object.keys(TIPOS).filter(function (t) { return t !== "misiones"; }).map(function (t) { return [t, TIPOS[t].emoji + " " + TIPOS[t].nombre]; }));
+    cont.appendChild(chips(tipos, filtroTipo, function (v) { filtroTipo = v; pintar(); }, "Tipo de juego"));
+    agrupada(cont, todas().filter(function (a) { return a.tipo !== "misiones" && (filtroTipo === "todos" || a.tipo === filtroTipo) && sirveNivel(a.b, filtroNivel); }), "solo");
+  }
+
+  function cajaAlumno(cont) {
+    var N = window.TFNube, a = N && N.alumno.actual();
+    var caja = el("div", { class: "tarjeta mi-caja" });
+    if (a) {
+      caja.appendChild(el("div", { class: "fila" }, [
+        el("span", { class: "yo-emoji", "aria-hidden": "true", texto: a.e || "🌱" }),
+        el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: "Tus avances le llegan a tu maestra." })]),
+        el("button", { type: "button", class: "boton sec chico", onclick: function () { if (confirmar(this)) { N.alumno.salir(); perfil = null; pintar(); } } }, ["Salir"])
+      ]));
+      if (!a.e && perfil) {
+        var elige = el("div", { class: "emojis-elige", role: "group", "aria-label": "Elige tu emoji" });
+        IDENTIDAD.forEach(function (e) { elige.appendChild(el("button", { type: "button", onclick: function () { N.alumno.ponEmoji(e).then(pintar); } }, [e])); });
+        caja.appendChild(el("p", { texto: "Elige tu emoji. Así te va a reconocer tu maestra:" }));
+        caja.appendChild(elige);
+      }
+    } else if (N && N.configurado) {
+      var inp = el("input", { type: "text", id: "codigo", inputmode: "text", autocomplete: "off", autocapitalize: "characters", maxlength: "7", placeholder: "Ej. K7M2QX", "aria-describedby": "codigo-ayuda" });
+      var msg = el("p", { class: "retro", role: "status" });
+      var form = el("form", { class: "entrar", onsubmit: function (ev) {
+        ev.preventDefault(); msg.textContent = "Buscando…"; msg.className = "retro";
+        N.alumno.entrar(inp.value).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
+          msg.className = "retro mal";
+          msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
+        });
+      } }, [
+        el("label", { for: "codigo", texto: "¿Tienes código de tu maestra?" }),
+        el("div", { class: "fila" }, [inp, el("button", { type: "submit", class: "boton" }, ["Entrar"])]),
+        el("small", { id: "codigo-ayuda", class: "suave", texto: "Solo lo escribes una vez. Si no tienes, puedes jugar igual." }), msg
+      ]);
+      caja.appendChild(form);
+    } else {
+      caja.appendChild(el("p", {}, [el("strong", { texto: "🌱 Puedes jugar sin código. " }), "Tus estrellas y tu jardín se guardan en este celular."]));
+    }
+    cont.appendChild(caja);
+  }
+  var pendiente = null;
+  function confirmar(btn) {
+    if (pendiente === btn) { pendiente = null; return true; }
+    pendiente = btn; btn.textContent = "¿Seguro? Toca otra vez";
+    setTimeout(function () { if (pendiente === btn) { pendiente = null; btn.textContent = "Salir"; } }, 3000);
+    return false;
+  }
+
+  function actividades(cont) {
+    cajaAlumno(cont);
+    var nivel = (perfil && perfil.nivel) || filtroNivel;
+    // Tareas de la maestra
+    var tareas = perfil && perfil.tareas ? Object.keys(perfil.tareas).map(function (k) { return perfil.tareas[k]; }) : [];
+    tareas = tareas.filter(function (t) { return busca(t.a); }).sort(function (x, y) { return y.t - x.t; });
+    if (tareas.length) {
+      cont.appendChild(el("h2", { texto: "📌 Tu maestra te dejó" }));
+      var r0 = el("div", { class: "rejilla-act" });
+      tareas.forEach(function (t) { var a = busca(t.a), c = tarjeta(a, t.m); c.classList.add("tarea"); c.appendChild(el("small", { class: "modo", texto: MODOS[t.m] || "" })); r0.appendChild(c); });
+      cont.appendChild(r0);
+    }
+    // Para ti, según sus gustos
+    var gus = (perfil && perfil.gus) || [];
+    if (gus.length) {
+      var para = todas().filter(function (a) { return gus.indexOf(a.b.gusto) >= 0 && sirveNivel(a.b, nivel); });
+      if (para.length) {
+        cont.appendChild(el("h2", { texto: "💖 Para ti" }));
+        var r1 = el("div", { class: "rejilla-act" });
+        para.slice(0, 6).forEach(function (a) { r1.appendChild(tarjeta(a, a.tipo === "misiones" ? "familia" : "solo")); });
+        cont.appendChild(r1);
+      }
+    }
+    if (!perfil) cont.appendChild(chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; guardarJSON("tf-nivel", v); pintar(); }, "Nivel"));
+    var tabs = el("div", { class: "pestanas", role: "tablist" });
+    [["clase", "🏫 En clase"], ["familia", "🏡 Con mi familia"], ["solo", "🧒 Yo solo"], ["jardin", "🌷 Mi jardín"]].forEach(function (t) {
+      tabs.appendChild(el("button", { type: "button", role: "tab", "aria-selected": String(pestana === t[0]), onclick: function () { pestana = t[0]; pintar(); } }, [t[1]]));
+    });
+    cont.appendChild(tabs);
+    var panelT = el("div", { class: "pestana-panel", role: "tabpanel" });
+    cont.appendChild(panelT);
+    if (pestana === "jardin") return jardin(panelT);
+    var ayuda = {
+      clase: "Actividades para hacer en el salón, cuando tu maestra te diga.",
+      familia: "Misiones para hacer con un adulto de tu casa. También pueden jugar juntos.",
+      solo: "Juegos para practicar tú solo, a tu ritmo y sin prisa."
+    }[pestana];
+    panelT.appendChild(el("p", { class: "suave", texto: ayuda }));
+    var lista = todas().filter(function (a) { return sirveNivel(a.b, nivel); });
+    if (pestana === "familia") lista = lista.filter(function (a) { return a.tipo === "misiones"; }).concat(lista.filter(function (a) { return a.tipo === "memorama" || a.tipo === "trivia"; }).slice(0, 6));
+    else lista = lista.filter(function (a) { return a.tipo !== "misiones"; });
+    agrupada(panelT, lista, pestana);
+  }
+
+  function jardin(cont) {
+    var p = progreso();
+    var flores = ["🌷", "🌻", "🌼", "🌸", "🌹", "🪻", "💐", "🌺"];
+    var j = el("div", { class: "jardin", "aria-label": "Tu jardín tiene " + p.hechas.length + " flores" });
+    if (!p.hechas.length) j.appendChild(el("p", { texto: "Tu jardín está esperando su primera flor. ¡Termina una actividad para sembrarla!" }));
+    p.hechas.slice(0, 60).reverse().forEach(function (h, k) {
+      j.appendChild(el("span", { class: "flor", title: (busca(h.a) || { b: { titulo: h.a } }).b.titulo, texto: h.s === 3 ? flores[k % flores.length] : h.s === 2 ? "🌱" : "🌿" }));
+    });
+    var est = Object.keys(p.estrellas).reduce(function (s, k) { return s + p.estrellas[k]; }, 0);
+    cont.appendChild(el("div", { class: "stats" }, [
+      el("div", { class: "tarjeta rosa" }, [el("strong", { texto: String(p.hechas.length) }), el("small", { texto: "actividades" })]),
+      el("div", { class: "tarjeta amarillo" }, [el("strong", { texto: String(est) }), el("small", { texto: "estrellas" })]),
+      el("div", { class: "tarjeta durazno" }, [el("strong", { texto: String(racha(p.dias)) }), el("small", { texto: "días seguidos" })])
+    ]));
+    cont.appendChild(j);
+    cont.appendChild(el("h3", { texto: "Mis insignias" }));
+    var ins = el("div", { class: "insignias" });
+    INSIGNIAS.forEach(function (i) {
+      var tiene = !!p.insignias[i.id];
+      ins.appendChild(el("div", { class: "insignia" + (tiene ? "" : " apagada"), title: i.texto }, [el("span", { "aria-hidden": "true", texto: tiene ? i.emoji : "🔒" }), el("strong", { texto: i.nombre }), el("small", { texto: i.texto })]));
+    });
+    cont.appendChild(ins);
+  }
+
+  var contenedor = null;
+  function pintar() {
+    if (!main || (PAGINA !== "juegos" && PAGINA !== "actividades")) return;
+    if (!contenedor) { contenedor = el("div", { class: "app-juegos" }); main.appendChild(contenedor); }
+    if (zona && !zona.hidden) return;
+    contenedor.innerHTML = "";
+    if (PAGINA === "juegos") catalogoJuegos(contenedor); else actividades(contenedor);
+  }
+
+  function ruta() {
+    var m = location.hash.match(/^#jugar\/([a-z]+:[a-z0-9-]+)(?:\/([a-z]+))?/);
+    if (m) abrirJuego(m[1], m[2]); else if (zona && !zona.hidden) cerrarJuego(); else pintar();
+  }
+  window.addEventListener("hashchange", ruta);
+
+  if (PAGINA === "actividades" && window.TFNube && TFNube.alumno.actual()) {
+    TFNube.alumno.perfil().then(function (p) { perfil = p; pintar(); }).catch(function () {});
+  }
+  ruta();
+})();

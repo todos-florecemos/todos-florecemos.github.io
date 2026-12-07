@@ -25,6 +25,24 @@
     });
   }
 
+
+  // Filtros de Material y Avisos: botones con data-valor y elementos con data-nivel o data-grupo.
+  document.querySelectorAll("[data-filtros]").forEach(function (grupo) {
+    var campo = grupo.getAttribute("data-filtros");
+    var lista = document.querySelector('[data-filtrable="' + campo + '"]');
+    if (!lista) return;
+    grupo.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var val = b.getAttribute("data-valor");
+        grupo.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        lista.querySelectorAll("[data-" + campo + "]").forEach(function (n) {
+          var mio = n.getAttribute("data-" + campo);
+          n.hidden = !!val && mio !== val && mio !== "todos" && mio !== "Todos";
+        });
+      });
+    });
+  });
+
   // Panel de accesibilidad
   var accBoton = document.querySelector(".acc-boton");
   var panel = document.getElementById("acc-panel");
