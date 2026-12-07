@@ -1,0 +1,32 @@
+# Animales que la maestra asigna a cada alumno. Solo los ve la maestra (se usarán en el panel
+# y para adaptar las actividades). Un alumno puede tener varios de contexto y de 1 a 3 de gustos.
+contexto:
+  - {emoji: "🦉", animal: Búho, texto: "Tiene apoyo en casa, internet y materiales."}
+  - {emoji: "🐝", animal: Abeja, texto: "Tiene apoyo familiar, pero pocos recursos materiales."}
+  - {emoji: "🐢", animal: Tortuga, texto: "Sus papás trabajan todo el día; actividades cortas que pueda hacer solo."}
+  - {emoji: "🐿️", animal: Ardilla, texto: "Sin internet en casa; material para descargar o imprimir."}
+  - {emoji: "🐑", animal: Borrego, texto: "Vive en el campo o en una comunidad rural; ejemplos de su entorno."}
+  - {emoji: "🐧", animal: Pingüino, texto: "Lo cuidan sus abuelos u otro tutor; guías más sencillas para el adulto."}
+  - {emoji: "🐬", animal: Delfín, texto: "En casa se habla otra lengua (indígena o de señas); más imágenes y menos texto."}
+  - {emoji: "🦋", animal: Mariposa, texto: "Pasa por un momento difícil (mudanza, duelo, separación); actividades suaves y sin presión."}
+  - {emoji: "🐘", animal: Elefante, texto: "Familia numerosa; comparte el celular o el espacio para estudiar."}
+  - {emoji: "🦊", animal: Zorro, texto: "Cambia seguido de casa o de escuela (familia migrante o jornalera)."}
+  - {emoji: "🐻", animal: Oso, texto: "Falta seguido por salud o citas médicas."}
+  - {emoji: "🐎", animal: Caballo, texto: "Ayuda en el trabajo o el negocio de la familia."}
+  - {emoji: "🐇", animal: Conejo, texto: "Se cansa rápido o le cuesta concentrarse; sesiones muy cortas."}
+  - {emoji: "🦁", animal: León, texto: "Le cuesta regular sus emociones; necesita pausas y reglas claras."}
+  - {emoji: "🐱", animal: Gato, texto: "Le cuesta convivir en grupo; prefiere trabajar solo."}
+  - {emoji: "🦒", animal: Jirafa, texto: "Avanza rápido o tiene aptitudes sobresalientes; retos extra."}
+gustos:
+  - {emoji: "🐒", animal: Mono, texto: "Música y baile."}
+  - {emoji: "🦜", animal: Loro, texto: "Platicar, cantar y contar historias."}
+  - {emoji: "🐙", animal: Pulpo, texto: "Dibujar, colorear y manualidades."}
+  - {emoji: "🐕", animal: Perro, texto: "Deportes y moverse."}
+  - {emoji: "🦖", animal: Dinosaurio, texto: "Ciencia y experimentos."}
+  - {emoji: "🐞", animal: Catarina, texto: "Plantas, animales y naturaleza."}
+  - {emoji: "🦄", animal: Unicornio, texto: "Fantasía, cuentos y superhéroes."}
+  - {emoji: "🐼", animal: Panda, texto: "Videojuegos y tecnología."}
+  - {emoji: "🐨", animal: Koala, texto: "Caricaturas y películas."}
+  - {emoji: "🐊", animal: Cocodrilo, texto: "Carros, máquinas y construir."}
+# Emojis de identidad del alumno (no son animales para no confundirlos con el contexto).
+identidad: ["⭐", "🚀", "🌈", "⚽", "🎈", "🍓", "🌻", "🎨", "🎸", "🍀", "🌙", "🔥", "💎", "🍩", "🪁", "🧁", "🌍", "🎯", "🍉", "☀️"]

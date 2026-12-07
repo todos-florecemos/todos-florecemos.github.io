@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conóceme · Todos Florecemos</title>
+<meta name="description" content="Pamela Gaytán Macías, Licenciada en Inclusión Educativa en Guadalupe, Zacatecas.">
+<link rel="canonical" href="https://todos-florecemos.github.io/acerca.html">
+<meta property="og:site_name" content="Todos Florecemos">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Conóceme">
+<meta property="og:description" content="Pamela Gaytán Macías, Licenciada en Inclusión Educativa en Guadalupe, Zacatecas.">
+<meta name="theme-color" content="#ffd9e4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h=document.documentElement;if(a.tam===1)h.classList.add("letra-grande");if(a.tam===2)h.classList.add("letra-enorme");if(a.contraste)h.classList.add("contraste");if(a.facil)h.classList.add("facil");if(a.calma)h.classList.add("calma")}catch(e){}</script>
+<link rel="stylesheet" href="estilos.css?v=aafba313">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="38" height="38">Todos Florecemos</a>
+    <nav aria-label="Menú principal">
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+      <ul class="menu" id="menu"><li><a href="index.html">Inicio</a></li><li><a href="juegos.html">Juegos</a></li><li><a href="actividades.html">Actividades</a></li><li><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><a href="familias.html">Familias</a></li><li><a href="dua.html">DUA</a></li><li><a href="acerca.html" aria-current="page">Conóceme</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="contenedor">
+
+<section class="tarjeta acerca" style="margin-top:2rem">
+  <img class="foto" src="foto-provisional.svg" alt="Foto de la maestra Pamela Gaytán Macías" width="200" height="200">
+  <div>
+    <h1>Pamela Gaytán Macías</h1>
+    <p class="dato">Licenciada en Inclusión Educativa · Guadalupe, Zacatecas</p>
+    <p>Soy licenciada en Inclusión Educativa y vivo en Guadalupe, Zacatecas.</p>
+<p>Creo que cada niña, niño y joven aprende de forma distinta, y que la escuela tiene que
+adaptarse a cada quien. Por eso hice este sitio: para que mis alumnos repasen jugando,
+para que las familias sepan cómo apoyar en casa y para compartir con otros maestros
+lo que funciona en el aula.</p>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <div class="contenedor">
+    <p>🌷 Todos Florecemos · Pamela Gaytán Macías, Guadalupe, Zacatecas · 2026</p>
+  </div>
+</footer>
+
+<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>
+<div class="acc-panel" id="acc-panel" role="dialog" aria-label="Ajustes para ver y escuchar mejor" hidden>
+  <h2>Ajustes para ver y escuchar mejor</h2>
+  <div class="acc-tam" role="group" aria-label="Tamaño de letra">
+    <button type="button" data-tam="0" aria-label="Letra normal">A</button>
+    <button type="button" data-tam="1" aria-label="Letra grande" style="font-size:1.2em">A</button>
+    <button type="button" data-tam="2" aria-label="Letra muy grande" style="font-size:1.45em">A</button>
+  </div>
+  <button type="button" class="opcion" data-opcion="contraste">🌓 Alto contraste</button>
+  <button type="button" class="opcion" data-opcion="facil">🔤 Letra fácil de leer</button>
+  <button type="button" class="opcion" data-opcion="calma">🍃 Sin movimiento</button>
+  <button type="button" class="opcion" id="acc-leer" aria-pressed="false">🔊 Escuchar esta página</button>
+  <button type="button" class="opcion" id="acc-reiniciar">↩️ Volver a como estaba</button>
+</div>
+<script src="sitio.js?v=ed5a0291" defer></script>
+</body>
+</html>
