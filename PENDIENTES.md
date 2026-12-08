@@ -10,8 +10,8 @@ Sin esto el sitio funciona, pero los alumnos juegan sin código y el panel no ab
 4. **Authentication → Configuración → Dominios autorizados** → agrega `todos-florecemos.github.io`.
 5. **Configuración del proyecto** (engrane) → "Tus apps" → ícono web `</>` → registra la app → copia el bloque `firebaseConfig` y pásaselo a Claude. Va en `firebase:` de `contenido/sitio.yaml`. No es secreto.
 6. Cuando esté publicado, Pamela entra a `panel.html` con su Google. Le saldrá "Esta cuenta no tiene permiso" (es normal la primera vez).
-7. **Authentication → Usuarios** → copia el **UID** de la cuenta de Pamela y pásaselo a Claude.
-8. Claude pone ese UID en `herramientas/firebase/reglas.json` (cambia `UID_DE_LA_MAESTRA`). Copia ese archivo completo en **Realtime Database → Reglas** y publica.
+7. ✅ **Authentication → Usuarios** → copia el **UID** de la cuenta de Pamela y pásaselo a Claude.
+8. ✅ El UID ya está en `herramientas/firebase/reglas.json`. Falta: copiar ese archivo completo en **Realtime Database → Reglas** y publicar.
 
 ## 2. Datos de la maestra (al final)
 
