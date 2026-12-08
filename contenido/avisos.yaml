@@ -1,10 +1,12 @@
 # Avisos para los grupos. El más reciente va arriba.
+# pictos (opcional): pasos con dibujos, [[emoji, texto], ...]. Ayudan a quien aún no lee.
 # grupo: "Todos" o el nombre del grupo (por ejemplo "Primaria 2.º A").
 avisos:
   - fecha: 2026-12-07
     titulo: ¡Bienvenidos a Todos Florecemos!
     grupo: Todos
     emoji: "🌷"
+    pictos: [["📱", "Abre la página"], ["🔢", "Escribe tu código"], ["🎮", "Juega"], ["🌷", "Mira tu jardín"]]
     texto: |
       Este es el nuevo sitio de la maestra Pamela. Aquí vas a encontrar juegos y actividades para la
       clase y para la casa, material para descargar, avisos para tu grupo y guías para las familias.

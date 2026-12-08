@@ -51,6 +51,22 @@ En **📥 Descargar datos** bajas un archivo CSV que se abre en Excel con todas 
 
 En su ficha toca **🗑️ Borrar alumno** dos veces. Se borran su perfil, su contexto, sus observaciones y todo su avance. Hazlo cuando una familia lo pida o cuando el alumno ya no esté contigo.
 
+## Metas
+
+En la ficha del alumno, en «🎯 Metas», escribe un objetivo y elige cómo se mide: actividades terminadas, estrellas, actividades con 3 estrellas, actividades en familia o cuántas veces juega un tipo de juego. Esas metas se marcan solas cuando el alumno las cumple. Si eliges «Meta libre», la marcas tú (por ejemplo, «Pide ayuda cuando la necesita»). La fecha límite es opcional.
+
+## Reporte para la familia
+
+En la ficha del alumno toca «📄 Reporte para la familia». Elige el periodo, escribe un mensaje y toca «Ver e imprimir». Se abre una hoja con su avance, lo que practicó y sus metas. Desde ahí puedes imprimirla o guardarla en PDF para mandarla por WhatsApp. El reporte no muestra su contexto ni tus observaciones, y el nombre que escribas no se guarda en internet.
+
+## Crear tus propias trivias
+
+En «✏️ Mis juegos» toca «Nueva trivia». Ponle título, nivel y, si quieres, una lectura corta que el alumno lee antes de contestar. Cada pregunta lleva de 2 a 4 respuestas; marca la correcta con el circulito. Puedes usar emojis como dibujos (🐄, 🍎). Al guardarla aparece en Juegos y en Actividades con la etiqueta «de tu maestra», y ya se la puedes asignar como tarea.
+
+## Pictogramas
+
+Las misiones en familia muestran un dibujo junto a cada paso. En los avisos puedes poner una tira de pasos con dibujos (pídeselo a quien administra el sitio). Ayudan a quien todavía no lee o lee con dificultad.
+
 ## Los animales de contexto
 
 Ninguno es una etiqueta: describen situaciones generales para que adaptes las actividades. Un alumno puede tener varios, y su situación puede cambiar durante el ciclo. Revísalos de vez en cuando. La lista completa está en **🐾 Contextos** del panel.

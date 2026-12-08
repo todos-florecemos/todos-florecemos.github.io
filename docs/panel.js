@@ -81,8 +81,8 @@
   function cargar() {
     raiz.innerHTML = "";
     raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
-    return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso()]).then(function (r) {
-      datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2];
+    return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso(), N.juegos.cargar().catch(function () { return N.juegos.guardados(); })]).then(function (r) {
+      datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
       ruta();
     }).catch(function () {
       raiz.innerHTML = "";
@@ -96,7 +96,7 @@
 
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
-    [["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -253,6 +253,7 @@
     raiz.appendChild(el("div", { class: "botones" }, [
       el("a", { class: "boton sec", href: "#editar/" + c, texto: "✏️ Editar" }),
       el("button", { type: "button", class: "boton sec", onclick: function () { tarjetaAcceso(c, p.e || a.e); } }, ["🖨️ Tarjeta con su código"]),
+      el("a", { class: "boton sec", href: "#reporte/" + c, texto: "📄 Reporte para la familia" }),
       dosToques(el("button", { type: "button", class: "boton sec peligro" }, ["🗑️ Borrar alumno"]), "Toca otra vez para borrar todo", function () {
         N.panel.borrar(c).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); });
       })
@@ -287,6 +288,7 @@
       tabla.appendChild(tb); prog.appendChild(tabla);
     } else prog.appendChild(el("p", { class: "suave", texto: "Cuando el alumno termine actividades con su código, aquí verás su avance." }));
     raiz.appendChild(prog);
+    raiz.appendChild(tarjetaMetas(c, a, regs));
     var tareas = el("div", { class: "tarjeta" }, [el("h2", { texto: "📌 Tareas asignadas" })]);
     var actuales = lista(p.tareas).sort(function (x, y) { return y.t - x.t; });
     if (!actuales.length) tareas.appendChild(el("p", { class: "suave", texto: "No tiene tareas. Las que asignes le aparecen arriba en su página de Actividades." }));
@@ -330,6 +332,267 @@
       t2.appendChild(tb2); hist.appendChild(el("div", { class: "tabla-scroll" }, [t2])); raiz.appendChild(hist);
     }
     raiz.appendChild(el("div", { class: "tarjeta lavanda" }, [el("h2", { texto: "📝 Calificaciones" }), el("p", { texto: "Este apartado se agregará más adelante." })]));
+  }
+
+  /* ---------- metas ---------- */
+  var TIPOS_META = {
+    actividades: "Actividades terminadas",
+    estrellas: "Estrellas ganadas",
+    tres: "Actividades con 3 estrellas",
+    familia: "Actividades en familia",
+    manual: "Meta libre (la marcas tú)"
+  };
+  Object.keys(TIPOS).forEach(function (k) { TIPOS_META["tipo:" + k] = "Veces que juega " + TIPOS[k].toLowerCase(); });
+  function avanceMeta(m, regs) {
+    var d = regs.filter(function (r) { return r.t >= m.t; }), v = 0;
+    if (m.k === "manual") return { v: m.h ? 1 : 0, n: 1, ok: !!m.h };
+    if (m.k === "actividades") v = d.length;
+    else if (m.k === "estrellas") d.forEach(function (r) { v += r.s || 0; });
+    else if (m.k === "tres") v = d.filter(function (r) { return r.s === 3; }).length;
+    else if (m.k === "familia") v = d.filter(function (r) { return r.m === "familia"; }).length;
+    else if (m.k.indexOf("tipo:") === 0) { var t = m.k.slice(5); v = d.filter(function (r) { return (r.a || "").split(":")[0] === t; }).length; }
+    var n = m.n || 1, ok = v >= n || !!m.h;
+    return { v: Math.min(v, n), n: n, ok: ok };
+  }
+  function estadoMeta(m, regs) {
+    var av = avanceMeta(m, regs), vencida = !av.ok && m.f && Date.now() > m.f + 86400000;
+    return { av: av, vencida: vencida };
+  }
+  function tarjetaMetas(c, a, regs) {
+    var box = el("div", { class: "tarjeta" }, [el("h2", { texto: "🎯 Metas" }),
+      el("p", { class: "suave", texto: "Ponle objetivos a tu alumno. Las que dependen de sus actividades se marcan solas cuando las cumple; las metas libres las marcas tú." })]);
+    var metas = lista(a.metas).sort(function (x, y) { return y.t - x.t; });
+    metas.forEach(function (m) {
+      var e = estadoMeta(m, regs), av = e.av, pct = Math.round(av.v * 100 / av.n);
+      box.appendChild(el("div", { class: "meta" + (av.ok ? " cumplida" : "") + (e.vencida ? " vencida" : "") }, [
+        el("div", { class: "fila" }, [
+          el("strong", { texto: (av.ok ? "✅ " : e.vencida ? "⌛ " : "🎯 ") + m.x }),
+          el("span", { class: "pastilla", texto: m.k === "manual" ? (av.ok ? "Cumplida" : "Pendiente") : av.v + " de " + av.n })
+        ]),
+        m.k !== "manual" ? el("div", { class: "barra-meta", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(av.n), "aria-valuenow": String(av.v) }, [el("span", { style: "width:" + pct + "%" })]) : null,
+        el("small", { class: "suave", texto: (TIPOS_META[m.k] || "") + " desde el " + fecha(m.t) + (m.f ? " · para el " + fecha(m.f) : "") + (e.vencida ? " · ya pasó la fecha" : "") }),
+        el("div", { class: "botones" }, [
+          m.k === "manual" || !av.ok ? el("button", { type: "button", class: "boton sec chico", onclick: function () {
+            var h = m.h ? null : Date.now();
+            N.panel.marcarMeta(c, m._k, h).then(function () { if (h) a.metas[m._k].h = h; else delete a.metas[m._k].h; vistaAlumno(c); });
+          } }, [m.h ? "Desmarcar" : "Marcar cumplida"]) : null,
+          dosToques(el("button", { type: "button", class: "boton sec chico" }, ["Quitar"]), "¿Seguro?", function () {
+            N.panel.quitarMeta(c, m._k).then(function () { delete a.metas[m._k]; vistaAlumno(c); });
+          })
+        ])
+      ]));
+    });
+    if (!metas.length) box.appendChild(el("p", { texto: "Todavía no tiene metas." }));
+    var txt = el("input", { type: "text", maxlength: "120", placeholder: "Ej. Practicar lectura 5 veces", "aria-label": "Meta" });
+    var tipo = el("select", { "aria-label": "Cómo se mide" }, Object.keys(TIPOS_META).map(function (k) { return el("option", { value: k, texto: TIPOS_META[k] }); }));
+    var num = el("input", { type: "number", min: "1", max: "200", value: "5", "aria-label": "Cantidad", class: "num" });
+    var limite = el("input", { type: "date", "aria-label": "Fecha límite (opcional)" });
+    tipo.addEventListener("change", function () { num.disabled = tipo.value === "manual"; });
+    box.appendChild(el("div", { class: "formulario meta-nueva" }, [
+      el("label", { texto: "Nueva meta" }), txt,
+      el("div", { class: "dos" }, [el("div", {}, [el("label", { texto: "¿Cómo se mide?" }), tipo]), el("div", {}, [el("label", { texto: "¿Cuántas?" }), num])]),
+      el("label", { texto: "Fecha límite (opcional)" }), limite,
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var x = txt.value.trim(); if (!x) { msg("Escribe la meta.", true); return; }
+        var meta = { x: x, k: tipo.value, t: Date.now() };
+        if (tipo.value !== "manual") meta.n = Math.max(1, Math.min(200, parseInt(num.value, 10) || 1));
+        if (limite.value) meta.f = new Date(limite.value + "T12:00:00").getTime();
+        N.panel.ponMeta(c, meta).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); msg("Meta guardada."); })
+          .catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
+      } }, ["Agregar meta"])
+    ]));
+    return box;
+  }
+
+  /* ---------- reporte para la familia ---------- */
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function vistaReporte(c) {
+    var a = datos.alumnos[c];
+    if (!a) { location.hash = "#alumnos"; return; }
+    var p = datos.perfiles[c] || {};
+    raiz.innerHTML = ""; raiz.appendChild(barra(""));
+    raiz.appendChild(el("p", {}, [el("a", { href: "#alumno/" + c, texto: "← Volver al alumno" })]));
+    raiz.appendChild(el("h1", { texto: "📄 Reporte para la familia" }));
+    raiz.appendChild(el("p", { texto: "Arma una hoja con el avance de tu alumno para entregarla en una junta o mandarla por mensaje. Al abrirla, elige «Guardar como PDF» o imprímela. No incluye su contexto ni tus observaciones." }));
+    var nom = el("input", { type: "text", maxlength: "80", value: nombres()[c] || "", placeholder: "Si lo dejas vacío, sale su código" });
+    var per = el("select", {}, [["30", "Último mes"], ["60", "Últimos 2 meses"], ["90", "Últimos 3 meses"], ["0", "Desde que empezó"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
+    var com = el("textarea", { rows: "4", maxlength: "1200", placeholder: "Ej. Este mes avanzó mucho en contar hasta 10. En casa le ayuda jugar a la tiendita." });
+    var conMetas = el("input", { type: "checkbox", checked: true, id: "r-metas" });
+    var conLista = el("input", { type: "checkbox", checked: true, id: "r-lista" });
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [
+      el("label", { texto: "Nombre que aparece en la hoja" }), nom,
+      el("small", { class: "suave", texto: "El nombre no se guarda en internet; solo se imprime." }),
+      el("label", { texto: "Periodo" }), per,
+      el("label", { texto: "Mensaje para la familia" }), com,
+      el("p", {}, [conMetas, el("label", { for: "r-metas", class: "en-linea", texto: " Incluir metas" })]),
+      el("p", {}, [conLista, el("label", { for: "r-lista", class: "en-linea", texto: " Incluir lista de actividades" })]),
+      el("button", { type: "button", class: "boton", onclick: function () {
+        abrirReporte(c, { nombre: nom.value.trim(), dias: parseInt(per.value, 10), comentario: com.value.trim(), metas: conMetas.checked, lista: conLista.checked });
+      } }, ["Ver e imprimir"])
+    ]));
+  }
+  function abrirReporte(c, o) {
+    var a = datos.alumnos[c] || {}, p = datos.perfiles[c] || {};
+    var ahora = Date.now(), desde = o.dias ? ahora - o.dias * 86400000 : (a.creado || 0);
+    var todos = registros(c), regs = todos.filter(function (r) { return r.t >= desde; }), r = resumen(regs);
+    var dias = {}; regs.forEach(function (x) { dias[new Date(x.t).toDateString()] = 1; });
+    var porModo = {}, porTipo = {}, mejores = {};
+    regs.forEach(function (x) {
+      porModo[x.m] = (porModo[x.m] || 0) + 1;
+      var k = (x.a || "").split(":")[0]; porTipo[k] = porTipo[k] || { n: 0, ok: 0, tot: 0 };
+      porTipo[k].n++; porTipo[k].ok += x.ok || 0; porTipo[k].tot += x.tot || 0;
+      var m = mejores[x.a] || { n: 0, s: 0 }; m.n++; m.s = Math.max(m.s, x.s || 0); mejores[x.a] = m;
+    });
+    var v = window.open("", "_blank");
+    if (!v) { msg("Permite las ventanas emergentes para ver el reporte.", true); return; }
+    var h = [];
+    h.push('<header><div class="logo">🌷 Todos Florecemos</div><h1>Reporte de avance</h1></header>');
+    h.push('<section class="alumno"><span class="emoji">' + esc(p.e || a.e || "🌱") + '</span><div><strong>' + esc(o.nombre || "Código " + c) + "</strong><br>" +
+      esc([NIVELES[a.nivel], a.grupo].filter(Boolean).join(" · ")) + "<br>Periodo: " + esc(desde ? fecha(desde) : "inicio") + " al " + esc(fecha(ahora)) +
+      (window.TF_DOCENTE ? "<br>Maestra: " + esc(window.TF_DOCENTE) : "") + "</div></section>");
+    if (!regs.length) h.push('<p class="nota">En este periodo no hay actividades registradas con su código.</p>');
+    else {
+      h.push('<div class="stats"><div class="rosa"><b>' + r.n + '</b>actividades</div><div class="menta"><b>' + (r.pct != null ? r.pct + "%" : "–") +
+        '</b>de aciertos</div><div class="amarillo"><b>' + r.est + '</b>estrellas en promedio (de 3)</div><div class="cielo"><b>' + Object.keys(dias).length + "</b>días que practicó</div></div>");
+      h.push("<h2>Dónde practicó</h2><p>" + Object.keys(MODOS).map(function (m) { return esc(MODOS[m]) + ": <b>" + (porModo[m] || 0) + "</b>"; }).join(" &nbsp;·&nbsp; ") + "</p>");
+      h.push("<h2>Qué practicó</h2><table><tr><th>Tipo de actividad</th><th>Veces</th><th>Aciertos</th></tr>" + Object.keys(porTipo).map(function (k) {
+        var t = porTipo[k]; return "<tr><td>" + esc(TIPOS[k] || k) + "</td><td>" + t.n + "</td><td>" + (t.tot && k !== "misiones" ? Math.round(t.ok * 100 / t.tot) + "%" : "–") + "</td></tr>";
+      }).join("") + "</table>");
+      if (o.lista) {
+        var ids = Object.keys(mejores).sort(function (x, y) { return mejores[y].n - mejores[x].n; }).slice(0, 24);
+        h.push('<h2>Actividades que hizo</h2><ul class="cols">' + ids.map(function (id) {
+          return "<li>" + esc(((ACT[id] || {}).t || id).replace(/ \(tuyo\)$/, "")) + ' <span class="est">' + "★".repeat(mejores[id].s) + "☆".repeat(3 - mejores[id].s) + "</span>" + (mejores[id].n > 1 ? " ×" + mejores[id].n : "") + "</li>";
+        }).join("") + "</ul>");
+      }
+    }
+    if (o.metas) {
+      var metas = lista(a.metas).sort(function (x, y) { return x.t - y.t; });
+      if (metas.length) h.push("<h2>Metas</h2><ul>" + metas.map(function (m) {
+        var av = avanceMeta(m, todos);
+        return "<li>" + (av.ok ? "✅ " : "🎯 ") + esc(m.x) + (m.k !== "manual" ? " <small>(" + av.v + " de " + av.n + ")</small>" : "") + (av.ok ? " <b>¡Lograda!</b>" : " <small>en proceso</small>") + "</li>";
+      }).join("") + "</ul>");
+    }
+    if (o.comentario) h.push('<h2>Mensaje de la maestra</h2><p class="nota">' + esc(o.comentario).replace(/\n/g, "<br>") + "</p>");
+    h.push('<h2>Para apoyar en casa</h2><p>Entren a <b>' + esc(location.host + location.pathname.replace(/panel\.html$/, "actividades.html")) + '</b>, escriban el código <b>' + c +
+      '</b> y elijan la pestaña «Con mi familia». Las misiones están pensadas para hacerse juntos en 15 minutos.</p>');
+    h.push('<div class="firmas"><div>Maestra</div><div>Mamá, papá o tutor</div></div>');
+    var css = "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#3a3150;max-width:780px;margin:0 auto;padding:18px;font-size:14px}" +
+      "header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e8dcff;padding-bottom:6px}.logo{font-weight:800;color:#8f66e0}h1{font-size:22px;margin:0}" +
+      "h2{font-size:16px;margin:16px 0 6px;color:#6b48b8}.alumno{display:flex;gap:12px;align-items:center;margin:12px 0}.alumno .emoji{font-size:44px}" +
+      ".stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{border-radius:12px;padding:8px;text-align:center;font-size:12px}.stats b{display:block;font-size:24px}" +
+      ".rosa{background:#ffd9e4}.menta{background:#d2f4e4}.amarillo{background:#fff3bf}.cielo{background:#d8eeff}" +
+      "table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #eee}th{background:#f6f0ff}" +
+      ".cols{columns:2;padding-left:18px}.cols li{break-inside:avoid}.est{color:#c99a06}.nota{background:#fff4f7;border-radius:12px;padding:10px}" +
+      ".firmas{display:flex;gap:40px;margin-top:46px}.firmas div{flex:1;border-top:1px solid #3a3150;text-align:center;padding-top:4px;font-size:12px}" +
+      ".barra{position:sticky;top:0;background:#fff;padding:8px 0;text-align:right}.barra button{font:inherit;font-weight:700;background:#8f66e0;color:#fff;border:0;border-radius:999px;padding:8px 16px}" +
+      "@media print{.barra{display:none}body{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
+    v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporte ' + esc(o.nombre || c) + "</title><style>" + css +
+      '</style><div class="barra"><button onclick="print()">🖨️ Imprimir o guardar en PDF</button></div>' + h.join("") + "</html>");
+    v.document.close();
+  }
+
+  /* ---------- juegos de la maestra (generador de trivias) ---------- */
+  var misJuegos = {};
+  function registraJuegos(j) {
+    Object.keys(ACT).forEach(function (k) { if (ACT[k].maestra) delete ACT[k]; });
+    Object.keys(j || {}).forEach(function (id) { var x = j[id]; if (x && x.titulo) ACT["trivia:" + id] = { t: x.titulo + " (tuyo)", n: x.nivel || "todos", k: "trivia", maestra: true }; });
+  }
+  function vistaJuegos() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#juegos"));
+    raiz.appendChild(el("h1", { texto: "✏️ Mis juegos" }));
+    raiz.appendChild(el("p", { texto: "Crea tus propias trivias. Aparecen en la sección Juegos y en Actividades (marcadas «de tu maestra») y se las puedes asignar como tarea a cualquier alumno." }));
+    raiz.appendChild(el("a", { class: "boton", href: "#juego-nuevo", texto: "➕ Nueva trivia" }));
+    var ids = Object.keys(misJuegos).sort(function (x, y) { return (misJuegos[y].t || 0) - (misJuegos[x].t || 0); });
+    if (!ids.length) raiz.appendChild(el("p", { class: "suave", texto: "Todavía no has creado juegos." }));
+    ids.forEach(function (id) {
+      var j = misJuegos[id];
+      raiz.appendChild(el("div", { class: "tarjeta fila mi-juego" }, [
+        el("span", { class: "yo-emoji", "aria-hidden": "true", texto: j.emoji || "✏️" }),
+        el("div", {}, [el("strong", { texto: j.titulo }), el("small", { class: "suave", texto: " " + (NIVELES[j.nivel] || "Todos los niveles") + " · " + (j.preguntas || []).length + " preguntas" })]),
+        el("div", { class: "botones" }, [
+          el("a", { class: "boton sec chico", href: "#juego/" + id, texto: "Editar" }),
+          el("a", { class: "boton sec chico", href: "juegos.html#jugar/trivia:" + id + "/solo", target: "_blank", rel: "noopener", texto: "Probar" })
+        ])
+      ]));
+    });
+  }
+  function vistaEditorJuego(id) {
+    var j = id ? misJuegos[id] : null;
+    if (id && !j) { location.hash = "#juegos"; return; }
+    j = j ? JSON.parse(JSON.stringify(j)) : { tipo: "trivia", titulo: "", nivel: "primaria", emoji: "", lectura: "", preguntas: [{ p: "", o: ["", ""], r: 0 }] };
+    raiz.innerHTML = ""; raiz.appendChild(barra("#juegos"));
+    raiz.appendChild(el("p", {}, [el("a", { href: "#juegos", texto: "← Mis juegos" })]));
+    raiz.appendChild(el("h1", { texto: id ? "Editar trivia" : "Nueva trivia" }));
+    var titulo = el("input", { type: "text", maxlength: "60", value: j.titulo, placeholder: "Ej. Los animales de la granja", required: true });
+    var nivel = el("select", {}, [el("option", { value: "todos", texto: "Todos los niveles" })].concat(Object.keys(NIVELES).map(function (k) { return el("option", { value: k, selected: j.nivel === k, texto: NIVELES[k] }); })));
+    if (j.nivel === "todos") nivel.value = "todos";
+    var emoji = el("input", { type: "text", maxlength: "8", value: j.emoji || "", placeholder: "Ej. 🐮", class: "num" });
+    var lectura = el("textarea", { rows: "4", maxlength: "1500", placeholder: "Opcional. Si escribes un texto, el alumno lo lee (o lo escucha) antes de contestar." });
+    lectura.value = j.lectura || "";
+    var cont = el("div");
+    function pinta() {
+      cont.innerHTML = "";
+      j.preguntas.forEach(function (q, i) {
+        var caja = el("fieldset", { class: "pregunta-ed" }, [el("legend", { texto: "Pregunta " + (i + 1) })]);
+        var pr = el("input", { type: "text", maxlength: "200", value: q.p, placeholder: "¿Qué animal da leche?", "aria-label": "Pregunta " + (i + 1) });
+        pr.addEventListener("input", function () { q.p = pr.value; });
+        var em = el("input", { type: "text", maxlength: "8", value: q.e || "", placeholder: "🐄", class: "num", "aria-label": "Emoji de la pregunta (opcional)" });
+        em.addEventListener("input", function () { q.e = em.value.trim(); });
+        caja.appendChild(el("div", { class: "fila" }, [pr, em]));
+        caja.appendChild(el("small", { class: "suave", texto: "Escribe las respuestas y marca la correcta. Pueden ser palabras o emojis." }));
+        q.o.forEach(function (op, k) {
+          var radio = el("input", { type: "radio", name: "r" + i, checked: q.r === k, "aria-label": "Respuesta correcta " + (k + 1) });
+          radio.addEventListener("change", function () { q.r = k; });
+          var t = el("input", { type: "text", maxlength: "80", value: op, placeholder: "Respuesta " + (k + 1), "aria-label": "Respuesta " + (k + 1) });
+          t.addEventListener("input", function () { q.o[k] = t.value; });
+          caja.appendChild(el("div", { class: "fila opcion-ed" }, [radio, t, q.o.length > 2 ? el("button", { type: "button", class: "boton sec chico", "aria-label": "Quitar respuesta", onclick: function () {
+            q.o.splice(k, 1); if (q.r >= q.o.length) q.r = 0; else if (q.r > k) q.r--; pinta();
+          } }, ["✕"]) : null]));
+        });
+        caja.appendChild(el("div", { class: "botones" }, [
+          q.o.length < 4 ? el("button", { type: "button", class: "boton sec chico", onclick: function () { q.o.push(""); pinta(); } }, ["+ Respuesta"]) : null,
+          j.preguntas.length > 1 ? el("button", { type: "button", class: "boton sec chico", onclick: function () { j.preguntas.splice(i, 1); pinta(); } }, ["Quitar pregunta"]) : null
+        ]));
+        cont.appendChild(caja);
+      });
+      if (j.preguntas.length < 15) cont.appendChild(el("button", { type: "button", class: "boton sec", onclick: function () { j.preguntas.push({ p: "", o: ["", ""], r: 0 }); pinta(); } }, ["+ Agregar pregunta"]));
+    }
+    pinta();
+    var form = el("form", { class: "tarjeta formulario", onsubmit: function (ev) {
+      ev.preventDefault();
+      var limpio = { tipo: "trivia", titulo: titulo.value.trim(), nivel: nivel.value, t: Date.now(), preguntas: [] };
+      if (emoji.value.trim()) limpio.emoji = emoji.value.trim();
+      if (lectura.value.trim()) limpio.lectura = lectura.value.trim();
+      var error = "";
+      j.preguntas.forEach(function (q, i) {
+        var ops = q.o.map(function (x) { return x.trim(); }), r = q.r;
+        if (!q.p.trim() && ops.every(function (x) { return !x; })) return;
+        if (!q.p.trim()) error = error || "Falta el texto de la pregunta " + (i + 1) + ".";
+        if (ops.some(function (x) { return !x; })) error = error || "La pregunta " + (i + 1) + " tiene respuestas vacías.";
+        var nq = { p: q.p.trim(), o: ops, r: r };
+        if (q.e) nq.e = q.e;
+        limpio.preguntas.push(nq);
+      });
+      if (!limpio.titulo) error = "Ponle un título.";
+      else if (!limpio.preguntas.length) error = error || "Agrega al menos una pregunta.";
+      if (error) { msg(error, true); return; }
+      var nid = id || "m-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      N.panel.guardarJuego(nid, limpio).then(function () {
+        misJuegos[nid] = limpio; registraJuegos(misJuegos); msg("Trivia guardada. Ya aparece en Juegos."); location.hash = "#juegos";
+      }).catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
+    } }, [
+      el("label", { texto: "Título" }), titulo,
+      el("div", { class: "dos" }, [el("div", {}, [el("label", { texto: "Nivel" }), nivel]), el("div", {}, [el("label", { texto: "Emoji (opcional)" }), emoji])]),
+      el("label", { texto: "Lectura (opcional)" }), lectura,
+      el("h2", { texto: "Preguntas" }), cont,
+      el("div", { class: "botones" }, [
+        el("button", { type: "submit", class: "boton" }, ["💾 Guardar"]),
+        id ? dosToques(el("button", { type: "button", class: "boton sec peligro" }, ["🗑️ Borrar juego"]), "Toca otra vez para borrarlo", function () {
+          N.panel.borrarJuego(id).then(function () { delete misJuegos[id]; registraJuegos(misJuegos); msg("Juego borrado."); location.hash = "#juegos"; });
+        }) : null
+      ])
+    ]);
+    raiz.appendChild(form);
   }
 
   function tarjetaAcceso(c, e) {
@@ -377,6 +640,10 @@
     if ((m = h.match(/^#alumno\/([A-Z0-9]{6})/))) vistaAlumno(m[1]);
     else if ((m = h.match(/^#editar\/([A-Z0-9]{6})/))) vistaFormulario(m[1]);
     else if (h === "#nuevo") vistaFormulario(null);
+    else if ((m = h.match(/^#reporte\/([A-Z0-9]{6})/))) vistaReporte(m[1]);
+    else if ((m = h.match(/^#juego\/(m-[a-z0-9]+)/))) vistaEditorJuego(m[1]);
+    else if (h === "#juego-nuevo") vistaEditorJuego(null);
+    else if (h === "#juegos") vistaJuegos();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();
     else vistaAlumnos();

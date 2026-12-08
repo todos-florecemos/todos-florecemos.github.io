@@ -134,6 +134,18 @@
     });
     return lista;
   }
+  /* Juegos que la maestra crea en su panel (se guardan en Firebase y aquí en caché). */
+  var TRIVIA_BASE = (D.trivia || []).slice(), cargandoMaestra = false;
+  function usaJuegosMaestra(j) {
+    var extra = [];
+    Object.keys(j || {}).forEach(function (id) {
+      var x = j[id];
+      if (x && x.tipo === "trivia" && x.preguntas && x.preguntas.length && /^[a-z0-9-]+$/.test(id)) {
+        extra.push({ id: id, titulo: x.titulo, nivel: x.nivel || "todos", emoji: x.emoji, lectura: x.lectura, preguntas: x.preguntas, maestra: true });
+      }
+    });
+    D.trivia = extra.concat(TRIVIA_BASE);
+  }
   function busca(id) { return todas().find(function (x) { return x.id === id; }); }
   function sirveNivel(b, nivel) { return !nivel || nivel === "todos" || b.nivel === "todos" || b.nivel === nivel; }
 
@@ -146,7 +158,7 @@
     return el("a", { class: "act " + t.color, href: "#jugar/" + act.id + "/" + (modo || "solo") }, [
       el("span", { class: "act-emoji", "aria-hidden": "true", texto: act.b.emoji || t.emoji }),
       el("strong", { texto: act.b.titulo }),
-      el("small", { texto: t.nombre + (act.b.nivel && act.b.nivel !== "todos" ? " · " + act.b.nivel : "") }),
+      el("small", { texto: t.nombre + (act.b.nivel && act.b.nivel !== "todos" ? " · " + act.b.nivel : "") + (act.b.maestra ? " · de tu maestra" : "") }),
       el("span", { class: "act-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
       g ? el("span", { class: "act-gusto", title: g.texto, texto: g.emoji }) : null
     ]);
@@ -164,7 +176,7 @@
   var zona = null, modoActual = "solo", actActual = null;
   function abrirJuego(id, modo) {
     var act = busca(id);
-    if (!act) { location.hash = ""; return; }
+    if (!act) { if (!cargandoMaestra) location.hash = ""; return; }
     actActual = act; modoActual = MODOS[modo] ? modo : "solo";
     if (!zona) { zona = el("section", { class: "zona-juego", "aria-live": "polite" }); }
     main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = true; });
@@ -476,7 +488,9 @@
     var lista = el("ul", { class: "mision-pasos" });
     b.pasos.forEach(function (p, k) {
       var id = "m" + k;
-      lista.appendChild(el("li", {}, [
+      var pic = b.pictos && b.pictos[k];
+      lista.appendChild(el("li", { class: pic ? "con-picto" : "" }, [
+        pic ? el("span", { class: "picto", "aria-hidden": "true", texto: pic }) : null,
         el("input", { type: "checkbox", id: id, onchange: function () {
           hechos += this.checked ? 1 : -1;
           if (this.checked) sonido("bien");
@@ -652,6 +666,15 @@
 
   if (PAGINA === "actividades" && window.TFNube && TFNube.alumno.actual()) {
     TFNube.alumno.perfil().then(function (p) { perfil = p; pintar(); }).catch(function () {});
+  }
+  if (window.TFNube && (TFNube.configurado || TFNube.local)) {
+    usaJuegosMaestra(TFNube.juegos.guardados());
+    cargandoMaestra = true;
+    TFNube.juegos.cargar().then(usaJuegosMaestra).catch(function () {}).then(function () {
+      cargandoMaestra = false;
+      if (zona && !zona.hidden) return;
+      ruta();
+    });
   }
   ruta();
 })();

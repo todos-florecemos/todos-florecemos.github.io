@@ -380,3 +380,32 @@ html.contraste .fin-estrellas { color: #000; }
 }
 .grupo-tipo { margin: 1.2rem 0 .2rem; font-size: 1.15rem; }
 @media (max-width: 700px) { .panel-nav { position: static; } }
+
+/* ---------- Pictogramas ---------- */
+.pictos{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(4.2rem,1fr));gap:.4rem;padding:0;margin:.8rem 0;counter-reset:pic}
+.pictos li{counter-increment:pic;max-width:9rem;background:#fff;border:2px solid var(--lavanda,#e8dcff);border-radius:14px;padding:.5rem .3rem;text-align:center;position:relative}
+.pictos li::before{content:counter(pic);position:absolute;top:.2rem;left:.4rem;font-size:.75rem;font-weight:800;color:#8a7fb0}
+.pictos li span{display:block;font-size:2.2rem;line-height:1.2}
+.pictos li small{display:block;font-weight:700;line-height:1.2}
+.mision-pasos li.con-picto{display:flex;align-items:center;gap:.6rem}
+.mision-pasos .picto{font-size:2rem;flex:0 0 2.6rem;text-align:center;background:#fff;border-radius:12px;padding:.15rem}
+
+/* ---------- Metas, reporte y generador ---------- */
+.meta{border:2px solid var(--borde);border-radius:16px;padding:.6rem .8rem;margin:.6rem 0;background:var(--fondo)}
+.meta .fila{justify-content:space-between;gap:.5rem}
+.meta.cumplida{border-color:var(--menta-f);background:var(--menta)}
+.meta.vencida{border-color:var(--durazno-f)}
+.meta .botones{margin:.4rem 0 0}
+.barra-meta{height:12px;border-radius:999px;background:#fff;border:1px solid var(--borde);overflow:hidden;margin:.4rem 0}
+.barra-meta span{display:block;height:100%;background:linear-gradient(90deg,var(--menta-f),var(--cielo-f));border-radius:999px}
+.formulario input.num{max-width:7rem}
+.formulario input[type=number],.formulario input[type=date]{font:inherit;padding:.55rem .7rem;border:2px solid var(--borde);border-radius:12px;background:#fff;width:100%;box-sizing:border-box}
+.formulario label.en-linea{display:inline;margin:0}
+.pregunta-ed .fila{gap:.5rem;align-items:center;margin:.35rem 0}
+.pregunta-ed .fila input[type=text]{flex:1;min-width:0}
+.opcion-ed input[type=radio]{width:24px;height:24px;accent-color:var(--menta-f);flex:none}
+.mi-juego{gap:.7rem;align-items:center;flex-wrap:wrap}
+.mi-juego > div:nth-child(2){flex:1;min-width:10rem}
+.mi-juego .botones{margin:0}
+.pregunta-ed .fila input.num{flex:0 0 4.2rem;width:4.2rem}
+.pictos li::before{font-size:.65rem;top:.1rem;left:.3rem}

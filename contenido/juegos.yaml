@@ -41,6 +41,12 @@ memorama:
      pares: [["☀️", Soleado], ["🌧️", Lluvioso], ["⛈️", Tormenta], ["❄️", Nieve], ["🌬️", Viento], ["☁️", Nublado], ["🌈", Arcoíris], ["🌫️", Niebla]]}
   - {id: espacio, titulo: El espacio, nivel: secundaria, gusto: dinosaurio,
      pares: [["☀️", Sol], ["🌕", Luna], ["🌍", Tierra], ["🪐", Saturno], ["☄️", Cometa], ["🌌", Galaxia], ["🛰️", Satélite], ["🔭", Telescopio]]}
+  - {id: transportes, titulo: Transportes, nivel: preescolar, gusto: cocodrilo,
+     pares: [["🚗", Carro], ["🚌", Camión], ["🚲", Bicicleta], ["✈️", Avión], ["🚢", Barco], ["🚂", Tren], ["🚑", Ambulancia], ["🚁", Helicóptero]]}
+  - {id: mexico, titulo: Cosas de México, nivel: primaria,
+     pares: [["🌮", Taco], ["🌵", Nopal], ["🪅", Piñata], ["💀", Calaverita], ["🌽", Maíz], ["🎺", Mariachi], ["🌶️", Chile], ["🦅", Águila]]}
+  - {id: ingles, titulo: Animals in English, nivel: secundaria, gusto: perro,
+     pares: [["🐶", Dog], ["🐱", Cat], ["🐴", Horse], ["🐮", Cow], ["🐷", Pig], ["🐔", Chicken], ["🐟", Fish], ["🐦", Bird]]}
 
 trivia:
   - id: sonidos
@@ -244,6 +250,54 @@ trivia:
       - {p: "Un amigo se burló de ti frente a todos. ¿Qué es una buena reacción?", o: ["Decirle con calma que no te gustó", "Pegarle", "Burlarte más fuerte"], r: 0}
       - {p: "¿Qué es la empatía?", o: ["Ponerse en el lugar del otro", "Ganar siempre", "Pensar solo en mí"], r: 0}
       - {p: "Si alguien de tu grupo está triste, ¿qué puedes hacer?", o: ["Preguntarle si quiere platicar", "Ignorarlo", "Contárselo a todos"], r: 0}
+  - id: tamanos
+    titulo: Grande y pequeño
+    nivel: preescolar
+    gusto: koala
+    preguntas:
+      - {p: "¿Cuál es más grande?", o: ["🐘", "🐭"], r: 0}
+      - {p: "¿Cuál es más pequeño?", o: ["🐜", "🦒"], r: 0}
+      - {p: "¿Cuál es más alto?", o: ["🦒", "🐢"], r: 0}
+      - {p: "¿Cuál pesa menos?", o: ["🪶", "🪨"], r: 0}
+  - id: lectura-perro
+    titulo: "Leo y entiendo: Canelo"
+    nivel: primaria
+    gusto: perro
+    lectura: >-
+      Canelo es un perro café que vive con la familia de Luis. Todas las mañanas acompaña a Luis
+      hasta la esquina de la escuela y luego regresa a casa. Un día llovió muy fuerte y Canelo no
+      quiso salir. Luis le prestó su suéter viejo para que no tuviera frío.
+    preguntas:
+      - {p: "¿De qué color es Canelo?", o: ["Café", "Negro", "Blanco"], r: 0}
+      - {p: "¿A dónde acompaña Canelo a Luis?", o: ["A la esquina de la escuela", "Al mercado", "Al parque"], r: 0}
+      - {p: "¿Por qué Canelo no quiso salir un día?", o: ["Porque llovió muy fuerte", "Porque estaba enfermo", "Porque se perdió"], r: 0}
+      - {p: "¿Qué le prestó Luis?", o: ["Su suéter viejo", "Su gorra", "Su mochila"], r: 0}
+  - id: fracciones-pizza
+    titulo: Fracciones con pizza
+    nivel: primaria
+    preguntas:
+      - {p: "Una pizza en 2 partes iguales. ¿Cómo se llama cada parte?", e: "🍕", o: ["Un medio", "Un tercio", "Un cuarto"], r: 0}
+      - {p: "Si comes 1 de 4 rebanadas iguales, ¿qué parte comiste?", o: ["1/4", "1/2", "4/1"], r: 0}
+      - {p: "¿Qué es más grande?", o: ["1/2", "1/4"], r: 0, x: "Si partes algo en menos pedazos, cada pedazo es más grande."}
+      - {p: "¿Cuántos cuartos forman un entero?", o: ["4", "2", "3"], r: 0}
+  - id: historia-mx
+    titulo: Historia de México
+    nivel: secundaria
+    gusto: dinosaurio
+    preguntas:
+      - {p: "¿En qué año empezó la Independencia de México?", o: ["1810", "1910", "1521"], r: 0}
+      - {p: "¿Quién dio el Grito de Dolores?", o: ["Miguel Hidalgo", "Benito Juárez", "Emiliano Zapata"], r: 0}
+      - {p: "¿Qué movimiento empezó en 1910?", o: ["La Revolución Mexicana", "La Independencia", "La Reforma"], r: 0}
+      - {p: "¿Qué cultura fundó Tenochtitlan?", o: ["Los mexicas", "Los mayas", "Los olmecas"], r: 0}
+      - {p: "¿Qué celebramos el 5 de mayo?", o: ["La Batalla de Puebla", "La Independencia", "La Revolución"], r: 0}
+  - id: digital
+    titulo: Me cuido en internet
+    nivel: secundaria
+    preguntas:
+      - {p: "Alguien que no conoces te pide fotos por mensaje. ¿Qué haces?", o: ["No las mando y le aviso a un adulto", "Las mando si es amable", "Le doy mi dirección"], r: 0}
+      - {p: "¿Cuál es una contraseña más segura?", o: ["Gato.Azul.2026!", "123456", "Mi nombre"], r: 0}
+      - {p: "Ves una noticia increíble en redes. ¿Qué haces antes de compartirla?", o: ["Reviso si otras fuentes la confirman", "La comparto rápido", "Le agrego cosas"], r: 0}
+      - {p: "Un compañero recibe burlas en un grupo de chat. ¿Qué ayuda?", o: ["No seguir la burla y avisar a un adulto", "Mandar stickers riéndome", "Salirme sin decir nada nunca"], r: 0}
 
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
@@ -256,6 +310,8 @@ sopa:
   - {id: cuerpo, titulo: Mi cuerpo, nivel: primaria, palabras: [MANO, PIE, OJO, BOCA, NARIZ, CODO, PELO]}
   - {id: colores, titulo: Colores, nivel: primaria, gusto: pulpo, palabras: [ROJO, AZUL, VERDE, ROSA, NEGRO, CAFE, GRIS]}
   - {id: espacio, titulo: El espacio, nivel: secundaria, gusto: dinosaurio, palabras: [SOL, LUNA, TIERRA, MARTE, COMETA, ORBITA, ESTRELLA]}
+  - {id: frutas-chicas, titulo: Frutas, nivel: preescolar, gusto: mono, palabras: [UVA, PERA, KIWI, MANGO, PAPAYA]}
+  - {id: valores, titulo: Valores, nivel: secundaria, palabras: [RESPETO, AMISTAD, HONESTO, AYUDA, PAZ, EMPATIA]}
 
 clasifica:
   - id: vivo
@@ -318,6 +374,17 @@ clasifica:
     gusto: catarina
     grupos: [["♻️", Renovable], ["🛢️", No renovable]]
     items: [["☀️", Energía solar, 0], ["🛢️", Petróleo, 1], ["🌬️", Energía del viento, 0], ["⛽", Gasolina, 1], ["💧", Energía del agua, 0], ["🪨", Carbón, 1], ["🌋", Calor de la tierra, 0], ["🔥", Gas natural, 1]]
+  - id: dia-noche
+    titulo: ¿De día o de noche?
+    nivel: preescolar
+    gusto: koala
+    grupos: [["☀️", De día], ["🌙", De noche]]
+    items: [["🌞", Sale el sol, 0], ["⭐", Salen las estrellas, 1], ["🏫", Voy a la escuela, 0], ["🛏️", Me duermo, 1], ["🦉", El búho despierta, 1], ["🐓", Canta el gallo, 0]]
+  - id: pares-nones
+    titulo: ¿Par o non?
+    nivel: primaria
+    grupos: [["✌️", Par], ["☝️", Non]]
+    items: [["2️⃣", El 2, 0], ["3️⃣", El 3, 1], ["8️⃣", El 8, 0], ["7️⃣", El 7, 1], ["🔟", El 10, 0], ["5️⃣", El 5, 1], ["4️⃣", El 4, 0], ["9️⃣", El 9, 1]]
 
 ordena:
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
@@ -332,7 +399,7 @@ ordena:
      pasos: [["🍋", Parto los limones], ["🫗", Exprimo el jugo en la jarra], ["💧", Agrego agua], ["🥄", Pongo azúcar y revuelvo], ["🧊", Sirvo con hielo]]}
   - {id: ciclo-agua, titulo: El ciclo del agua, nivel: secundaria, gusto: dinosaurio,
      pasos: [["☀️", El sol calienta el agua], ["💨", El agua se evapora], ["☁️", Se forman nubes], ["🌧️", Llueve], ["🌊", El agua vuelve a ríos y mares]]}
-  - {id: problema, titulo: Resuelvo un problema, nivel: secundaria,
+  - {id: resuelvo, titulo: Resuelvo un problema, nivel: secundaria,
      pasos: [["📖", Leo con calma el problema], ["🔍", Subrayo los datos], ["🤔", Pienso qué operación usar], ["✏️", Hago la operación], ["✅", Reviso si mi respuesta tiene sentido]]}
   - {id: calma, titulo: Cuando me enojo, nivel: todos,
      pasos: [["✋", Me detengo], ["😮‍💨", Respiro hondo tres veces], ["🔢", Cuento hasta diez], ["🗣️", Digo cómo me siento], ["🤝", Busco una solución]]}
@@ -342,6 +409,10 @@ ordena:
      pasos: [["📅", Pongo la fecha], ["👋", Escribo el saludo], ["✍️", Cuento lo que quiero decir], ["💌", Me despido], ["🖊️", Firmo con mi nombre]]}
   - {id: experimento, titulo: Hago un experimento, nivel: secundaria, gusto: dinosaurio,
      pasos: [["❓", Hago una pregunta], ["💡", Escribo mi hipótesis], ["🧪", Hago el experimento], ["📝", Anoto lo que pasó], ["✅", Saco mi conclusión]]}
+  - {id: banarme, titulo: Me baño, nivel: preescolar,
+     pasos: [["🚿", Abro la regadera con ayuda], ["🧴", Me pongo shampoo], ["🧽", Me tallo el cuerpo], ["💦", Me enjuago], ["🧺", Me seco con la toalla]]}
+  - {id: exposicion, titulo: Preparo una exposición, nivel: secundaria, gusto: loro,
+     pasos: [["🎯", Elijo el tema], ["🔎", Investigo en dos fuentes], ["🗂️", Ordeno mis ideas], ["🖍️", Hago mi cartel], ["🗣️", Ensayo en voz alta]]}
 
 cuenta:
   - {id: contar-5, titulo: Cuento hasta 5, nivel: preescolar, max: 5, emojis: ["🍎", "⭐", "🐟", "🎈", "🐞"]}
@@ -354,6 +425,7 @@ misiones:
     emoji: "👩‍🍳"
     nivel: todos
     resumen: Preparen juntos algo sencillo de comer.
+    pictos: ["📖", "🧼", "⚖️", "🔢", "🍽️"]
     pasos:
       - Elijan una receta fácil (agua de fruta, quesadillas, un sándwich).
       - Lávense las manos.
@@ -366,6 +438,7 @@ misiones:
     nivel: preescolar
     gusto: pulpo
     resumen: Busquen círculos, cuadrados y triángulos por la casa.
+    pictos: ["⭕", "⬜", "🔺", "🖍️"]
     pasos:
       - Busquen 3 cosas redondas (un plato, un reloj, una tapa).
       - Busquen 3 cosas cuadradas o rectangulares.
@@ -377,6 +450,7 @@ misiones:
     nivel: primaria
     gusto: cocodrilo
     resumen: Jueguen a comprar y vender con monedas de verdad o de papel.
+    pictos: ["🏷️", "🪙", "🔄", "🧮"]
     pasos:
       - Pongan precio a 5 cosas de la cocina (por ejemplo $3, $5, $10).
       - El niño compra con monedas y el adulto vende.
@@ -388,6 +462,7 @@ misiones:
     nivel: todos
     gusto: unicornio
     resumen: Lean o inventen un cuento juntos.
+    pictos: ["📚", "🗣️", "🤔", "🖍️"]
     pasos:
       - Escojan un cuento o inventen uno con un personaje que le guste.
       - Léanlo juntos o túrnense para contarlo.
@@ -399,6 +474,7 @@ misiones:
     nivel: todos
     gusto: catarina
     resumen: Planten un frijol y vean cómo crece.
+    pictos: ["🥛", "🫘", "☀️", "👀"]
     pasos:
       - Pongan algodón húmedo en un vaso transparente.
       - Acomoden 2 o 3 frijoles entre el algodón y el vaso.
@@ -410,6 +486,7 @@ misiones:
     nivel: preescolar
     gusto: mono
     resumen: Pongan música y muévanse según el número.
+    pictos: ["🎵", "👏", "🔄", "🌬️"]
     pasos:
       - Pongan su canción favorita.
       - Cuando el adulto diga un número, el niño da esos saltos o aplausos.
@@ -421,6 +498,7 @@ misiones:
     nivel: primaria
     gusto: catarina
     resumen: Separen la basura de un día en orgánica e inorgánica.
+    pictos: ["🗑️", "🤔", "🌙", "💬"]
     pasos:
       - Pongan dos botes o bolsas, uno para cada tipo.
       - Durante el día, el niño decide dónde va cada cosa.
@@ -431,6 +509,7 @@ misiones:
     emoji: "🌡️"
     nivel: todos
     resumen: Platiquen cómo se sintió cada quien hoy.
+    pictos: ["😀", "🗣️", "💭", "🤗"]
     pasos:
       - Cada quien elige una carita que diga cómo se sintió hoy (😀 😢 😠 😨 😴).
       - Cuenten qué pasó para sentirse así.
@@ -442,6 +521,7 @@ misiones:
     nivel: secundaria
     gusto: loro
     resumen: Hazle 5 preguntas a un familiar sobre cuando era niño.
+    pictos: ["✍️", "🎙️", "⚖️", "👩‍🏫"]
     pasos:
       - Escribe 5 preguntas (a qué jugaba, qué comía, cómo era su escuela...).
       - Haz la entrevista y graba un audio o toma notas.
@@ -453,6 +533,7 @@ misiones:
     nivel: secundaria
     gusto: cocodrilo
     resumen: Ayuda a planear las compras de la semana.
+    pictos: ["📝", "🏷️", "➕", "✂️"]
     pasos:
       - Junto con un adulto, hagan la lista del mandado.
       - Busquen los precios (en la tienda, en volantes o preguntando).
@@ -464,6 +545,7 @@ misiones:
     nivel: preescolar
     gusto: unicornio
     resumen: El adulto esconde un juguete y da pistas para encontrarlo.
+    pictos: ["🙈", "🧭", "📍", "🔄"]
     pasos:
       - El adulto esconde un juguete sin que el niño vea.
       - Den pistas con palabras de lugar (arriba, abajo, dentro, junto a).
@@ -474,6 +556,7 @@ misiones:
     emoji: "📏"
     nivel: primaria
     resumen: Midan cosas de la casa con pasos, cuartas o una cinta.
+    pictos: ["✋", "👣", "📏", "📝"]
     pasos:
       - Midan una mesa con cuartas (la mano abierta).
       - Midan el cuarto con pasos. ¿El del adulto y el del niño dan igual?
@@ -485,8 +568,31 @@ misiones:
     nivel: secundaria
     gusto: loro
     resumen: Escribe una noticia corta sobre algo que pasó en tu casa o tu colonia.
+    pictos: ["📰", "🗣️", "✍️", "📺"]
     pasos:
       - Elige algo que pasó esta semana en tu casa o tu colonia.
       - Pregunta a un familiar qué vio y qué opina.
       - Escribe la noticia contestando qué, quién, cuándo y dónde.
       - Léela en voz alta a tu familia como si fuera el noticiero.
+  - id: lavar-manos
+    titulo: Manos limpias
+    emoji: "🧼"
+    nivel: preescolar
+    resumen: Aprendan juntos a lavarse bien las manos con una canción.
+    pictos: ["💧", "🧼", "🎵", "🧻"]
+    pasos:
+      - Mójense las manos con agua.
+      - Pónganse jabón y froten palmas, dorso y entre los dedos.
+      - Canten "Las mañanitas" completa mientras se tallan.
+      - Enjuáguense y séquense con una toalla limpia.
+  - id: receta-dinero
+    titulo: El ahorro de la familia
+    emoji: "🐷"
+    nivel: secundaria
+    resumen: Hagan un plan para ahorrar para algo que quieran.
+    pictos: ["🎯", "💰", "📅", "📊"]
+    pasos:
+      - Elijan juntos algo para lo que quieran ahorrar y cuánto cuesta.
+      - Decidan cuánto pueden guardar cada semana.
+      - Calcula en cuántas semanas lo van a lograr.
+      - Hagan una tabla para ir anotando lo que ahorran.

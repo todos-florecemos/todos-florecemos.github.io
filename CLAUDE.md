@@ -32,3 +32,9 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Los animales de contexto y gustos y la nota específica solo los ve la maestra.
 - Datos de discapacidad y calificaciones son datos personales sensibles: solo en el panel privado con la cuenta de Google de la maestra.
 - Sin fotos con rostros de alumnos ni nombres o logos de escuelas.
+
+## Metas, reporte, generador y pictogramas (2026-12-08)
+- Metas: `alumnos/<C>/metas/<k>` = {x, k: actividades|estrellas|tres|familia|manual|tipo:<tipo>, n, t: desde, f?: límite, h?: cumplida a mano}. Se calculan en panel.js (`avanceMeta`).
+- Reporte para la familia: panel `#reporte/<C>`, abre ventana imprimible (sin contexto ni observaciones). Usa `window.TF_DOCENTE`.
+- Generador: panel `#juegos`, `#juego-nuevo`, `#juego/<id>`. Guarda en `juegos/<id>` (id `m-…`, tipo trivia). Lectura pública en reglas. juegos.js los mezcla en `D.trivia` (caché `tf-juegos-maestra`).
+- Pictogramas: `pictos` en misiones (lista paralela a `pasos`) y en avisos ([[emoji, texto]]).

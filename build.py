@@ -185,6 +185,7 @@ def datos_js(con_juegos=False, con_panel=False):
             for b in bancos:
                 act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
+        partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
     return "<script>" + "".join(partes) + "</script>"
 
 
@@ -273,6 +274,14 @@ def material():
     return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.")
 
 
+def pictos(lista):
+    """Tira de pictogramas: [[emoji, texto], ...]. Apoyo visual para quien aún no lee o lee con dificultad."""
+    if not lista:
+        return ""
+    items = "".join(f'<li><span aria-hidden="true">{p[0]}</span><small>{esc(p[1])}</small></li>' for p in lista)
+    return f'<ol class="pictos" aria-label="Pasos con dibujos">{items}</ol>'
+
+
 def avisos():
     grupos = sorted({a.get("grupo", "Todos") for a in AVISOS} - {"Todos"})
     items = []
@@ -282,7 +291,7 @@ def avisos():
             f'<article class="tarjeta aviso" data-grupo="{esc(g)}"><div class="fila">'
             f'<span class="emoji" aria-hidden="true">{a.get("emoji", "📣")}</span>'
             f'<div><h2>{esc(a["titulo"])}</h2><small class="suave">{esc(fecha_larga(a["fecha"]))} · Para: {esc(g)}</small></div></div>'
-            f'{md(a.get("texto", ""))}</article>')
+            f'{pictos(a.get("pictos"))}{md(a.get("texto", ""))}</article>')
     filtro = filtros("grupo", [(g, g) for g in grupos]) if grupos else ""
     cuerpo = (cabeza("📣", "Avisos", "Noticias y recordatorios para cada grupo.", "cielo") + filtro
               + f'<div data-filtrable="grupo">{"".join(items) or "<p>No hay avisos por ahora.</p>"}</div>')

@@ -25,6 +25,13 @@
           ".validate": "newData.hasChildren(['a', 'm', 'ok', 'tot', 's', 't']) && newData.child('a').isString() && newData.child('a').val().length <= 60 && newData.child('m').val().matches(/^(clase|familia|solo)$/) && newData.child('ok').isNumber() && newData.child('tot').isNumber() && newData.child('s').isNumber() && newData.child('t').isNumber()"
         }
       }
+    },
+    "juegos": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+        ".validate": "$id.matches(/^m-[a-z0-9]{4,20}$/) && newData.hasChildren(['tipo', 'titulo', 'preguntas']) && newData.child('titulo').isString() && newData.child('titulo').val().length <= 60"
+      }
     }
   }
 }

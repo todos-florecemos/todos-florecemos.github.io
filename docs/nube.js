@@ -175,7 +175,28 @@ window.TFNube = (function () {
     quitarTarea: function (c, k) { return db.remove("perfiles/" + c + "/tareas/" + k); },
     observar: function (c, texto) { return db.push("alumnos/" + c + "/obs", { x: texto, t: Date.now() }); },
     borrarObservacion: function (c, k) { return db.remove("alumnos/" + c + "/obs/" + k); },
-    existe: function (c) { return db.get("perfiles/" + c).then(function (p) { return !!p; }); }
+    existe: function (c) { return db.get("perfiles/" + c).then(function (p) { return !!p; }); },
+    // Metas: alumnos/<C>/metas/<k> = { x: texto, k: tipo, n: cantidad, t: desde, h: cumplida a mano }
+    ponMeta: function (c, meta) { return db.push("alumnos/" + c + "/metas", meta); },
+    quitarMeta: function (c, k) { return db.remove("alumnos/" + c + "/metas/" + k); },
+    marcarMeta: function (c, k, h) { return db.set("alumnos/" + c + "/metas/" + k + "/h", h || null); },
+    // Juegos que crea la maestra: juegos/<id> = { tipo, titulo, nivel, emoji, lectura, preguntas, t }
+    guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
+    borrarJuego: function (id) { return db.remove("juegos/" + id); }
+  };
+
+  /* ---------- Juegos de la maestra (lectura pública, sin iniciar sesión) ---------- */
+  var CLAVE_JUEGOS = "tf-juegos-maestra";
+  var juegos = {
+    guardados: function () { try { return JSON.parse(localStorage.getItem(CLAVE_JUEGOS) || "{}"); } catch (e) { return {}; } },
+    cargar: function () {
+      var lee = local ? backLocal.get("juegos") : cargar().then(function (B) { return B.F.get(B.F.ref(B.db, "juegos")).then(function (x) { return x.val(); }); });
+      return lee.then(function (j) {
+        j = j || {};
+        try { localStorage.setItem(CLAVE_JUEGOS, JSON.stringify(j)); } catch (e) {}
+        return j;
+      });
+    }
   };
 
   // Código de 6 letras y números, sin los que se confunden (0/O, 1/I/L).
@@ -186,5 +207,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, juegos: juegos, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();
