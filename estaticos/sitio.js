@@ -112,3 +112,58 @@
   var reiniciar = document.getElementById("acc-reiniciar");
   if (reiniciar) reiniciar.addEventListener("click", function () { aj = {}; guardar(aj); aplicar(); marcar(); });
 })();
+
+/* Dibujos de Twemoji (CC BY 4.0) en lugar de los emoji del teléfono, para que se vean igual en todos.
+   Solo cambia los que tienen imagen en twemoji/ (lista en window.TF_TW). */
+(function () {
+  if (!window.TF_TW || !document.body) return;
+  var hay = {};
+  window.TF_TW.split(",").forEach(function (c) { hay[c] = 1; });
+  var SALTA = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, OPTGROUP: 1, TITLE: 1, SVG: 1, CODE: 1 };
+  var re = /(?:\p{Extended_Pictographic}|\p{Regional_Indicator}|[0-9#*]️?⃣)/u;
+  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter("es", { granularity: "grapheme" }) : null;
+  function partes(t) {
+    if (seg) return Array.from(seg.segment(t), function (s) { return s.segment; });
+    return Array.from(t);
+  }
+  function codigo(g) {
+    var s = g.indexOf("‍") < 0 ? g.replace(/️/g, "") : g;
+    return Array.from(s).map(function (c) { return c.codePointAt(0).toString(16); }).join("-");
+  }
+  function cambia(nodo) {
+    var t = nodo.nodeValue;
+    if (!t || !re.test(t)) return;
+    var frag = document.createDocumentFragment(), buf = "", hubo = false;
+    partes(t).forEach(function (g) {
+      var c = re.test(g) && codigo(g);
+      if (c && hay[c]) {
+        if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ""; }
+        var img = document.createElement("img");
+        img.className = "tw"; img.alt = g; img.draggable = false; img.decoding = "async";
+        img.src = "twemoji/" + c + ".svg";
+        frag.appendChild(img); hubo = true;
+      } else buf += g;
+    });
+    if (!hubo) return;
+    if (buf) frag.appendChild(document.createTextNode(buf));
+    nodo.parentNode.replaceChild(frag, nodo);
+  }
+  function recorre(raiz) {
+    if (raiz.nodeType === 3) { if (raiz.parentNode && !SALTA[raiz.parentNode.nodeName.toUpperCase()]) cambia(raiz); return; }
+    if (raiz.nodeType !== 1 || SALTA[raiz.nodeName.toUpperCase()] || raiz.closest("[data-sin-tw]")) return;
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { var p = n.parentNode; return p && !SALTA[p.nodeName.toUpperCase()] && !p.closest("[data-sin-tw]") && re.test(n.nodeValue) ? 1 : 3; }
+    });
+    var lista = [], n;
+    while ((n = w.nextNode())) lista.push(n);
+    lista.forEach(cambia);
+  }
+  window.TFTw = recorre;
+  recorre(document.body);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === "characterData") recorre(m.target);
+      else m.addedNodes.forEach(recorre);
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();

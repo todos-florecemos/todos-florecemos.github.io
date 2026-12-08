@@ -33,10 +33,13 @@ JUEGOS = cargar("juegos.yaml")
 MATERIAL = cargar("material.yaml").get("materiales") or []
 AVISOS = cargar("avisos.yaml").get("avisos") or []
 FAMILIAS = cargar("familias.yaml")
+GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
+
+TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if (ESTATICOS / "twemoji").exists() else ""
 
 MENU = [("index.html", "Inicio"), ("actividades.html", "Actividades"), ("juegos.html", "Juegos"),
         ("material.html", "Material"), ("avisos.html", "Avisos"), ("familias.html", "Familias"),
-        ("dua.html", "DUA"), ("acerca.html", "Conóceme")]
+        ("dua.html", "DUA"), ("glosario.html", "Glosario"), ("acerca.html", "Conóceme")]
 
 NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Secundaria",
            "familias": "Familias", "maestros": "Maestros", "todos": "Todos"}
@@ -120,6 +123,12 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     ruta = "" if archivo == "index.html" else archivo
     robots = "" if indexar else '<meta name="robots" content="noindex, nofollow">\n'
     datos_pagina = f' data-pagina="{pagina_id}"' if pagina_id else ""
+    ld = ""
+    if archivo == "index.html":
+        sitio_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITIO["nombre"], "url": SITIO["url"] + "/",
+                    "description": " ".join(SITIO["descripcion"].split()), "inLanguage": "es-MX",
+                    "author": {"@type": "Person", "name": DOCENTE["nombre"], "jobTitle": DOCENTE["titulo"]}}
+        ld = '\n<script type="application/ld+json">' + json.dumps(sitio_ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
     return f"""<!DOCTYPE html>
 <html lang="es-MX">
 <head>
@@ -132,6 +141,12 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="{esc(titulo or titulo_completo)}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITIO['url']}/{ruta}">
+<meta property="og:image" content="{SITIO['url']}/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">{ld}
 <meta name="theme-color" content="#ffd9e4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 {PRE}
@@ -156,9 +171,11 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
   <div class="contenedor">
     <p>🌷 {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}, {esc(DOCENTE['lugar'])} · {date.today().year}</p>
     <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
+    <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
   </div>
 </footer>
 {PANEL_ACC}
+<script>window.TF_TW="{TW}";</script>
 <script src="sitio.js?v={v('sitio.js')}" defer></script>
 {scripts}
 </body>
@@ -201,6 +218,37 @@ def cabeza(emoji, titulo, texto, color="lavanda"):
             f'<div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div></section>')
 
 
+TIPO_JUEGO = {"memorama": ("🃏", "Memorama", "rosa"), "trivia": ("❓", "Trivia", "cielo"), "sopa": ("🔤", "Sopa de letras", "amarillo"),
+              "clasifica": ("🧺", "Clasifica", "menta"), "ordena": ("🔢", "Pon en orden", "lavanda"), "cuenta": ("🖐️", "Cuenta", "durazno"), "vof": ("⚖️", "Verdadero o falso", "cielo")}
+
+
+def juego_del_dia():
+    """Un juego por nivel que cambia cada día (hora de México). Lo elige el navegador."""
+    listas = {}
+    for n in ("preescolar", "primaria", "secundaria"):
+        l = []
+        for tipo, bancos in JUEGOS.items():
+            if tipo not in TIPO_JUEGO:
+                continue
+            for b in bancos:
+                if b.get("nivel", "todos") in (n, "todos"):
+                    l.append([f"{tipo}:{b['id']}", b.get("emoji") or TIPO_JUEGO[tipo][0], b["titulo"], TIPO_JUEGO[tipo][1], TIPO_JUEGO[tipo][2]])
+        # Mezcla fija para que no salgan seguidos los del mismo tipo.
+        l.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())
+        listas[n] = l
+    datos = json.dumps(listas, ensure_ascii=False).replace("</", "<\\/")
+    tarjetas = "".join(
+        f'<a class="act jd" data-nivel="{n}" href="juegos.html"><span class="act-emoji" aria-hidden="true"></span><strong></strong>'
+        f'<small>{NIVELES[n]}</small></a>' for n in listas)
+    return (f'<section id="juego-dia" class="juego-dia"><h2>🎲 Juegos del día</h2>'
+            f'<p class="suave">Cambian cada día. Elige el de tu nivel.</p><div class="rejilla-act">{tarjetas}</div></section>'
+            "<script>(function(){var L=" + datos + ",d=Math.floor((Date.now()-216e5)/864e5);"
+            "document.querySelectorAll('#juego-dia .jd').forEach(function(a){var l=L[a.dataset.nivel];if(!l||!l.length){a.remove();return;}"
+            "var j=l[((d%l.length)+l.length)%l.length];a.href='juegos.html#jugar/'+j[0]+'/solo';a.classList.add(j[4]);"
+            "a.querySelector('.act-emoji').textContent=j[1];a.querySelector('strong').textContent=j[2];"
+            "a.querySelector('small').textContent=j[3]+' · '+a.querySelector('small').textContent;});})();</script>")
+
+
 def portada():
     tarjetas = []
     for s in SITIO["secciones"]:
@@ -231,6 +279,7 @@ def portada():
 </section>
 <h2>¿Qué quieres hacer hoy?</h2>
 <div class="rejilla">{''.join(tarjetas)}</div>
+{juego_del_dia()}
 {aviso}
 """
     return pagina("index.html", "", cuerpo)
@@ -253,6 +302,41 @@ def filtros(nombre, opciones):
     botones = '<button type="button" data-valor="" aria-pressed="true">Todos</button>' + "".join(
         f'<button type="button" data-valor="{esc(k)}" aria-pressed="false">{esc(t)}</button>' for k, t in opciones)
     return f'<div class="chips-filtro" role="group" aria-label="Filtrar por {esc(nombre)}" data-filtros="{esc(nombre)}">{botones}</div>'
+
+
+def glosario():
+    PARA = {"familias": "Para familias", "maestros": "Para maestros", "todos": "Para todos"}
+    items = []
+    for t in GLOSARIO:
+        ej = f'<p class="ejemplo"><strong>Ejemplo:</strong> {esc(t["ejemplo"])}</p>' if t.get("ejemplo") else ""
+        items.append(
+            f'<article class="tarjeta termino" id="{slug(t["termino"])}" data-para="{esc(t.get("para", "todos"))}">'
+            f'<h2>{esc(t["termino"])}</h2><p>{esc(t["definicion"])}</p>{ej}'
+            f'<small class="pastilla">{PARA.get(t.get("para", "todos"), "")}</small></article>')
+    datos = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Glosario de inclusión educativa",
+             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["termino"], "description": t["definicion"],
+                                 "url": f"{SITIO['url']}/glosario.html#{slug(t['termino'])}"} for t in GLOSARIO]}
+    cuerpo = (cabeza("📖", "Glosario", "Palabras que se oyen mucho en la escuela cuando se habla de inclusión, explicadas sin rodeos.", "cielo")
+              + '<div class="buscador-glosario"><label for="g-busca">Buscar una palabra</label>'
+              '<input type="search" id="g-busca" placeholder="Ej. TEA, ajustes, USAER" autocomplete="off"></div>'
+              '<div class="chips-filtro" role="group" aria-label="Para quién" id="g-para">'
+              '<button type="button" data-valor="" aria-pressed="true">Todas</button>'
+              '<button type="button" data-valor="familias" aria-pressed="false">Para familias</button>'
+              '<button type="button" data-valor="maestros" aria-pressed="false">Para maestros</button></div>'
+              f'<p class="suave" id="g-cuenta" role="status">{len(GLOSARIO)} palabras</p>'
+              f'<div id="g-lista">{"".join(items)}</div>'
+              '<p id="g-nada" class="tarjeta" hidden>No encontré esa palabra. Prueba con otra o pregúntale a la maestra.</p>'
+              '<script type="application/ld+json">' + json.dumps(datos, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+              """<script>(function(){var q=document.getElementById('g-busca'),para='',ts=[].slice.call(document.querySelectorAll('.termino'));
+function n(t){return t.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();}
+ts.forEach(function(t){t._t=n(t.textContent);});
+function pinta(){var v=n(q.value.trim()),k=0;ts.forEach(function(t){var ok=(!v||t._t.indexOf(v)>=0)&&(!para||t.dataset.para===para||t.dataset.para==='todos');t.hidden=!ok;if(ok)k++;});
+document.getElementById('g-cuenta').textContent=k+(k===1?' palabra':' palabras');document.getElementById('g-nada').hidden=k>0;}
+q.addEventListener('input',pinta);
+document.querySelectorAll('#g-para button').forEach(function(b){b.addEventListener('click',function(){para=b.dataset.valor;document.querySelectorAll('#g-para button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});pinta();});});
+var m=location.search.match(/[?&]q=([^&]+)/);if(m){q.value=decodeURIComponent(m[1]);pinta();}})();</script>""")
+    return pagina("glosario.html", "Glosario de inclusión", cuerpo,
+                  "Glosario de inclusión educativa para familias y maestros: BAP, DUA, ajustes razonables, USAER, TEA, TDAH y más, explicado sencillo.")
 
 
 def material():
@@ -365,6 +449,8 @@ def main():
     for f in ESTATICOS.iterdir():
         if f.is_file():
             shutil.copy(f, SALIDA / f.name)
+    if (ESTATICOS / "twemoji").exists():
+        shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
     (SALIDA / "material").mkdir()
     for f in (CONTENIDO / "material").glob("*.pdf"):
         shutil.copy(f, SALIDA / "material" / f.name)
@@ -372,7 +458,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "familias.html": familias(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "familias.html": familias(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {

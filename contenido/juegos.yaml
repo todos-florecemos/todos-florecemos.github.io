@@ -596,3 +596,64 @@ misiones:
       - Decidan cuánto pueden guardar cada semana.
       - Calcula en cuántas semanas lo van a lograr.
       - Hagan una tabla para ir anotando lo que ahorran.
+
+# Verdadero o falso: frases {f: frase, v: true|false, e: emoji opcional, x: explicación opcional}. Sin reloj.
+vof:
+  - id: animales-chicos
+    titulo: ¿Es verdad? Animales
+    nivel: preescolar
+    gusto: koala
+    frases:
+      - {f: "Los peces viven en el agua.", v: true, e: "🐟"}
+      - {f: "Las vacas vuelan.", v: false, e: "🐄", x: "Las vacas caminan; los que vuelan son los pájaros."}
+      - {f: "El perro dice guau.", v: true, e: "🐶"}
+      - {f: "Los pollitos salen de un huevo.", v: true, e: "🐣"}
+      - {f: "El elefante es más chiquito que una hormiga.", v: false, e: "🐘", x: "El elefante es de los animales más grandes."}
+      - {f: "Las ranas saltan.", v: true, e: "🐸"}
+  - id: mi-casa
+    titulo: ¿Es verdad? En mi casa
+    nivel: preescolar
+    frases:
+      - {f: "Me lavo los dientes con un peine.", v: false, e: "🪥", x: "Los dientes se lavan con cepillo y pasta."}
+      - {f: "En la noche salen la luna y las estrellas.", v: true, e: "🌙"}
+      - {f: "El hielo está caliente.", v: false, e: "🧊", x: "El hielo está frío. Es agua congelada."}
+      - {f: "Antes de comer me lavo las manos.", v: true, e: "🧼"}
+      - {f: "Los zapatos van en la cabeza.", v: false, e: "👟", x: "Los zapatos van en los pies."}
+  - id: ciencia-primaria
+    titulo: ¿Es verdad? Ciencias
+    nivel: primaria
+    gusto: dinosaurio
+    frases:
+      - {f: "Las plantas necesitan luz para crecer.", v: true, e: "🌱"}
+      - {f: "La Luna tiene luz propia.", v: false, e: "🌕", x: "La Luna refleja la luz del Sol."}
+      - {f: "El corazón bombea la sangre por todo el cuerpo.", v: true, e: "❤️"}
+      - {f: "Los murciélagos son aves.", v: false, e: "🦇", x: "Son mamíferos: sus crías toman leche."}
+      - {f: "El agua hierve a 100 grados al nivel del mar.", v: true, e: "♨️"}
+      - {f: "Los dinosaurios y las personas vivieron en la misma época.", v: false, e: "🦕", x: "Se extinguieron millones de años antes de que existieran las personas."}
+  - id: mexico-primaria
+    titulo: ¿Es verdad? México
+    nivel: primaria
+    frases:
+      - {f: "Zacatecas es un estado de México.", v: true, e: "🗺️"}
+      - {f: "La bandera de México es azul y amarilla.", v: false, e: "🇲🇽", x: "Es verde, blanca y roja."}
+      - {f: "El maíz es muy importante en la comida mexicana.", v: true, e: "🌽"}
+      - {f: "En México se habla solo español.", v: false, e: "🗣️", x: "También se hablan muchas lenguas indígenas, como náhuatl, maya y wixárika, y la Lengua de Señas Mexicana."}
+      - {f: "La capital de México es la Ciudad de México.", v: true, e: "🏙️"}
+  - id: cuerpo-sano
+    titulo: ¿Es verdad? Salud
+    nivel: secundaria
+    frases:
+      - {f: "Dormir poco afecta la memoria y la atención.", v: true, e: "😴"}
+      - {f: "Los refrescos hidratan igual que el agua.", v: false, e: "🥤", x: "Tienen mucha azúcar; el agua natural es la mejor opción."}
+      - {f: "Los antibióticos sirven para curar la gripa.", v: false, e: "💊", x: "La gripa la causa un virus y los antibióticos solo atacan bacterias."}
+      - {f: "Hacer ejercicio ayuda a sentirse de mejor ánimo.", v: true, e: "🏃"}
+      - {f: "Pedir ayuda cuando uno se siente mal es de débiles.", v: false, e: "🤝", x: "Pedir ayuda es una forma de cuidarse."}
+  - id: mitos-inclusion
+    titulo: ¿Es verdad? Todos somos diferentes
+    nivel: secundaria
+    frases:
+      - {f: "Una persona en silla de ruedas puede practicar deporte.", v: true, e: "♿", x: "Hay básquetbol, atletismo y muchos deportes adaptados."}
+      - {f: "Las personas sordas no pueden comunicarse.", v: false, e: "🤟", x: "Muchas se comunican en Lengua de Señas Mexicana, leyendo labios o por escrito."}
+      - {f: "Tener dislexia significa no ser inteligente.", v: false, e: "📖", x: "La dislexia solo hace más difícil leer; no tiene que ver con la inteligencia."}
+      - {f: "Todas las personas aprendemos a ritmos distintos.", v: true, e: "🐢"}
+      - {f: "Burlarse de alguien por cómo habla o se mueve es una forma de acoso.", v: true, e: "🚫"}

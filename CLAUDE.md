@@ -38,3 +38,11 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Reporte para la familia: panel `#reporte/<C>`, abre ventana imprimible (sin contexto ni observaciones). Usa `window.TF_DOCENTE`.
 - Generador: panel `#juegos`, `#juego-nuevo`, `#juego/<id>`. Guarda en `juegos/<id>` (id `m-…`, tipo trivia). Lectura pública en reglas. juegos.js los mezcla en `D.trivia` (caché `tf-juegos-maestra`).
 - Pictogramas: `pictos` en misiones (lista paralela a `pasos`) y en avisos ([[emoji, texto]]).
+
+## Tomado de Raíces y Alas (2026-12-08)
+- Twemoji (CC BY 4.0): `estaticos/twemoji/` solo con los SVG que usa el sitio. Al agregar emojis nuevos: `npm pack @twemoji/svg`, descomprimir y `python3 herramientas/twemoji/copiar.py <carpeta package>`. build.py pone la lista en `window.TF_TW` y sitio.js cambia los emoji por `<img class="tw">` (también en lo que agregan los juegos, con MutationObserver). `data-sin-tw` lo evita.
+- Juegos del día: `juego_del_dia()` en build.py, uno por nivel, cambia cada día (hora de México).
+- Glosario de inclusión: `contenido/glosario.yaml` (termino, para: todos|familias|maestros, definicion, ejemplo) → `glosario.html` con buscador (`?q=`) y JSON-LD.
+- Verdadero o falso: tipo `vof` en juegos.yaml (frases {f, v, e?, x?}), sin reloj.
+- Imagen para compartir: `estaticos/compartir.png` (se rehace con `herramientas/compartir/compartir.html` en Playwright a 1200×630).
+- No se tomó la app instalable (PWA) ni el service worker: el usuario no quiere app por ahora.

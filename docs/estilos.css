@@ -409,3 +409,16 @@ html.contraste .fin-estrellas { color: #000; }
 .mi-juego .botones{margin:0}
 .pregunta-ed .fila input.num{flex:0 0 4.2rem;width:4.2rem}
 .pictos li::before{font-size:.65rem;top:.1rem;left:.3rem}
+
+/* Twemoji */
+img.tw{max-width:none;flex:none;height:1.1em;width:1.1em;margin:0 .14em 0 .05em;vertical-align:-.18em;display:inline-block}
+.pie .creditos{font-size:.8rem;opacity:.8}
+
+/* Glosario */
+.buscador-glosario{margin:1rem 0 .5rem}
+.buscador-glosario label{display:block;font-weight:800;margin-bottom:.3rem}
+.buscador-glosario input{font:inherit;width:100%;box-sizing:border-box;padding:.7rem .9rem;border:2px solid var(--borde);border-radius:999px;background:#fff}
+.termino h2{font-size:1.15rem;margin:0 0 .3rem}
+.termino .ejemplo{background:var(--fondo);border-radius:12px;padding:.5rem .7rem}
+.termino:target{outline:3px solid var(--lavanda-f)}
+.cabeza-seccion .emoji,.fila > .emoji,.aviso-portada .emoji{flex:none}

@@ -76,3 +76,9 @@ secciones:
     color: lavanda
     texto: El Diseño Universal para el Aprendizaje explicado con ejemplos, para maestros y familias.
     estado: listo
+  - id: glosario
+    titulo: Glosario
+    emoji: "📖"
+    color: cielo
+    texto: Palabras como BAP, ajustes razonables o USAER, explicadas sin rodeos.
+    estado: listo

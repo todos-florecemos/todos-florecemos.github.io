@@ -10,7 +10,7 @@
 
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
   var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
-  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", misiones: "Misión en familia" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia" };
   // Ajustes que se sugieren según el contexto (la maestra puede cambiarlos).
   var SUGERIR = { corta: ["tortuga", "conejo", "mariposa", "leon", "oso"], voz: ["delfin", "pinguino"] };
 

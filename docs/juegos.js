@@ -16,6 +16,7 @@
     clasifica: { nombre: "Clasifica", emoji: "🧺", color: "menta" },
     ordena: { nombre: "Pon en orden", emoji: "🔢", color: "lavanda" },
     cuenta: { nombre: "Cuenta", emoji: "🖐️", color: "durazno" },
+    vof: { nombre: "Verdadero o falso", emoji: "⚖️", color: "cielo" },
     misiones: { nombre: "Misión en familia", emoji: "🏡", color: "durazno" }
   };
   var NIVELES = [["todos", "Todos"], ["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"]];
@@ -480,6 +481,39 @@
       if (ajustes().voz) hablar("¿Cuántos hay?");
     }
     ronda();
+  };
+
+  /* Verdadero o falso: sin reloj; después de cada respuesta se explica y el alumno decide cuándo seguir. */
+  JUEGOS.vof = function (b, cuerpo, fin) {
+    var frases = mezcla(b.frases);
+    if (ajustes().corta) frases = frases.slice(0, 5);
+    var i = 0, ok = 0;
+    function siguiente() {
+      cuerpo.innerHTML = "";
+      var q = frases[i];
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: (i + 1) + " de " + frases.length + ". ¿Es verdad?" }));
+      cuerpo.appendChild(el("div", { class: "pregunta" }, [q.e ? el("span", { class: "p-emoji grande", "aria-hidden": "true", texto: q.e }) : null,
+        el("h2", { texto: q.f }), botonVoz(q.f + ". ¿Verdadero o falso?")]));
+      var ops = el("div", { class: "cestas" });
+      [[true, "✅", "Verdadero"], [false, "❌", "Falso"]].forEach(function (o) {
+        ops.appendChild(el("button", { type: "button", class: "cesta", onclick: function () {
+          if (this.disabled) return;
+          var bien = o[0] === !!q.v;
+          ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          this.classList.add(bien ? "correcta" : "incorrecta");
+          sonido(bien ? "bien" : "mal"); if (bien) ok++;
+          var texto = (bien ? azar(ANIMO_BIEN) : "Era " + (q.v ? "verdadero" : "falso") + ".") + (q.x ? " " + q.x : "");
+          aviso(cuerpo, texto, bien);
+          if (ajustes().voz) hablar(texto);
+          cuerpo.appendChild(el("button", { type: "button", class: "boton siguiente", onclick: function () {
+            i++; if (i < frases.length) siguiente(); else fin(ok, frases.length);
+          } }, [i + 1 < frases.length ? "Siguiente →" : "Terminar 🌷"]));
+        } }, [el("span", { "aria-hidden": "true", texto: o[1] }), o[2]]));
+      });
+      cuerpo.appendChild(ops);
+      if (ajustes().voz) hablar(q.f + ". ¿Verdadero o falso?");
+    }
+    siguiente();
   };
 
   JUEGOS.misiones = function (b, cuerpo, fin) {

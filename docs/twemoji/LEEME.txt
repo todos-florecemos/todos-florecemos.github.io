@@ -1,0 +1,2 @@
+Ilustraciones de Twemoji (https://github.com/jdecked/twemoji), licencia CC BY 4.0.
+Copyright Twitter, Inc. y colaboradores. Se copian solas con herramientas/twemoji/copiar.py.
