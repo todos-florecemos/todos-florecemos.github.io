@@ -57,7 +57,19 @@
     raiz.innerHTML = "";
     var b = el("button", { type: "button", class: "boton", onclick: function () {
       b.disabled = true;
-      N.docente.google().then(cargar).catch(function () { b.disabled = false; msg("No se pudo entrar. Intenta otra vez.", true); });
+      N.docente.google().then(cargar).catch(function (e) {
+        b.disabled = false;
+        var c = (e && e.code) || "";
+        var t = {
+          "auth/operation-not-allowed": "El inicio con Google todavía no está activado en Firebase.",
+          "auth/unauthorized-domain": "Este sitio no está autorizado en Firebase (dominios autorizados).",
+          "auth/popup-blocked": "El navegador bloqueó la ventana de Google. Permite ventanas emergentes e intenta otra vez.",
+          "auth/popup-closed-by-user": "Se cerró la ventana de Google antes de terminar. Intenta otra vez.",
+          "auth/cancelled-popup-request": "Se cerró la ventana de Google antes de terminar. Intenta otra vez.",
+          "auth/network-request-failed": "No hay conexión. Revisa tu internet e intenta otra vez."
+        }[c];
+        msg((t || "No se pudo entrar. Intenta otra vez.") + (c ? " (" + c + ")" : ""), true);
+      });
     } }, ["Entrar con Google"]);
     raiz.appendChild(el("div", { class: "tarjeta centro" }, [
       el("h1", { texto: "🔐 Panel de la maestra" }),
