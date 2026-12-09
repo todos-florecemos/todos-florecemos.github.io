@@ -318,6 +318,17 @@ trivia:
       - {p: "Tienes $10. ¿Te alcanza para una paleta de $12?", e: "🍭", o: ["No, me faltan $2", "Sí, y me sobra", "Sí, exacto"], r: 0}
       - {p: "¿Qué billete o moneda vale más?", o: ["$20", "$10", "$5"], r: 0}
 
+  - id: lsm-convivir
+    titulo: Convivir en señas
+    nivel: secundaria
+    preguntas:
+      - {p: "¿Cómo llamas la atención de todo un grupo de personas sordas?", o: ["Gritando fuerte", "Apagando y prendiendo la luz", "Aventando una bola de papel"], r: 1}
+      - {p: "¿Cómo es el aplauso en la comunidad Sorda?", o: ["Manos arriba, agitándolas", "Golpeando la mesa", "Chiflando"], r: 0}
+      - {p: "Si hablas con una persona sorda que va con intérprete, ¿a quién le hablas?", o: ["Al intérprete", "A la persona sorda", "A los dos por turnos"], r: 1}
+      - {p: "¿Quién te da tu seña personal?", o: ["Tú la inventas", "La comunidad Sorda", "Tu maestra de español"], r: 1}
+      - {p: "¿Cómo se dice con respeto?", o: ["Sordomudo", "Persona sorda", "Mudito"], r: 1}
+      - {p: "Si no entendiste una seña, ¿qué es mejor?", o: ["Fingir que sí", "Pedir que te la repitan o deletreen", "Irte"], r: 1}
+      - {p: "¿En qué año se reconoció oficialmente la LSM en México?", o: ["1867", "2005", "2020"], r: 1}
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
   - {id: frutas, titulo: Frutas, nivel: primaria, palabras: [PERA, UVA, MANGO, FRESA, PIÑA, KIWI, LIMON]}
@@ -447,6 +458,11 @@ clasifica:
       - ["🎮", "Juego en línea con amigos que conozco", 0, "Está bien si no das datos personales y pones límites de tiempo."]
       - ["🍺", "Me ofrecen alcohol o vapeador", 1, "Puedes decir «no, gracias» sin dar explicaciones. Si te presionan, aléjate."]
 
+  - id: lsm-respeto
+    titulo: ¿Cómo se dice con respeto?
+    nivel: secundaria
+    grupos: [["✅", Mejor así], ["🚫", Mejor evitar]]
+    items: [["🧏", Persona sorda, 0, "Es la forma correcta."], ["🙊", Sordomudo, 1, "Las personas sordas no son mudas."], ["🤟", Lengua de Señas Mexicana, 0, "Es una lengua completa."], ["✋", Lenguaje de señas, 1, "Es una lengua, no un lenguaje."], ["🧑‍🏫", Intérprete de LSM, 0, "Es una profesión."], ["📝", Traductor de señas, 1, "Se dice intérprete."], ["👂", Oyente, 0, "Para quien escucha."], ["❌", Persona normal, 1, "Ser sordo no es ser «anormal»."]]
 ordena:
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
      pasos: [["🚰", Mojo mis manos], ["🧼", Pongo jabón], ["👐", Tallo bien], ["💦", Me enjuago], ["🧻", Me seco]]}
@@ -722,3 +738,15 @@ vof:
       - {f: "Tener dislexia significa no ser inteligente.", v: false, e: "📖", x: "La dislexia solo hace más difícil leer; no tiene que ver con la inteligencia."}
       - {f: "Todas las personas aprendemos a ritmos distintos.", v: true, e: "🐢"}
       - {f: "Burlarse de alguien por cómo habla o se mueve es una forma de acoso.", v: true, e: "🚫"}
+  - id: lsm-mitos
+    titulo: ¿Es verdad? Lengua de señas
+    nivel: primaria
+    frases:
+      - {f: "Hay una sola lengua de señas para todo el mundo.", v: false, e: "🌎", x: "Hay más de 300. La mexicana es distinta de la de Estados Unidos o la de España."}
+      - {f: "La Lengua de Señas Mexicana es una lengua nacional, reconocida por la ley.", v: true, e: "🇲🇽"}
+      - {f: "La lengua de señas es pura mímica.", v: false, e: "🤟", x: "Tiene reglas y gramática propias. Muchas señas no se parecen a lo que significan."}
+      - {f: "En las señas, la cara también comunica.", v: true, e: "😊", x: "Una seña de TRISTE con cara feliz se entiende mal."}
+      - {f: "Las personas sordas son mudas.", v: false, e: "🗣️", x: "Casi todas pueden usar la voz; lo que pasa es que no escuchan la propia. Decir «sordomudo» es incorrecto."}
+      - {f: "Todas las personas sordas leen los labios.", v: false, e: "👄", x: "Leer labios es muy difícil: p, b y m se ven iguales. Algunas lo usan solo como apoyo."}
+      - {f: "Para llamar a una persona sorda puedes tocarle suave el hombro.", v: true, e: "🙋"}
+      - {f: "El 10 de junio es el Día Nacional de la Lengua de Señas Mexicana.", v: true, e: "📅"}

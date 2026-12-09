@@ -61,3 +61,10 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - buzon.html + buzon.js: la familia escribe en buzon/<push> {t, tema, m, c} con sesión anónima; solo la maestra lee (panel #buzon, marcar leído/borrar).
 - galeria.html + galeria.js: lectura pública de galeria/<id> {txt, nivel, t, w, h}; la imagen va aparte en galeria-img/<id> {d: dataURL jpeg < 700 KB} y se carga al hacer scroll. La maestra sube desde #galeria (se achica a 1000 px y exige dos casillas de permiso).
 - El permiso (consentimiento.tex) ya incluye la casilla de galería.
+
+## Manos que hablan (LSM, 2026-12-09)
+- contenido/lsm.yaml: 17 unidades (senas con `u` = video de abcsenas.com sacado de los QR del PDF del manual; sin `u` se enlaza la categoría), letras del abecedario, palabras de deletreo y cultura.
+- lsm.html (hub, deletreo, abecedario, juegos) y lsm-N.html (señas con «Ya la aprendí», frases en glosa, ¿Qué aprendí?, certificado imprimible). lsm.js guarda en localStorage `tf-lsm` {s, m, fin}; al terminar una unidad suma una flor en tf-progreso y llama TFNube.alumno.registrar({a: "lsm:N"}).
+- Seña del día en portada (sena_del_dia). La maestra puede asignar unidades (k "lsm" en TF_ACTIVIDADES; tarjetaSenas en juegos.js).
+- Juegos: vof lsm-mitos, trivia lsm-convivir, clasifica lsm-respeto.
+- Para volver a sacar los QR: PyMuPDF + OpenCV, recortando arriba de cada etiqueta de seña (ver historial del commit).

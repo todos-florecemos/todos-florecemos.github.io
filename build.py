@@ -37,6 +37,7 @@ CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
 DOCENTES = cargar("docentes.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
 COMUNICA = cargar("comunicacion.yaml").get("categorias") or []
+LSM = cargar("lsm.yaml")
 GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
 
 TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if (ESTATICOS / "twemoji").exists() else ""
@@ -54,6 +55,7 @@ HUBS = {
         ("calma.html", "🍃", "Rincón de calma", "Respira, escucha y descansa.", "menta"),
         ("comunicacion.html", "💬", "Hablo con dibujos", "Toca y el celular lo dice.", "cielo"),
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
+        ("lsm.html", "🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana.", "lavanda"),
         ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
@@ -70,12 +72,14 @@ HUBS = {
         ("dua.html", "🧩", "DUA", "Planear pensando en todos.", "rosa"),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
         ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
+        ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
     ]),
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "privacidad.html": "index.html"}
+         "guia.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html"}
+NOMBRE_PAGINA = {"lsm.html": "Manos que hablan"}
 
 
 def puertas(hub):
@@ -161,11 +165,12 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
-    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "")
-    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre) else ""}>{esc(t)}</a></li>' for h, t in MENU)
+    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "")
+    hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
+    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}>{esc(t)}</a></li>' for h, t in MENU)
     volver = ""
     if padre and padre != "index.html":
-        volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1])}</a>'
+        volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
     cuerpo = volver + cuerpo
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
@@ -255,6 +260,8 @@ def datos_js(con_juegos=False, con_panel=False):
             for b in bancos:
                 act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
+        for u in LSM["unidades"]:
+            act[f"lsm:{u['n']}"] = {"t": f"Señas {u['n']}: {u['titulo']}", "n": "todos", "k": "lsm", "u": f"lsm-{u['n']}.html"}
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
         partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
         partes.append("window.TF_MATERIAL=" + j([{"k": m["archivo"].replace(".", "_"), "t": m["titulo"], "n": m.get("nivel", "todos"), "u": "material/" + m["archivo"]} for m in MATERIAL]) + ";")
@@ -330,6 +337,7 @@ def portada():
 <h2>¿Quién eres?</h2>
 <nav class="puertas" aria-label="Elige tu camino">{puertas_html}</nav>
 {juego_del_dia()}
+{sena_del_dia()}
 {aviso}
 """
     return pagina("index.html", "", cuerpo)
@@ -359,6 +367,82 @@ def galeria():
               + '<p class="suave">Solo publicamos trabajos con permiso de la familia. No mostramos caras ni nombres.</p>')
     return pagina("galeria.html", "Galería de trabajos", cuerpo, "Trabajos de las alumnas y los alumnos.",
                   scripts=datos_js() + scripts_nube("galeria.js"))
+
+
+def lsm_url(u, x):
+    return x.get("u") or (u["cats"][0]["u"] if u["cats"] else "https://abcsenas.com/")
+
+
+def sena_del_dia():
+    todas = [[x["p"], lsm_url(u, x), u["n"], u["titulo"], bool(x.get("u"))] for u in LSM["unidades"] for x in u["senas"] if x.get("u")]
+    todas.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())
+    datos = json.dumps(todas, ensure_ascii=False).replace("</", "<\\/")
+    return ('<section id="sena-dia" class="tarjeta lavanda sena-dia"><h2>🤟 Seña del día</h2>'
+            '<p class="sena-palabra"><strong></strong></p><p class="suave"></p>'
+            '<div class="botones"><a class="boton" target="_blank" rel="noopener">▶️ Ver el video</a><a class="boton sec">Ir a la unidad</a></div></section>'
+            "<script>(function(){var L=" + datos + ",d=Math.floor((Date.now()-216e5)/864e5),s=L[((d%L.length)+L.length)%L.length],c=document.getElementById('sena-dia');"
+            "c.querySelector('strong').textContent='«'+s[0]+'»';c.querySelector('.suave').textContent='Unidad '+s[2]+' · '+s[3];"
+            "var a=c.querySelectorAll('a');a[0].href=s[1];a[1].href='lsm-'+s[2]+'.html';})();</script>")
+
+
+def lsm_hub():
+    unidades = "".join(
+        f'<a class="seccion {u["color"]}" href="lsm-{u["n"]}.html" data-lsm-u="{u["n"]}" data-lsm-tot="{len(u["senas"])}">'
+        f'<span class="emoji" aria-hidden="true">{u["emoji"]}</span><strong>{u["n"]}. {esc(u["titulo"])}</strong>'
+        f'<small>{len(u["senas"])} señas</small><span class="lsm-avance pastilla" hidden></span></a>' for u in LSM["unidades"])
+    letras = "".join(f'<a class="letra" href="{u}" target="_blank" rel="noopener" aria-label="Video de la letra {esc(l)}">{esc(l)}</a>' for l, u in LSM["letras"])
+    cultura = "".join(f'<li><span aria-hidden="true">{e}</span> <strong>{esc(t)}.</strong> {esc(x)}</li>' for e, t, x in LSM["cultura"])
+    pasos = "".join(f'<li><span aria-hidden="true">{e}</span><small>{esc(t)}</small></li>' for e, t in LSM["pasos"])
+    letras_js = json.dumps({l.lower(): u for l, u in LSM["letras"]}, ensure_ascii=False)
+    palabras_js = json.dumps(LSM["deletreo"], ensure_ascii=False)
+    cuerpo = (cabeza("🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana con videos, unidad por unidad.", "lavanda")
+              + sena_del_dia()
+              + f'<h2>¿Cómo se aprende?</h2><ol class="pictos">{pasos}</ol>'
+              + f'<h2>Unidades</h2><div class="rejilla">{unidades}</div>'
+              + f'<h2>✋ El abecedario</h2><p>Toca una letra para ver su video. También está el <a href="{LSM["abecedario"]}" target="_blank" rel="noopener">abecedario completo</a> y los <a href="{LSM["numeros"]}" target="_blank" rel="noopener">números</a>.</p>'
+              + f'<div class="letras">{letras}</div>'
+              + '<section class="tarjeta amarillo" id="deletreo"><h2>🔤 Practica el deletreo</h2>'
+              '<p>Deletrea esta palabra con las manos. Si no recuerdas una letra, tócala para ver su video.</p>'
+              '<p class="deletreo-palabra" aria-live="polite"></p><div class="letras deletreo-letras"></div>'
+              '<button type="button" class="boton sec" id="otra-palabra">🔄 Otra palabra</button></section>'
+              + '<h2>🎲 Juegos de señas</h2><div class="rejilla-act">'
+              '<a class="act cielo" href="juegos.html#jugar/vof:lsm-mitos/solo"><span class="act-emoji" aria-hidden="true">⚖️</span><strong>¿Es verdad? Lengua de señas</strong><small>Verdadero o falso</small></a>'
+              '<a class="act rosa" href="juegos.html#jugar/trivia:lsm-convivir/solo"><span class="act-emoji" aria-hidden="true">❓</span><strong>Convivir en señas</strong><small>Trivia</small></a>'
+              '<a class="act menta" href="juegos.html#jugar/clasifica:lsm-respeto/solo"><span class="act-emoji" aria-hidden="true">🧺</span><strong>¿Cómo se dice con respeto?</strong><small>Clasifica</small></a></div>'
+              + f'<details class="tarjeta plegable"><summary>🧏 Convivir con la comunidad Sorda</summary><ul class="lista-cultura">{cultura}</ul></details>'
+              + f'<p class="suave">{esc(LSM["intro"])} {esc(LSM["aviso"])}</p>'
+              + f"<script>window.TF_LETRAS={letras_js};window.TF_DELETREO={palabras_js};</script>")
+    return pagina("lsm.html", "Manos que hablan", cuerpo, "Aprende Lengua de Señas Mexicana: 17 unidades con videos, abecedario, deletreo y juegos.",
+                  scripts=datos_js() + scripts_nube("lsm.js"))
+
+
+def lsm_unidad(u):
+    n = u["n"]
+    senas = "".join(
+        f'<li class="sena"><strong>{esc(x["p"])}</strong>'
+        f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>'
+        f'<label class="check"><input type="checkbox" data-lsm="{n}:{i}"> Ya la aprendí</label></li>'
+        for i, x in enumerate(u["senas"]))
+    cats = "".join(f'<a class="boton sec chico" href="{esc(c["u"])}" target="_blank" rel="noopener">📂 {esc(c["n"])}</a>' for c in u["cats"])
+    frases = "".join(f'<li><span class="glosa">{esc(f["g"])}</span><small>«{esc(f["e"])}»</small></li>' for f in u["frases"])
+    aprendi = "".join(f'<li><label class="check"><input type="checkbox" data-lsm-meta="{n}:{i}"> {esc(t)}</label></li>' for i, t in enumerate(u["aprendi"]))
+    total = len(LSM["unidades"])
+    nav = ('<nav class="botones lsm-nav" aria-label="Unidades">'
+           + (f'<a class="boton sec" href="lsm-{n-1}.html">← Unidad {n-1}</a>' if n > 1 else "")
+           + (f'<a class="boton sec" href="lsm-{n+1}.html">Unidad {n+1} →</a>' if n < total else "") + "</nav>")
+    cuerpo = (cabeza(u["emoji"], f'Unidad {n}: {u["titulo"]}', u["sub"], u["color"])
+              + f'<div class="lsm-progreso tarjeta" data-u="{n}" data-tot="{len(u["senas"])}" data-titulo="{esc(u["titulo"])}"><p aria-live="polite"></p><div class="barra"><span></span></div></div>'
+              + f'<h2>Señas</h2><p class="suave">Mira el video, imita la seña frente a un espejo y márcala cuando ya te salga.</p><ul class="senas">{senas}</ul>'
+              + (f'<h2>Más videos</h2><p class="suave">En estas categorías hay más señas del tema.</p><div class="botones">{cats}</div>' if cats else "")
+              + (f'<details class="tarjeta plegable"><summary>💬 Frases para practicar</summary><p class="suave">Cada palabra en mayúsculas es una seña.</p><ul class="frases">{frases}</ul></details>' if frases else "")
+              + (f'<details class="tarjeta plegable"><summary>✅ ¿Qué aprendí?</summary><ul class="lista-check">{aprendi}</ul></details>' if aprendi else "")
+              + '<section class="tarjeta amarillo lsm-certificado" hidden><h2>🏅 ¡Terminaste la unidad!</h2>'
+              '<p>Ya puedes descargar tu certificado. Tu nombre solo se escribe en el certificado: no se guarda en internet.</p>'
+              '<label for="cert-nombre">Tu nombre</label><input id="cert-nombre" type="text" maxlength="40" autocomplete="off">'
+              '<button type="button" class="boton" id="cert-boton">🖨️ Ver e imprimir mi certificado</button></section>'
+              + nav)
+    return pagina(f"lsm-{n}.html", f'Señas: {u["titulo"]}', cuerpo, f'Unidad {n} de Lengua de Señas Mexicana: {u["titulo"]}. {u["sub"]}',
+                  scripts=datos_js() + scripts_nube("lsm.js"))
 
 
 def alumnos():
@@ -709,7 +793,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
@@ -718,6 +802,8 @@ def main():
     }
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
+    for u in LSM["unidades"]:
+        paginas[f"lsm-{u['n']}.html"] = lsm_unidad(u)
     for s in SITIO["secciones"]:
         if s.get("estado") != "listo" and f"{s['id']}.html" not in paginas:
             paginas[f"{s['id']}.html"] = pagina(f"{s['id']}.html", s["titulo"], f'<p>{esc(s["texto"])}</p>')

@@ -540,3 +540,38 @@ html.contraste .puerta { border: 3px solid #000 !important; }
 .pictos.sin-numero li::before{content:none}
 .lsm-calma .botones{display:flex;flex-wrap:wrap;gap:.6rem}
 .lsm-calma .pictos small{font-size:.78rem;overflow-wrap:anywhere}
+/* Manos que hablan */
+.sena-dia .sena-palabra { font-size: 1.8rem; margin: .2rem 0; }
+.sena-dia .botones { display: flex; flex-wrap: wrap; gap: .6rem; }
+.lsm-avance { align-self: flex-start; }
+.letras { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0 1.2rem; }
+.letra { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 48px; padding: 0 .4rem; border-radius: 12px;
+  background: var(--tarjeta); border: 2px solid var(--lavanda); font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--texto); }
+a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
+.deletreo-palabra { font-size: 2rem; font-weight: 800; margin: .3rem 0; }
+.senas { list-style: none; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.sena { background: var(--tarjeta); border: 2px solid var(--lavanda); border-radius: var(--radio); padding: .8rem; display: flex; flex-direction: column; gap: .5rem; }
+.sena strong { font-size: 1.25rem; }
+.sena.hecha { background: var(--menta); border-color: var(--menta-f, #3aa57a); }
+.lsm-progreso .barra { height: 14px; border-radius: 999px; background: var(--lavanda); overflow: hidden; }
+.lsm-progreso .barra span { display: block; height: 100%; width: 0; background: var(--menta-f, #3aa57a); transition: width .3s; }
+.frases { list-style: none; padding: 0; }
+.frases li { margin: .6rem 0; }
+.glosa { display: block; font-weight: 800; letter-spacing: .03em; }
+.lista-check, .lista-cultura { list-style: none; padding: 0; }
+.lista-cultura li { margin: .7rem 0; }
+.lsm-nav { display: flex; justify-content: space-between; margin: 1.5rem 0; }
+.lsm-certificado input { width: 100%; padding: .7rem; border-radius: 12px; border: 2px solid var(--borde); font: inherit; margin: .3rem 0 .8rem; }
+#certificado { position: fixed; inset: 0; z-index: 100; background: rgba(40,30,60,.55); overflow: auto; padding: 1rem; }
+.cert-hoja { background: #fff; max-width: 720px; margin: 1rem auto; padding: 2rem 1.5rem; text-align: center; border: 10px double #b79be6; border-radius: 18px; color: #2d2440; }
+.cert-hoja h1 { font-size: 2.4rem; margin: .2rem 0 .8rem; }
+.cert-flor { font-size: 2.2rem; margin: 0; }
+.cert-nombre { font-size: 1.8rem; font-weight: 800; border-bottom: 2px solid #b79be6; display: inline-block; min-width: 60%; padding: 0 1rem .2rem; }
+.cert-unidad { font-size: 1.4rem; font-weight: 800; }
+.cert-pie { margin-top: 1.5rem; color: #6b5f85; }
+#certificado .botones { display: flex; gap: .6rem; justify-content: center; }
+@media print {
+  body.con-certificado > *:not(#certificado) { display: none !important; }
+  body.con-certificado #certificado { position: static; background: none; padding: 0; }
+  body.con-certificado .cert-hoja { margin: 0 auto; }
+}

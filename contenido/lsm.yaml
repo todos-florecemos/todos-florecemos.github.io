@@ -1,0 +1,965 @@
+intro: Manual de Lengua de Señas Mexicana de la maestra Pamela Gaytán Macías. Cada unidad trae las señas, el video del diccionario ABC Señas y frases para practicar.
+pasos:
+- - 📱
+  - Abre el video
+- - 👀
+  - Míralo varias veces
+- - 🪞
+  - Imita la seña frente a un espejo
+- - ✅
+  - Marca «Ya la aprendí»
+aviso: 'Los videos son del diccionario ABC Señas (abcsenas.com), no de este sitio. La LSM cambia un poco de una región a otra: la mejor maestra siempre será la comunidad Sorda de tu ciudad.'
+abecedario: https://abcsenas.com/senas/66-abecedario/
+numeros: https://abcsenas.com/categories/numeros-y-medidas
+deletreo:
+- sol
+- mar
+- luz
+- pan
+- oso
+- casa
+- mesa
+- gato
+- lápiz
+- perro
+- calle
+- niño
+- queso
+- jirafa
+- México
+- Zacatecas
+- guitarra
+- llave
+- chocolate
+- pingüino
+cultura:
+- - 🙋
+  - Para llamar a una persona sorda
+  - Mueve la mano donde te vea o tócale suave el hombro. En el salón, apaga y prende la luz una vez. Nunca le grites por la espalda ni le avientes cosas.
+- - 👀
+  - Mírala a los ojos
+  - Ver a otro lado mientras alguien te seña es como taparse los oídos. No te tapes la boca ni te pongas a contraluz.
+- - 👐
+  - El aplauso visual
+  - Se aplaude levantando las manos y agitándolas en el aire, para que el aplauso se vea.
+- - 🏷️
+  - La seña personal
+  - 'Es el nombre en señas de cada quien. No te la pones tú: te la da la comunidad Sorda.'
+- - 💬
+  - Dilo con respeto
+  - Di «persona sorda», no «sordomudo». Di «Lengua de Señas Mexicana», no «lenguaje de señas».
+unidades:
+- n: 1
+  titulo: Saludos y cortesía
+  sub: Las primeras señas de cualquier conversación.
+  senas:
+  - p: hola
+    u: https://abcsenas.com/senas/25-hola/
+  - p: buenos días
+    u: https://abcsenas.com/senas/169-buenos-dias/
+  - p: buenas tardes
+    u: https://abcsenas.com/senas/179-buenas-tardes/
+  - p: buenas noches
+    u: https://abcsenas.com/senas/182-buenas-noches/
+  - p: ¿cómo estás?
+    u: https://abcsenas.com/senas/207-como-estas/
+  - p: gracias
+    u: https://abcsenas.com/senas/82-gracias/
+  - p: por favor
+    u: https://abcsenas.com/senas/247-por-favor/
+  - p: permiso
+    u: https://abcsenas.com/senas/266-permiso/
+  - p: adiós
+    u: https://abcsenas.com/senas/84-adios/
+  - p: nos vemos
+    u: https://abcsenas.com/senas/206-nos-vemos/
+  - p: ojalá
+    u: https://abcsenas.com/senas/87-ojala/
+  - p: bien
+  - p: mal
+  - p: contento
+  - p: más o menos
+  - p: mucho gusto
+  - p: perdón
+  cats:
+  - n: Comunicación
+    u: https://abcsenas.com/categories/comunicacion
+  - n: Interjecciones y expresiones
+    u: https://abcsenas.com/categories/interjecciones
+  frases:
+  - g: HOLA. TÚ CÓMO-ESTÁS?
+    e: Hola, ¿cómo estás?
+  - g: YO BIEN. GRACIAS.
+    e: Estoy bien, gracias.
+  - g: BUENOS-DÍAS MAESTRO!
+    e: ¡Buenos días, maestro!
+  aprendi:
+  - Saludo de acuerdo con la hora del día.
+  - Doy las gracias y pido permiso o un favor.
+  - Pregunto cómo está alguien usando la expresión de la cara.
+  - Sé cómo llamar la atención de una persona sorda.
+  emoji: 👋
+  color: rosa
+- n: 2
+  titulo: ¿Quién soy? Personas y pronombres
+  sub: Hablar de mí, de ti y de los demás.
+  senas:
+  - p: yo
+    u: https://abcsenas.com/senas/30-yo/
+  - p: tú
+    u: https://abcsenas.com/senas/34-tu/
+  - p: él
+    u: https://abcsenas.com/senas/37-el/
+  - p: ella
+    u: https://abcsenas.com/senas/38-ella/
+  - p: nosotros
+    u: https://abcsenas.com/senas/41-nosotros/
+  - p: ustedes
+    u: https://abcsenas.com/senas/43-ustedes/
+  - p: ellos
+    u: https://abcsenas.com/senas/39-ellos/
+  - p: ellas
+    u: https://abcsenas.com/senas/42-ellas/
+  - p: mío
+    u: https://abcsenas.com/senas/47-mio/
+  - p: tuyo
+    u: https://abcsenas.com/senas/49-tuyo/
+  - p: su
+    u: https://abcsenas.com/senas/50-su/
+  - p: suyo
+    u: https://abcsenas.com/senas/51-suyo/
+  - p: adulto
+    u: https://abcsenas.com/senas/91-adulto/
+  - p: nombre
+  - p: sordo
+  - p: oyente
+  - p: niño
+  - p: niña
+  - p: amigo
+  cats:
+  - n: Pronombres
+    u: https://abcsenas.com/categories/pronombres
+  - n: Familia y relaciones
+    u: https://abcsenas.com/categories/familia-y-relaciones
+  frases:
+  - g: YO NOMBRE P-A-M-E-L-A
+    e: Me llamo Pamela.
+  - g: TÚ NOMBRE QUÉ?
+    e: ¿Cómo te llamas?
+  - g: YO SORDO. TÚ SORDO TÚ?
+    e: Yo soy sordo. ¿Tú eres sordo?
+  aprendi:
+  - Uso yo, tú, él, ella, nosotros, ustedes, ellos.
+  - Me presento deletreando mi nombre.
+  - Pregunto el nombre de otra persona.
+  - Sé qué es una seña personal y quién la da.
+  emoji: 🙋
+  color: lavanda
+- n: 3
+  titulo: En la escuela
+  sub: Objetos, personas y materias del salón de clases.
+  senas:
+  - p: escuela
+    u: https://abcsenas.com/senas/220-escuela/
+  - p: maestro
+    u: https://abcsenas.com/senas/244-maestro/
+  - p: alumno
+    u: https://abcsenas.com/senas/245-alumno/
+  - p: director
+    u: https://abcsenas.com/senas/263-director/
+  - p: tutor
+    u: https://abcsenas.com/senas/261-tutor/
+  - p: clase
+    u: https://abcsenas.com/senas/249-clase/
+  - p: lección
+    u: https://abcsenas.com/senas/253-leccion/
+  - p: baño
+    u: https://abcsenas.com/senas/246-bano/
+  - p: recreo
+    u: https://abcsenas.com/senas/264-recreo/
+  - p: tarea
+    u: https://abcsenas.com/senas/258-tarea/
+  - p: calificación
+    u: https://abcsenas.com/senas/209-calificacion/
+  - p: puntual
+    u: https://abcsenas.com/senas/255-puntual/
+  - p: libro
+    u: https://abcsenas.com/senas/225-libro/
+  - p: cuaderno
+    u: https://abcsenas.com/senas/250-cuaderno/
+  - p: lápiz
+    u: https://abcsenas.com/senas/222-lapiz/
+  - p: pluma
+    u: https://abcsenas.com/senas/234-pluma/
+  - p: goma
+    u: https://abcsenas.com/senas/252-goma/
+  - p: sacapuntas
+    u: https://abcsenas.com/senas/257-sacapuntas/
+  - p: regla
+    u: https://abcsenas.com/senas/256-regla/
+  - p: escuadra
+    u: https://abcsenas.com/senas/251-escuadra/
+  - p: compás
+    u: https://abcsenas.com/senas/211-compas/
+  - p: papel
+    u: https://abcsenas.com/senas/232-papel/
+  - p: página
+    u: https://abcsenas.com/senas/230-pagina/
+  - p: engrapadora
+    u: https://abcsenas.com/senas/217-engrapadora/
+  - p: pizarrón
+    u: https://abcsenas.com/senas/214-pizarron/
+  - p: lámpara
+    u: https://abcsenas.com/senas/213-lampara/
+  - p: micrófono
+    u: https://abcsenas.com/senas/228-microfono/
+  - p: diccionario
+    u: https://abcsenas.com/senas/215-diccionario/
+  - p: enciclopedia
+    u: https://abcsenas.com/senas/219-enciclopedia/
+  - p: mapa
+    u: https://abcsenas.com/senas/227-mapa/
+  - p: bandera
+    u: https://abcsenas.com/senas/208-bandera/
+  - p: diploma
+    u: https://abcsenas.com/senas/216-diploma/
+  - p: materiales
+    u: https://abcsenas.com/senas/267-materiales/
+  - p: cosas
+    u: https://abcsenas.com/senas/259-cosas/
+  - p: agua
+    u: https://abcsenas.com/senas/265-agua/
+  - p: matemáticas
+    u: https://abcsenas.com/senas/260-matematicas/
+  - p: español
+    u: https://abcsenas.com/senas/116-espanol/
+  - p: inglés
+    u: https://abcsenas.com/senas/243-ingles/
+  - p: ciencia
+    u: https://abcsenas.com/senas/210-ciencia/
+  - p: biología
+    u: https://abcsenas.com/senas/239-biologia/
+  - p: química
+    u: https://abcsenas.com/senas/235-quimica/
+  - p: física
+    u: https://abcsenas.com/senas/238-fisica/
+  - p: geografía
+    u: https://abcsenas.com/senas/226-geografia/
+  - p: historia
+    u: https://abcsenas.com/senas/221-historia/
+  - p: artes
+    u: https://abcsenas.com/senas/242-artes/
+  - p: música
+    u: https://abcsenas.com/senas/229-musica/
+  - p: deportes
+    u: https://abcsenas.com/senas/241-deportes/
+  - p: ética
+    u: https://abcsenas.com/senas/240-etica/
+  - p: computación
+    u: https://abcsenas.com/senas/212-computacion/
+  - p: tecnología
+    u: https://abcsenas.com/senas/262-tecnologia/
+  - p: lectura
+    u: https://abcsenas.com/senas/223-lectura/
+  - p: palabra
+    u: https://abcsenas.com/senas/231-palabra/
+  - p: letra
+  - p: idioma
+    u: https://abcsenas.com/senas/27-idioma/
+  - p: lengua de señas
+    u: https://abcsenas.com/senas/224-lengua-de-senas/
+  - p: preparatoria
+    u: https://abcsenas.com/senas/236-preparatoria/
+  - p: universidad
+    u: https://abcsenas.com/senas/237-universidad/
+  - p: silla
+  - p: mesa
+  - p: mochila
+  - p: tijeras
+  - p: colores
+  - p: examen
+  cats:
+  - n: Educación y escuela
+    u: https://abcsenas.com/categories/educacion-y-escuela
+  - n: Vocabulario del docente
+    u: https://abcsenas.com/categories/profesor-docente
+  frases:
+  - g: MAESTRO, YO BAÑO, PERMISO?
+    e: Maestro, ¿me da permiso de ir al baño?
+  - g: TAREA MATEMÁTICAS, TÚ TERMINAR?
+    e: ¿Terminaste la tarea de matemáticas?
+  - g: LÁPIZ, TÚ TENER?
+    e: ¿Tienes un lápiz?
+  aprendi:
+  - Nombro a las personas y lugares de la escuela.
+  - Pido útiles escolares en LSM.
+  - Nombro al menos 8 materias.
+  - Sé cómo acomodar el salón si hay un alumno sordo.
+  emoji: 🏫
+  color: cielo
+- n: 4
+  titulo: Los colores
+  sub: Describir el mundo con color.
+  senas:
+  - p: color
+    u: https://abcsenas.com/senas/159-color/
+  - p: rojo
+    u: https://abcsenas.com/senas/161-rojo/
+  - p: azul
+    u: https://abcsenas.com/senas/154-azul/
+  - p: amarillo
+    u: https://abcsenas.com/senas/153-amarillo/
+  - p: verde
+    u: https://abcsenas.com/senas/168-verde/
+  - p: naranja
+    u: https://abcsenas.com/senas/163-naranja/
+  - p: morado
+    u: https://abcsenas.com/senas/166-morado/
+  - p: rosa
+    u: https://abcsenas.com/senas/162-rosa/
+  - p: café
+    u: https://abcsenas.com/senas/157-cafe/
+  - p: negro
+    u: https://abcsenas.com/senas/167-negro/
+  - p: blanco
+    u: https://abcsenas.com/senas/155-blanco/
+  - p: gris
+    u: https://abcsenas.com/senas/160-gris/
+  - p: cuadrado
+  - p: círculo
+  - p: triángulo
+  - p: estrella
+  - p: corazón
+  - p: arcoíris
+  cats:
+  - n: Colores y formas
+    u: https://abcsenas.com/categories/colores-y-formas
+  frases:
+  - g: MANZANA COLOR QUÉ?
+    e: ¿De qué color es la manzana?
+  - g: MANZANA ROJO.
+    e: La manzana es roja.
+  - g: TÚ COLOR FAVORITO CUÁL?
+    e: ¿Cuál es tu color favorito?
+  aprendi:
+  - Hago la seña de 11 colores.
+  - Pregunto de qué color es algo.
+  - Sé qué es una seña inicializada.
+  emoji: 🎨
+  color: amarillo
+- n: 5
+  titulo: 'El tiempo: días, meses y horas'
+  sub: Ubicar las cosas en el calendario.
+  senas:
+  - p: lunes
+    u: https://abcsenas.com/senas/93-lunes/
+  - p: martes
+    u: https://abcsenas.com/senas/94-martes/
+  - p: miércoles
+    u: https://abcsenas.com/senas/102-miercoles/
+  - p: jueves
+    u: https://abcsenas.com/senas/103-jueves/
+  - p: viernes
+    u: https://abcsenas.com/senas/106-viernes/
+  - p: sábado
+    u: https://abcsenas.com/senas/111-sabado/
+  - p: domingo
+    u: https://abcsenas.com/senas/112-domingo/
+  - p: día
+    u: https://abcsenas.com/senas/114-dia/
+  - p: semana
+    u: https://abcsenas.com/senas/115-semana/
+  - p: mes
+    u: https://abcsenas.com/senas/142-mes/
+  - p: año
+    u: https://abcsenas.com/senas/137-ano/
+  - p: calendario
+    u: https://abcsenas.com/senas/138-calendario/
+  - p: enero
+    u: https://abcsenas.com/senas/121-enero/
+  - p: febrero
+    u: https://abcsenas.com/senas/123-febrero/
+  - p: marzo
+    u: https://abcsenas.com/senas/125-marzo/
+  - p: abril
+    u: https://abcsenas.com/senas/126-abril/
+  - p: mayo
+    u: https://abcsenas.com/senas/127-mayo/
+  - p: junio
+    u: https://abcsenas.com/senas/128-junio/
+  - p: julio
+    u: https://abcsenas.com/senas/129-julio/
+  - p: agosto
+    u: https://abcsenas.com/senas/130-agosto/
+  - p: septiembre
+    u: https://abcsenas.com/senas/131-septiembre/
+  - p: octubre
+    u: https://abcsenas.com/senas/132-octubre/
+  - p: noviembre
+    u: https://abcsenas.com/senas/134-noviembre/
+  - p: diciembre
+    u: https://abcsenas.com/senas/135-diciembre/
+  - p: hora
+    u: https://abcsenas.com/senas/139-hora/
+  - p: minuto
+    u: https://abcsenas.com/senas/143-minuto/
+  - p: segundo
+    u: https://abcsenas.com/senas/144-segundo/
+  - p: tiempo
+    u: https://abcsenas.com/senas/145-tiempo/
+  - p: mañana
+    u: https://abcsenas.com/senas/141-manana/
+  - p: próximo
+    u: https://abcsenas.com/senas/149-proximo/
+  - p: siglo
+    u: https://abcsenas.com/senas/147-siglo/
+  - p: ayer
+  - p: hoy
+  - p: mañana (día siguiente)
+  - p: noche
+  - p: cumpleaños
+  - p: fiesta
+  cats:
+  - n: Tiempo y calendario
+    u: https://abcsenas.com/categories/tiempo-y-calendario
+  frases:
+  - g: HOY QUÉ DÍA?
+    e: ¿Qué día es hoy?
+  - g: MI CUMPLEAÑOS, MAYO 10.
+    e: Mi cumpleaños es el 10 de mayo.
+  - g: SEMANA PRÓXIMO, YO IR VIAJE.
+    e: La próxima semana voy a ir de viaje.
+  aprendi:
+  - Digo los días de la semana en orden.
+  - Digo los 12 meses.
+  - Digo la fecha de hoy y de mi cumpleaños.
+  - Sé ubicar pasado y futuro en la línea del tiempo.
+  emoji: 📅
+  color: menta
+- n: 6
+  titulo: Mi familia
+  sub: Mamá, papá, hermanos, abuelos… y las relaciones entre las personas.
+  senas:
+  - p: mamá
+  - p: papá
+  - p: hermano
+  - p: hermana
+  - p: abuela
+  - p: abuelo
+  - p: bebé
+  - p: tía
+  - p: tío
+  - p: primo
+  - p: esposo/esposa
+  - p: familia
+  - p: amigo
+  - p: novio/novia
+  - p: hijo
+  - p: hija
+  cats:
+  - n: Familia y relaciones
+    u: https://abcsenas.com/categories/familia-y-relaciones
+  frases:
+  - g: 'MI FAMILIA: MAMÁ, PAPÁ, HERMANO DOS.'
+    e: En mi familia están mi mamá, mi papá y mis dos hermanos.
+  - g: TÚ HERMANO CUÁNTOS?
+    e: ¿Cuántos hermanos tienes?
+  - g: MI ABUELA SORDO.
+    e: Mi abuela es sorda.
+  aprendi:
+  - Hago la seña de al menos 10 miembros de la familia.
+  - Presento a mi familia.
+  - Pregunto por la familia de otro.
+  emoji: 👨‍👩‍👧
+  color: durazno
+- n: 7
+  titulo: Acciones de todos los días
+  sub: 'Los verbos más usados: comer, jugar, ir, dormir…'
+  senas:
+  - p: comer
+    u: https://abcsenas.com/senas/13-comer/
+  - p: jugar
+    u: https://abcsenas.com/senas/12-jugar/
+  - p: dormir
+    u: https://abcsenas.com/senas/16-dormir/
+  - p: descansar
+    u: https://abcsenas.com/senas/14-descansar/
+  - p: ir
+    u: https://abcsenas.com/senas/23-ir/
+  - p: arrepentirse
+    u: https://abcsenas.com/senas/118-arrepentir/
+  - p: beber
+  - p: estudiar
+  - p: escribir
+  - p: leer
+  - p: ver
+  - p: pensar
+  - p: correr
+  - p: bañarse
+  - p: caminar
+  - p: platicar
+  - p: querer / amar
+  - p: venir
+  - p: trabajar
+  - p: entender
+  - p: saber
+  - p: tener
+  cats:
+  - n: Acciones básicas
+    u: https://abcsenas.com/categories/acciones-basicas
+  - n: Verbos
+    u: https://abcsenas.com/categories/verbos
+  frases:
+  - g: MAÑANA YO COMER, DESPUÉS ESCUELA IR.
+    e: En la mañana como y después voy a la escuela.
+  - g: TÚ JUGAR FUTBOL GUSTAR?
+    e: ¿Te gusta jugar futbol?
+  - g: YO CANSADO. DORMIR QUERER.
+    e: Estoy cansado. Quiero dormir.
+  aprendi:
+  - Hago la seña de al menos 12 verbos.
+  - Describo mi rutina diaria.
+  - Sé qué es un verbo direccional.
+  emoji: 🏃
+  color: rosa
+- n: 8
+  titulo: La comida
+  sub: Alimentos, bebidas y hábitos en la mesa.
+  senas:
+  - p: comer
+    u: https://abcsenas.com/senas/13-comer/
+  - p: agua
+    u: https://abcsenas.com/senas/265-agua/
+  - p: pan
+  - p: leche
+  - p: huevo
+  - p: taco
+  - p: tortilla
+  - p: frijoles
+  - p: arroz
+  - p: manzana
+  - p: plátano
+  - p: naranja
+    u: https://abcsenas.com/senas/163-naranja/
+  - p: queso
+  - p: pollo
+  - p: sopa
+  - p: dulce
+  - p: café
+    u: https://abcsenas.com/senas/157-cafe/
+  - p: jugo
+  cats:
+  - n: Alimentos y bebidas
+    u: https://abcsenas.com/categories/alimentos-y-bebidas
+  - n: Cocina
+    u: https://abcsenas.com/categories/cocinero-chef
+  frases:
+  - g: YO HAMBRE. TÚ HAMBRE?
+    e: Tengo hambre. ¿Tú tienes hambre?
+  - g: TACO YO GUSTAR MUCHO.
+    e: Me gustan mucho los tacos.
+  - g: LECHE YO NO-GUSTAR.
+    e: No me gusta la leche.
+  aprendi:
+  - Nombro al menos 15 alimentos.
+  - Digo lo que me gusta y lo que no, con la cara correcta.
+  - Pido comida en LSM.
+  emoji: 🌮
+  color: amarillo
+- n: 9
+  titulo: Los animales
+  sub: Mascotas, animales de la granja y de la selva.
+  senas:
+  - p: perro
+  - p: gato
+  - p: pájaro
+  - p: pez
+  - p: vaca
+  - p: caballo
+  - p: cerdo
+  - p: gallina
+  - p: conejo
+  - p: ratón
+  - p: león
+  - p: elefante
+  - p: mono
+  - p: serpiente
+  - p: tortuga
+  - p: mariposa
+  cats:
+  - n: Animales
+    u: https://abcsenas.com/categories/animales
+  - n: Seres vivos
+    u: https://abcsenas.com/categories/seres-vivos
+  frases:
+  - g: TÚ MASCOTA TENER?
+    e: ¿Tienes mascota?
+  - g: YO PERRO TENER. NOMBRE M-A-X. COLOR CAFÉ.
+    e: Tengo un perro, se llama Max y es café.
+  - g: ELEFANTE GRANDE, RATÓN CHIQUITO.
+    e: El elefante es grande y el ratón es chiquito.
+  aprendi:
+  - Hago la seña de al menos 12 animales.
+  - Describo un animal con tamaño y color.
+  - Sé qué es un clasificador.
+  emoji: 🐶
+  color: menta
+- n: 10
+  titulo: Emociones y estados
+  sub: Feliz, triste, enojado… y cómo lo dice la cara.
+  senas:
+  - p: afortunado
+    u: https://abcsenas.com/senas/92-afortunado/
+  - p: absurdo
+    u: https://abcsenas.com/senas/90-absurdo/
+  - p: feliz
+  - p: triste
+  - p: enojado
+  - p: miedo
+  - p: sorprendido
+  - p: cansado
+  - p: nervioso
+  - p: enamorado
+  - p: enfermo
+  - p: aburrido
+  - p: tranquilo
+  - p: preocupado
+  cats:
+  - n: Emociones y estados
+    u: https://abcsenas.com/categories/emociones-y-estados
+  - n: Adjetivos
+    u: https://abcsenas.com/categories/adjetivos
+  frases:
+  - g: TÚ SENTIR CÓMO?
+    e: ¿Cómo te sientes?
+  - g: HOY YO TRISTE. PERRO ENFERMO.
+    e: Hoy estoy triste porque mi perro está enfermo.
+  - g: EXAMEN, YO NERVIOSO MUCHO!
+    e: ¡Estoy muy nervioso por el examen!
+  aprendi:
+  - Hago la seña de al menos 10 emociones con la cara correcta.
+  - Pregunto a alguien cómo se siente.
+  - Expreso intensidad modificando la seña.
+  emoji: 😊
+  color: lavanda
+- n: 11
+  titulo: Mi cuerpo y la salud
+  sub: Las partes del cuerpo y cómo decir que algo duele.
+  senas:
+  - p: cabeza
+  - p: ojo
+  - p: oreja
+  - p: nariz
+  - p: boca
+  - p: diente
+  - p: brazo
+  - p: mano
+  - p: pierna
+  - p: pie
+  - p: corazón
+  - p: dolor
+  - p: medicina
+  - p: doctor
+  - p: hospital
+  - p: gripa
+  cats:
+  - n: Cuerpo humano
+    u: https://abcsenas.com/categories/cuerpo-humano
+  - n: Salud y enfermedad
+    u: https://abcsenas.com/categories/salud-y-enfermedad
+  - n: Médico
+    u: https://abcsenas.com/categories/medico
+  frases:
+  - g: CABEZA DOLOR.
+    e: Me duele la cabeza.
+  - g: TÚ DOLOR DÓNDE?
+    e: ¿Dónde te duele?
+  - g: MAMÁ HABLAR, DOCTOR IR.
+    e: Hay que avisar a mamá e ir al doctor.
+  aprendi:
+  - Nombro al menos 12 partes del cuerpo.
+  - Digo qué me duele.
+  - Pregunto a alguien dónde le duele.
+  emoji: 🩺
+  color: cielo
+- n: 12
+  titulo: La casa
+  sub: Cuartos, muebles y objetos del hogar.
+  senas:
+  - p: casa
+    u: https://abcsenas.com/senas/1-casa/
+  - p: baño
+    u: https://abcsenas.com/senas/246-bano/
+  - p: lámpara
+    u: https://abcsenas.com/senas/213-lampara/
+  - p: puerta
+  - p: ventana
+  - p: cama
+  - p: silla
+  - p: sillón
+  - p: televisión
+  - p: cocina
+  - p: recámara
+  - p: regadera
+  - p: jardín
+  - p: escoba
+  - p: llave
+  cats:
+  - n: Casa y hogar
+    u: https://abcsenas.com/categories/casa-y-hogar
+  frases:
+  - g: MI CASA CUARTO TRES.
+    e: Mi casa tiene tres cuartos.
+  - g: LIBRO DÓNDE? MESA ARRIBA.
+    e: ¿Dónde está el libro? Sobre la mesa.
+  - g: TÚ CASA GRANDE?
+    e: ¿Tu casa es grande?
+  aprendi:
+  - Nombro al menos 10 objetos de la casa.
+  - Describo mi casa.
+  - Digo dónde está un objeto usando el espacio.
+  emoji: 🏠
+  color: durazno
+- n: 13
+  titulo: La ropa
+  sub: Prendas de vestir y accesorios.
+  senas:
+  - p: playera
+  - p: pantalón
+  - p: vestido
+  - p: zapatos
+  - p: calcetines
+  - p: chamarra
+  - p: gorra
+  - p: bufanda
+  - p: lentes
+  - p: mochila
+  - p: reloj
+  - p: corbata
+  cats:
+  - n: Ropa y accesorios
+    u: https://abcsenas.com/categories/ropa-y-accesorios
+  frases:
+  - g: HOY YO PLAYERA AZUL, PANTALÓN NEGRO.
+    e: Hoy traigo playera azul y pantalón negro.
+  - g: FRÍO! CHAMARRA PONER.
+    e: ¡Hace frío! Ponte la chamarra.
+  aprendi:
+  - Nombro al menos 10 prendas.
+  - Describo la ropa de otra persona con colores.
+  emoji: 👕
+  color: rosa
+- n: 14
+  titulo: El clima y la naturaleza
+  sub: Sol, lluvia, frío… y lo que hay a nuestro alrededor.
+  senas:
+  - p: tiempo
+    u: https://abcsenas.com/senas/145-tiempo/
+  - p: sol
+  - p: lluvia
+  - p: nube
+  - p: viento
+  - p: frío
+  - p: calor
+  - p: rayo
+  - p: arcoíris
+  - p: árbol
+  - p: flor
+  - p: montaña
+  - p: mar
+  - p: estrella
+  - p: luna
+  cats:
+  - n: Clima y ambiente
+    u: https://abcsenas.com/categories/clima-y-ambiente
+  - n: Naturaleza y geografía
+    u: https://abcsenas.com/categories/naturaleza-y-geografia
+  - n: Plantas
+    u: https://abcsenas.com/categories/plantas
+  frases:
+  - g: HOY TIEMPO CÓMO?
+    e: ¿Cómo está el clima hoy?
+  - g: HOY SOL, CALOR MUCHO.
+    e: Hoy hace sol y mucho calor.
+  - g: AYER LLOVER FUERTE.
+    e: Ayer llovió muy fuerte.
+  aprendi:
+  - Describo el clima del día.
+  - Nombro al menos 10 elementos de la naturaleza.
+  - Modulo una seña para expresar intensidad.
+  emoji: 🌦️
+  color: cielo
+- n: 15
+  titulo: La ciudad y el transporte
+  sub: Lugares, direcciones y medios de transporte.
+  senas:
+  - p: ir
+    u: https://abcsenas.com/senas/23-ir/
+  - p: escuela
+    u: https://abcsenas.com/senas/220-escuela/
+  - p: universidad
+    u: https://abcsenas.com/senas/237-universidad/
+  - p: hospital
+  - p: tienda
+  - p: mercado
+  - p: iglesia
+  - p: parque
+  - p: banco
+  - p: camión
+  - p: carro
+  - p: bicicleta
+  - p: avión
+  - p: taxi
+  - p: metro
+  - p: moto
+  - p: caminar
+  cats:
+  - n: Lugares de la ciudad
+    u: https://abcsenas.com/categories/lugares-de-la-ciudad
+  - n: Transporte y movilidad
+    u: https://abcsenas.com/categories/transporte-y-movilidad
+  - n: Ciudades y lugares
+    u: https://abcsenas.com/categories/ciudades-y-lugares
+  frases:
+  - g: TÚ ESCUELA IR CÓMO?
+    e: ¿Cómo te vas a la escuela?
+  - g: YO CAMIÓN. TÚ?
+    e: Yo en camión. ¿Y tú?
+  - g: MERCADO DÓNDE?
+    e: ¿Dónde está el mercado?
+  aprendi:
+  - Nombro al menos 10 lugares.
+  - Nombro los medios de transporte.
+  - Digo a dónde voy y cómo llego.
+  emoji: 🚌
+  color: amarillo
+- n: 16
+  titulo: Hacer preguntas
+  sub: ¿Qué?, ¿quién?, ¿dónde?, ¿cuándo?, ¿por qué?, ¿cómo?
+  senas:
+  - p: ¿por qué?
+    u: https://abcsenas.com/senas/201-por-que/
+  - p: ¿cómo estás?
+    u: https://abcsenas.com/senas/207-como-estas/
+  - p: ¿qué?
+  - p: ¿quién?
+  - p: ¿dónde?
+  - p: ¿cuándo?
+  - p: ¿cómo?
+  - p: ¿cuántos?
+  - p: ¿cuál?
+  - p: sí
+  - p: 'no'
+  cats:
+  - n: Pronombres e interrogativos
+    u: https://abcsenas.com/categories/pronombres
+  - n: Adverbios
+    u: https://abcsenas.com/categories/adverbios
+  frases:
+  - g: TÚ VIVIR DÓNDE?
+    e: ¿Dónde vives?
+  - g: TÚ CANSADO?
+    e: ¿Estás cansado?
+  - g: FIESTA CUÁNDO?
+    e: ¿Cuándo es la fiesta?
+  - g: ESCUELA TÚ NO-IR, POR-QUÉ?
+    e: ¿Por qué no fuiste a la escuela?
+  aprendi:
+  - Distingo preguntas de sí o no y abiertas.
+  - Uso cejas levantadas y fruncidas correctamente.
+  - Uso al menos 6 palabras interrogativas.
+  emoji: ❓
+  color: lavanda
+- n: 17
+  titulo: Emergencias y seguridad
+  sub: Señas que pueden ayudar a alguien en un momento difícil.
+  senas:
+  - p: hora
+    u: https://abcsenas.com/senas/139-hora/
+  - p: ayuda
+  - p: peligro
+  - p: fuego
+  - p: ambulancia
+  - p: policía
+  - p: bombero
+  - p: herido
+  - p: salida
+  - p: correr
+  - p: alto
+  - p: llamar
+  - p: casa / dirección
+  cats:
+  - n: Seguridad y emergencias
+    u: https://abcsenas.com/categories/seguridad-y-emergencias
+  - n: Servicios públicos
+    u: https://abcsenas.com/categories/servicios-publicos
+  frases:
+  - g: TÚ AYUDA NECESITAR?
+    e: ¿Necesitas ayuda?
+  - g: FUEGO! SALIDA IR, RÁPIDO!
+    e: ¡Fuego! Ve a la salida, rápido.
+  aprendi:
+  - Pido y ofrezco ayuda en LSM.
+  - Aviso de un peligro.
+  - Sé qué servicio de emergencia accesible hay en mi estado.
+  emoji: 🆘
+  color: durazno
+letras:
+- - A
+  - https://abcsenas.com/senas/7-a/
+- - B
+  - https://abcsenas.com/senas/55-b/
+- - C
+  - https://abcsenas.com/senas/56-c/
+- - D
+  - https://abcsenas.com/senas/57-d/
+- - E
+  - https://abcsenas.com/senas/35-e/
+- - F
+  - https://abcsenas.com/senas/58-f/
+- - G
+  - https://abcsenas.com/senas/59-g/
+- - H
+  - https://abcsenas.com/senas/60-h/
+- - I
+  - https://abcsenas.com/senas/61-i/
+- - J
+  - https://abcsenas.com/senas/11-j/
+- - K
+  - https://abcsenas.com/senas/62-k/
+- - L
+  - https://abcsenas.com/senas/63-l/
+- - LL
+  - https://abcsenas.com/senas/64-ll/
+- - M
+  - https://abcsenas.com/senas/65-m/
+- - N
+  - https://abcsenas.com/senas/67-n/
+- - Ñ
+  - https://abcsenas.com/senas/68-n/
+- - O
+  - https://abcsenas.com/senas/69-o/
+- - P
+  - https://abcsenas.com/senas/70-p/
+- - Q
+  - https://abcsenas.com/senas/71-q/
+- - R
+  - https://abcsenas.com/senas/72-r/
+- - RR
+  - https://abcsenas.com/senas/73-rr/
+- - S
+  - https://abcsenas.com/senas/74-s/
+- - T
+  - https://abcsenas.com/senas/32-t/
+- - U
+  - https://abcsenas.com/senas/75-u/
+- - V
+  - https://abcsenas.com/senas/76-v/
+- - W
+  - https://abcsenas.com/senas/77-w/
+- - X
+  - https://abcsenas.com/senas/78-x/
+- - Y
+  - https://abcsenas.com/senas/31-y/
+- - Z
+  - https://abcsenas.com/senas/79-z/
