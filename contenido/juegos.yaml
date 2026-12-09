@@ -245,11 +245,17 @@ trivia:
     titulo: Entiendo lo que siento
     nivel: secundaria
     preguntas:
-      - {p: "Mañana tienes examen y te sudan las manos. ¿Qué sientes, probablemente?", o: ["Nervios", "Aburrimiento", "Orgullo"], r: 0}
-      - {p: "¿Qué ayuda cuando estás muy nervioso?", o: ["Respirar lento y hacer un plan", "No dormir y estudiar toda la noche", "No decirle a nadie"], r: 0}
-      - {p: "Un amigo se burló de ti frente a todos. ¿Qué es una buena reacción?", o: ["Decirle con calma que no te gustó", "Pegarle", "Burlarte más fuerte"], r: 0}
+      - {p: "Mañana tienes examen y te sudan las manos. ¿Qué sientes, probablemente?", e: "😰", o: ["Nervios", "Aburrimiento", "Orgullo"], r: 0, x: "Los nervios son normales antes de algo importante. El cuerpo se prepara, por eso sudas o se acelera el corazón."}
+      - {p: "¿Qué ayuda cuando estás muy nervioso?", o: ["Respirar lento y hacer un plan", "No dormir y estudiar toda la noche", "No decirle a nadie"], r: 0, x: "Respirar lento calma al cuerpo, y un plan te da sensación de control. Desvelarte lo empeora."}
+      - {p: "Un amigo se burló de ti frente a todos. ¿Qué es una buena reacción?", e: "😠", o: ["Decirle con calma que no te gustó", "Pegarle", "Burlarte más fuerte"], r: 0, x: "Enojarte es válido; lo que importa es qué haces con el enojo. Decirlo con calma te protege y no hace más grande el problema."}
+      - {p: "Llevas dos semanas sin ganas de nada, duermes mal y ya no te diviertes con lo que antes te gustaba. ¿Qué tan serio es?", e: "🌧️", o: ["🔴 Es momento de contárselo a un adulto de confianza", "🟢 Es normal, se quita solo", "🟡 Mejor me lo guardo para no preocupar a nadie"], r: 0, x: "Un día triste es normal. Cuando dura semanas y te quita las ganas de todo, merece atención. Pedir ayuda no es exagerar."}
+      - {p: "Un compañero te dice en secreto que se quiere hacer daño. ¿Qué haces?", e: "🤝", o: ["🔴 Le digo a un adulto de confianza aunque me pidió no contarlo", "🟡 Guardo el secreto porque es mi amigo", "🟢 No le hago caso, seguro es broma"], r: 0, x: "Hay secretos que no se guardan: si alguien corre peligro, avisar a un adulto es la forma de cuidarlo, no una traición."}
+      - {p: "Te invitan a una fiesta y alguien te ofrece alcohol. Te da pena decir que no. ¿Qué es lo más seguro?", e: "🥤", o: ["🟢 Decir «no, gracias» y tener un plan para irme si me siento incómodo", "🔴 Tomar para que no se burlen", "🟡 Tomar poquito para quedar bien"], r: 0, x: "La presión del grupo es fuerte. Ayuda tener una frase lista y un adulto al que puedas llamar para que pase por ti."}
+      - {p: "Alguien que conociste en un juego en línea te pide fotos y que no le digas a tus papás. ¿Qué tan riesgoso es?", e: "📱", o: ["🔴 Muy riesgoso: no las mando, lo bloqueo y le aviso a un adulto", "🟡 Depende de si es amable", "🟢 No pasa nada si son fotos normales"], r: 0, x: "Cuando un desconocido pide secreto, es una señal de alerta. Guarda las capturas y cuéntaselo a un adulto."}
+      - {p: "Estás tan enojado que sientes que vas a explotar. ¿Qué haces primero?", e: "🌋", o: ["Alejarme un momento y respirar", "Contestar lo primero que pienso", "Aventar lo que tenga en la mano"], r: 0, x: "Primero bajar el enojo y luego hablar. Con el enojo arriba decimos cosas de las que nos arrepentimos."}
       - {p: "¿Qué es la empatía?", o: ["Ponerse en el lugar del otro", "Ganar siempre", "Pensar solo en mí"], r: 0}
-      - {p: "Si alguien de tu grupo está triste, ¿qué puedes hacer?", o: ["Preguntarle si quiere platicar", "Ignorarlo", "Contárselo a todos"], r: 0}
+      - {p: "Si alguien de tu grupo está triste, ¿qué puedes hacer?", o: ["Preguntarle si quiere platicar", "Ignorarlo", "Contárselo a todos"], r: 0, x: "A veces basta con estar. No tienes que resolverle el problema."}
+      - {p: "¿Quién es un adulto de confianza?", e: "🧑‍🏫", o: ["Alguien que te escucha, te cuida y no te pide guardar secretos peligrosos", "Cualquier persona mayor que tú", "Alguien que conociste en internet"], r: 0, x: "Puede ser tu mamá, papá, un familiar, tu maestra o la orientadora. Vale la pena tener más de uno."}
   - id: tamanos
     titulo: Grande y pequeño
     nivel: preescolar
@@ -385,6 +391,48 @@ clasifica:
     nivel: primaria
     grupos: [["✌️", Par], ["☝️", Non]]
     items: [["2️⃣", El 2, 0], ["3️⃣", El 3, 1], ["8️⃣", El 8, 0], ["7️⃣", El 7, 1], ["🔟", El 10, 0], ["5️⃣", El 5, 1], ["4️⃣", El 4, 0], ["9️⃣", El 9, 1]]
+  - id: semaforo-chicos
+    titulo: "Semáforo: ¿estoy seguro?"
+    nivel: preescolar
+    grupos: [["🟢", Todo bien], ["🟡", Con cuidado], ["🔴", Pido ayuda a un adulto]]
+    items:
+      - ["🧸", "Juego con mis amigos en el recreo", 0, "Jugar con amigos es divertido y seguro."]
+      - ["🛝", "Me subo a la resbaladilla", 1, "Es divertido. Hay que esperar mi turno y bajar sentado."]
+      - ["🚶", "Un señor que no conozco me dice que me vaya con él", 2, "Nunca me voy con alguien que no conozco. Corro con un adulto de confianza."]
+      - ["🤕", "Me caí y me duele mucho", 2, "Si algo me duele mucho le aviso a un adulto para que me cure."]
+      - ["🍬", "Un niño me invita un dulce en el salón", 1, "Mejor pregunto a mi maestra antes de comerlo."]
+      - ["😢", "Alguien me pega o me empuja", 2, "Si alguien me lastima se lo digo a un adulto. No es acusar; es cuidarme."]
+      - ["🎨", "Pinto un dibujo", 0, "Pintar es seguro y me ayuda a calmarme."]
+      - ["🙊", "Alguien me dice que guarde un secreto que me hace sentir mal", 2, "Los secretos que me hacen sentir mal se cuentan a un adulto de confianza."]
+  - id: semaforo-primaria
+    titulo: "Semáforo del riesgo"
+    nivel: primaria
+    grupos: [["🟢", Todo bien], ["🟡", Con cuidado], ["🔴", Pido ayuda a un adulto]]
+    items:
+      - ["😤", "Me enojé porque perdí en un juego", 0, "Enojarse es normal. Respiro y sigo jugando."]
+      - ["📱", "Un desconocido me escribe en un juego en línea", 1, "No le doy datos míos y si insiste le aviso a un adulto."]
+      - ["🗣️", "Unos niños se burlan de mí todos los días", 2, "Si se repite todos los días es acoso. Hay que decírselo a la maestra y a mi familia."]
+      - ["😟", "Estoy nervioso por un examen", 0, "Es normal. Repasar y respirar ayuda."]
+      - ["🔥", "Mi hermanito juega con los cerillos", 2, "El fuego es peligroso. Aviso de inmediato a un adulto."]
+      - ["🚲", "Ando en bici por la calle", 1, "Uso casco y voy por donde no pasan muchos carros."]
+      - ["😶", "Me siento triste muchos días seguidos", 2, "Cuando la tristeza no se quita, platicarlo con un adulto ayuda mucho."]
+      - ["🤝", "Un compañero nuevo no tiene con quién jugar", 0, "Invitarlo es una buena idea."]
+      - ["💊", "Encuentro unas pastillas tiradas", 2, "No las toco ni me las meto a la boca. Le aviso a un adulto."]
+  - id: semaforo-secundaria
+    titulo: "Semáforo del riesgo: decisiones"
+    nivel: secundaria
+    grupos: [["🟢", Todo bien], ["🟡", Con cuidado], ["🔴", Pido ayuda a un adulto]]
+    items:
+      - ["😰", "Me pongo muy nervioso antes de exponer", 0, "Es común. Practicar en voz alta y respirar lento ayuda."]
+      - ["📸", "Mi pareja me pide mi contraseña para demostrar confianza", 1, "Las contraseñas son personales. Una relación sana no te pide eso."]
+      - ["🌧️", "Llevo semanas sin ganas de nada y no duermo bien", 2, "Puede ser algo más que un mal día. Vale la pena hablarlo con un adulto o con la orientadora."]
+      - ["🎉", "Voy a una fiesta", 1, "Avisa dónde vas a estar, cuida tu bebida y ten cómo regresar a casa."]
+      - ["📲", "Alguien me amenaza con publicar fotos mías", 2, "Es un delito. No respondas, guarda las capturas y cuéntaselo a un adulto de confianza."]
+      - ["🤜", "Un amigo me reta a hacer algo peligroso para un video", 2, "Ningún video vale un accidente. Decir que no también es valiente."]
+      - ["😠", "Discutí con mi mamá", 0, "Pasa en todas las familias. Cuando estén tranquilos pueden volver a platicar."]
+      - ["🗨️", "Un amigo me dice que se quiere hacer daño", 2, "Es un secreto que no se guarda. Avisar a un adulto es cuidarlo."]
+      - ["🎮", "Juego en línea con amigos que conozco", 0, "Está bien si no das datos personales y pones límites de tiempo."]
+      - ["🍺", "Me ofrecen alcohol o vapeador", 1, "Puedes decir «no, gracias» sin dar explicaciones. Si te presionan, aléjate."]
 
 ordena:
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,

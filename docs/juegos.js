@@ -419,9 +419,17 @@
           if (k === it[2]) {
             this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++;
             cestas.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-            aviso(cuerpo, azar(ANIMO_BIEN), true);
-            setTimeout(function () { i++; if (i < items.length) siguiente(); else fin(ok, items.length); }, 900);
-          } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, azar(ANIMO_MAL), false); }
+            var avanza = function () { i++; if (i < items.length) siguiente(); else fin(ok, items.length); };
+            if (it[3]) {
+              // Con explicación: se lee con calma y el alumno decide cuándo seguir.
+              aviso(cuerpo, azar(ANIMO_BIEN) + " " + it[3], true);
+              if (ajustes().voz) hablar(it[3]);
+              cuerpo.appendChild(el("div", { class: "fila centro" }, [botonVoz(it[3]), el("button", { type: "button", class: "boton siguiente", onclick: avanza }, [i + 1 < items.length ? "Siguiente →" : "Terminar 🌷"])]));
+            } else {
+              aviso(cuerpo, azar(ANIMO_BIEN), true);
+              setTimeout(avanza, 900);
+            }
+          } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, it[3] ? "Piénsalo otra vez. ¿Qué podría pasar?" : azar(ANIMO_MAL), false); }
         } }, [el("span", { "aria-hidden": "true", texto: gr[0] }), gr[1]]));
       });
       cuerpo.appendChild(cestas);
