@@ -44,6 +44,19 @@
   }
   function fecha(t) { return new Date(t).toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }); }
   function fechaHora(t) { return new Date(t).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  // Emojis de contexto y gustos con su significado (al pasar el dedo o el ratón, y para lectores de pantalla)
+  function animalitos(a) {
+    var caja = el("span", { class: "animales" });
+    [["contexto", a.ctx], ["gustos", a.gus]].forEach(function (g, i) {
+      (g[1] || []).forEach(function (id) {
+        var x = animal(g[0], id); if (!x) return;
+        caja.appendChild(el("span", { class: "animalito", title: x.animal + ": " + x.texto, "aria-label": (i ? "Gusto " : "Contexto ") + x.animal + ": " + x.texto, role: "img", texto: x.emoji }));
+      });
+      if (!i && (g[1] || []).length && (a.gus || []).length) caja.appendChild(document.createTextNode(" · "));
+    });
+    if (!(a.ctx || []).length) caja.appendChild(el("span", { class: "pastilla", texto: "❔ sin contexto" }));
+    return caja;
+  }
   function animal(lista, id) { return CTX[lista].find(function (x) { return x.id === id; }); }
   function lista(obj) { return obj ? Object.keys(obj).map(function (k) { var v = obj[k]; v._k = k; return v; }) : []; }
   function msg(texto, mal) { var m = el("p", { class: "retro flotante " + (mal ? "mal" : "ok"), role: "status", texto: texto }); document.body.appendChild(m); setTimeout(function () { m.remove(); }, 4000); }
@@ -139,10 +152,32 @@
       return;
     }
     var grupos = {}; codigos.forEach(function (c) { grupos[datos.alumnos[c].grupo || "Sin grupo"] = 1; });
-    var filtro = { g: "", q: "" };
+    var filtro = { g: "", q: "", an: "" };
     var buscador = el("input", { type: "search", placeholder: "Buscar por código, apodo o nombre", "aria-label": "Buscar alumno", oninput: function () { filtro.q = this.value.toLowerCase(); pinta(); } });
     var sel = el("select", { "aria-label": "Grupo", onchange: function () { filtro.g = this.value; pinta(); } }, [el("option", { value: "", texto: "Todos los grupos" })].concat(Object.keys(grupos).sort().map(function (g) { return el("option", { value: g, texto: g }); })));
     raiz.appendChild(el("div", { class: "fila filtros" }, [buscador, sel]));
+    // Leyenda: qué significa cada animal, cuántos alumnos lo tienen y filtro por animal
+    var ley = el("details", { class: "tarjeta leyenda-animales" }, [el("summary", { texto: "🐾 ¿Qué significa cada animalito? Toca uno para ver a esos alumnos" })]);
+    var avisoF = el("p", { class: "suave", role: "status" });
+    function botonFiltro(clave, emoji, nombre, texto, n) {
+      return el("button", { type: "button", class: "animal-filtro", "aria-pressed": "false", "data-an": clave, onclick: function () {
+        filtro.an = filtro.an === clave ? "" : clave;
+        ley.querySelectorAll(".animal-filtro").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.an === filtro.an ? "true" : "false"); });
+        avisoF.textContent = filtro.an ? "Mostrando solo: " + emoji + " " + nombre + ". Toca otra vez para quitar el filtro." : "";
+        pinta();
+      } }, [el("span", { class: "a-emoji", "aria-hidden": "true", texto: emoji }), el("span", {}, [el("strong", { texto: nombre + (n != null ? " (" + n + ")" : "") }), el("small", { texto: texto })])]);
+    }
+    [["contexto", "ctx", "Contexto de vida"], ["gustos", "gus", "Gustos"]].forEach(function (g) {
+      var caja = el("div", { class: "animales-elige" });
+      CTX[g[0]].forEach(function (x) {
+        var n = codigos.filter(function (c) { return (datos.alumnos[c][g[1]] || []).indexOf(x.id) >= 0; }).length;
+        caja.appendChild(botonFiltro(g[1] + ":" + x.id, x.emoji, x.animal, x.texto, n));
+      });
+      ley.appendChild(el("h3", { texto: g[2] })); ley.appendChild(caja);
+    });
+    var sinCtx = codigos.filter(function (c) { return !(datos.alumnos[c].ctx || []).length; }).length;
+    ley.appendChild(el("div", { class: "animales-elige" }, [botonFiltro("sin", "❔", "Sin animal de contexto", "Alumnos a los que aún no les asignas contexto.", sinCtx)]));
+    raiz.appendChild(ley); raiz.appendChild(avisoF);
     var rej = el("div", { class: "rejilla-alumnos" });
     raiz.appendChild(rej);
     function pinta() {
@@ -152,13 +187,15 @@
         var a = datos.alumnos[c], p = datos.perfiles[c] || {};
         if (filtro.g && (a.grupo || "Sin grupo") !== filtro.g) return;
         if (filtro.q && (c + " " + (nom[c] || "") + " " + (a.ap || "")).toLowerCase().indexOf(filtro.q) < 0) return;
+        if (filtro.an === "sin" && (a.ctx || []).length) return;
+        if (filtro.an && filtro.an !== "sin" && (a[filtro.an.split(":")[0]] || []).indexOf(filtro.an.split(":")[1]) < 0) return;
         var r = resumen(registros(c));
         rej.appendChild(el("a", { class: "tarjeta alumno", href: "#alumno/" + c }, [
           el("span", { class: "yo-emoji", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
           alertasDe(c).some(function (x) { return !x.v; }) ? el("span", { class: "alerta-punto", title: "Pidió ayuda", texto: "🔴" }) : null,
           el("strong", { texto: nombreDe(c) }),
           el("small", { texto: (nombreDe(c) !== c ? c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") }),
-          el("span", { class: "animales", title: "Contexto y gustos", texto: (a.ctx || []).map(function (id) { var x = animal("contexto", id); return x ? x.emoji : ""; }).join("") + " " + (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? x.emoji : ""; }).join("") }),
+          animalitos(a),
           el("small", { class: "suave", texto: r.n ? r.n + " actividades" + (r.pct != null ? " · " + r.pct + " % aciertos" : "") + " · última " + fecha(r.ultimo) : "Sin actividades todavía" }),
           metasResumen(c)
         ]));
@@ -243,6 +280,17 @@
       if (m.some(function (x) { return SUGERIR.corta.indexOf(x) >= 0; })) corta.checked = true;
       if (m.some(function (x) { return SUGERIR.voz.indexOf(x) >= 0; })) voz.checked = true;
     });
+    // Resumen de lo elegido, con su significado, debajo de cada grupo de animales
+    function resumenAnimales(caja, lista) {
+      var r = el("p", { class: "animales-resumen", "aria-live": "polite" });
+      function pinta() {
+        var m = marcados(caja);
+        r.textContent = m.length ? "Elegiste: " + m.map(function (id) { var x = animal(lista, id); return x ? x.emoji + " " + x.animal + " (" + x.texto.replace(/\.$/, "") + ")" : ""; }).join(" · ") : "Todavía no eliges ninguno.";
+      }
+      caja.addEventListener("change", pinta); pinta();
+      return r;
+    }
+    var resCtx = resumenAnimales(ctx, "contexto"), resGus = resumenAnimales(gus, "gustos");
     var form = el("form", { class: "tarjeta formulario", onsubmit: function (ev) {
       ev.preventDefault();
       var privado = { e: emojiSel, nivel: nivel.value, grupo: grupo.value.trim(), ctx: marcados(ctx), gus: marcados(gus), nota: nota.value.trim(), ap: apodo.value.trim(), ajr: ajr.value.trim() };
@@ -257,7 +305,7 @@
         datos.alumnos[codigo] = Object.assign({}, a, privado);
         datos.perfiles[codigo] = Object.assign({}, p, publico);
         location.hash = "#alumno/" + codigo;
-        msg(editar ? "Cambios guardados." : "Alumno creado. Su código es " + codigo + ".");
+        msg((editar ? "Cambios guardados." : "Alumno creado. Su código es " + codigo + ".") + (privado.ctx.length ? "" : " Recuerda asignarle su animalito de contexto."));
       }).catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
     } }, [
       el("p", {}, ["Código: ", el("strong", { class: "codigo", texto: codigo })]),
@@ -266,8 +314,10 @@
       el("small", { class: "suave", texto: "Usa un apodo que no revele su nombre real: así lo reconoces desde otro celular sin guardar datos personales." }),
       el("div", { class: "dos" }, [el("div", {}, [el("label", { for: "f-nivel", texto: "Nivel" }), nivel]), el("div", {}, [el("label", { for: "f-grupo", texto: "Grupo" }), grupo])]),
       el("fieldset", {}, [el("legend", { texto: "Emoji del alumno" }), el("small", { class: "suave", texto: "❔ deja que el alumno lo elija la primera vez que entre." }), emojis]),
-      el("fieldset", {}, [el("legend", { texto: "🐾 Contexto de vida (puedes elegir varios)" }), ctx]),
-      el("fieldset", {}, [el("legend", { texto: "💖 Gustos (máximo 3)" }), gus]),
+      el("fieldset", {}, [el("legend", { texto: "🐾 Su animalito de contexto (puedes elegir varios)" }),
+        el("small", { class: "suave", texto: "Cada animal resume la situación del alumno. Debajo de cada uno dice qué significa. Solo tú lo ves." }), ctx, resCtx]),
+      el("fieldset", {}, [el("legend", { texto: "💖 Sus gustos (máximo 3)" }),
+        el("small", { class: "suave", texto: "Sirven para recomendarle juegos que le interesen." }), gus, resGus]),
       el("label", { for: "f-nota", texto: "Nota específica de su contexto" }), nota,
       el("label", { for: "f-ajr", texto: "🧩 Ajustes razonables (solo tú los ves)" }), ajr,
       el("fieldset", {}, [el("legend", { texto: "Ajustes en sus actividades" }),

@@ -607,3 +607,12 @@ a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
 .leo-resultado { font-size: 2rem; font-weight: 900; text-align: center; }
 #leo-terminar { font-size: 1.2rem; margin: 1rem 0; }
 .aviso-sin-red { margin: 0; padding: .6rem 1rem; background: #fff3c4; color: #5a4300; font-weight: 700; text-align: center; }
+/* Leyenda de animales en el panel */
+.leyenda-animales summary { font-weight: 800; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.leyenda-animales h3 { margin: 1rem 0 .4rem; }
+.animal-filtro { display: flex; gap: .6rem; align-items: flex-start; text-align: left; width: 100%; padding: .6rem; border-radius: 14px;
+  border: 2px solid var(--lavanda); background: var(--tarjeta); font: inherit; color: var(--texto); cursor: pointer; }
+.animal-filtro[aria-pressed="true"] { background: var(--lavanda); border-color: #6b4fa3; }
+.animal-filtro small { display: block; }
+.animalito { font-size: 1.3rem; cursor: help; }
+.animales-resumen { font-weight: 700; margin: .6rem 0 0; }
