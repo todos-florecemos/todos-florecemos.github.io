@@ -117,6 +117,24 @@ materiales:
     materia: Lectoescritura
     tipo: cuadernillo
     archivo: leo-recortar.pdf
+  - titulo: Mis números
+    descripcion: "Cuadernillo de matemáticas para ir paso a paso: contar hasta 10 y hasta 20, ver cuál tiene más, sumar con dibujos, leer el reloj y contar dinero."
+    nivel: primaria
+    materia: Matemáticas
+    tipo: cuadernillo
+    archivo: cuadernillo-matematicas.pdf
+  - titulo: Guías para familias según la necesidad de su hijo
+    descripcion: "Cinco hojas, una por tema: autismo, TDAH, discapacidad intelectual, discapacidad auditiva y discapacidad visual. Qué ayuda, qué evitar y cuándo pedir apoyo."
+    nivel: familias
+    materia: Familias
+    tipo: guia
+    archivo: guias-familias.pdf
+  - titulo: Rutina de tareas en casa
+    descripcion: Una hoja con la rutina de la tarde para pegar en el refri y otra con la lista para revisar antes de hacer la tarea, más consejos para la familia.
+    nivel: familias
+    materia: Rutinas
+    tipo: ficha
+    archivo: rutina-tareas.pdf
   - titulo: Entrevista inicial con la familia
     descripcion: Para conocer al alumno al inicio del ciclo. Datos, gustos, salud, vida en casa, lo que espera la familia y acuerdos. Al final trae un recuadro para elegir su animalito en el panel.
     nivel: maestros

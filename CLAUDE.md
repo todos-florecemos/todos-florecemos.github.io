@@ -78,3 +78,8 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 ## Sin internet (2026-12-09)
 - build.py genera docs/sw.js desde estaticos/sw-plantilla.js. Precarga las páginas de alumnos, juegos, actividades, calma, cuentos y leo-* con sus JS/CSS versionados, más sin-internet.html. Las demás páginas se guardan al visitarlas. El panel, los PDF y Firebase siempre van en línea.
 - SIN manifest a propósito: el usuario no quiere una app instalable. sitio.js registra el SW (no en ?local=1) y muestra un aviso cuando no hay señal. Si un dibujo de Twemoji no está guardado, se usa el emoji del celular.
+
+## Material solo para la maestra (2026-12-09)
+- En material.yaml, `privado: true` saca el PDF de la página pública y lo copia a docs/maestra/ (robots.txt lo bloquea). Se ve en el panel, sección "Mi material". Ojo: quien tenga el enlace directo sí lo puede abrir, así que ahí no va nada con datos de alumnos.
+- Lo que Pamela sube desde "Mi material" queda en Firebase (privado/ y privado-archivos/); eso sí es solo de ella.
+- Formatos privados: entrevista-familia, registro-observacion (horizontal), plan-intervencion. Públicos nuevos: guias-familias, rutina-tareas, cuadernillo-matematicas ("Mis números"). Fuentes en contenido/plantillas/, con xelatex y el paquete twemojis (`\twemoji[height=8mm]{1f34e}`).

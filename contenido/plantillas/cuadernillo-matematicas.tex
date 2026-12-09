@@ -1,0 +1,216 @@
+% CUADERNILLO DE MATEMÁTICAS. Compilar con xelatex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[table]{xcolor}\usepackage{colortbl}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{limonf}{HTML}{C99A06}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+
+\newcommand{\casilla}{\raisebox{-1pt}{\framebox[3.4mm]{\rule{0pt}{3mm}}}\hspace{1mm}}
+\newcommand{\linea}[1]{\rule{#1}{0.4pt}}
+\newcommand{\renglon}{\par\vspace{4.5mm}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\titulo}[1]{\par\medskip{\large\bfseries\color{lavandaf}#1}\par\smallskip}
+\usepackage{twemojis}
+\newcommand{\tw}[2][7mm]{\twemoji[height=#1]{#2}}
+\newcommand{\hoja}[3]{\newpage{\huge\bfseries #1}\\[1pt]{\color{suave}#2}\par\datos\caja{#3}}
+\newcommand{\raya}{\rule{1.6cm}{0.6pt}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+\vspace*{6mm}{\fontsize{34}{40}\selectfont\bfseries Mis números}\\[4pt]
+{\Large\color{suave}Cuadernillo de matemáticas para ir paso a paso}\\[8mm]
+\tw[16mm]{1f522}\hspace{6mm}\tw[16mm]{1f570}\hspace{6mm}\tw[16mm]{1f4b0}\\[8mm]
+{\Large Este cuadernillo es de: \rule{9cm}{0.4pt}}
+\end{center}
+\vspace{6mm}
+\titulo{Mi camino}
+Cuando termines cada parte, colorea su flor.\par\medskip
+\begin{center}\begin{tikzpicture}
+\draw[mentaf,line width=2pt,dashed] (0,0) -- (15,0);
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (0.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (0.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (0.00,-1.5) {Contar hasta 10};
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (3.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (3.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (3.00,-1.5) {Contar hasta 20};
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (6.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (6.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (6.00,-1.5) {¿Cuál tiene más?};
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (9.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (9.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (9.00,-1.5) {Sumar con dibujos};
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (12.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (12.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (12.00,-1.5) {El reloj};
+\foreach \a in {0,72,...,288}{\draw[rosaf,line width=1pt] (15.00,0)++(\a:0.55) circle (0.38);}
+\draw[limonf,line width=1pt,fill=white] (15.00,0) circle (0.3);
+\node[align=center,font=\small,text width=2.6cm] at (15.00,-1.5) {El dinero};
+\end{tikzpicture}\end{center}
+\vfill
+\caja{lavanda}{\textbf{Para la familia.} Hagan una o dos hojas por día, no más. Usen frijoles, tapitas o monedas de verdad para contar antes de escribir. Si su hijo se cansa, paren y sigan mañana. Lo importante es que entienda, aunque tarde.}
+\hoja{Contar hasta 10}{Cuenta con tu dedo}{menta}{\large Cuenta los dibujos de cada caja y escribe cuántos hay en la rayita.}
+\renewcommand{\arraystretch}{1.3}\begin{center}\begin{tabular}{|p{6.3cm}|c||p{6.3cm}|c|}\hline
+\rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}} & \raya & \rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}} & \raya\\\hline
+\rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}} & \raya & \rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\\[1mm]\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}} & \raya\\\hline
+\rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}} & \raya & \rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\\[1mm]\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}} & \raya\\\hline
+\rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f431}\hspace{0.5mm}\tw[7mm]{1f431}\hspace{0.5mm}\tw[7mm]{1f431}\hspace{0.5mm}\tw[7mm]{1f431}\hspace{0.5mm}\tw[7mm]{1f431}\\[1mm]\tw[7mm]{1f431}} & \raya & \rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\\[1mm]\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}} & \raya\\\hline
+\rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f388}} & \raya & \rule[-7mm]{0pt}{19mm}\parbox[c]{6.2cm}{\centering \tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\\[1mm]\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}} & \raya\\\hline
+\end{tabular}\end{center}
+\caja{limon}{\large\textbf{Reto:} dibuja 6 pelotitas y 3 estrellas. ¿Cuántas cosas dibujaste en total? \raya}
+\begin{tikzpicture}\draw[limonf,line width=1.2pt,rounded corners=4mm] (0,0) rectangle (17.5,3);\end{tikzpicture}
+\hoja{Contar hasta 20}{Un marco lleno son 10}{cielo}{\large Cada marco tiene 10 casillas. Un marco lleno son 10. Cuenta los puntos de los dos marcos y escribe el número.}
+\begin{center}\begin{tikzpicture}
+\draw[suave] (0.00,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (0.30,0.30) circle (0.21);\draw[suave] (0.60,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (0.90,0.30) circle (0.21);\draw[suave] (1.20,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (1.50,0.30) circle (0.21);\draw[suave] (1.80,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (2.10,0.30) circle (0.21);\draw[suave] (2.40,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (2.70,0.30) circle (0.21);\draw[suave] (0.00,-0.60) rectangle ++(0.6,0.6);\fill[rosaf] (0.30,-0.30) circle (0.21);\draw[suave] (0.60,-0.60) rectangle ++(0.6,0.6);\fill[rosaf] (0.90,-0.30) circle (0.21);\draw[suave] (1.20,-0.60) rectangle ++(0.6,0.6);\fill[rosaf] (1.50,-0.30) circle (0.21);\draw[suave] (1.80,-0.60) rectangle ++(0.6,0.6);\fill[rosaf] (2.10,-0.30) circle (0.21);\draw[suave] (2.40,-0.60) rectangle ++(0.6,0.6);\fill[rosaf] (2.70,-0.30) circle (0.21);\draw[suave] (3.30,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (3.60,0.30) circle (0.21);\draw[suave] (3.90,0.00) rectangle ++(0.6,0.6);\fill[rosaf] (4.20,0.30) circle (0.21);\draw[suave] (4.50,0.00) rectangle ++(0.6,0.6);\draw[suave] (5.10,0.00) rectangle ++(0.6,0.6);\draw[suave] (5.70,0.00) rectangle ++(0.6,0.6);\draw[suave] (3.30,-0.60) rectangle ++(0.6,0.6);\draw[suave] (3.90,-0.60) rectangle ++(0.6,0.6);\draw[suave] (4.50,-0.60) rectangle ++(0.6,0.6);\draw[suave] (5.10,-0.60) rectangle ++(0.6,0.6);\draw[suave] (5.70,-0.60) rectangle ++(0.6,0.6);
+\draw[gray!70,line width=0.8pt] (6.80,-0.60) -- ++(1.5,0);
+\draw[suave] (9.20,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (9.50,0.30) circle (0.21);\draw[suave] (9.80,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (10.10,0.30) circle (0.21);\draw[suave] (10.40,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (10.70,0.30) circle (0.21);\draw[suave] (11.00,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (11.30,0.30) circle (0.21);\draw[suave] (11.60,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (11.90,0.30) circle (0.21);\draw[suave] (9.20,-0.60) rectangle ++(0.6,0.6);\fill[mentaf] (9.50,-0.30) circle (0.21);\draw[suave] (9.80,-0.60) rectangle ++(0.6,0.6);\fill[mentaf] (10.10,-0.30) circle (0.21);\draw[suave] (10.40,-0.60) rectangle ++(0.6,0.6);\fill[mentaf] (10.70,-0.30) circle (0.21);\draw[suave] (11.00,-0.60) rectangle ++(0.6,0.6);\fill[mentaf] (11.30,-0.30) circle (0.21);\draw[suave] (11.60,-0.60) rectangle ++(0.6,0.6);\fill[mentaf] (11.90,-0.30) circle (0.21);\draw[suave] (12.50,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (12.80,0.30) circle (0.21);\draw[suave] (13.10,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (13.40,0.30) circle (0.21);\draw[suave] (13.70,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (14.00,0.30) circle (0.21);\draw[suave] (14.30,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (14.60,0.30) circle (0.21);\draw[suave] (14.90,0.00) rectangle ++(0.6,0.6);\fill[mentaf] (15.20,0.30) circle (0.21);\draw[suave] (12.50,-0.60) rectangle ++(0.6,0.6);\draw[suave] (13.10,-0.60) rectangle ++(0.6,0.6);\draw[suave] (13.70,-0.60) rectangle ++(0.6,0.6);\draw[suave] (14.30,-0.60) rectangle ++(0.6,0.6);\draw[suave] (14.90,-0.60) rectangle ++(0.6,0.6);
+\draw[gray!70,line width=0.8pt] (16.00,-0.60) -- ++(1.5,0);
+\draw[suave] (0.00,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (0.30,-2.30) circle (0.21);\draw[suave] (0.60,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (0.90,-2.30) circle (0.21);\draw[suave] (1.20,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (1.50,-2.30) circle (0.21);\draw[suave] (1.80,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (2.10,-2.30) circle (0.21);\draw[suave] (2.40,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (2.70,-2.30) circle (0.21);\draw[suave] (0.00,-3.20) rectangle ++(0.6,0.6);\fill[cielof] (0.30,-2.90) circle (0.21);\draw[suave] (0.60,-3.20) rectangle ++(0.6,0.6);\fill[cielof] (0.90,-2.90) circle (0.21);\draw[suave] (1.20,-3.20) rectangle ++(0.6,0.6);\fill[cielof] (1.50,-2.90) circle (0.21);\draw[suave] (1.80,-3.20) rectangle ++(0.6,0.6);\fill[cielof] (2.10,-2.90) circle (0.21);\draw[suave] (2.40,-3.20) rectangle ++(0.6,0.6);\fill[cielof] (2.70,-2.90) circle (0.21);\draw[suave] (3.30,-2.60) rectangle ++(0.6,0.6);\fill[cielof] (3.60,-2.30) circle (0.21);\draw[suave] (3.90,-2.60) rectangle ++(0.6,0.6);\draw[suave] (4.50,-2.60) rectangle ++(0.6,0.6);\draw[suave] (5.10,-2.60) rectangle ++(0.6,0.6);\draw[suave] (5.70,-2.60) rectangle ++(0.6,0.6);\draw[suave] (3.30,-3.20) rectangle ++(0.6,0.6);\draw[suave] (3.90,-3.20) rectangle ++(0.6,0.6);\draw[suave] (4.50,-3.20) rectangle ++(0.6,0.6);\draw[suave] (5.10,-3.20) rectangle ++(0.6,0.6);\draw[suave] (5.70,-3.20) rectangle ++(0.6,0.6);
+\draw[gray!70,line width=0.8pt] (6.80,-3.20) -- ++(1.5,0);
+\draw[suave] (9.20,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (9.50,-2.30) circle (0.21);\draw[suave] (9.80,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (10.10,-2.30) circle (0.21);\draw[suave] (10.40,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (10.70,-2.30) circle (0.21);\draw[suave] (11.00,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (11.30,-2.30) circle (0.21);\draw[suave] (11.60,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (11.90,-2.30) circle (0.21);\draw[suave] (9.20,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (9.50,-2.90) circle (0.21);\draw[suave] (9.80,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (10.10,-2.90) circle (0.21);\draw[suave] (10.40,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (10.70,-2.90) circle (0.21);\draw[suave] (11.00,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (11.30,-2.90) circle (0.21);\draw[suave] (11.60,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (11.90,-2.90) circle (0.21);\draw[suave] (12.50,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (12.80,-2.30) circle (0.21);\draw[suave] (13.10,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (13.40,-2.30) circle (0.21);\draw[suave] (13.70,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (14.00,-2.30) circle (0.21);\draw[suave] (14.30,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (14.60,-2.30) circle (0.21);\draw[suave] (14.90,-2.60) rectangle ++(0.6,0.6);\fill[lavandaf] (15.20,-2.30) circle (0.21);\draw[suave] (12.50,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (12.80,-2.90) circle (0.21);\draw[suave] (13.10,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (13.40,-2.90) circle (0.21);\draw[suave] (13.70,-3.20) rectangle ++(0.6,0.6);\fill[lavandaf] (14.00,-2.90) circle (0.21);\draw[suave] (14.30,-3.20) rectangle ++(0.6,0.6);\draw[suave] (14.90,-3.20) rectangle ++(0.6,0.6);
+\draw[gray!70,line width=0.8pt] (16.00,-3.20) -- ++(1.5,0);
+\draw[suave] (0.00,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (0.30,-4.90) circle (0.21);\draw[suave] (0.60,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (0.90,-4.90) circle (0.21);\draw[suave] (1.20,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (1.50,-4.90) circle (0.21);\draw[suave] (1.80,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (2.10,-4.90) circle (0.21);\draw[suave] (2.40,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (2.70,-4.90) circle (0.21);\draw[suave] (0.00,-5.80) rectangle ++(0.6,0.6);\fill[limonf] (0.30,-5.50) circle (0.21);\draw[suave] (0.60,-5.80) rectangle ++(0.6,0.6);\fill[limonf] (0.90,-5.50) circle (0.21);\draw[suave] (1.20,-5.80) rectangle ++(0.6,0.6);\fill[limonf] (1.50,-5.50) circle (0.21);\draw[suave] (1.80,-5.80) rectangle ++(0.6,0.6);\fill[limonf] (2.10,-5.50) circle (0.21);\draw[suave] (2.40,-5.80) rectangle ++(0.6,0.6);\fill[limonf] (2.70,-5.50) circle (0.21);\draw[suave] (3.30,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (3.60,-4.90) circle (0.21);\draw[suave] (3.90,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (4.20,-4.90) circle (0.21);\draw[suave] (4.50,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (4.80,-4.90) circle (0.21);\draw[suave] (5.10,-5.20) rectangle ++(0.6,0.6);\fill[limonf] (5.40,-4.90) circle (0.21);\draw[suave] (5.70,-5.20) rectangle ++(0.6,0.6);\draw[suave] (3.30,-5.80) rectangle ++(0.6,0.6);\draw[suave] (3.90,-5.80) rectangle ++(0.6,0.6);\draw[suave] (4.50,-5.80) rectangle ++(0.6,0.6);\draw[suave] (5.10,-5.80) rectangle ++(0.6,0.6);\draw[suave] (5.70,-5.80) rectangle ++(0.6,0.6);
+\draw[gray!70,line width=0.8pt] (6.80,-5.80) -- ++(1.5,0);
+\draw[suave] (9.20,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (9.50,-4.90) circle (0.21);\draw[suave] (9.80,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (10.10,-4.90) circle (0.21);\draw[suave] (10.40,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (10.70,-4.90) circle (0.21);\draw[suave] (11.00,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (11.30,-4.90) circle (0.21);\draw[suave] (11.60,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (11.90,-4.90) circle (0.21);\draw[suave] (9.20,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (9.50,-5.50) circle (0.21);\draw[suave] (9.80,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (10.10,-5.50) circle (0.21);\draw[suave] (10.40,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (10.70,-5.50) circle (0.21);\draw[suave] (11.00,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (11.30,-5.50) circle (0.21);\draw[suave] (11.60,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (11.90,-5.50) circle (0.21);\draw[suave] (12.50,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (12.80,-4.90) circle (0.21);\draw[suave] (13.10,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (13.40,-4.90) circle (0.21);\draw[suave] (13.70,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (14.00,-4.90) circle (0.21);\draw[suave] (14.30,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (14.60,-4.90) circle (0.21);\draw[suave] (14.90,-5.20) rectangle ++(0.6,0.6);\fill[rosaf] (15.20,-4.90) circle (0.21);\draw[suave] (12.50,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (12.80,-5.50) circle (0.21);\draw[suave] (13.10,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (13.40,-5.50) circle (0.21);\draw[suave] (13.70,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (14.00,-5.50) circle (0.21);\draw[suave] (14.30,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (14.60,-5.50) circle (0.21);\draw[suave] (14.90,-5.80) rectangle ++(0.6,0.6);\fill[rosaf] (15.20,-5.50) circle (0.21);
+\draw[gray!70,line width=0.8pt] (16.00,-5.80) -- ++(1.5,0);
+\end{tikzpicture}\end{center}
+\titulo{¿Qué número falta?}
+{\Large\renewcommand{\arraystretch}{2.2}\begin{tabular}{l}
+\quad 11 \quad \raya \quad 13 \quad \raya \quad 15\\
+\quad 16 \quad 17 \quad \raya \quad 19 \quad \raya\\
+\quad \raya \quad 12 \quad 13 \quad 14 \quad \raya\\
+\quad 15 \quad \raya \quad \raya \quad 18 \quad 19\\
+\end{tabular}}
+\caja{limon}{\large\textbf{Reto:} cuenta los dedos de las manos de dos personas de tu casa. ¿Cuántos son? \raya}
+\hoja{¿Cuál tiene más?}{Mira bien antes de contar}{rosa}{\large Encierra con un círculo el grupo que tiene \textbf{más}. Si los dos tienen lo mismo, dibuja una carita feliz en medio.}
+\renewcommand{\arraystretch}{1.3}\begin{center}\begin{tabular}{|p{7.3cm}|p{1.5cm}|p{7.3cm}|}\hline
+\rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}} & & \rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\hspace{0.5mm}\tw[7mm]{1f34e}\\[1mm]\tw[7mm]{1f34e}}\\\hline
+\rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}\\[1mm]\tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}} & & \rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}\hspace{0.5mm}\tw[7mm]{1f41f}}\\\hline
+\rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}} & & \rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}\hspace{0.5mm}\tw[7mm]{2b50}}\\\hline
+\rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}} & & \rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}\\[1mm]\tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}\hspace{0.5mm}\tw[7mm]{1f388}}\\\hline
+\rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\\[1mm]\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}} & & \rule[-6mm]{0pt}{17mm}\parbox[c]{7.2cm}{\centering \tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\hspace{0.5mm}\tw[7mm]{1f98b}\\[1mm]\tw[7mm]{1f98b}}\\\hline
+\end{tabular}\end{center}
+\titulo{Colorea el número más grande}
+\begin{center}\begin{tikzpicture}
+\draw[lavandaf,line width=1.2pt,fill=white] (0.00,0.00) circle (0.8); \node[font=\Huge\bfseries] at (0.00,0.00) {3};
+\draw[lavandaf,line width=1.2pt,fill=white] (2.10,0.00) circle (0.8); \node[font=\Huge\bfseries] at (2.10,0.00) {8};
+\draw[lavandaf,line width=1.2pt,fill=white] (6.00,0.00) circle (0.8); \node[font=\Huge\bfseries] at (6.00,0.00) {12};
+\draw[lavandaf,line width=1.2pt,fill=white] (8.10,0.00) circle (0.8); \node[font=\Huge\bfseries] at (8.10,0.00) {9};
+\draw[lavandaf,line width=1.2pt,fill=white] (12.00,0.00) circle (0.8); \node[font=\Huge\bfseries] at (12.00,0.00) {15};
+\draw[lavandaf,line width=1.2pt,fill=white] (14.10,0.00) circle (0.8); \node[font=\Huge\bfseries] at (14.10,0.00) {17};
+\draw[lavandaf,line width=1.2pt,fill=white] (0.00,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (0.00,-2.20) {20};
+\draw[lavandaf,line width=1.2pt,fill=white] (2.10,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (2.10,-2.20) {14};
+\draw[lavandaf,line width=1.2pt,fill=white] (6.00,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (6.00,-2.20) {6};
+\draw[lavandaf,line width=1.2pt,fill=white] (8.10,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (8.10,-2.20) {16};
+\draw[lavandaf,line width=1.2pt,fill=white] (12.00,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (12.00,-2.20) {19};
+\draw[lavandaf,line width=1.2pt,fill=white] (14.10,-2.20) circle (0.8); \node[font=\Huge\bfseries] at (14.10,-2.20) {11};
+\end{tikzpicture}\end{center}
+\hoja{Sumar con dibujos}{Juntar es sumar}{durazno}{\large Cuenta los dibujos de un lado y del otro. Júntalos y escribe cuántos hay en total.}
+\renewcommand{\arraystretch}{1}\begin{center}\begin{tabular}{p{5.6cm}cp{5.6cm}cc}
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}\hspace{0.5mm}\tw[7mm]{1f34c}} & {\Huge =} & \raya\\[2mm]
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}\hspace{0.5mm}\tw[7mm]{1f986}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f986}} & {\Huge =} & \raya\\[2mm]
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}\hspace{0.5mm}\tw[7mm]{1f697}} & {\Huge =} & \raya\\[2mm]
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f33c}\hspace{0.5mm}\tw[7mm]{1f33c}} & {\Huge =} & \raya\\[2mm]
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f41e}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{1f41e}\hspace{0.5mm}\tw[7mm]{1f41e}\hspace{0.5mm}\tw[7mm]{1f41e}\hspace{0.5mm}\tw[7mm]{1f41e}\hspace{0.5mm}\tw[7mm]{1f41e}\\[1mm]\tw[7mm]{1f41e}} & {\Huge =} & \raya\\[2mm]
+\rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}} & {\Huge +} & \rule[-5mm]{0pt}{15mm}\parbox[c]{5.5cm}{\centering \tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}\hspace{0.5mm}\tw[7mm]{26bd}} & {\Huge =} & \raya\\[2mm]
+\end{tabular}\end{center}
+\titulo{Sumar brincando en la recta}
+Pon tu dedo en el primer número y da los brincos que dice el segundo. ¿Dónde caíste?\par
+\begin{center}\begin{tikzpicture}\draw[line width=1.2pt] (0,0) -- (16.5,0);\foreach \n in {0,...,10}{\draw[line width=1pt] (\n*1.6,0.2) -- (\n*1.6,-0.2); \node[below,font=\Large] at (\n*1.6,-0.25) {\n};}\draw[->,rosaf,line width=1.2pt] (3.2,0.3) to[bend left=60] (4.8,0.3);\draw[->,rosaf,line width=1.2pt] (4.8,0.3) to[bend left=60] (6.4,0.3);\draw[->,rosaf,line width=1.2pt] (6.4,0.3) to[bend left=60] (8.0,0.3);\node[rosaf] at (5.6,1.3) {ejemplo: 2 + 3 = 5};\end{tikzpicture}\end{center}
+{\Large\renewcommand{\arraystretch}{2}\begin{tabular}{llll}4 + 2 = \raya & \quad 6 + 3 = \raya & \quad 1 + 7 = \raya & \quad 5 + 5 = \raya\end{tabular}}
+\hoja{El reloj}{Las horas en punto}{cielo}{\large La manecilla \textbf{larga} apunta al 12. La manecilla \textbf{corta} (rosa) dice la hora. Escribe qué hora marca cada reloj.}
+\begin{center}\begin{tikzpicture}
+\draw[cielof,line width=1.6pt,fill=white] (0.00,0.00) circle (1.35);\node[font=\small\bfseries] at (0.53,0.91) {1};\node[font=\small\bfseries] at (0.91,0.53) {2};\node[font=\small\bfseries] at (1.05,0.00) {3};\node[font=\small\bfseries] at (0.91,-0.53) {4};\node[font=\small\bfseries] at (0.53,-0.91) {5};\node[font=\small\bfseries] at (0.00,-1.05) {6};\node[font=\small\bfseries] at (-0.53,-0.91) {7};\node[font=\small\bfseries] at (-0.91,-0.53) {8};\node[font=\small\bfseries] at (-1.05,-0.00) {9};\node[font=\small\bfseries] at (-0.91,0.53) {10};\node[font=\small\bfseries] at (-0.53,0.91) {11};\node[font=\small\bfseries] at (-0.00,1.05) {12};\fill (0.00,0.00) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (0.00,0.00) -- ++(0.61,0.00);\draw[line width=1.4pt,tinta,line cap=round] (0.00,0.00) -- ++(0,0.74);
+\node at (0.00,-1.90) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\draw[cielof,line width=1.6pt,fill=white] (6.00,0.00) circle (1.35);\node[font=\small\bfseries] at (6.53,0.91) {1};\node[font=\small\bfseries] at (6.91,0.53) {2};\node[font=\small\bfseries] at (7.05,0.00) {3};\node[font=\small\bfseries] at (6.91,-0.53) {4};\node[font=\small\bfseries] at (6.53,-0.91) {5};\node[font=\small\bfseries] at (6.00,-1.05) {6};\node[font=\small\bfseries] at (5.47,-0.91) {7};\node[font=\small\bfseries] at (5.09,-0.53) {8};\node[font=\small\bfseries] at (4.95,-0.00) {9};\node[font=\small\bfseries] at (5.09,0.53) {10};\node[font=\small\bfseries] at (5.47,0.91) {11};\node[font=\small\bfseries] at (6.00,1.05) {12};\fill (6.00,0.00) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (6.00,0.00) -- ++(-0.30,-0.53);\draw[line width=1.4pt,tinta,line cap=round] (6.00,0.00) -- ++(0,0.74);
+\node at (6.00,-1.90) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\draw[cielof,line width=1.6pt,fill=white] (12.00,0.00) circle (1.35);\node[font=\small\bfseries] at (12.53,0.91) {1};\node[font=\small\bfseries] at (12.91,0.53) {2};\node[font=\small\bfseries] at (13.05,0.00) {3};\node[font=\small\bfseries] at (12.91,-0.53) {4};\node[font=\small\bfseries] at (12.53,-0.91) {5};\node[font=\small\bfseries] at (12.00,-1.05) {6};\node[font=\small\bfseries] at (11.47,-0.91) {7};\node[font=\small\bfseries] at (11.09,-0.53) {8};\node[font=\small\bfseries] at (10.95,-0.00) {9};\node[font=\small\bfseries] at (11.09,0.53) {10};\node[font=\small\bfseries] at (11.47,0.91) {11};\node[font=\small\bfseries] at (12.00,1.05) {12};\fill (12.00,0.00) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (12.00,0.00) -- ++(-0.00,0.61);\draw[line width=1.4pt,tinta,line cap=round] (12.00,0.00) -- ++(0,0.74);
+\node at (12.00,-1.90) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\draw[cielof,line width=1.6pt,fill=white] (0.00,-4.30) circle (1.35);\node[font=\small\bfseries] at (0.53,-3.39) {1};\node[font=\small\bfseries] at (0.91,-3.77) {2};\node[font=\small\bfseries] at (1.05,-4.30) {3};\node[font=\small\bfseries] at (0.91,-4.83) {4};\node[font=\small\bfseries] at (0.53,-5.21) {5};\node[font=\small\bfseries] at (0.00,-5.35) {6};\node[font=\small\bfseries] at (-0.53,-5.21) {7};\node[font=\small\bfseries] at (-0.91,-4.83) {8};\node[font=\small\bfseries] at (-1.05,-4.30) {9};\node[font=\small\bfseries] at (-0.91,-3.77) {10};\node[font=\small\bfseries] at (-0.53,-3.39) {11};\node[font=\small\bfseries] at (-0.00,-3.25) {12};\fill (0.00,-4.30) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (0.00,-4.30) -- ++(-0.61,-0.00);\draw[line width=1.4pt,tinta,line cap=round] (0.00,-4.30) -- ++(0,0.74);
+\node at (0.00,-6.20) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\draw[cielof,line width=1.6pt,fill=white] (6.00,-4.30) circle (1.35);\node[font=\small\bfseries] at (6.53,-3.39) {1};\node[font=\small\bfseries] at (6.91,-3.77) {2};\node[font=\small\bfseries] at (7.05,-4.30) {3};\node[font=\small\bfseries] at (6.91,-4.83) {4};\node[font=\small\bfseries] at (6.53,-5.21) {5};\node[font=\small\bfseries] at (6.00,-5.35) {6};\node[font=\small\bfseries] at (5.47,-5.21) {7};\node[font=\small\bfseries] at (5.09,-4.83) {8};\node[font=\small\bfseries] at (4.95,-4.30) {9};\node[font=\small\bfseries] at (5.09,-3.77) {10};\node[font=\small\bfseries] at (5.47,-3.39) {11};\node[font=\small\bfseries] at (6.00,-3.25) {12};\fill (6.00,-4.30) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (6.00,-4.30) -- ++(0.30,0.53);\draw[line width=1.4pt,tinta,line cap=round] (6.00,-4.30) -- ++(0,0.74);
+\node at (6.00,-6.20) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\draw[cielof,line width=1.6pt,fill=white] (12.00,-4.30) circle (1.35);\node[font=\small\bfseries] at (12.53,-3.39) {1};\node[font=\small\bfseries] at (12.91,-3.77) {2};\node[font=\small\bfseries] at (13.05,-4.30) {3};\node[font=\small\bfseries] at (12.91,-4.83) {4};\node[font=\small\bfseries] at (12.53,-5.21) {5};\node[font=\small\bfseries] at (12.00,-5.35) {6};\node[font=\small\bfseries] at (11.47,-5.21) {7};\node[font=\small\bfseries] at (11.09,-4.83) {8};\node[font=\small\bfseries] at (10.95,-4.30) {9};\node[font=\small\bfseries] at (11.09,-3.77) {10};\node[font=\small\bfseries] at (11.47,-3.39) {11};\node[font=\small\bfseries] at (12.00,-3.25) {12};\fill (12.00,-4.30) circle (0.06);\draw[line width=2.4pt,rosaf,line cap=round] (12.00,-4.30) -- ++(0.00,-0.61);\draw[line width=1.4pt,tinta,line cap=round] (12.00,-4.30) -- ++(0,0.74);
+\node at (12.00,-6.20) {\large Son las \rule{1.4cm}{0.5pt} en punto};
+\end{tikzpicture}\end{center}
+\titulo{Ahora tú dibuja las manecillas}
+\begin{center}\begin{tikzpicture}
+\draw[cielof,line width=1.6pt,fill=white] (0.00,0.00) circle (1.35);\node[font=\small\bfseries] at (0.53,0.91) {1};\node[font=\small\bfseries] at (0.91,0.53) {2};\node[font=\small\bfseries] at (1.05,0.00) {3};\node[font=\small\bfseries] at (0.91,-0.53) {4};\node[font=\small\bfseries] at (0.53,-0.91) {5};\node[font=\small\bfseries] at (0.00,-1.05) {6};\node[font=\small\bfseries] at (-0.53,-0.91) {7};\node[font=\small\bfseries] at (-0.91,-0.53) {8};\node[font=\small\bfseries] at (-1.05,-0.00) {9};\node[font=\small\bfseries] at (-0.91,0.53) {10};\node[font=\small\bfseries] at (-0.53,0.91) {11};\node[font=\small\bfseries] at (-0.00,1.05) {12};\fill (0.00,0.00) circle (0.06);
+\node[text width=4.6cm,align=center] at (0.00,-1.95) {Las 2: me levanto de la siesta};
+\draw[cielof,line width=1.6pt,fill=white] (6.00,0.00) circle (1.35);\node[font=\small\bfseries] at (6.53,0.91) {1};\node[font=\small\bfseries] at (6.91,0.53) {2};\node[font=\small\bfseries] at (7.05,0.00) {3};\node[font=\small\bfseries] at (6.91,-0.53) {4};\node[font=\small\bfseries] at (6.53,-0.91) {5};\node[font=\small\bfseries] at (6.00,-1.05) {6};\node[font=\small\bfseries] at (5.47,-0.91) {7};\node[font=\small\bfseries] at (5.09,-0.53) {8};\node[font=\small\bfseries] at (4.95,-0.00) {9};\node[font=\small\bfseries] at (5.09,0.53) {10};\node[font=\small\bfseries] at (5.47,0.91) {11};\node[font=\small\bfseries] at (6.00,1.05) {12};\fill (6.00,0.00) circle (0.06);
+\node[text width=4.6cm,align=center] at (6.00,-1.95) {Las 8: me voy a dormir};
+\draw[cielof,line width=1.6pt,fill=white] (12.00,0.00) circle (1.35);\node[font=\small\bfseries] at (12.53,0.91) {1};\node[font=\small\bfseries] at (12.91,0.53) {2};\node[font=\small\bfseries] at (13.05,0.00) {3};\node[font=\small\bfseries] at (12.91,-0.53) {4};\node[font=\small\bfseries] at (12.53,-0.91) {5};\node[font=\small\bfseries] at (12.00,-1.05) {6};\node[font=\small\bfseries] at (11.47,-0.91) {7};\node[font=\small\bfseries] at (11.09,-0.53) {8};\node[font=\small\bfseries] at (10.95,-0.00) {9};\node[font=\small\bfseries] at (11.09,0.53) {10};\node[font=\small\bfseries] at (11.47,0.91) {11};\node[font=\small\bfseries] at (12.00,1.05) {12};\fill (12.00,0.00) circle (0.06);
+\node[text width=4.6cm,align=center] at (12.00,-1.95) {Las 4: hago la tarea};
+\end{tikzpicture}\end{center}
+\hoja{El dinero}{Monedas y billetes de México}{limon}{\large Suma lo que vale cada moneda y escribe cuánto dinero hay en cada fila. Si puedes, practica con monedas de verdad.}
+\begin{center}\begin{tikzpicture}
+\draw[suave,line width=1pt,fill=gray!25] (0.00,0.00) circle (0.42); \node[font=\bfseries] at (0.00,0.00) {\$1};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,0.00) circle (0.42); \node[font=\bfseries] at (1.40,0.00) {\$1};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,0.00) circle (0.42); \node[font=\bfseries] at (2.80,0.00) {\$1};
+\node at (11.5,0.00) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=gray!25] (0.00,-1.45) circle (0.47); \node[font=\bfseries] at (0.00,-1.45) {\$2};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,-1.45) circle (0.47); \node[font=\bfseries] at (1.40,-1.45) {\$2};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,-1.45) circle (0.42); \node[font=\bfseries] at (2.80,-1.45) {\$1};
+\node at (11.5,-1.45) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=gray!25] (0.00,-2.90) circle (0.53); \node[font=\bfseries] at (0.00,-2.90) {\$5};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,-2.90) circle (0.42); \node[font=\bfseries] at (1.40,-2.90) {\$1};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,-2.90) circle (0.42); \node[font=\bfseries] at (2.80,-2.90) {\$1};
+\node at (11.5,-2.90) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=gray!25] (0.00,-4.35) circle (0.53); \node[font=\bfseries] at (0.00,-4.35) {\$5};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,-4.35) circle (0.53); \node[font=\bfseries] at (1.40,-4.35) {\$5};
+\node at (11.5,-4.35) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=limon] (0.00,-5.80) circle (0.58); \node[font=\bfseries] at (0.00,-5.80) {\$10};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,-5.80) circle (0.47); \node[font=\bfseries] at (1.40,-5.80) {\$2};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,-5.80) circle (0.47); \node[font=\bfseries] at (2.80,-5.80) {\$2};
+\draw[suave,line width=1pt,fill=gray!25] (4.20,-5.80) circle (0.42); \node[font=\bfseries] at (4.20,-5.80) {\$1};
+\node at (11.5,-5.80) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=limon] (0.00,-7.25) circle (0.58); \node[font=\bfseries] at (0.00,-7.25) {\$10};
+\draw[suave,line width=1pt,fill=gray!25] (1.40,-7.25) circle (0.53); \node[font=\bfseries] at (1.40,-7.25) {\$5};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,-7.25) circle (0.53); \node[font=\bfseries] at (2.80,-7.25) {\$5};
+\node at (11.5,-7.25) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[mentaf,line width=1.2pt,fill=menta,rounded corners=2pt] (-0.30,-9.25) rectangle ++(2.2,1.1); \node[font=\large\bfseries] at (0.80,-8.70) {\$20};
+\draw[suave,line width=1pt,fill=gray!25] (2.60,-8.70) circle (0.53); \node[font=\bfseries] at (2.60,-8.70) {\$5};
+\draw[suave,line width=1pt,fill=gray!25] (4.00,-8.70) circle (0.42); \node[font=\bfseries] at (4.00,-8.70) {\$1};
+\node at (11.5,-8.70) {\large Hay \$ \rule{2cm}{0.5pt}};
+\draw[suave,line width=1pt,fill=limon] (0.00,-10.15) circle (0.58); \node[font=\bfseries] at (0.00,-10.15) {\$10};
+\draw[suave,line width=1pt,fill=limon] (1.40,-10.15) circle (0.58); \node[font=\bfseries] at (1.40,-10.15) {\$10};
+\draw[suave,line width=1pt,fill=gray!25] (2.80,-10.15) circle (0.53); \node[font=\bfseries] at (2.80,-10.15) {\$5};
+\draw[suave,line width=1pt,fill=gray!25] (4.20,-10.15) circle (0.47); \node[font=\bfseries] at (4.20,-10.15) {\$2};
+\node at (11.5,-10.15) {\large Hay \$ \rule{2cm}{0.5pt}};
+\end{tikzpicture}\end{center}
+\titulo{La tiendita}
+Tienes una moneda de \$10. ¿Te alcanza? Encierra \textbf{sí} o \textbf{no}.\par\medskip
+{\large\renewcommand{\arraystretch}{1.9}\begin{tabular}{lll}
+\tw[8mm]{1f36c}\ Un dulce & cuesta \$3 & \quad sí \qquad no\\
+\tw[8mm]{1f34e}\ Una manzana & cuesta \$8 & \quad sí \qquad no\\
+\tw[8mm]{1f9c3}\ Un jugo & cuesta \$15 & \quad sí \qquad no\\
+\tw[8mm]{1f36a}\ Una galleta & cuesta \$6 & \quad sí \qquad no\\
+\end{tabular}}
+\vfill\caja{menta}{\large\textbf{¡Lo logré!} Colorea la última flor de tu camino y enséñale tu cuadernillo a tu maestra.}
+\end{document}
