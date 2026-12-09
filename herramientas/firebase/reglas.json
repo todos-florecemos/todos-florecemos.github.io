@@ -32,6 +32,27 @@
         ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
         ".validate": "$id.matches(/^m-[a-z0-9]{4,20}$/) && newData.hasChildren(['tipo', 'titulo', 'preguntas']) && newData.child('titulo').isString() && newData.child('titulo').val().length <= 60"
       }
+    },
+    "alertas": {
+      ".read": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+      "$c": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+        "$k": {
+          ".write": "auth != null && !data.exists() && root.child('perfiles').child($c).exists()",
+          ".validate": "newData.hasChildren(['t', 'm']) && newData.child('t').isNumber() && newData.child('m').isString() && newData.child('m').val().length <= 20"
+        }
+      }
+    },
+    "material": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'"
+    },
+    "archivos": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+        ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
+      }
     }
   }
 }

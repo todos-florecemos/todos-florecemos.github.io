@@ -115,7 +115,13 @@ window.TFNube = (function () {
       guardaPendientes(fila);
       return subir();
     },
-    pendientes: function () { return pendientes().length; }
+    pendientes: function () { return pendientes().length; },
+    // «Necesito ayuda»: avisa a la maestra. Solo guarda el motivo elegido de una lista (sin texto libre).
+    pideAyuda: function (motivo) {
+      var a = alumno.actual();
+      if (!a || !configurado) return Promise.reject(new Error("sin alumno"));
+      return conTiempo(db.push("alertas/" + a.c, { t: Date.now(), m: motivo }), 10000);
+    }
   };
 
   var CLAVE_PEND = "tf-pendientes", subiendo = null;
@@ -171,9 +177,10 @@ window.TFNube = (function () {
       return Promise.all([db.update("alumnos/" + c, privado), db.update("perfiles/" + c, publico)]);
     },
     borrar: function (c) { return Promise.all([db.remove("alumnos/" + c), db.remove("perfiles/" + c), db.remove("progreso/" + c)]); },
-    asignar: function (c, id, modo) { return db.set("perfiles/" + c + "/tareas/" + id.replace(/[.#$\[\]\/:]/g, "_"), { a: id, m: modo, t: Date.now() }); },
+    // extra: { ti: título, u: enlace } para las fichas de Material.
+    asignar: function (c, id, modo, extra) { return db.set("perfiles/" + c + "/tareas/" + id.replace(/[.#$\[\]\/:]/g, "_"), Object.assign({ a: id, m: modo, t: Date.now() }, extra || {})); },
     quitarTarea: function (c, k) { return db.remove("perfiles/" + c + "/tareas/" + k); },
-    observar: function (c, texto) { return db.push("alumnos/" + c + "/obs", { x: texto, t: Date.now() }); },
+    observar: function (c, texto, tipo) { var o = { x: texto, t: Date.now() }; if (tipo) o.k = tipo; return db.push("alumnos/" + c + "/obs", o); },
     borrarObservacion: function (c, k) { return db.remove("alumnos/" + c + "/obs/" + k); },
     existe: function (c) { return db.get("perfiles/" + c).then(function (p) { return !!p; }); },
     // Metas: alumnos/<C>/metas/<k> = { x: texto, k: tipo, n: cantidad, t: desde, h: cumplida a mano }
@@ -181,8 +188,27 @@ window.TFNube = (function () {
     quitarMeta: function (c, k) { return db.remove("alumnos/" + c + "/metas/" + k); },
     marcarMeta: function (c, k, h) { return db.set("alumnos/" + c + "/metas/" + k + "/h", h || null); },
     // Juegos que crea la maestra: juegos/<id> = { tipo, titulo, nivel, emoji, lectura, preguntas, t }
+    alertas: function () { return db.get("alertas").then(function (x) { return x || {}; }); },
+    atenderAlerta: function (c, k, v) { return db.set("alertas/" + c + "/" + k + "/v", v ? Date.now() : null); },
+    material: function () { return db.get("material").then(function (x) { return x || {}; }); },
+    ocultarExtra: function (id, oculto) { return db.set("material/extra/" + id + "/oculto", oculto ? true : null); },
+    ocultarMaterial: function (k, oculto) { return db.set("material/ocultos/" + k, oculto ? true : null); },
+    subirMaterial: function (id, meta, datos64) {
+      return db.set("archivos/" + id, { d: datos64 }).then(function () { return db.set("material/extra/" + id, meta); });
+    },
+    borrarMaterial: function (id) { return Promise.all([db.remove("archivos/" + id), db.remove("material/extra/" + id)]); },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
+  };
+
+  /* ---------- Material subido por la maestra (lectura pública, sin iniciar sesión) ---------- */
+  function lecturaPublica(ruta) {
+    if (local) return backLocal.get(ruta);
+    return cargar().then(function (B) { return B.F.get(B.F.ref(B.db, ruta)).then(function (x) { return x.val(); }); });
+  }
+  var materialPublico = {
+    config: function () { return lecturaPublica("material").then(function (x) { return x || {}; }); },
+    archivo: function (id) { return lecturaPublica("archivos/" + id); }
   };
 
   /* ---------- Juegos de la maestra (lectura pública, sin iniciar sesión) ---------- */
@@ -207,5 +233,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, juegos: juegos, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();

@@ -185,6 +185,10 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 """
 
 
+MOTIVOS = {"triste": "😢 Estoy triste", "molestan": "😠 Alguien me molesta o me lastima", "miedo": "😨 Tengo miedo",
+           "casa": "🏠 Pasa algo en mi casa", "cuerpo": "🤒 Me siento mal del cuerpo", "hablar": "🗣️ Quiero hablar con mi maestra"}
+
+
 def datos_js(con_juegos=False, con_panel=False):
     """Datos que necesitan los scripts de juegos y del panel."""
     def j(x):
@@ -197,6 +201,7 @@ def datos_js(con_juegos=False, con_panel=False):
         partes.append(f"window.TF_JUEGOS={j(JUEGOS)};")
         partes.append(f"window.TF_GUSTOS={j(gustos)};")
         partes.append(f"window.TF_IDENTIDAD={j(CONTEXTOS.get('identidad', []))};")
+        partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
     if con_panel:
         partes.append(f"window.TF_CONTEXTOS={j({'contexto': contexto, 'gustos': gustos, 'identidad': CONTEXTOS.get('identidad', [])})};")
         act = {}
@@ -205,6 +210,8 @@ def datos_js(con_juegos=False, con_panel=False):
                 act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
+        partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
+        partes.append("window.TF_MATERIAL=" + j([{"k": m["archivo"].replace(".", "_"), "t": m["titulo"], "n": m.get("nivel", "todos"), "u": "material/" + m["archivo"]} for m in MATERIAL]) + ";")
     return "<script>" + "".join(partes) + "</script>"
 
 
@@ -444,17 +451,18 @@ def material():
     for m in MATERIAL:
         nivel = m.get("nivel", "todos")
         tarjetas.append(
-            f'<article class="tarjeta material" data-nivel="{esc(nivel)}">'
+            f'<article class="tarjeta material" data-nivel="{esc(nivel)}" data-mat="{esc(m["archivo"].replace(".", "_"))}">'
             f'<div class="etiquetas"><span class="pastilla">{esc(NIVELES.get(nivel, nivel))}</span>'
             f'<span class="pastilla">{esc(m.get("materia", ""))}</span>'
             f'<span class="pastilla">{esc(TIPOS_MATERIAL.get(m.get("tipo"), m.get("tipo", "")))}</span></div>'
             f'<h2>📄 {esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>'
             f'<a class="boton" href="material/{esc(m["archivo"])}" download>⬇️ Descargar PDF</a></article>')
-    vacio = '<p class="tarjeta">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
+    vacio = '<p class="tarjeta material-vacio">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
     cuerpo = (cabeza("📚", "Material", "Fichas, cuadernillos y formatos para descargar e imprimir.", "menta")
               + filtros("nivel", [(k, NIVELES[k]) for k in niveles])
               + f'<div class="lista-material" data-filtrable="nivel">{"".join(tarjetas)}</div>{vacio}')
-    return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.")
+    return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.",
+                  scripts=datos_js() + scripts_nube("material.js"))
 
 
 def pictos(lista):

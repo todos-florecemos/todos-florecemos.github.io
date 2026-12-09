@@ -623,16 +623,88 @@
     return false;
   }
 
+  /* Ficha para imprimir que dejó la maestra: se abre el PDF y el alumno avisa cuando la terminó. */
+  function tarjetaFicha(t) {
+    var hechas = leerJSON("tf-fichas-hechas", {}), hecha = hechas[t.a] && hechas[t.a] > t.t;
+    var c = el("div", { class: "act tarea durazno ficha-tarea" }, [
+      el("span", { class: "act-emoji", "aria-hidden": "true", texto: "📄" }),
+      el("strong", { texto: t.ti || "Ficha" }),
+      el("small", { texto: "Ficha para imprimir · " + (MODOS[t.m] || "") }),
+      el("a", { class: "boton sec chico", href: t.u, target: "_blank", rel: "noopener", texto: "Abrir ficha" }),
+      hecha ? el("span", { class: "pastilla", texto: "✅ Ya la hiciste" }) : el("button", { type: "button", class: "boton chico", onclick: function () {
+        hechas[t.a] = Date.now(); guardarJSON("tf-fichas-hechas", hechas);
+        if (window.TFNube) TFNube.alumno.registrar({ a: t.a.slice(0, 60), m: MODOS[t.m] ? t.m : "solo", ok: 1, tot: 1, s: 3 });
+        sonido("bien"); pintar();
+      } }, ["✅ Ya la hice"])
+    ]);
+    return c;
+  }
+
+  /* ¿Cómo te sientes hoy? Si toca «Necesito ayuda», le llega una alerta a la maestra. */
+  function cajaAnimo(cont) {
+    var N = window.TFNube, a = N && N.alumno.actual();
+    if (!a || !N.configurado || !perfil) return;
+    var hoyEs = hoy(), ult = leerJSON("tf-animo", {});
+    var caja = el("div", { class: "tarjeta animo" });
+    cont.appendChild(caja);
+    function inicio() {
+      caja.innerHTML = "";
+      caja.appendChild(el("div", { class: "fila" }, [el("h2", { texto: "¿Cómo te sientes hoy?" }), botonVoz("¿Cómo te sientes hoy? Verde: bien. Amarillo: más o menos. Rojo: necesito ayuda.")]));
+      if (ult.d === hoyEs && ult.n !== "rojo") caja.appendChild(el("p", { class: "suave", texto: "Hoy dijiste: " + (ult.n === "verde" ? "🟢 Bien" : "🟡 Más o menos") + ". Puedes cambiarlo cuando quieras." }));
+      var b = el("div", { class: "cestas animo-ops" });
+      [["verde", "🟢", "Bien"], ["amarillo", "🟡", "Más o menos"], ["rojo", "🔴", "Necesito ayuda"]].forEach(function (o) {
+        b.appendChild(el("button", { type: "button", class: "cesta", onclick: function () { elige(o[0]); } }, [el("span", { "aria-hidden": "true", texto: o[1] }), o[2]]));
+      });
+      caja.appendChild(b);
+    }
+    function elige(n) {
+      ult = { d: hoyEs, n: n }; guardarJSON("tf-animo", ult);
+      caja.innerHTML = "";
+      if (n === "verde") { caja.appendChild(el("p", { class: "retro ok", texto: "¡Qué bueno! Que tengas un gran día. 🌷" })); setTimeout(inicio, 2500); return; }
+      if (n === "amarillo") {
+        caja.appendChild(el("p", { class: "retro", texto: "Está bien no sentirse al cien. ¿Quieres respirar un ratito o leer un cuento?" }));
+        caja.appendChild(el("div", { class: "botones" }, [el("a", { class: "boton sec", href: "calma.html", texto: "🍃 Rincón de calma" }), el("a", { class: "boton sec", href: "cuentos.html", texto: "📖 Cuentos" }),
+          el("button", { type: "button", class: "boton sec", onclick: inicio }, ["Volver"])]));
+        return;
+      }
+      caja.appendChild(el("h2", { texto: "¿Qué pasa? Elige uno" }));
+      var M = window.TF_MOTIVOS || {}, ops = el("div", { class: "opciones" });
+      Object.keys(M).forEach(function (k) {
+        ops.appendChild(el("button", { type: "button", class: "opcion", onclick: function () {
+          ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+          N.alumno.pideAyuda(k).then(function () {
+            caja.innerHTML = "";
+            caja.appendChild(el("p", { class: "retro ok", texto: "Listo, ya le avisé a tu maestra. Ella va a buscarte para platicar." }));
+            caja.appendChild(el("p", { texto: "Mientras, busca a un adulto de confianza que esté cerca. Si estás en peligro ahora mismo, pide ayuda a un adulto o llama al 911." }));
+            caja.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: inicio }, ["Volver"]));
+            hablar("Listo, ya le avisé a tu maestra.");
+          }).catch(function () {
+            caja.innerHTML = "";
+            caja.appendChild(el("p", { class: "retro mal", texto: "No pude avisarle porque no hay internet. Por favor busca a tu maestra o a otro adulto de confianza y cuéntale." }));
+            caja.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: function () { elige("rojo"); } }, ["Intentar otra vez"]));
+          });
+        } }, [M[k]]));
+      });
+      caja.appendChild(ops);
+      caja.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: inicio }, ["Volver"]));
+    }
+    inicio();
+  }
+
   function actividades(cont) {
     cajaAlumno(cont);
+    cajaAnimo(cont);
     var nivel = (perfil && perfil.nivel) || filtroNivel;
     // Tareas de la maestra
     var tareas = perfil && perfil.tareas ? Object.keys(perfil.tareas).map(function (k) { return perfil.tareas[k]; }) : [];
-    tareas = tareas.filter(function (t) { return busca(t.a); }).sort(function (x, y) { return y.t - x.t; });
+    tareas = tareas.filter(function (t) { return busca(t.a) || (t.a.indexOf("material:") === 0 && t.u); }).sort(function (x, y) { return y.t - x.t; });
     if (tareas.length) {
       cont.appendChild(el("h2", { texto: "📌 Tu maestra te dejó" }));
       var r0 = el("div", { class: "rejilla-act" });
-      tareas.forEach(function (t) { var a = busca(t.a), c = tarjeta(a, t.m); c.classList.add("tarea"); c.appendChild(el("small", { class: "modo", texto: MODOS[t.m] || "" })); r0.appendChild(c); });
+      tareas.forEach(function (t) {
+        if (t.a.indexOf("material:") === 0) { r0.appendChild(tarjetaFicha(t)); return; }
+        var a = busca(t.a), c = tarjeta(a, t.m); c.classList.add("tarea"); c.appendChild(el("small", { class: "modo", texto: MODOS[t.m] || "" })); r0.appendChild(c);
+      });
       cont.appendChild(r0);
     }
     // Para ti, según sus gustos

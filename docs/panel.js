@@ -10,11 +10,25 @@
 
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
   var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
-  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia", material: "Ficha para imprimir" };
+  var MATERIAL = window.TF_MATERIAL || []; // [{k, t, n, u}] de material.yaml
+  var TIPOS_OBS = { "": "📝 General", logro: "🌟 Logro", dificultad: "⚠️ Dificultad", familia: "🤝 Acuerdo con la familia", ajuste: "🧩 Ajuste que funcionó" };
+  var MOTIVOS = window.TF_MOTIVOS || {};
   // Ajustes que se sugieren según el contexto (la maestra puede cambiarlos).
   var SUGERIR = { corta: ["tortuga", "conejo", "mariposa", "leon", "oso"], voz: ["delfin", "pinguino"] };
 
-  var datos = { alumnos: {}, perfiles: {}, progreso: {} };
+  var datos = { alumnos: {}, perfiles: {}, progreso: {}, alertas: {}, material: {} };
+  // Cómo se muestra a un alumno: nombre guardado en este dispositivo, si no su apodo, si no su código.
+  function nombreDe(c) { var a = datos.alumnos[c] || {}; return nombres()[c] || a.ap || c; }
+  function alertasDe(c) { return lista(datos.alertas[c]).sort(function (x, y) { return y.t - x.t; }); }
+  function alertasPendientes() { var n = 0; Object.keys(datos.alertas).forEach(function (c) { if (datos.alumnos[c]) n += alertasDe(c).filter(function (x) { return !x.v; }).length; }); return n; }
+  function registraMaterial() {
+    Object.keys(ACT).forEach(function (k) { if (ACT[k].k === "material") delete ACT[k]; });
+    var ocultos = (datos.material.ocultos || {});
+    MATERIAL.forEach(function (m) { if (!ocultos[m.k]) ACT["material:" + m.k] = { t: m.t, n: m.n, k: "material", u: m.u }; });
+    var extra = datos.material.extra || {};
+    Object.keys(extra).forEach(function (id) { var m = extra[id]; if (!m.oculto) ACT["material:" + id] = { t: m.titulo, n: m.nivel, k: "material", u: "material.html#" + id }; });
+  }
   function nombres() { try { return JSON.parse(localStorage.getItem("tf-nombres") || "{}"); } catch (e) { return {}; } }
   function ponNombre(c, n) { var o = nombres(); if (n) o[c] = n; else delete o[c]; localStorage.setItem("tf-nombres", JSON.stringify(o)); }
 
@@ -81,8 +95,10 @@
   function cargar() {
     raiz.innerHTML = "";
     raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
-    return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso(), N.juegos.cargar().catch(function () { return N.juegos.guardados(); })]).then(function (r) {
+    return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso(), N.juegos.cargar().catch(function () { return N.juegos.guardados(); }),
+      N.panel.alertas().catch(function () { return {}; }), N.panel.material().catch(function () { return {}; })]).then(function (r) {
       datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
+      datos.alertas = r[4] || {}; datos.material = r[5] || {}; registraMaterial();
       ruta();
     }).catch(function () {
       raiz.innerHTML = "";
@@ -96,7 +112,8 @@
 
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
-    [["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    var na = alertasPendientes();
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#material", "📚 Material"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -121,7 +138,7 @@
     }
     var grupos = {}; codigos.forEach(function (c) { grupos[datos.alumnos[c].grupo || "Sin grupo"] = 1; });
     var filtro = { g: "", q: "" };
-    var buscador = el("input", { type: "search", placeholder: "Buscar por código o nombre", "aria-label": "Buscar alumno", oninput: function () { filtro.q = this.value.toLowerCase(); pinta(); } });
+    var buscador = el("input", { type: "search", placeholder: "Buscar por código, apodo o nombre", "aria-label": "Buscar alumno", oninput: function () { filtro.q = this.value.toLowerCase(); pinta(); } });
     var sel = el("select", { "aria-label": "Grupo", onchange: function () { filtro.g = this.value; pinta(); } }, [el("option", { value: "", texto: "Todos los grupos" })].concat(Object.keys(grupos).sort().map(function (g) { return el("option", { value: g, texto: g }); })));
     raiz.appendChild(el("div", { class: "fila filtros" }, [buscador, sel]));
     var rej = el("div", { class: "rejilla-alumnos" });
@@ -132,19 +149,51 @@
       codigos.sort(function (a, b) { return (nom[a] || a).localeCompare(nom[b] || b); }).forEach(function (c) {
         var a = datos.alumnos[c], p = datos.perfiles[c] || {};
         if (filtro.g && (a.grupo || "Sin grupo") !== filtro.g) return;
-        if (filtro.q && (c + " " + (nom[c] || "")).toLowerCase().indexOf(filtro.q) < 0) return;
+        if (filtro.q && (c + " " + (nom[c] || "") + " " + (a.ap || "")).toLowerCase().indexOf(filtro.q) < 0) return;
         var r = resumen(registros(c));
         rej.appendChild(el("a", { class: "tarjeta alumno", href: "#alumno/" + c }, [
           el("span", { class: "yo-emoji", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
-          el("strong", { texto: nom[c] || c }),
-          el("small", { texto: (nom[c] ? c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") }),
+          alertasDe(c).some(function (x) { return !x.v; }) ? el("span", { class: "alerta-punto", title: "Pidió ayuda", texto: "🔴" }) : null,
+          el("strong", { texto: nombreDe(c) }),
+          el("small", { texto: (nombreDe(c) !== c ? c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") }),
           el("span", { class: "animales", title: "Contexto y gustos", texto: (a.ctx || []).map(function (id) { var x = animal("contexto", id); return x ? x.emoji : ""; }).join("") + " " + (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? x.emoji : ""; }).join("") }),
-          el("small", { class: "suave", texto: r.n ? r.n + " actividades" + (r.pct != null ? " · " + r.pct + " % aciertos" : "") + " · última " + fecha(r.ultimo) : "Sin actividades todavía" })
+          el("small", { class: "suave", texto: r.n ? r.n + " actividades" + (r.pct != null ? " · " + r.pct + " % aciertos" : "") + " · última " + fecha(r.ultimo) : "Sin actividades todavía" }),
+          metasResumen(c)
         ]));
       });
       if (!rej.children.length) rej.appendChild(el("p", { texto: "Nadie coincide con la búsqueda." }));
     }
     pinta();
+    raiz.appendChild(asignarGrupo(Object.keys(grupos).sort()));
+  }
+  function metasResumen(c) {
+    var ms = lista((datos.alumnos[c] || {}).metas);
+    if (!ms.length) return null;
+    var regs = registros(c), ok = ms.filter(function (m) { return avanceMeta(m, regs).ok; }).length;
+    return el("small", { class: "pastilla", texto: "🎯 " + ok + " de " + ms.length + " metas" });
+  }
+  function selectorActividad(nivel) {
+    var sel = el("select", { "aria-label": "Actividad" }), por = {};
+    Object.keys(ACT).forEach(function (id) { var x = ACT[id]; if (!nivel || x.n === "todos" || x.n === nivel || (x.k === "material" && (x.n === "familias" || x.n === "maestros" ? false : true))) (por[x.k] = por[x.k] || []).push([id, x.t]); });
+    Object.keys(por).forEach(function (k) { sel.appendChild(el("optgroup", { label: TIPOS[k] || k }, por[k].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }))); });
+    return sel;
+  }
+  function extraTarea(id) { var x = ACT[id] || {}; return x.k === "material" ? { ti: x.t, u: x.u } : null; }
+  function asignarGrupo(grupos) {
+    var caja = el("div", { class: "tarjeta" }, [el("h2", { texto: "📌 Asignar a todo un grupo" }), el("p", { class: "suave", texto: "La actividad o ficha le aparece arriba a cada alumno del grupo en su página de Actividades." })]);
+    var g = el("select", { "aria-label": "Grupo" }, grupos.map(function (x) { return el("option", { value: x, texto: x }); }));
+    var act = selectorActividad(null);
+    var modo = el("select", { "aria-label": "Dónde" }, Object.keys(MODOS).map(function (m) { return el("option", { value: m, texto: MODOS[m] }); }));
+    act.addEventListener("change", function () { if (act.value.indexOf("misiones:") === 0) modo.value = "familia"; });
+    caja.appendChild(el("div", { class: "formulario" }, [el("label", { texto: "Grupo" }), g, el("label", { texto: "Actividad o ficha" }), act, el("label", { texto: "Dónde" }), modo,
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var cs = Object.keys(datos.alumnos).filter(function (c) { return (datos.alumnos[c].grupo || "Sin grupo") === g.value; });
+        if (!cs.length || !act.value) return;
+        Promise.all(cs.map(function (c) { return N.panel.asignar(c, act.value, modo.value, extraTarea(act.value)); }))
+          .then(function () { return N.panel.perfiles(); }).then(function (pp) { datos.perfiles = pp; msg("Asignada a " + cs.length + " alumno" + (cs.length > 1 ? "s" : "") + "."); })
+          .catch(function () { msg("No se pudo asignar. Revisa tu conexión.", true); });
+      } }, ["Asignar al grupo"])]));
+    return caja;
   }
 
   /* ---------- formulario ---------- */
@@ -175,6 +224,9 @@
       } }, [e || "❔"]));
     });
     var nom = el("input", { type: "text", id: "f-nombre", value: nombres()[codigo] || "", maxlength: "40", autocomplete: "off" });
+    var apodo = el("input", { type: "text", id: "f-apodo", value: a.ap || "", maxlength: "24", autocomplete: "off", placeholder: "Ej. Estrellita, Capitán" });
+    var ajr = el("textarea", { id: "f-ajr", rows: "3", maxlength: "800", placeholder: "Ej. Sentarlo cerca del pizarrón. Darle instrucciones de una en una. Más tiempo en las evaluaciones." });
+    ajr.value = a.ajr || "";
     var nivel = el("select", { id: "f-nivel" }, Object.keys(NIVELES).map(function (k) { return el("option", { value: k, selected: a.nivel === k, texto: NIVELES[k] }); }));
     var grupo = el("input", { type: "text", id: "f-grupo", value: a.grupo || "", maxlength: "30", placeholder: "Ej. 2.º A" });
     var ctx = casillas("ctx", CTX.contexto, a.ctx || []);
@@ -191,7 +243,7 @@
     });
     var form = el("form", { class: "tarjeta formulario", onsubmit: function (ev) {
       ev.preventDefault();
-      var privado = { e: emojiSel, nivel: nivel.value, grupo: grupo.value.trim(), ctx: marcados(ctx), gus: marcados(gus), nota: nota.value.trim() };
+      var privado = { e: emojiSel, nivel: nivel.value, grupo: grupo.value.trim(), ctx: marcados(ctx), gus: marcados(gus), nota: nota.value.trim(), ap: apodo.value.trim(), ajr: ajr.value.trim() };
       if (!editar) privado.creado = Date.now();
       var publico = { nivel: privado.nivel, gus: privado.gus, ajustes: { corta: corta.checked, voz: voz.checked } };
       if (emojiSel) publico.e = emojiSel;
@@ -208,11 +260,14 @@
     } }, [
       el("p", {}, ["Código: ", el("strong", { class: "codigo", texto: codigo })]),
       el("label", { for: "f-nombre", texto: "Nombre (opcional, solo se guarda en este dispositivo)" }), nom,
+      el("label", { for: "f-apodo", texto: "Apodo (opcional, se ve en cualquier dispositivo donde entres)" }), apodo,
+      el("small", { class: "suave", texto: "Usa un apodo que no revele su nombre real: así lo reconoces desde otro celular sin guardar datos personales." }),
       el("div", { class: "dos" }, [el("div", {}, [el("label", { for: "f-nivel", texto: "Nivel" }), nivel]), el("div", {}, [el("label", { for: "f-grupo", texto: "Grupo" }), grupo])]),
       el("fieldset", {}, [el("legend", { texto: "Emoji del alumno" }), el("small", { class: "suave", texto: "❔ deja que el alumno lo elija la primera vez que entre." }), emojis]),
       el("fieldset", {}, [el("legend", { texto: "🐾 Contexto de vida (puedes elegir varios)" }), ctx]),
       el("fieldset", {}, [el("legend", { texto: "💖 Gustos (máximo 3)" }), gus]),
       el("label", { for: "f-nota", texto: "Nota específica de su contexto" }), nota,
+      el("label", { for: "f-ajr", texto: "🧩 Ajustes razonables (solo tú los ves)" }), ajr,
       el("fieldset", {}, [el("legend", { texto: "Ajustes en sus actividades" }),
         el("label", { class: "check", for: "f-corta" }, [corta, " Actividades más cortas"]),
         el("label", { class: "check", for: "f-voz" }, [voz, " Leer en voz alta automáticamente"])]),
@@ -244,7 +299,7 @@
   function vistaAlumno(c) {
     var a = datos.alumnos[c];
     if (!a) { location.hash = "#alumnos"; return; }
-    var p = datos.perfiles[c] || {}, nom = nombres()[c], regs = registros(c), r = resumen(regs);
+    var p = datos.perfiles[c] || {}, nom = nombreDe(c) !== c ? nombreDe(c) : "", regs = registros(c), r = resumen(regs);
     raiz.innerHTML = ""; raiz.appendChild(barra(""));
     raiz.appendChild(el("div", { class: "fila cab-alumno" }, [
       el("span", { class: "yo-emoji grande", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
@@ -258,12 +313,19 @@
         N.panel.borrar(c).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); });
       })
     ]));
+    var als = alertasDe(c);
+    if (als.length) {
+      var caja = el("div", { class: "tarjeta alertas-alumno" }, [el("h2", { texto: "🔔 Pidió ayuda" })]);
+      als.slice(0, 5).forEach(function (x) { caja.appendChild(filaAlerta(c, x, function () { vistaAlumno(c); })); });
+      raiz.appendChild(caja);
+    }
     var ctxBox = el("div", { class: "tarjeta" }, [el("h2", { texto: "🐾 Contexto" })]);
     (a.ctx || []).forEach(function (id) { var x = animal("contexto", id); if (x) ctxBox.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto])); });
     if (!(a.ctx || []).length) ctxBox.appendChild(el("p", { class: "suave", texto: "Sin contexto asignado." }));
     var gus = (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? x.emoji + " " + x.texto : ""; }).filter(Boolean);
     ctxBox.appendChild(el("p", {}, [el("strong", { texto: "💖 Gustos: " }), gus.length ? gus.join(" · ") : "sin elegir"]));
     if (a.nota) ctxBox.appendChild(el("p", {}, [el("strong", { texto: "📝 Nota: " }), a.nota]));
+    if (a.ajr) ctxBox.appendChild(el("div", { class: "ajr" }, [el("strong", { texto: "🧩 Ajustes razonables" }), el("p", { class: "pre", texto: a.ajr })]));
     var aj = p.ajustes || {};
     ctxBox.appendChild(el("p", { class: "suave", texto: "Ajustes: " + ([aj.corta ? "actividades cortas" : "", aj.voz ? "lectura en voz alta" : ""].filter(Boolean).join(", ") || "ninguno") }));
     raiz.appendChild(ctxBox);
@@ -295,30 +357,29 @@
     var ul = el("ul", { class: "lista-tareas" });
     actuales.forEach(function (t) {
       var hecha = regs.some(function (x) { return x.a === t.a && x.t > t.t; });
-      ul.appendChild(el("li", {}, [(hecha ? "✅ " : "⏳ ") + ((ACT[t.a] || {}).t || t.a) + " · " + (MODOS[t.m] || "") + " ",
+      ul.appendChild(el("li", {}, [(hecha ? "✅ " : "⏳ ") + ((ACT[t.a] || {}).t || t.ti || t.a) + " · " + (MODOS[t.m] || "") + " ",
         el("button", { type: "button", class: "boton sec chico", onclick: function () { N.panel.quitarTarea(c, t._k).then(function () { delete p.tareas[t._k]; vistaAlumno(c); }); } }, ["Quitar"])]));
     });
     tareas.appendChild(ul);
-    var selAct = el("select", { "aria-label": "Actividad" });
-    var porTipoAct = {};
-    Object.keys(ACT).forEach(function (id) { var x = ACT[id]; if (x.n === "todos" || x.n === a.nivel) (porTipoAct[x.k] = porTipoAct[x.k] || []).push([id, x.t]); });
-    Object.keys(porTipoAct).forEach(function (k) { selAct.appendChild(el("optgroup", { label: TIPOS[k] || k }, porTipoAct[k].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }))); });
+    var selAct = selectorActividad(a.nivel);
     var selModo = el("select", { "aria-label": "Dónde" }, Object.keys(MODOS).map(function (m) { return el("option", { value: m, texto: MODOS[m] }); }));
     selAct.addEventListener("change", function () { if (selAct.value.indexOf("misiones:") === 0) selModo.value = "familia"; });
     tareas.appendChild(el("div", { class: "fila asignar" }, [selAct, selModo, el("button", { type: "button", class: "boton", onclick: function () {
       if (!selAct.value) return;
-      N.panel.asignar(c, selAct.value, selModo.value).then(function () { return N.panel.perfiles(); }).then(function (pp) { datos.perfiles = pp; vistaAlumno(c); msg("Tarea asignada."); });
+      N.panel.asignar(c, selAct.value, selModo.value, extraTarea(selAct.value)).then(function () { return N.panel.perfiles(); }).then(function (pp) { datos.perfiles = pp; vistaAlumno(c); msg("Tarea asignada."); });
     } }, ["Asignar"])]));
     raiz.appendChild(tareas);
     var obs = el("div", { class: "tarjeta" }, [el("h2", { texto: "🗒️ Observaciones" }), el("p", { class: "suave", texto: "Tu bitácora de cómo va: logros, dificultades y acuerdos con la familia." })]);
     var txt = el("textarea", { rows: "3", maxlength: "1000", "aria-label": "Nueva observación" });
+    var tipoObs = el("select", { "aria-label": "Tipo de observación" }, Object.keys(TIPOS_OBS).map(function (k) { return el("option", { value: k, texto: TIPOS_OBS[k] }); }));
+    obs.appendChild(tipoObs);
     obs.appendChild(txt);
     obs.appendChild(el("button", { type: "button", class: "boton", onclick: function () {
       var v = txt.value.trim(); if (!v) return;
-      N.panel.observar(c, v).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); });
+      N.panel.observar(c, v, tipoObs.value).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); });
     } }, ["Guardar observación"]));
     lista(a.obs).sort(function (x, y) { return y.t - x.t; }).forEach(function (o) {
-      obs.appendChild(el("div", { class: "obs" }, [el("small", { class: "suave", texto: fechaHora(o.t) }), el("p", { texto: o.x }),
+      obs.appendChild(el("div", { class: "obs" + (o.k ? " obs-" + o.k : "") }, [el("small", { class: "suave", texto: (TIPOS_OBS[o.k || ""] || "") + " · " + fechaHora(o.t) }), el("p", { texto: o.x }),
         dosToques(el("button", { type: "button", class: "boton sec chico" }, ["Borrar"]), "¿Seguro?", function () { N.panel.borrarObservacion(c, o._k).then(function () { delete a.obs[o._k]; vistaAlumno(c); }); })]));
     });
     raiz.appendChild(obs);
@@ -414,7 +475,7 @@
     raiz.appendChild(el("p", {}, [el("a", { href: "#alumno/" + c, texto: "← Volver al alumno" })]));
     raiz.appendChild(el("h1", { texto: "📄 Reporte para la familia" }));
     raiz.appendChild(el("p", { texto: "Arma una hoja con el avance de tu alumno para entregarla en una junta o mandarla por mensaje. Al abrirla, elige «Guardar como PDF» o imprímela. No incluye su contexto ni tus observaciones." }));
-    var nom = el("input", { type: "text", maxlength: "80", value: nombres()[c] || "", placeholder: "Si lo dejas vacío, sale su código" });
+    var nom = el("input", { type: "text", maxlength: "80", value: nombres()[c] || datos.alumnos[c].ap || "", placeholder: "Si lo dejas vacío, sale su código" });
     var per = el("select", {}, [["30", "Último mes"], ["60", "Últimos 2 meses"], ["90", "Últimos 3 meses"], ["0", "Desde que empezó"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
     var com = el("textarea", { rows: "4", maxlength: "1200", placeholder: "Ej. Este mes avanzó mucho en contar hasta 10. En casa le ayuda jugar a la tiendita." });
     var conMetas = el("input", { type: "checkbox", checked: true, id: "r-metas" });
@@ -604,6 +665,103 @@
     v.document.close();
   }
 
+  /* ---------- alertas ---------- */
+  function filaAlerta(c, x, despues) {
+    return el("div", { class: "alerta" + (x.v ? " atendida" : "") }, [
+      el("span", { class: "alerta-e", "aria-hidden": "true", texto: x.v ? "✅" : "🔴" }),
+      el("div", {}, [el("strong", { texto: MOTIVOS[x.m] || x.m }), el("small", { class: "suave", texto: fechaHora(x.t) + (x.v ? " · atendida " + fecha(x.v) : "") })]),
+      el("button", { type: "button", class: "boton sec chico", onclick: function () {
+        var v = !x.v;
+        N.panel.atenderAlerta(c, x._k, v).then(function () { datos.alertas[c][x._k].v = v ? Date.now() : null; if (!v) delete datos.alertas[c][x._k].v; despues(); });
+      } }, [x.v ? "Marcar pendiente" : "Ya lo atendí"])
+    ]);
+  }
+  function vistaAlertas() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#alertas"));
+    raiz.appendChild(el("h1", { texto: "🔔 Alertas" }));
+    raiz.appendChild(el("p", { texto: "Aquí aparece cuando un alumno toca «Necesito ayuda» en su página de Actividades. No llegan notificaciones al celular: revisa esta sección cada vez que abras el panel." }));
+    raiz.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: function () { N.panel.alertas().then(function (x) { datos.alertas = x || {}; vistaAlertas(); }); } }, ["🔄 Actualizar"]));
+    var todas = [];
+    Object.keys(datos.alertas).forEach(function (c) { if (datos.alumnos[c]) alertasDe(c).forEach(function (x) { todas.push([c, x]); }); });
+    todas.sort(function (a, b) { return (a[1].v ? 1 : 0) - (b[1].v ? 1 : 0) || b[1].t - a[1].t; });
+    if (!todas.length) raiz.appendChild(el("p", { class: "tarjeta", texto: "No hay alertas. 🌷" }));
+    todas.slice(0, 80).forEach(function (par) {
+      var c = par[0], a = datos.alumnos[c], p = datos.perfiles[c] || {};
+      raiz.appendChild(el("div", { class: "tarjeta fila alerta-tarjeta" }, [
+        el("a", { href: "#alumno/" + c, class: "alerta-quien" }, [el("span", { class: "yo-emoji", "aria-hidden": "true", texto: p.e || a.e || "🌱" }), el("strong", { texto: nombreDe(c) })]),
+        filaAlerta(c, par[1], vistaAlertas)
+      ]));
+    });
+    raiz.appendChild(el("div", { class: "tarjeta lavanda" }, [el("h2", { texto: "Cuando llegue una alerta" }), el("ul", {}, [
+      el("li", { texto: "Busca al alumno en cuanto puedas y pregúntale en privado cómo está." }),
+      el("li", { texto: "Si te cuenta algo que lo pone en riesgo (violencia, abuso, ideas de hacerse daño), sigue el protocolo de tu escuela y avisa a dirección." }),
+      el("li", { texto: "Anota lo que hiciste en sus observaciones y marca la alerta como atendida." })])]));
+  }
+
+  /* ---------- material ---------- */
+  function vistaMaterial() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#material"));
+    raiz.appendChild(el("h1", { texto: "📚 Material" }));
+    raiz.appendChild(el("p", { texto: "Sube tus propios PDF y elige qué material se ve en la página. Lo que ocultes deja de aparecer para todos, pero no se borra." }));
+    var titulo = el("input", { type: "text", maxlength: "80", placeholder: "Ej. Cuadernillo de la letra M" });
+    var desc = el("textarea", { rows: "2", maxlength: "300", placeholder: "Para qué sirve, en una o dos frases." });
+    var nivel = el("select", {}, [["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"], ["familias", "Familias"], ["maestros", "Maestros"], ["todos", "Todos"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
+    var materia = el("input", { type: "text", maxlength: "40", placeholder: "Ej. Lenguaje" });
+    var archivo = el("input", { type: "file", accept: "application/pdf" });
+    var estado = el("p", { class: "suave", role: "status" });
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [el("h2", { texto: "⬆️ Subir un PDF" }),
+      el("label", { texto: "Título" }), titulo, el("label", { texto: "Descripción" }), desc,
+      el("div", { class: "dos" }, [el("div", {}, [el("label", { texto: "Nivel" }), nivel]), el("div", {}, [el("label", { texto: "Materia" }), materia])]),
+      el("label", { texto: "Archivo PDF (máximo 2.5 MB)" }), archivo,
+      el("small", { class: "suave", texto: "Revisa que no tenga nombres de alumnos, fotos de sus caras ni el nombre o logo de la escuela." }),
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var f = archivo.files[0];
+        if (!titulo.value.trim() || !f) { msg("Falta el título o el archivo.", true); return; }
+        if (f.type !== "application/pdf") { msg("Solo se pueden subir PDF.", true); return; }
+        if (f.size > 2.5 * 1024 * 1024) { msg("El PDF pesa más de 2.5 MB. Redúcelo en ilovepdf.com o smallpdf.com y vuelve a intentar.", true); return; }
+        estado.textContent = "Subiendo…";
+        var lector = new FileReader();
+        lector.onload = function () {
+          var id = "x" + Date.now().toString(36);
+          var meta = { titulo: titulo.value.trim(), descripcion: desc.value.trim(), nivel: nivel.value, materia: materia.value.trim() || "General", tam: f.size, t: Date.now() };
+          N.panel.subirMaterial(id, meta, String(lector.result).split(",")[1]).then(function () {
+            datos.material.extra = datos.material.extra || {}; datos.material.extra[id] = meta; registraMaterial();
+            msg("PDF publicado en Material."); vistaMaterial();
+          }).catch(function () { estado.textContent = ""; msg("No se pudo subir. Revisa tu conexión o que las reglas de Firebase estén actualizadas.", true); });
+        };
+        lector.readAsDataURL(f);
+      } }, ["Subir y publicar"]), estado]));
+    var extra = datos.material.extra || {}, ids = Object.keys(extra).sort(function (a, b) { return extra[b].t - extra[a].t; });
+    var mios = el("div", { class: "tarjeta" }, [el("h2", { texto: "Tus PDF (" + ids.length + ")" })]);
+    if (!ids.length) mios.appendChild(el("p", { class: "suave", texto: "Todavía no subes ninguno." }));
+    ids.forEach(function (id) {
+      var m = extra[id];
+      mios.appendChild(el("div", { class: "mat-fila" + (m.oculto ? " oculto" : "") }, [
+        el("div", {}, [el("strong", { texto: m.titulo }), el("small", { class: "suave", texto: " " + (m.materia || "") + " · " + (m.nivel || "") + " · " + Math.round((m.tam || 0) / 1024) + " KB" + (m.oculto ? " · oculto" : "") })]),
+        el("div", { class: "botones" }, [
+          el("button", { type: "button", class: "boton sec chico", onclick: function () {
+            var v = !m.oculto;
+            N.panel.ocultarExtra(id, v).then(function () { if (v) m.oculto = true; else delete m.oculto; registraMaterial(); vistaMaterial(); });
+          } }, [m.oculto ? "👁️ Mostrar" : "🙈 Ocultar"]),
+          dosToques(el("button", { type: "button", class: "boton sec chico peligro" }, ["Borrar"]), "¿Seguro?", function () {
+            N.panel.borrarMaterial(id).then(function () { delete extra[id]; registraMaterial(); vistaMaterial(); });
+          })
+        ])]));
+    });
+    raiz.appendChild(mios);
+    var ocultos = datos.material.ocultos || {};
+    var fijos = el("div", { class: "tarjeta" }, [el("h2", { texto: "Material del sitio (" + MATERIAL.length + ")" }), el("p", { class: "suave", texto: "Estos los publica quien administra el sitio. Puedes ocultarlos si no los quieres mostrar." })]);
+    MATERIAL.forEach(function (m) {
+      var oc = !!ocultos[m.k];
+      fijos.appendChild(el("div", { class: "mat-fila" + (oc ? " oculto" : "") }, [
+        el("div", {}, [el("a", { href: m.u, target: "_blank", rel: "noopener", texto: m.t }), el("small", { class: "suave", texto: " " + m.n + (oc ? " · oculto" : "") })]),
+        el("button", { type: "button", class: "boton sec chico", onclick: function () {
+          N.panel.ocultarMaterial(m.k, !oc).then(function () { datos.material.ocultos = datos.material.ocultos || {}; if (!oc) datos.material.ocultos[m.k] = true; else delete datos.material.ocultos[m.k]; registraMaterial(); vistaMaterial(); });
+        } }, [oc ? "👁️ Mostrar" : "🙈 Ocultar"])]));
+    });
+    raiz.appendChild(fijos);
+  }
+
   /* ---------- contextos ---------- */
   function vistaContextos() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#contextos"));
@@ -644,6 +802,8 @@
     else if ((m = h.match(/^#juego\/(m-[a-z0-9]+)/))) vistaEditorJuego(m[1]);
     else if (h === "#juego-nuevo") vistaEditorJuego(null);
     else if (h === "#juegos") vistaJuegos();
+    else if (h === "#alertas") vistaAlertas();
+    else if (h === "#material") vistaMaterial();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();
     else vistaAlumnos();

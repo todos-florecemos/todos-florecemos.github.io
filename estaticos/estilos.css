@@ -467,3 +467,23 @@ html.calma .resp-circulo[data-fase=fuera]{background:var(--cielo)}
 .logro strong{display:block}
 .logro-e{font-size:1.8rem;flex:none}
 .emojis-elige button[aria-pressed=true]{outline:3px solid var(--lavanda-f);border-radius:12px}
+
+/* Panel: alertas, material, ajustes razonables */
+.alerta-punto{position:absolute;top:.5rem;right:.6rem;font-size:1rem}
+.tarjeta.alumno{position:relative}
+.alerta{display:flex;gap:.6rem;align-items:center;padding:.5rem .6rem;border-radius:14px;background:var(--rosa);margin:.3rem 0;flex:1;min-width:0}
+.alerta > div{flex:1;min-width:0}.alerta strong{display:block}
+.alerta.atendida{background:var(--fondo);opacity:.8}
+.alerta-e{font-size:1.4rem;flex:none}
+.alerta-tarjeta{flex-wrap:wrap;gap:.5rem;align-items:center}
+.alerta-quien{display:flex;gap:.4rem;align-items:center;text-decoration:none;color:inherit}
+.mat-fila{display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--borde);flex-wrap:wrap}
+.mat-fila.oculto{opacity:.55}
+.mat-fila .botones{margin:0}
+.ajr{background:var(--cielo);border-radius:14px;padding:.5rem .7rem;margin:.5rem 0}
+.pre{white-space:pre-line;margin:.2rem 0 0}
+.obs-logro{border-left:4px solid var(--menta-f)}.obs-dificultad{border-left:4px solid var(--durazno-f)}.obs-familia{border-left:4px solid var(--cielo-f)}.obs-ajuste{border-left:4px solid var(--lavanda-f)}
+.ficha-tarea{display:flex;flex-direction:column;gap:.35rem}
+.animo .animo-ops{grid-template-columns:repeat(3,1fr)}
+.animo .cesta{padding:.6rem .3rem;font-size:.9rem}
+.alerta-tarjeta{flex-direction:column;align-items:stretch}.alerta-tarjeta .alerta{width:100%;box-sizing:border-box}
