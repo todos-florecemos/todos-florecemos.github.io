@@ -56,3 +56,8 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 ## Navegación (2026-12-09)
 - Portada con 3 puertas: alumnos.html, familias.html, docentes.html. Menú corto (MENU en build.py).
 - HUBS define las tarjetas de cada puerta; PADRE dice de qué puerta cuelga cada página (menú marcado + botón «← Volver»). Las páginas familias-* cuelgan de familias. Al crear una sección nueva, agrégala a HUBS y PADRE.
+
+## Buzón y galería (2026-12-09)
+- buzon.html + buzon.js: la familia escribe en buzon/<push> {t, tema, m, c} con sesión anónima; solo la maestra lee (panel #buzon, marcar leído/borrar).
+- galeria.html + galeria.js: lectura pública de galeria/<id> {txt, nivel, t, w, h}; la imagen va aparte en galeria-img/<id> {d: dataURL jpeg < 700 KB} y se carga al hacer scroll. La maestra sube desde #galeria (se achica a 1000 px y exige dos casillas de permiso).
+- El permiso (consentimiento.tex) ya incluye la casilla de galería.

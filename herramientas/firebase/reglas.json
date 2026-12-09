@@ -53,6 +53,24 @@
         ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
         ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
       }
+    },
+    "buzon": {
+      ".read": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+      "$k": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || (auth != null && !data.exists())",
+        ".validate": "newData.hasChildren(['t','tema','m']) && newData.child('t').isNumber() && newData.child('tema').isString() && newData.child('tema').val().length <= 20 && newData.child('m').isString() && newData.child('m').val().length >= 3 && newData.child('m').val().length <= 800 && (!newData.child('c').exists() || (newData.child('c').isString() && newData.child('c').val().length <= 80))"
+      }
+    },
+    "galeria": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'"
+    },
+    "galeria-img": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+        ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().beginsWith('data:image/jpeg;base64,') && newData.child('d').val().length < 700000)"
+      }
     }
   }
 }

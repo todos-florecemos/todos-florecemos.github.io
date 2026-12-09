@@ -54,8 +54,10 @@ HUBS = {
         ("calma.html", "🍃", "Rincón de calma", "Respira, escucha y descansa.", "menta"),
         ("comunicacion.html", "💬", "Hablo con dibujos", "Toca y el celular lo dice.", "cielo"),
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
+        ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
+        ("buzon.html", "📬", "Buzón de dudas", "Escríbale a la maestra en privado.", "amarillo"),
         ("diario.html", "🌟", "Diario de logros", "Anoten sus avances.", "amarillo"),
         ("cuentos.html", "📖", "Cuentos sociales", "Para anticipar situaciones.", "lavanda"),
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos con dibujos para la casa.", "durazno"),
@@ -72,7 +74,7 @@ HUBS = {
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
-         "diario.html": "familias.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
+         "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
          "guia.html": "docentes.html", "privacidad.html": "index.html"}
 
 
@@ -331,6 +333,32 @@ def portada():
 {aviso}
 """
     return pagina("index.html", "", cuerpo)
+
+
+def buzon():
+    temas = [("tareas", "📝 Tareas"), ("aprendizaje", "📚 Cómo aprende"), ("conducta", "🙂 Conducta o emociones"),
+             ("salud", "🩺 Salud o terapias"), ("otro", "💬 Otra cosa")]
+    cuerpo = (cabeza("📬", "Buzón de dudas", "Pregunte lo que quiera. Solo la maestra lee estos mensajes.", "amarillo")
+              + '<form id="buzon-form" class="tarjeta formulario" novalidate>'
+              + '<label for="tema">¿Sobre qué es su duda?</label><select id="tema" name="tema">'
+              + "".join(f'<option value="{k}">{t}</option>' for k, t in temas) + '</select>'
+              + '<label for="mensaje">Su duda o comentario</label>'
+              + '<textarea id="mensaje" name="mensaje" rows="5" maxlength="800" required></textarea>'
+              + '<label for="contacto">¿Cómo le respondo? <span class="suave">(opcional)</span></label>'
+              + '<input id="contacto" name="contacto" type="text" maxlength="80" autocomplete="off" placeholder="Ej. código del alumno o su grupo">'
+              + '<small class="suave">No escriba diagnósticos, direcciones ni teléfonos aquí. Si hace falta, la maestra le buscará en la escuela.</small>'
+              + '<button class="boton" type="submit">Enviar</button><p id="buzon-estado" role="status" aria-live="polite"></p></form>'
+              + '<p class="suave">Si es urgente, avise directamente en la escuela.</p>')
+    return pagina("buzon.html", "Buzón de dudas", cuerpo, "Buzón privado para que las familias envíen dudas a la maestra.",
+                  scripts=datos_js() + scripts_nube("buzon.js"))
+
+
+def galeria():
+    cuerpo = (cabeza("🖼️", "Galería de trabajos", "Dibujos, maquetas y trabajos hechos por alumnos.", "lavanda")
+              + '<div id="galeria" class="galeria" aria-live="polite"><p class="suave">Cargando…</p></div>'
+              + '<p class="suave">Solo publicamos trabajos con permiso de la familia. No mostramos caras ni nombres.</p>')
+    return pagina("galeria.html", "Galería de trabajos", cuerpo, "Trabajos de las alumnas y los alumnos.",
+                  scripts=datos_js() + scripts_nube("galeria.js"))
 
 
 def alumnos():
@@ -667,7 +695,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {

@@ -197,6 +197,15 @@ window.TFNube = (function () {
       return db.set("archivos/" + id, { d: datos64 }).then(function () { return db.set("material/extra/" + id, meta); });
     },
     borrarMaterial: function (id) { return Promise.all([db.remove("archivos/" + id), db.remove("material/extra/" + id)]); },
+    // Buzón de dudas: buzon/<k> = { t, tema, m, c, l: leído }
+    buzon: function () { return db.get("buzon").then(function (x) { return x || {}; }); },
+    marcarLeido: function (k, v) { return db.set("buzon/" + k + "/l", v ? true : null); },
+    borrarBuzon: function (k) { return db.remove("buzon/" + k); },
+    // Galería: galeria/<id> = { txt, nivel, t, w, h } (público) y galeria-img/<id> = { d: dataURL jpeg }
+    subirFoto: function (id, meta, dataURL) {
+      return db.set("galeria-img/" + id, { d: dataURL }).then(function () { return db.set("galeria/" + id, meta); });
+    },
+    borrarFoto: function (id) { return Promise.all([db.remove("galeria/" + id), db.remove("galeria-img/" + id)]); },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
   };
@@ -209,6 +218,19 @@ window.TFNube = (function () {
   var materialPublico = {
     config: function () { return lecturaPublica("material").then(function (x) { return x || {}; }); },
     archivo: function (id) { return lecturaPublica("archivos/" + id); }
+  };
+
+  var galeria = {
+    lista: function () { return lecturaPublica("galeria").then(function (x) { return x || {}; }); },
+    imagen: function (id) { return lecturaPublica("galeria-img/" + id).then(function (x) { return x && x.d; }); }
+  };
+  // Las familias escriben sin iniciar sesión (sesión anónima); solo la maestra puede leer.
+  var buzon = {
+    enviar: function (d) {
+      var o = { t: Date.now(), tema: String(d.tema || "otro").slice(0, 20), m: String(d.m || "").slice(0, 800) };
+      if (d.c) o.c = String(d.c).slice(0, 80);
+      return conTiempo(db.push("buzon", o), 10000);
+    }
   };
 
   /* ---------- Juegos de la maestra (lectura pública, sin iniciar sesión) ---------- */
@@ -233,5 +255,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();

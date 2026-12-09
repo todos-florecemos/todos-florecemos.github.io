@@ -96,7 +96,9 @@
     raiz.innerHTML = "";
     raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
     return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso(), N.juegos.cargar().catch(function () { return N.juegos.guardados(); }),
-      N.panel.alertas().catch(function () { return {}; }), N.panel.material().catch(function () { return {}; })]).then(function (r) {
+      N.panel.alertas().catch(function () { return {}; }), N.panel.material().catch(function () { return {}; }),
+      N.panel.buzon().catch(function () { return {}; }), N.galeria.lista().catch(function () { return {}; })]).then(function (r) {
+      datos.buzon = r[6] || {}; datos.galeria = r[7] || {};
       datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
       datos.alertas = r[4] || {}; datos.material = r[5] || {}; registraMaterial();
       ruta();
@@ -112,8 +114,8 @@
 
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
-    var na = alertasPendientes();
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#material", "📚 Material"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -762,6 +764,84 @@
     raiz.appendChild(fijos);
   }
 
+  /* ---------- buzón ---------- */
+  var TEMAS = { tareas: "📝 Tareas", aprendizaje: "📚 Cómo aprende", conducta: "🙂 Conducta o emociones", salud: "🩺 Salud o terapias", otro: "💬 Otra cosa" };
+  function vistaBuzon() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#buzon"));
+    raiz.appendChild(el("h1", { texto: "📬 Buzón de dudas" }));
+    raiz.appendChild(el("p", { texto: "Mensajes que dejan las familias en la página «Buzón de dudas». Solo tú los ves. Responde en persona o por el medio que usa tu escuela." }));
+    raiz.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: function () { N.panel.buzon().then(function (x) { datos.buzon = x || {}; vistaBuzon(); }); } }, ["🔄 Actualizar"]));
+    var b = datos.buzon || {}, ks = Object.keys(b).sort(function (x, y) { return (b[x].l ? 1 : 0) - (b[y].l ? 1 : 0) || b[y].t - b[x].t; });
+    if (!ks.length) raiz.appendChild(el("p", { class: "tarjeta", texto: "No hay mensajes. 🌷" }));
+    ks.forEach(function (k) {
+      var m = b[k];
+      raiz.appendChild(el("div", { class: "tarjeta buzon-msj" + (m.l ? " oculto" : "") }, [
+        el("p", { class: "suave", texto: (TEMAS[m.tema] || m.tema) + " · " + new Date(m.t).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" }) + (m.l ? " · leído" : "") }),
+        el("p", { class: "buzon-texto", texto: m.m }),
+        m.c ? el("p", {}, [el("strong", { texto: "Responder a: " }), m.c]) : null,
+        el("div", { class: "botones" }, [
+          el("button", { type: "button", class: "boton sec chico", onclick: function () {
+            N.panel.marcarLeido(k, !m.l).then(function () { if (m.l) delete m.l; else m.l = true; vistaBuzon(); });
+          } }, [m.l ? "↩️ Marcar no leído" : "✅ Marcar leído"]),
+          dosToques(el("button", { type: "button", class: "boton sec chico peligro" }, ["Borrar"]), "¿Seguro?", function () {
+            N.panel.borrarBuzon(k).then(function () { delete b[k]; vistaBuzon(); });
+          })])]));
+    });
+  }
+
+  /* ---------- galería ---------- */
+  function reducir(f, max) {
+    return new Promise(function (ok, mal) {
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        var e = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * e); c.height = Math.round(img.height * e);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+        var q = 0.8, d = c.toDataURL("image/jpeg", q);
+        while (d.length > 650000 && q > 0.4) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+        ok({ d: d, w: c.width, h: c.height });
+      };
+      img.onerror = function () { mal(new Error("imagen")); };
+      img.src = u;
+    });
+  }
+  function vistaGaleria() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#galeria"));
+    raiz.appendChild(el("h1", { texto: "🖼️ Galería de trabajos" }));
+    raiz.appendChild(el("p", { texto: "Sube fotos de trabajos (dibujos, maquetas, cuadernos). La foto se achica sola antes de subirla y se publica en la página «Galería»." }));
+    var archivo = el("input", { type: "file", accept: "image/*" });
+    var txt = el("input", { type: "text", maxlength: "80", placeholder: "Ej. Mi familia, dibujo con crayolas" });
+    var nivel = el("select", {}, [["todos", "Sin nivel"], ["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
+    var p1 = el("input", { type: "checkbox", id: "gal-p1" }), p2 = el("input", { type: "checkbox", id: "gal-p2" });
+    var estado = el("p", { class: "suave", role: "status" });
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [el("h2", { texto: "⬆️ Subir una foto" }),
+      el("label", { texto: "Foto" }), archivo, el("label", { texto: "Qué es (se lee en voz alta para quien no ve la imagen)" }), txt,
+      el("label", { texto: "Nivel" }), nivel,
+      el("p", { class: "check" }, [p1, el("label", { for: "gal-p1", texto: " Tengo el permiso firmado de la familia." })]),
+      el("p", { class: "check" }, [p2, el("label", { for: "gal-p2", texto: " En la foto no se ven caras, nombres, uniformes ni el nombre de la escuela." })]),
+      el("small", {}, [el("a", { href: "material/consentimiento-familias.pdf", target: "_blank", rel: "noopener", texto: "Formato de permiso para familias (PDF)" })]),
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var f = archivo.files[0];
+        if (!f || !txt.value.trim()) { msg("Falta la foto o la descripción.", true); return; }
+        if (!p1.checked || !p2.checked) { msg("Marca las dos casillas de permiso antes de publicar.", true); return; }
+        estado.textContent = "Achicando y subiendo…";
+        reducir(f, 1000).then(function (r) {
+          var id = "g" + Date.now().toString(36), meta = { txt: txt.value.trim(), nivel: nivel.value, t: Date.now(), w: r.w, h: r.h };
+          return N.panel.subirFoto(id, meta, r.d).then(function () { datos.galeria[id] = meta; msg("Foto publicada en la Galería."); vistaGaleria(); });
+        }).catch(function () { estado.textContent = ""; msg("No se pudo subir. Revisa tu conexión o que las reglas de Firebase estén actualizadas.", true); });
+      } }, ["Publicar"]), estado]));
+    var g = datos.galeria || {}, ids = Object.keys(g).sort(function (a, b) { return g[b].t - g[a].t; });
+    var t = el("div", { class: "tarjeta" }, [el("h2", { texto: "Publicadas (" + ids.length + ")" })]);
+    if (!ids.length) t.appendChild(el("p", { class: "suave", texto: "Todavía no hay fotos." }));
+    ids.forEach(function (id) {
+      t.appendChild(el("div", { class: "mat-fila" }, [el("div", {}, [el("strong", { texto: g[id].txt }), el("small", { class: "suave", texto: " " + new Date(g[id].t).toLocaleDateString("es-MX") })]),
+        dosToques(el("button", { type: "button", class: "boton sec chico peligro" }, ["Borrar"]), "¿Seguro?", function () {
+          N.panel.borrarFoto(id).then(function () { delete g[id]; vistaGaleria(); });
+        })]));
+    });
+    raiz.appendChild(t);
+  }
+
   /* ---------- contextos ---------- */
   function vistaContextos() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#contextos"));
@@ -804,6 +884,8 @@
     else if (h === "#juegos") vistaJuegos();
     else if (h === "#alertas") vistaAlertas();
     else if (h === "#material") vistaMaterial();
+    else if (h === "#buzon") vistaBuzon();
+    else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();
     else vistaAlumnos();
