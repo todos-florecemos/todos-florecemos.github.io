@@ -606,3 +606,4 @@ a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
 .leo-aviso { min-height: 1.6em; font-weight: 800; text-align: center; font-size: 1.15rem; }
 .leo-resultado { font-size: 2rem; font-weight: 900; text-align: center; }
 #leo-terminar { font-size: 1.2rem; margin: 1rem 0; }
+.aviso-sin-red { margin: 0; padding: .6rem 1rem; background: #fff3c4; color: #5a4300; font-weight: 700; text-align: center; }

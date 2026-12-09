@@ -140,6 +140,7 @@
         if (buf) { frag.appendChild(document.createTextNode(buf)); buf = ""; }
         var img = document.createElement("img");
         img.className = "tw"; img.alt = g; img.draggable = false; img.decoding = "async";
+        img.onerror = function () { hay[c] = 0; this.replaceWith(document.createTextNode(this.alt)); }; // sin señal: el emoji del celular
         img.src = "twemoji/" + c + ".svg";
         frag.appendChild(img); hubo = true;
       } else buf += g;
@@ -166,4 +167,23 @@
       else m.addedNodes.forEach(recorre);
     });
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
+})();
+
+/* Sin internet: guarda las páginas que se visitan (service worker, sin manifest: no se instala como app)
+   y avisa cuando no hay señal. */
+(function () {
+  if ("serviceWorker" in navigator && !/[?&]local=1/.test(location.search)) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+  }
+  var aviso = null;
+  function pinta() {
+    if (navigator.onLine) { if (aviso) { aviso.remove(); aviso = null; } return; }
+    if (aviso || !document.body) return;
+    aviso = document.createElement("p"); aviso.className = "aviso-sin-red";
+    aviso.setAttribute("role", "status");
+    aviso.textContent = "📡 Sin internet. Puedes seguir jugando; tu avance se guarda en el celular y se sube cuando vuelva la señal.";
+    document.body.insertBefore(aviso, document.body.firstChild);
+  }
+  window.addEventListener("online", pinta); window.addEventListener("offline", pinta);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pinta); else pinta();
 })();

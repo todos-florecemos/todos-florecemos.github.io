@@ -74,3 +74,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - leo.html y leo-<id>.html. Avance en localStorage `tf-leo` {hechas}; «¡Ya me la sé!» suma flor y registra "leo:<id>". Al completar un grupo sale el certificado (certificado.js, compartido con LSM).
 - 6 cuentos del cuaderno como trivias leo-* en juegos.yaml. Hojas del cuaderno partidas en 9 PDF (contenido/material/leo-*.pdf), sin la marca de Xodo.
 - La maestra asigna letras desde el panel (k "leo").
+
+## Sin internet (2026-12-09)
+- build.py genera docs/sw.js desde estaticos/sw-plantilla.js. Precarga las páginas de alumnos, juegos, actividades, calma, cuentos y leo-* con sus JS/CSS versionados, más sin-internet.html. Las demás páginas se guardan al visitarlas. El panel, los PDF y Firebase siempre van en línea.
+- SIN manifest a propósito: el usuario no quiere una app instalable. sitio.js registra el SW (no en ?local=1) y muestra un aviso cuando no hay señal. Si un dibujo de Twemoji no está guardado, se usa el emoji del celular.

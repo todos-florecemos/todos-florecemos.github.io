@@ -875,12 +875,26 @@ def pagina_md(nombre, archivo, reemplazos=None):
                   meta.get("descripcion", ""), indexar=meta.get("indexar", True) is not False and meta.get("indexar") != "no")
 
 
+def service_worker(paginas):
+    """Guarda en el celular las páginas de alumnos para jugar sin internet. Sin manifest: no se instala como app."""
+    base = ["index.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
+            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")]
+    recursos = set()
+    for n in base:
+        recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
+    lista = sorted(set(base) | recursos | {"./"})
+    version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
+    sw = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
+    sw = sw.replace("__VERSION__", version).replace("__PRECACHE__", json.dumps(lista))
+    (SALIDA / "sw.js").write_text(sw, encoding="utf-8")
+
+
 def main():
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
     for f in ESTATICOS.iterdir():
-        if f.is_file():
+        if f.is_file() and f.name != "sw-plantilla.js":
             shutil.copy(f, SALIDA / f.name)
     if (ESTATICOS / "twemoji").exists():
         shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
@@ -907,8 +921,13 @@ def main():
     for s in SITIO["secciones"]:
         if s.get("estado") != "listo" and f"{s['id']}.html" not in paginas:
             paginas[f"{s['id']}.html"] = pagina(f"{s['id']}.html", s["titulo"], f'<p>{esc(s["texto"])}</p>')
+    paginas["sin-internet.html"] = pagina("sin-internet.html", "Sin internet",
+        cabeza("📡", "Sin internet", "Esta página todavía no estaba guardada en tu celular.", "amarillo")
+        + '<p>Mientras vuelve la señal, puedes usar lo que ya se guardó:</p>' + puertas("alumnos.html")
+        + '<p class="suave">Las páginas que abres con internet se guardan solas para la próxima vez.</p>', indexar=False)
     for nombre, contenido in paginas.items():
         (SALIDA / nombre).write_text(contenido, encoding="utf-8")
+    service_worker(paginas)
     hoy = date.today().isoformat()
     publicas = [n for n in paginas if n not in ("panel.html", "guia.html")]
     urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>" for n in publicas)
