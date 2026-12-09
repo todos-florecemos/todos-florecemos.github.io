@@ -206,6 +206,13 @@ window.TFNube = (function () {
       return db.set("galeria-img/" + id, { d: dataURL }).then(function () { return db.set("galeria/" + id, meta); });
     },
     borrarFoto: function (id) { return Promise.all([db.remove("galeria/" + id), db.remove("galeria-img/" + id)]); },
+    // Material privado de la maestra: privado/<id> = { titulo, descripcion, tam, t } y privado-archivos/<id> = { d: base64 }. Solo ella lee.
+    misArchivos: function () { return db.get("privado").then(function (x) { return x || {}; }); },
+    subirPrivado: function (id, meta, datos64) {
+      return db.set("privado-archivos/" + id, { d: datos64 }).then(function () { return db.set("privado/" + id, meta); });
+    },
+    archivoPrivado: function (id) { return db.get("privado-archivos/" + id); },
+    borrarPrivado: function (id) { return Promise.all([db.remove("privado-archivos/" + id), db.remove("privado/" + id)]); },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
   };

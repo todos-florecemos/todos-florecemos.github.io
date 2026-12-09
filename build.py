@@ -30,7 +30,9 @@ SITIO = cargar("sitio.yaml")
 DOCENTE = SITIO["docente"]
 CONTEXTOS = cargar("contextos.yaml")
 JUEGOS = cargar("juegos.yaml")
-MATERIAL = cargar("material.yaml").get("materiales") or []
+_MAT = cargar("material.yaml").get("materiales") or []
+MATERIAL = [m for m in _MAT if not m.get("privado")]        # página pública de Material
+MATERIAL_MAESTRA = [m for m in _MAT if m.get("privado")]    # solo se listan en el panel ("Mi material")
 AVISOS = cargar("avisos.yaml").get("avisos") or []
 FAMILIAS = cargar("familias.yaml")
 CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
@@ -269,6 +271,7 @@ def datos_js(con_juegos=False, con_panel=False):
             act[f"lsm:{u['n']}"] = {"t": f"Señas {u['n']}: {u['titulo']}", "n": "todos", "k": "lsm", "u": f"lsm-{u['n']}.html"}
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
         partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
+        partes.append("window.TF_MI_MATERIAL=" + j([{"t": m["titulo"], "d": m.get("descripcion", ""), "u": "maestra/" + m["archivo"]} for m in MATERIAL_MAESTRA]) + ";")
         partes.append("window.TF_MATERIAL=" + j([{"k": m["archivo"].replace(".", "_"), "t": m["titulo"], "n": m.get("nivel", "todos"), "u": "material/" + m["archivo"]} for m in MATERIAL]) + ";")
     return "<script>" + "".join(partes) + "</script>"
 
@@ -899,8 +902,10 @@ def main():
     if (ESTATICOS / "twemoji").exists():
         shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
     (SALIDA / "material").mkdir()
+    privados = {m["archivo"] for m in MATERIAL_MAESTRA}
+    (SALIDA / "maestra").mkdir()
     for f in (CONTENIDO / "material").glob("*.pdf"):
-        shutil.copy(f, SALIDA / "material" / f.name)
+        shutil.copy(f, SALIDA / ("maestra" if f.name in privados else "material") / f.name)
     (SALIDA / ".nojekyll").write_text("")
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
@@ -934,7 +939,7 @@ def main():
     (SALIDA / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     (SALIDA / "robots.txt").write_text(
-        f"User-agent: *\nDisallow: /panel.html\nDisallow: /guia.html\nAllow: /\nSitemap: {SITIO['url']}/sitemap.xml\n")
+        f"User-agent: *\nDisallow: /panel.html\nDisallow: /guia.html\nDisallow: /maestra/\nAllow: /\nSitemap: {SITIO['url']}/sitemap.xml\n")
     aviso = "" if firebase_listo() else " (Firebase sin configurar: el sitio funciona sin códigos)"
     print(f"Listo: {len(paginas)} páginas en {SALIDA}{aviso}")
 

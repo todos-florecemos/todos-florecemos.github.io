@@ -71,6 +71,17 @@
         ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
         ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().beginsWith('data:image/jpeg;base64,') && newData.child('d').val().length < 700000)"
       }
+    },
+    "privado": {
+      ".read": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+      ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'"
+    },
+    "privado-archivos": {
+      ".read": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+      "$id": {
+        ".write": "auth != null && auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23'",
+        ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
+      }
     }
   }
 }

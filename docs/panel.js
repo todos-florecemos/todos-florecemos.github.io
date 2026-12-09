@@ -110,8 +110,9 @@
     raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
     return Promise.all([N.panel.alumnos(), N.panel.perfiles(), N.panel.progreso(), N.juegos.cargar().catch(function () { return N.juegos.guardados(); }),
       N.panel.alertas().catch(function () { return {}; }), N.panel.material().catch(function () { return {}; }),
-      N.panel.buzon().catch(function () { return {}; }), N.galeria.lista().catch(function () { return {}; })]).then(function (r) {
-      datos.buzon = r[6] || {}; datos.galeria = r[7] || {};
+      N.panel.buzon().catch(function () { return {}; }), N.galeria.lista().catch(function () { return {}; }),
+      N.panel.misArchivos().catch(function () { return {}; })]).then(function (r) {
+      datos.buzon = r[6] || {}; datos.galeria = r[7] || {}; datos.privado = r[8] || {};
       datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
       datos.alertas = r[4] || {}; datos.material = r[5] || {}; registraMaterial();
       ruta();
@@ -128,7 +129,7 @@
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -814,6 +815,69 @@
     raiz.appendChild(fijos);
   }
 
+  /* ---------- mi material (solo la maestra) ---------- */
+  function descargaPrivado(id, titulo, btn) {
+    var antes = btn.textContent; btn.textContent = "Descargando…"; btn.disabled = true;
+    N.panel.archivoPrivado(id).then(function (a) {
+      if (!a || !a.d) throw new Error("vacío");
+      var bin = atob(a.d), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      var link = el("a", { href: url, download: titulo.replace(/[^\p{L}\p{N} _-]/gu, "").trim().replace(/\s+/g, "-").toLowerCase() + ".pdf" });
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      btn.textContent = antes; btn.disabled = false;
+    }).catch(function () { btn.textContent = "No se pudo. Reintentar"; btn.disabled = false; });
+  }
+  function vistaMiMaterial() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#mimaterial"));
+    raiz.appendChild(el("h1", { texto: "📁 Mi material" }));
+    raiz.appendChild(el("p", { texto: "Formatos y archivos solo para ti. No aparecen en la página pública de Material." }));
+    var MIO = window.TF_MI_MATERIAL || [];
+    var fijos = el("div", { class: "tarjeta" }, [el("h2", { texto: "🗂️ Formatos para imprimir (" + MIO.length + ")" })]);
+    MIO.forEach(function (m) {
+      fijos.appendChild(el("div", { class: "mat-fila" }, [
+        el("div", {}, [el("strong", { texto: m.t }), el("small", { class: "suave", texto: " " + m.d })]),
+        el("a", { class: "boton sec chico", href: m.u, download: "", texto: "⬇️ Descargar" })]));
+    });
+    raiz.appendChild(fijos);
+    var titulo = el("input", { type: "text", maxlength: "80", placeholder: "Ej. Planeación de la semana 3" });
+    var desc = el("textarea", { rows: "2", maxlength: "300", placeholder: "Para qué es (opcional)." });
+    var archivo = el("input", { type: "file", accept: "application/pdf" });
+    var estado = el("p", { class: "suave", role: "status" });
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [el("h2", { texto: "🔒 Guardar un PDF privado" }),
+      el("p", { class: "suave", texto: "Solo tu cuenta puede abrirlo. Sirve para planeaciones, evaluaciones o expedientes. Máximo 2.5 MB." }),
+      el("label", { texto: "Título" }), titulo, el("label", { texto: "Descripción" }), desc, el("label", { texto: "Archivo PDF" }), archivo,
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var f = archivo.files[0];
+        if (!titulo.value.trim() || !f) { msg("Falta el título o el archivo.", true); return; }
+        if (f.type !== "application/pdf") { msg("Solo se pueden guardar PDF.", true); return; }
+        if (f.size > 2.5 * 1024 * 1024) { msg("El PDF pesa más de 2.5 MB. Redúcelo en ilovepdf.com o smallpdf.com y vuelve a intentar.", true); return; }
+        estado.textContent = "Guardando…";
+        var lector = new FileReader();
+        lector.onload = function () {
+          var id = "p" + Date.now().toString(36), meta = { titulo: titulo.value.trim(), descripcion: desc.value.trim(), tam: f.size, t: Date.now() };
+          N.panel.subirPrivado(id, meta, String(lector.result).split(",")[1]).then(function () {
+            datos.privado = datos.privado || {}; datos.privado[id] = meta; msg("Guardado en Mi material."); vistaMiMaterial();
+          }).catch(function () { estado.textContent = ""; msg("No se pudo guardar. Revisa tu conexión o que las reglas de Firebase estén actualizadas.", true); });
+        };
+        lector.readAsDataURL(f);
+      } }, ["Guardar"]), estado]));
+    var pr = datos.privado || {}, ids = Object.keys(pr).sort(function (a, b) { return pr[b].t - pr[a].t; });
+    var mios = el("div", { class: "tarjeta" }, [el("h2", { texto: "Mis PDF privados (" + ids.length + ")" })]);
+    if (!ids.length) mios.appendChild(el("p", { class: "suave", texto: "Todavía no guardas ninguno." }));
+    ids.forEach(function (id) {
+      var m = pr[id], b = el("button", { type: "button", class: "boton sec chico" }, ["⬇️ Descargar"]);
+      b.addEventListener("click", function () { descargaPrivado(id, m.titulo, b); });
+      mios.appendChild(el("div", { class: "mat-fila" }, [
+        el("div", {}, [el("strong", { texto: m.titulo }), el("small", { class: "suave", texto: " " + (m.descripcion || "") + " · " + Math.round((m.tam || 0) / 1024) + " KB" })]),
+        el("div", { class: "botones" }, [b, dosToques(el("button", { type: "button", class: "boton sec chico peligro" }, ["Borrar"]), "¿Seguro?", function () {
+          N.panel.borrarPrivado(id).then(function () { delete pr[id]; vistaMiMaterial(); });
+        })])]));
+    });
+    raiz.appendChild(mios);
+  }
+
   /* ---------- buzón ---------- */
   var TEMAS = { tareas: "📝 Tareas", aprendizaje: "📚 Cómo aprende", conducta: "🙂 Conducta o emociones", salud: "🩺 Salud o terapias", otro: "💬 Otra cosa" };
   function vistaBuzon() {
@@ -935,6 +999,7 @@
     else if (h === "#alertas") vistaAlertas();
     else if (h === "#material") vistaMaterial();
     else if (h === "#buzon") vistaBuzon();
+    else if (h === "#mimaterial") vistaMiMaterial();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();

@@ -117,3 +117,24 @@ materiales:
     materia: Lectoescritura
     tipo: cuadernillo
     archivo: leo-recortar.pdf
+  - titulo: Entrevista inicial con la familia
+    descripcion: Para conocer al alumno al inicio del ciclo. Datos, gustos, salud, vida en casa, lo que espera la familia y acuerdos. Al final trae un recuadro para elegir su animalito en el panel.
+    nivel: maestros
+    materia: Seguimiento
+    tipo: formato
+    privado: true
+    archivo: entrevista-familia.pdf
+  - titulo: Registro de observación y de ajustes razonables
+    descripcion: "Dos hojas horizontales: una para anotar lo que observas en clase y otra para llevar qué ajustes pruebas y si funcionaron."
+    nivel: maestros
+    materia: Seguimiento
+    tipo: formato
+    privado: true
+    archivo: registro-observacion.pdf
+  - titulo: Plan de intervención
+    descripcion: "Fortalezas, barreras, ajustes, metas, quién hace qué y seguimiento. Para revisarlo con la familia y con USAER."
+    nivel: maestros
+    materia: Seguimiento
+    tipo: formato
+    privado: true
+    archivo: plan-intervencion.pdf
