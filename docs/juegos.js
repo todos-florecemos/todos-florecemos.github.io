@@ -642,13 +642,14 @@
 
   /* Unidad de «Manos que hablan» que dejó la maestra. Se completa marcando todas las señas. */
   function tarjetaSenas(t) {
-    var fin = (leerJSON("tf-lsm", {}).fin || {})[t.a.slice(4)];
-    return el("div", { class: "act tarea lavanda ficha-tarea" }, [
-      el("span", { class: "act-emoji", "aria-hidden": "true", texto: "🤟" }),
+    var leo = t.a.indexOf("leo:") === 0;
+    var fin = leo ? (leerJSON("tf-leo", {}).hechas || {})[t.a.slice(4)] : (leerJSON("tf-lsm", {}).fin || {})[t.a.slice(4)];
+    return el("div", { class: "act tarea " + (leo ? "menta" : "lavanda") + " ficha-tarea" }, [
+      el("span", { class: "act-emoji", "aria-hidden": "true", texto: leo ? "📖" : "🤟" }),
       el("strong", { texto: t.ti || "Señas" }),
-      el("small", { texto: "Lengua de señas · " + (MODOS[t.m] || "") }),
+      el("small", { texto: (leo ? "Leo y escribo · " : "Lengua de señas · ") + (MODOS[t.m] || "") }),
       fin ? el("span", { class: "pastilla", texto: "🏅 Terminada" }) : null,
-      el("a", { class: "boton chico", href: t.u, texto: fin ? "Repasar" : "Abrir unidad" })
+      el("a", { class: "boton chico", href: t.u, texto: fin ? "Repasar" : leo ? "Abrir letra" : "Abrir unidad" })
     ]);
   }
 
@@ -709,13 +710,13 @@
     var nivel = (perfil && perfil.nivel) || filtroNivel;
     // Tareas de la maestra
     var tareas = perfil && perfil.tareas ? Object.keys(perfil.tareas).map(function (k) { return perfil.tareas[k]; }) : [];
-    tareas = tareas.filter(function (t) { return busca(t.a) || ((t.a.indexOf("material:") === 0 || t.a.indexOf("lsm:") === 0) && t.u); }).sort(function (x, y) { return y.t - x.t; });
+    tareas = tareas.filter(function (t) { return busca(t.a) || ((t.a.indexOf("material:") === 0 || t.a.indexOf("lsm:") === 0 || t.a.indexOf("leo:") === 0) && t.u); }).sort(function (x, y) { return y.t - x.t; });
     if (tareas.length) {
       cont.appendChild(el("h2", { texto: "📌 Tu maestra te dejó" }));
       var r0 = el("div", { class: "rejilla-act" });
       tareas.forEach(function (t) {
         if (t.a.indexOf("material:") === 0) { r0.appendChild(tarjetaFicha(t)); return; }
-        if (t.a.indexOf("lsm:") === 0) { r0.appendChild(tarjetaSenas(t)); return; }
+        if (t.a.indexOf("lsm:") === 0 || t.a.indexOf("leo:") === 0) { r0.appendChild(tarjetaSenas(t)); return; }
         var a = busca(t.a), c = tarjeta(a, t.m); c.classList.add("tarea"); c.appendChild(el("small", { class: "modo", texto: MODOS[t.m] || "" })); r0.appendChild(c);
       });
       cont.appendChild(r0);

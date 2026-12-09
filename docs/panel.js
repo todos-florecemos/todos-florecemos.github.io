@@ -10,7 +10,7 @@
 
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
   var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
-  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)", leo: "Leo y escribo (letra)" };
   var MATERIAL = window.TF_MATERIAL || []; // [{k, t, n, u}] de material.yaml
   var TIPOS_OBS = { "": "📝 General", logro: "🌟 Logro", dificultad: "⚠️ Dificultad", familia: "🤝 Acuerdo con la familia", ajuste: "🧩 Ajuste que funcionó" };
   var MOTIVOS = window.TF_MOTIVOS || {};
@@ -180,7 +180,7 @@
     Object.keys(por).forEach(function (k) { sel.appendChild(el("optgroup", { label: TIPOS[k] || k }, por[k].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }))); });
     return sel;
   }
-  function extraTarea(id) { var x = ACT[id] || {}; return x.k === "material" || x.k === "lsm" ? { ti: x.t, u: x.u } : null; }
+  function extraTarea(id) { var x = ACT[id] || {}; return x.k === "material" || x.k === "lsm" || x.k === "leo" ? { ti: x.t, u: x.u } : null; }
   function asignarGrupo(grupos) {
     var caja = el("div", { class: "tarjeta" }, [el("h2", { texto: "📌 Asignar a todo un grupo" }), el("p", { class: "suave", texto: "La actividad o ficha le aparece arriba a cada alumno del grupo en su página de Actividades." })]);
     var g = el("select", { "aria-label": "Grupo" }, grupos.map(function (x) { return el("option", { value: x, texto: x }); }));

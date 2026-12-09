@@ -568,6 +568,7 @@ a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
 .cert-flor { font-size: 2.2rem; margin: 0; }
 .cert-nombre { font-size: 1.8rem; font-weight: 800; border-bottom: 2px solid #b79be6; display: inline-block; min-width: 60%; padding: 0 1rem .2rem; }
 .cert-unidad { font-size: 1.4rem; font-weight: 800; }
+.cert-motivo { margin: .8rem 0 0; }
 .cert-pie { margin-top: 1.5rem; color: #6b5f85; }
 #certificado .botones { display: flex; gap: .6rem; justify-content: center; }
 @media print {
@@ -575,3 +576,33 @@ a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
   body.con-certificado #certificado { position: static; background: none; padding: 0; }
   body.con-certificado .cert-hoja { margin: 0 auto; }
 }
+/* ¡Leo y escribo! (colores de las vocales del cuaderno) */
+.v-a { --vc: #f2a7c0; --vt: #a3194f; } .v-e { --vc: #ffcf99; --vt: #a14a00; } .v-i { --vc: #a8e6c4; --vt: #1d6b45; }
+.v-o { --vc: #a9d4f5; --vt: #1c5a8f; } .v-u { --vc: #d4c2f5; --vt: #5a3a9a; }
+.burbuja { min-width: 56px; min-height: 56px; padding: 0 .7rem; border-radius: 999px; border: 3px solid var(--vt, #8a7fb0); background: var(--vc, var(--tarjeta));
+  font: inherit; font-size: 1.4rem; font-weight: 800; color: #2d2440; cursor: pointer; }
+.burbuja[aria-pressed="true"] { outline: 4px solid #6b4fa3; outline-offset: 2px; }
+.burbuja.grande { min-width: 72px; min-height: 72px; font-size: 2rem; }
+.burbujas { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.leo-letras { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.leo-letra { position: relative; display: flex; align-items: center; justify-content: center; min-height: 72px; padding: .3rem; border-radius: 18px;
+  background: var(--vc, var(--tarjeta)); border: 3px solid var(--vt, var(--lavanda)); font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #2d2440; text-align: center; }
+.leo-letra.hecha::after { content: "⭐"; position: absolute; top: -8px; right: -6px; font-size: 1.1rem; }
+.leo-cabeza { align-items: center; }
+.leo-grande { flex: none; min-width: 96px; min-height: 96px; padding: .3rem .6rem; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+  background: var(--vc, #f7a8c4); color: #2d2440; font-size: 2.4rem; font-weight: 900; text-align: center; line-height: 1.1; }
+.leo-dibujos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .6rem; }
+.leo-dibujo { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 100%; padding: .8rem .4rem; border-radius: 18px;
+  background: var(--tarjeta); border: 2px solid var(--lavanda); font: inherit; font-size: 1.25rem; font-weight: 800; color: var(--texto); cursor: pointer; }
+.leo-dibujo span { font-size: 3rem; line-height: 1; }
+.leo-dibujo.chico { width: auto; min-width: 130px; }
+.leo-palabras { display: flex; flex-wrap: wrap; gap: .5rem; }
+.leo-palabra { min-height: 48px; padding: .4rem .9rem; border-radius: 14px; border: 2px solid var(--lavanda); background: var(--tarjeta); font: inherit; font-size: 1.35rem; font-weight: 700; cursor: pointer; }
+.leo-oraciones { list-style: none; padding: 0; font-size: 1.35rem; }
+.leo-oraciones li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: .5rem 0; }
+.leo-juego { min-height: 260px; }
+.leo-centro { display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+.leo-centro .leo-dibujo { max-width: 220px; }
+.leo-aviso { min-height: 1.6em; font-weight: 800; text-align: center; font-size: 1.15rem; }
+.leo-resultado { font-size: 2rem; font-weight: 900; text-align: center; }
+#leo-terminar { font-size: 1.2rem; margin: 1rem 0; }

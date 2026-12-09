@@ -329,6 +329,80 @@ trivia:
       - {p: "¿Cómo se dice con respeto?", o: ["Sordomudo", "Persona sorda", "Mudito"], r: 1}
       - {p: "Si no entendiste una seña, ¿qué es mejor?", o: ["Fingir que sí", "Pedir que te la repitan o deletreen", "Irte"], r: 1}
       - {p: "¿En qué año se reconoció oficialmente la LSM en México?", o: ["1867", "2005", "2020"], r: 1}
+  - id: leo-gato-tito
+    titulo: "Ya leo: Mi gato Tito"
+    nivel: preescolar
+    emoji: "🐱"
+    lectura: >-
+      Tengo un gato. Se llama Tito. Tito es gris y muy suave. A Tito le gusta tomar leche.
+      En la noche, Tito duerme en mi cama.
+    preguntas:
+      - {p: "¿Cómo se llama el gato?", o: ["Pepe", "Tito", "Lalo"], r: 1}
+      - {p: "¿Qué le gusta tomar a Tito?", o: ["🧃 Jugo", "🥛 Leche", "🍲 Sopa"], r: 1}
+      - {p: "¿Dónde duerme Tito?", o: ["🛏️ En mi cama", "🌳 En el árbol", "🚗 En el carro"], r: 0}
+      - {p: "¿De qué color es Tito?", o: ["Negro", "Gris", "Café"], r: 1}
+  - id: leo-rana-rosa
+    titulo: "Ya leo: La rana Rosa"
+    nivel: preescolar
+    emoji: "🐸"
+    lectura: >-
+      La rana Rosa vive en el lago. Salta de piedra en piedra: ¡plop, plop! Un día vio una mosca.
+      ¡Ñam! Rosa se comió la mosca. Después se fue a dormir muy contenta.
+    preguntas:
+      - {p: "¿Dónde vive Rosa?", o: ["🏠 Casa", "🏞️ Lago", "🌳 Árbol"], r: 1}
+      - {p: "¿Qué se comió Rosa?", o: ["🍐 Pera", "🪰 Mosca", "🍞 Pan"], r: 1}
+      - {p: "¿Qué hace Rosa en las piedras?", o: ["Salta", "Canta", "Nada"], r: 0}
+      - {p: "¿Cómo se fue a dormir?", o: ["Triste", "Enojada", "Contenta"], r: 2}
+  - id: leo-cumple-ana
+    titulo: "Ya leo: El cumpleaños de Ana"
+    nivel: primaria
+    emoji: "🎂"
+    lectura: >-
+      Hoy es el cumpleaños de Ana. ¡Cumple seis años! Su mamá hizo un pastel de chocolate.
+      Sus amigos le dieron un regalo: una pelota roja. Ana sopló las velas y pidió un deseo.
+    preguntas:
+      - {p: "¿Cuántos años cumple Ana?", o: ["Cinco", "Seis", "Siete"], r: 1}
+      - {p: "¿Qué le regalaron sus amigos?", o: ["🧸 Oso", "🪁 Papalote", "⚽ Pelota"], r: 2}
+      - {p: "¿De qué era el pastel?", o: ["🍓 Fresa", "🍫 Chocolate", "🍋 Limón"], r: 1}
+      - {p: "¿De qué color era la pelota?", o: ["Roja", "Azul", "Verde"], r: 0}
+  - id: leo-pollito
+    titulo: "Ya leo: El pollito perdido"
+    nivel: primaria
+    emoji: "🐥"
+    lectura: >-
+      Un pollito se perdió en la granja. Le preguntó a la vaca: «¿Has visto a mi mamá?».
+      «No», dijo la vaca. «Pregúntale al caballo». El caballo le dijo: «Tu mamá está junto al río».
+      El pollito corrió al río y encontró a su mamá gallina. ¡Qué feliz estaba!
+    preguntas:
+      - {p: "¿A quién buscaba el pollito?", o: ["🐮 Vaca", "🐔 Gallina", "🐴 Caballo"], r: 1}
+      - {p: "¿Quién le dijo dónde estaba su mamá?", o: ["🐮 Vaca", "🐶 Perro", "🐴 Caballo"], r: 2}
+      - {p: "¿Dónde estaba la mamá gallina?", o: ["Junto al río", "En la casa", "En el árbol"], r: 0}
+      - {p: "¿Cómo se sintió el pollito al final?", o: ["😊 Feliz", "😢 Triste", "😴 Con sueño"], r: 0}
+  - id: leo-estaciones
+    titulo: "Ya leo: El árbol y las estaciones"
+    nivel: primaria
+    emoji: "🌳"
+    lectura: >-
+      En primavera, el árbol se llena de flores. En verano hace calor y el árbol nos da sombra y frutas.
+      En otoño, sus hojas se ponen amarillas y caen al suelo. En invierno hace frío y el árbol descansa.
+    preguntas:
+      - {p: "¿Cuándo se llena de flores el árbol?", o: ["🌸 Primavera", "🍂 Otoño", "❄️ Invierno"], r: 0}
+      - {p: "¿Qué nos da el árbol en verano?", o: ["Nieve", "Sombra y frutas", "Juguetes"], r: 1}
+      - {p: "¿Qué les pasa a las hojas en otoño?", o: ["Se ponen amarillas y caen", "Se vuelven azules", "Crecen mucho"], r: 0}
+      - {p: "¿Qué hace el árbol en invierno?", o: ["Da flores", "Descansa", "Camina"], r: 1}
+  - id: leo-luna
+    titulo: "Ya leo: Un viaje a la luna"
+    nivel: primaria
+    emoji: "🚀"
+    lectura: >-
+      Martina quiere ser astronauta. Con una caja grande construyó un cohete. Se puso un casco y contó:
+      tres, dos, uno… ¡despegue! En su imaginación voló hasta la luna y desde ahí vio la Tierra, azul y redonda.
+      Entonces su papá la llamó: «¡Martina, a cenar!».
+    preguntas:
+      - {p: "¿Qué quiere ser Martina?", o: ["👩‍🍳 Cocinera", "👩‍🚀 Astronauta", "👩‍🏫 Maestra"], r: 1}
+      - {p: "¿Con qué construyó su cohete?", o: ["📦 Una caja", "🪵 Madera", "🧱 Ladrillos"], r: 0}
+      - {p: "¿De qué color vio la Tierra?", o: ["Roja", "Azul", "Verde"], r: 1}
+      - {p: "¿Quién la llamó a cenar?", o: ["Su mamá", "Su papá", "Su abuela"], r: 1}
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
   - {id: frutas, titulo: Frutas, nivel: primaria, palabras: [PERA, UVA, MANGO, FRESA, PIÑA, KIWI, LIMON]}

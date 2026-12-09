@@ -68,3 +68,9 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Seña del día en portada (sena_del_dia). La maestra puede asignar unidades (k "lsm" en TF_ACTIVIDADES; tarjetaSenas en juegos.js).
 - Juegos: vof lsm-mitos, trivia lsm-convivir, clasifica lsm-respeto.
 - Para volver a sacar los QR: PyMuPDF + OpenCV, recortando arriba de cada etiqueta de seña (ver historial del commit).
+
+## ¡Leo y escribo! (2026-12-09)
+- contenido/leo.yaml: 36 lecciones (vocales, consonantes, trabadas) sacadas del PDF de Pamela; dibujos con emoji, sílabas, palabras, oraciones, nota para la maestra. Juegos del hub: sílabas, ¿cómo empieza?, rimas, vocales con color, forma sílabas (leo.js, voz con speechSynthesis).
+- leo.html y leo-<id>.html. Avance en localStorage `tf-leo` {hechas}; «¡Ya me la sé!» suma flor y registra "leo:<id>". Al completar un grupo sale el certificado (certificado.js, compartido con LSM).
+- 6 cuentos del cuaderno como trivias leo-* en juegos.yaml. Hojas del cuaderno partidas en 9 PDF (contenido/material/leo-*.pdf), sin la marca de Xodo.
+- La maestra asigna letras desde el panel (k "leo").

@@ -63,3 +63,57 @@ materiales:
     materia: Emociones
     tipo: ficha
     archivo: ficha-diario-logros.pdf
+  - titulo: "¡Leo y escribo! Guía para la maestra"
+    descripcion: Cómo está pensado el cuaderno, el método fonético y global, qué trabajar a cada edad y qué errores son normales.
+    nivel: maestros
+    materia: Lectoescritura
+    tipo: guia
+    archivo: leo-guia-maestra.pdf
+  - titulo: "¡Leo y escribo! 1. Preparo mi mano"
+    descripcion: Trazos rectos, curvos, zigzag, rulitos y espirales para soltar la mano antes de escribir.
+    nivel: preescolar
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-trazos.pdf
+  - titulo: "¡Leo y escribo! 2. Escucho los sonidos"
+    descripcion: Aplaudir sílabas, encontrar cómo empieza una palabra y unir rimas.
+    nivel: preescolar
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-sonidos.pdf
+  - titulo: "¡Leo y escribo! 3. Las vocales"
+    descripcion: Una hoja por vocal, cada una con su color, y un repaso.
+    nivel: preescolar
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-vocales.pdf
+  - titulo: "¡Leo y escribo! 4. Consonantes de la m a la v"
+    descripcion: "Dos hojas por letra: conozco la letra y leo y escribo. m, p, s, l, t, d, n, r, c, f."
+    nivel: primaria
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-consonantes-1.pdf
+  - titulo: "¡Leo y escribo! 5. Consonantes de la b a la x"
+    descripcion: "b, v, g, j, ñ, ll, y, ch, h, que y qui, ce y ci, ge y gi, gue y gui, z, k, w y x."
+    nivel: primaria
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-consonantes-2.pdf
+  - titulo: "¡Leo y escribo! 6. Sílabas trabadas"
+    descripcion: pl, bl, pr, br, tr, dr, cl, cr, fl, fr, gl y gr.
+    nivel: primaria
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-trabadas.pdf
+  - titulo: "¡Leo y escribo! 7. Ya leo cuentos"
+    descripcion: Seis lecturas cortas con preguntas de comprensión.
+    nivel: primaria
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-cuentos.pdf
+  - titulo: "¡Leo y escribo! Para recortar y celebrar"
+    descripcion: Abecedario ilustrado, mi camino de letras, tarjetas de palabras y diploma.
+    nivel: preescolar
+    materia: Lectoescritura
+    tipo: cuadernillo
+    archivo: leo-recortar.pdf

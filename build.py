@@ -38,6 +38,7 @@ DOCENTES = cargar("docentes.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
 COMUNICA = cargar("comunicacion.yaml").get("categorias") or []
 LSM = cargar("lsm.yaml")
+LEO = cargar("leo.yaml")
 GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
 
 TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if (ESTATICOS / "twemoji").exists() else ""
@@ -55,6 +56,7 @@ HUBS = {
         ("calma.html", "🍃", "Rincón de calma", "Respira, escucha y descansa.", "menta"),
         ("comunicacion.html", "💬", "Hablo con dibujos", "Toca y el celular lo dice.", "cielo"),
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
+        ("leo.html", "📖", "¡Leo y escribo!", "Letras, sílabas y cuentos cortos.", "menta"),
         ("lsm.html", "🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana.", "lavanda"),
         ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
     ]),
@@ -73,13 +75,14 @@ HUBS = {
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
         ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
+        ("leo.html", "📖", "¡Leo y escribo!", "Lectoescritura por letra, con hojas para imprimir.", "menta"),
     ]),
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html"}
-NOMBRE_PAGINA = {"lsm.html": "Manos que hablan"}
+         "guia.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
+NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
 def puertas(hub):
@@ -165,7 +168,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
-    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "")
+    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
     hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
     menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}>{esc(t)}</a></li>' for h, t in MENU)
     volver = ""
@@ -260,6 +263,8 @@ def datos_js(con_juegos=False, con_panel=False):
             for b in bancos:
                 act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
+        for l in LEO["lecciones"]:
+            act[f"leo:{l['id']}"] = {"t": l["titulo"], "n": "todos", "k": "leo", "u": f"leo-{l['id']}.html"}
         for u in LSM["unidades"]:
             act[f"lsm:{u['n']}"] = {"t": f"Señas {u['n']}: {u['titulo']}", "n": "todos", "k": "lsm", "u": f"lsm-{u['n']}.html"}
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
@@ -442,7 +447,100 @@ def lsm_unidad(u):
               '<button type="button" class="boton" id="cert-boton">🖨️ Ver e imprimir mi certificado</button></section>'
               + nav)
     return pagina(f"lsm-{n}.html", f'Señas: {u["titulo"]}', cuerpo, f'Unidad {n} de Lengua de Señas Mexicana: {u["titulo"]}. {u["sub"]}',
-                  scripts=datos_js() + scripts_nube("lsm.js"))
+                  scripts=datos_js() + scripts_nube("certificado.js", "lsm.js"))
+
+
+LEO_GRUPOS = [("vocal", "Las vocales"), ("consonante", "Las consonantes"), ("trabada", "Sílabas trabadas")]
+
+
+def vocal_de(sil):
+    v = [c for c in unicodedata.normalize("NFD", sil.lower()) if c in "aeiou"]
+    return v[-1] if v else ""
+
+
+def burbujas(lista):
+    return "".join(f'<button type="button" class="burbuja v-{vocal_de(x)}" data-di="{esc(x)}" data-lento>{esc(x)}</button>' for x in lista)
+
+
+def letra_grande(l):
+    if l["tipo"] == "vocal":
+        return l["id"].upper() + l["id"]
+    t = l["titulo"].replace("La letra ", "").replace("Sílabas ", "")
+    return {"ca": "ca co cu", "ga": "ga go gu", "ll": "Ll ll", "ch": "Ch ch", "que": "que qui", "ce": "ce ci", "ge": "ge gi",
+            "gue": "gue gui", "kwx": "K W X", "enie": "Ññ"}.get(l["id"], t if l["tipo"] == "trabada" else t.upper() + t)
+
+
+def leo_hub():
+    lec = LEO["lecciones"]
+    grupos = ""
+    for tipo, nombre in LEO_GRUPOS:
+        tarj = "".join(f'<a class="leo-letra v-{l["id"] if tipo == "vocal" else ""}" href="leo-{l["id"]}.html" data-leo-id="{l["id"]}" '
+                       f'aria-label="{esc(l["titulo"])}">{esc(letra_grande(l))}</a>' for l in lec if l["tipo"] == tipo)
+        grupos += f'<h3>{nombre}</h3><div class="leo-letras">{tarj}</div>'
+    dibujos = [d for l in lec for d in l["dibujos"] if d[0]]
+    datos = json.dumps({"silabas": LEO["silabas_juego"], "rimas": LEO["rimas"], "dibujos": dibujos}, ensure_ascii=False).replace("</", "<\\/")
+    cuentos = [b for b in JUEGOS.get("trivia", []) if b["id"].startswith("leo-")]
+    cuentos_html = "".join(f'<a class="act {["rosa", "cielo", "amarillo", "menta", "lavanda", "durazno"][i % 6]}" href="juegos.html#jugar/trivia:{b["id"]}/solo">'
+                           f'<span class="act-emoji" aria-hidden="true">{b.get("emoji", "📖")}</span><strong>{esc(b["titulo"].replace("Ya leo: ", ""))}</strong><small>Lectura con preguntas</small></a>'
+                           for i, b in enumerate(cuentos))
+    hojas = [m for m in MATERIAL if m["archivo"].startswith("leo-")]
+    hojas_html = "".join(f'<li><a href="material/{esc(m["archivo"])}" download>📄 {esc(m["titulo"].replace("¡Leo y escribo! ", ""))}</a></li>' for m in hojas)
+    cuerpo = (cabeza("📖", "¡Leo y escribo!", "Escucha, lee y escribe: una letra a la vez y a tu ritmo.", "menta")
+              + '<section class="tarjeta" id="leo-juegos"><h2>🎧 Juegos para escuchar</h2>'
+              '<div class="chips-filtro" id="leo-juegos-chips" role="group" aria-label="Elige un juego">'
+              '<button type="button" data-juego="silabas" aria-pressed="true">👏 Sílabas</button>'
+              '<button type="button" data-juego="inicio" aria-pressed="false">👂 ¿Cómo empieza?</button>'
+              '<button type="button" data-juego="rimas" aria-pressed="false">🎵 Rimas</button>'
+              '<button type="button" data-juego="vocales" aria-pressed="false">🎨 Vocales</button>'
+              '<button type="button" data-juego="forma" aria-pressed="false">🧩 Forma sílabas</button></div>'
+              '<div id="leo-juego" class="leo-juego"></div></section>'
+              + f'<h2>🔤 Las letras</h2><p class="suave">Toca una para aprenderla. Las que ya terminaste se ponen con ⭐.</p>{grupos}'
+              + f'<h2>📚 Ya leo cuentos</h2><div class="rejilla-act">{cuentos_html}</div>'
+              + f'<details class="tarjeta plegable"><summary>🖨️ Hojas para imprimir</summary><ul>{hojas_html}</ul></details>'
+              + f'<p class="suave">{esc(LEO["intro"])}</p>'
+              + f"<script>window.TF_LEO={datos};</script>")
+    return pagina("leo.html", "¡Leo y escribo!", cuerpo, "Lectoescritura para niñas y niños de 4 a 7 años: vocales, consonantes, sílabas trabadas, juegos y cuentos.",
+                  scripts=datos_js() + scripts_nube("leo.js"))
+
+
+def leo_leccion(i, l):
+    lec = LEO["lecciones"]
+    grupo = [x for x in lec if x["tipo"] == l["tipo"]]
+    gtit = dict(LEO_GRUPOS)[l["tipo"]]
+    dib = "".join(f'<li><button type="button" class="leo-dibujo" data-di="{esc(w)}"><span aria-hidden="true">{e}</span>{esc(w)}</button></li>' for e, w in l["dibujos"])
+    sils = l.get("silabas") or ([l["id"]] if l["tipo"] == "vocal" else [])
+    partes = [f'<section class="tarjeta"><h2>👀 Mira, escucha y repite</h2><p class="suave">Toca cada dibujo para oír la palabra.</p><ul class="leo-dibujos">{dib}</ul></section>']
+    if l.get("silabas"):
+        partes.append(f'<section class="tarjeta"><h2>🫧 Las sílabas</h2><p class="suave">Tócalas y repítelas en voz alta.</p><div class="burbujas">{burbujas(l["silabas"])}</div></section>')
+        partes.append('<section class="tarjeta amarillo" id="cual-dice"><h2>🎯 ¿Cuál dice…?</h2><p>Escucha y toca la sílaba que oíste.</p>'
+                      '<button type="button" class="boton cual-empezar">▶️ Jugar</button>'
+                      '<button type="button" class="boton sec cual-meta" hidden>🔊 Escuchar otra vez</button>'
+                      '<div class="burbujas cual-opciones"></div><p class="leo-aviso" role="status" aria-live="polite"></p></section>')
+    if l.get("palabras"):
+        pal = "".join(f'<button type="button" class="leo-palabra" data-di="{esc(w)}">{esc(w)}</button>' for w in l["palabras"])
+        partes.append(f'<section class="tarjeta"><h2>📖 Lee las palabras</h2><p class="suave">Primero léela tú. Luego tócala para revisar.</p><div class="leo-palabras">{pal}</div></section>')
+    if l.get("oraciones"):
+        ora = "".join(f'<li><span>{esc(o)}</span> <button type="button" class="boton sec chico" data-di="{esc(o)}" aria-label="Escuchar: {esc(o)}">🔊</button></li>' for o in l["oraciones"])
+        partes.append(f'<section class="tarjeta"><h2>✏️ Lee y copia en tu cuaderno</h2><ul class="leo-oraciones">{ora}</ul></section>')
+    if l.get("maestra"):
+        partes.append(f'<details class="tarjeta plegable"><summary>👩‍🏫 Para la maestra o la familia</summary><p>{esc(l["maestra"])}</p></details>')
+    nav = ('<nav class="botones lsm-nav" aria-label="Letras">'
+           + (f'<a class="boton sec" href="leo-{lec[i-1]["id"]}.html">← {esc(letra_grande(lec[i-1]))}</a>' if i > 0 else "")
+           + (f'<a class="boton sec" href="leo-{lec[i+1]["id"]}.html">{esc(letra_grande(lec[i+1]))} →</a>' if i + 1 < len(lec) else "") + "</nav>")
+    ids = json.dumps([x["id"] for x in grupo])
+    cuerpo = (f'<div data-leccion="{l["id"]}" data-silabas="{esc(json.dumps(sils, ensure_ascii=False))}" data-grupo-ids="{esc(ids)}" data-grupo-titulo="{esc(gtit)}">'
+              + f'<section class="tarjeta menta cabeza-seccion leo-cabeza"><span class="leo-grande v-{l["id"] if l["tipo"] == "vocal" else ""}" aria-hidden="true">{esc(letra_grande(l))}</span>'
+              f'<div><h1>{esc(l["titulo"])}</h1><p>{esc(l["consejo"])}</p>'
+              f'<button type="button" class="boton sec chico" data-di="{esc(l["consejo"])}">🔊 Escuchar</button></div></section>'
+              + "".join(partes)
+              + '<div class="centro"><button type="button" class="boton" id="leo-terminar">✅ ¡Ya me la sé!</button></div>'
+              + f'<section class="tarjeta amarillo lsm-certificado leo-certificado" hidden><h2>🏅 ¡Terminaste {esc(gtit.lower())}!</h2>'
+              '<p>Ya puedes descargar tu certificado. Tu nombre solo se escribe en la hoja: no se guarda en internet.</p>'
+              '<label for="cert-nombre">Tu nombre</label><input id="cert-nombre" type="text" maxlength="40" autocomplete="off">'
+              '<button type="button" class="boton" id="cert-boton">🖨️ Ver e imprimir mi certificado</button></section>'
+              + nav + "</div>")
+    return pagina(f"leo-{l['id']}.html", l["titulo"], cuerpo, f'¡Leo y escribo!: {l["titulo"]}. {l["consejo"]}',
+                  scripts=datos_js() + scripts_nube("certificado.js", "leo.js"))
 
 
 def alumnos():
@@ -793,7 +891,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
@@ -804,6 +902,8 @@ def main():
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
         paginas[f"lsm-{u['n']}.html"] = lsm_unidad(u)
+    for i, l in enumerate(LEO["lecciones"]):
+        paginas[f"leo-{l['id']}.html"] = leo_leccion(i, l)
     for s in SITIO["secciones"]:
         if s.get("estado") != "listo" and f"{s['id']}.html" not in paginas:
             paginas[f"{s['id']}.html"] = pagina(f"{s['id']}.html", s["titulo"], f'<p>{esc(s["texto"])}</p>')

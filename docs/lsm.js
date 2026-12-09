@@ -69,22 +69,9 @@
   pinta();
 
   // Certificado para imprimir o guardar como PDF
-  document.getElementById("cert-boton").addEventListener("click", function () {
-    var nombre = document.getElementById("cert-nombre").value.trim();
-    var viejo = document.getElementById("certificado"); if (viejo) viejo.remove();
-    var c = document.createElement("div"); c.id = "certificado"; c.setAttribute("role", "dialog"); c.setAttribute("aria-label", "Certificado");
-    var f = new Date(datos.fin[u] || Date.now()).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
-    c.innerHTML = '<div class="cert-hoja"><p class="cert-flor" aria-hidden="true">🌷🤟🌷</p><h1>Certificado</h1><p>Todos Florecemos reconoce a</p>' +
-      '<p class="cert-nombre"></p><p>por aprender las señas de la unidad</p><p class="cert-unidad"></p>' +
-      '<p class="cert-pie">Lengua de Señas Mexicana · Manos que hablan<br>' + f + '</p></div>' +
-      '<div class="botones no-imprimir"><button type="button" class="boton" id="cert-imprimir">🖨️ Imprimir o guardar PDF</button><button type="button" class="boton sec" id="cert-cerrar">Cerrar</button></div>';
-    c.querySelector(".cert-nombre").textContent = nombre || "________________________";
-    c.querySelector(".cert-unidad").textContent = "«" + prog.dataset.titulo + "»";
-    document.body.appendChild(c); document.body.classList.add("con-certificado");
-    c.querySelector("#cert-imprimir").addEventListener("click", function () { window.print(); });
-    var cierra = function () { c.remove(); document.body.classList.remove("con-certificado"); document.getElementById("cert-boton").focus(); };
-    c.querySelector("#cert-cerrar").addEventListener("click", cierra);
-    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { cierra(); document.removeEventListener("keydown", esc); } });
-    c.querySelector("#cert-imprimir").focus();
+  var cb = document.getElementById("cert-boton");
+  cb.addEventListener("click", function () {
+    TFCertificado({ nombre: document.getElementById("cert-nombre").value.trim(), motivo: "por aprender las señas de la unidad",
+      titulo: prog.dataset.titulo, pie: "Lengua de Señas Mexicana · Manos que hablan", adorno: "🌷🤟🌷", fecha: datos.fin[u], foco: cb });
   });
 })();

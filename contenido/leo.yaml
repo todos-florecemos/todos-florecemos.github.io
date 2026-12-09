@@ -1,0 +1,1224 @@
+intro: Cuaderno de lectoescritura de la maestra Pamela Gaytán Macías, para niñas y niños de 4 a 7 años. Primero se escucha, luego se lee y al final se escribe.
+colores:
+  a: rosa
+  e: amarillo
+  i: menta
+  o: cielo
+  u: lavanda
+silabas_juego:
+- - ☀️
+  - sol
+  - 1
+- - 🦆
+  - pato
+  - 2
+- - 🍅
+  - tomate
+  - 3
+- - 🦋
+  - mariposa
+  - 4
+- - 🚆
+  - tren
+  - 1
+- - 🏠
+  - casa
+  - 2
+- - 🐘
+  - elefante
+  - 4
+- - 🍌
+  - plátano
+  - 3
+- - 🐟
+  - pez
+  - 1
+- - 🌙
+  - luna
+  - 2
+rimas:
+- - 🐱
+  - gato
+  - 🦆
+  - pato
+- - 🐭
+  - ratón
+  - 🧼
+  - jabón
+- - 🦭
+  - foca
+  - 👄
+  - boca
+- - 🏰
+  - castillo
+  - 💍
+  - anillo
+- - 🕯️
+  - vela
+  - 👵
+  - abuela
+- - 🎂
+  - pastel
+  - 📄
+  - papel
+lecciones:
+- id: a
+  tipo: vocal
+  titulo: La vocal a
+  consejo: 'Abre bien la boca: aaa, como cuando vas al doctor.'
+  dibujos:
+  - - 🐝
+    - abeja
+  - - ✈️
+    - avión
+  - - 🌳
+    - árbol
+  - - 💍
+    - anillo
+  maestra: 'Pide que pongan la mano frente a la boca al decir a: sienten el aire y ven la boca abierta en un espejo.'
+- id: e
+  tipo: vocal
+  titulo: La vocal e
+  consejo: Sonríe un poquito y di eee.
+  dibujos:
+  - - 🐘
+    - elefante
+  - - ⭐
+    - estrella
+  - - 🧹
+    - escoba
+  - - 🦔
+    - erizo
+  maestra: «Elote», «escuela» y «escalera» empiezan con e. Jueguen a decir nombres de compañeros que empiecen con e.
+- id: i
+  tipo: vocal
+  titulo: La vocal i
+  consejo: 'Estira los labios como una sonrisa grande: iii.'
+  dibujos:
+  - - ⛪
+    - iglesia
+  - - 🧲
+    - imán
+  - - 🏝️
+    - isla
+  - - 🐞
+    - insecto
+  maestra: 'La i lleva su puntito: es su «sombrero». La i mayúscula no lo lleva.'
+- id: o
+  tipo: vocal
+  titulo: La vocal o
+  consejo: 'Haz la boca redonda como una pelota: ooo.'
+  dibujos:
+  - - 🐻
+    - oso
+  - - 👁️
+    - ojo
+  - - 🐑
+    - oveja
+  - - 👂
+    - oreja
+  maestra: Ola, olla y oso polar empiezan con o. Dibujen una o en el aire con el dedo, empezando por arriba.
+- id: u
+  tipo: vocal
+  titulo: La vocal u
+  consejo: 'Junta los labios como si fueras a dar un beso: uuu.'
+  dibujos:
+  - - 🍇
+    - uvas
+  - - 🦄
+    - unicornio
+  - - 💅
+    - uñas
+  - - 1️⃣
+    - uno
+  maestra: 'La u es como una taza: se traza bajando, curva y subiendo, y termina con un palito.'
+- id: m
+  tipo: consonante
+  titulo: La letra m
+  consejo: 'Labios juntos y que suene la nariz: mmm, como cuando algo está muy rico.'
+  dibujos:
+  - - 🐒
+    - mono
+  - - 🍎
+    - manzana
+  - - 🍯
+    - miel
+  - - 🍈
+    - melón
+  silabas:
+  - ma
+  - me
+  - mi
+  - mo
+  - mu
+  palabras:
+  - mamá
+  - ama
+  - mima
+  - mimo
+  - Mimí
+  - mío
+  - amo
+  - mía
+  oraciones:
+  - Mi mamá me ama.
+  - Amo a mi mamá.
+  maestra: 'Di el sonido (mmm), no el nombre de la letra (eme). Así los niños unen sonidos: mmm + a = ma.'
+- id: p
+  tipo: consonante
+  titulo: La letra p
+  consejo: 'Labios juntos y suelta el aire de golpe: p, como un globito que revienta.'
+  dibujos:
+  - - 🐷
+    - puerco
+  - - 🦆
+    - pato
+  - - 🍐
+    - pera
+  - - 🍍
+    - piña
+  silabas:
+  - pa
+  - pe
+  - pi
+  - po
+  - pu
+  palabras:
+  - papá
+  - mapa
+  - puma
+  - pipa
+  - Pepe
+  - Pepa
+  - mopa
+  - pum
+  oraciones:
+  - Mi papá me mima.
+  - Pepe ama a mamá.
+  maestra: 'Pon una tira de papel frente a la boca: al decir p se mueve. Con la m no se mueve.'
+- id: s
+  tipo: consonante
+  titulo: La letra s
+  consejo: 'Dientes juntos y deja salir el aire como una serpiente: sss.'
+  dibujos:
+  - - 🐍
+    - serpiente
+  - - ☀️
+    - sol
+  - - 🐸
+    - sapo
+  - - 🪑
+    - silla
+  silabas:
+  - sa
+  - se
+  - si
+  - so
+  - su
+  - as
+  - es
+  - is
+  - os
+  - us
+  palabras:
+  - sopa
+  - mesa
+  - oso
+  - masa
+  - sapo
+  - paso
+  - piso
+  - peso
+  - Susi
+  - asoma
+  oraciones:
+  - Susi ama su oso.
+  - Mi papá pesa su masa.
+  maestra: 'La s al final de sílaba (as, es, os) también se lee: «o-so» pero «es-pu-ma». Juega a alargarla: osssso.'
+- id: l
+  tipo: consonante
+  titulo: La letra l
+  consejo: 'La punta de la lengua toca arriba de los dientes: lll.'
+  dibujos:
+  - - 🦁
+    - león
+  - - 🌙
+    - luna
+  - - 🍋
+    - limón
+  - - 🦜
+    - loro
+  silabas:
+  - la
+  - le
+  - li
+  - lo
+  - lu
+  - al
+  - el
+  - il
+  - ol
+  - ul
+  palabras:
+  - lima
+  - loma
+  - pala
+  - sala
+  - ola
+  - lupa
+  - mula
+  - pelo
+  - palo
+  - sol
+  - Lola
+  - Lalo
+  oraciones:
+  - El sol sale.
+  - Lola usa la lupa.
+  maestra: '«El» y «la» son palabras que se repiten mucho: léanlas como palabras com- pletas (método global) además de sonido por sonido.'
+- id: t
+  tipo: consonante
+  titulo: La letra t
+  consejo: 'La lengua golpea detrás de los dientes: t, como un relojito: t, t, t.'
+  dibujos:
+  - - 🍅
+    - tomate
+  - - 🐯
+    - tigre
+  - - 🐢
+    - tortuga
+  - - 🌮
+    - taco
+  silabas:
+  - ta
+  - te
+  - ti
+  - to
+  - tu
+  palabras:
+  - tomate
+  - pato
+  - moto
+  - tapa
+  - pelota
+  - tos
+  - mata
+  - tela
+  - Tito
+  - patio
+  oraciones:
+  - El pato toma sopa.
+  - Tito patea la pelota.
+  maestra: 'Confusión común: t y d. Con la mano en la garganta, la t no vibra; la d sí (lo verán en la siguiente letra).'
+- id: d
+  tipo: consonante
+  titulo: La letra d
+  consejo: 'Como la t, pero suave y con voz: d. Pon tu mano en el cuello: ¡vibra!'
+  dibujos:
+  - - 🎲
+    - dado
+  - - 🐬
+    - delfín
+  - - 🦷
+    - diente
+  - - 🐉
+    - dragón
+  silabas:
+  - da
+  - de
+  - di
+  - do
+  - du
+  palabras:
+  - dado
+  - dedo
+  - moda
+  - soda
+  - lodo
+  - todo
+  - dama
+  - duda
+  - Dalia
+  - Dato
+  oraciones:
+  - El pato se mete al lodo.
+  - Dalia pide su dado.
+  maestra: 'No confundir d con b: la «d» tiene la panza a la izquierda. Truco: cierra los puños con el pulgar arriba: la mano izquierda forma una b y la derecha una d.'
+- id: n
+  tipo: consonante
+  titulo: La letra n
+  consejo: 'La lengua arriba y el sonido sale por la nariz: nnn.'
+  dibujos:
+  - - 🪺
+    - nido
+  - - 👃
+    - nariz
+  - - 🍊
+    - naranja
+  - - ☁️
+    - nube
+  silabas:
+  - na
+  - ne
+  - ni
+  - 'no'
+  - nu
+  palabras:
+  - nido
+  - mano
+  - luna
+  - nena
+  - enano
+  - pino
+  - mono
+  - nudo
+  - Nina
+  - Ana
+  - sano
+  - pan
+  oraciones:
+  - El nido está en el pino.
+  - Ana tiene un mono en su mano.
+  maestra: 'm y n suenan por la nariz. Diferencia: en la m los labios se juntan; en la n no.'
+- id: r
+  tipo: consonante
+  titulo: La letra r
+  consejo: 'Suave entre vocales (pera) y fuerte al inicio o con rr: rrr, como un motor.'
+  dibujos:
+  - - 🐸
+    - rana
+  - - 🌹
+    - rosa
+  - - 🐶
+    - perro
+  - - 🍐
+    - pera
+  silabas:
+  - ra
+  - re
+  - ri
+  - ro
+  - ru
+  - rra
+  - rre
+  - rri
+  - rro
+  - rru
+  - ar
+  - er
+  - ir
+  - or
+  - ur
+  palabras:
+  - pera
+  - loro
+  - toro
+  - rana
+  - ropa
+  - perro
+  - torre
+  - arena
+  - río
+  - mar
+  - Rosa
+  - Raúl
+  oraciones:
+  - La rana salta al río.
+  - Mi loro mira la luna.
+  maestra: 'La r al inicio de palabra suena fuerte aunque sea una sola (rosa). Entre vocales: una r es suave (pero) y dos r es fuerte (perro). Comparen «pero» y «perro».'
+- id: ca
+  tipo: consonante
+  titulo: La c con a, o, u
+  consejo: 'Con a, o, u suena fuerte, desde la garganta: ca, co, cu.'
+  dibujos:
+  - - 🏠
+    - casa
+  - - 🥥
+    - coco
+  - - 🛏️
+    - cama
+  - - 🐰
+    - conejo
+  silabas:
+  - ca
+  - co
+  - cu
+  palabras:
+  - casa
+  - cama
+  - coco
+  - cuna
+  - copa
+  - saco
+  - taco
+  - poco
+  - cola
+  - Coco
+  oraciones:
+  - Coco come tacos en su casa.
+  - Mi cama es cómoda.
+  maestra: Aquí solo se ven ca, co, cu. La c con e, i (cena, cine) suena distinto y se verá más adelante.
+- id: f
+  tipo: consonante
+  titulo: La letra f
+  consejo: 'Dientes de arriba sobre el labio de abajo y sopla: fff.'
+  dibujos:
+  - - 🦭
+    - foca
+  - - 💡
+    - foco
+  - - 🍓
+    - fresa
+  - - 🔥
+    - fuego
+  silabas:
+  - fa
+  - fe
+  - fi
+  - fo
+  - fu
+  palabras:
+  - foca
+  - foco
+  - café
+  - sofá
+  - fila
+  - falda
+  - Fito
+  - Fani
+  - fino
+  - feo
+  oraciones:
+  - La foca toma café en el sofá.
+  - Fani se sienta en el sofá.
+  maestra: La f es un soplido continuo (fff), igual que la s. Jueguen a apagar una vela imaginaria con fff.
+- id: b
+  tipo: consonante
+  titulo: La letra b
+  consejo: 'Labios juntos, con voz: b. B de burro, la b tiene la panza a la derecha.'
+  dibujos:
+  - - 🐋
+    - ballena
+  - - 👢
+    - bota
+  - - 👶
+    - bebé
+  - - 🐺
+    - lobo
+  silabas:
+  - ba
+  - be
+  - bi
+  - bo
+  - bu
+  palabras:
+  - bota
+  - nube
+  - lobo
+  - bebé
+  - boca
+  - bate
+  - sábana
+  - Beto
+  - bonita
+  - bola
+  oraciones:
+  - El bebé de Beto toma su biberón.
+  - La nube es bonita.
+  maestra: La b y la v suenan igual en español. Por eso se aprenden con palabras com- pletas (b de bota, v de vaca).
+- id: v
+  tipo: consonante
+  titulo: La letra v
+  consejo: 'Suena igual que la b: va, ve, vi, vo, vu. V de vaca.'
+  dibujos:
+  - - 🐮
+    - vaca
+  - - 🍇
+    - uvas
+  - - 🕯️
+    - vela
+  - - 🌋
+    - volcán
+  silabas:
+  - va
+  - ve
+  - vi
+  - vo
+  - vu
+  palabras:
+  - vaca
+  - uva
+  - vaso
+  - ave
+  - nave
+  - vela
+  - Vivi
+  - verde
+  - vino
+  - lava
+  oraciones:
+  - La vaca de Vivi es pinta.
+  - Veo una vela en la mesa.
+  maestra: Para distinguir b y v al escribir, hagan un cartel con palabras de cada una y búsquenlas en cuentos.
+- id: ga
+  tipo: consonante
+  titulo: La g con a, o, u
+  consejo: 'Con a, o, u suena desde la garganta: ga, go, gu.'
+  dibujos:
+  - - 🐱
+    - gato
+  - - 🦍
+    - gorila
+  - - 🐛
+    - gusano
+  - - 🐢
+    - tortuga
+  silabas:
+  - ga
+  - go
+  - gu
+  palabras:
+  - gato
+  - goma
+  - gota
+  - gusano
+  - mago
+  - lago
+  - amigo
+  - Gabi
+  - agua
+  - laguna
+  oraciones:
+  - El gato de Gabi toma agua.
+  - Mi amigo es un mago.
+  maestra: Con e, i la g cambia de sonido (gente, gigante). Por ahora solo ga, go, gu.
+- id: j
+  tipo: consonante
+  titulo: La letra j
+  consejo: 'Suena fuerte desde la garganta, como cuando te ríes: ja, ja, ja.'
+  dibujos:
+  - - 🦒
+    - jirafa
+  - - 👁️
+    - ojo
+  - - 🐰
+    - conejo
+  - - 🧃
+    - jugo
+  silabas:
+  - ja
+  - je
+  - ji
+  - jo
+  - ju
+  palabras:
+  - ojo
+  - rojo
+  - caja
+  - jugo
+  - Juan
+  - jabón
+  - jarra
+  - paja
+  - Jaime
+  - teja
+  oraciones:
+  - Juan toma jugo de naranja.
+  - El conejo de Jaime es bonito.
+  maestra: 'Juego: «la risa de la j». Cada vez que lean una sílaba con j, todos se ríen con esa sílaba: ja, je, ji, jo, ju.'
+- id: enie
+  tipo: consonante
+  titulo: La letra ñ
+  consejo: 'Es una n con sombrero. La lengua se pega arriba: ña, ñe, ñi, ño, ñu.'
+  dibujos:
+  - - 🧒
+    - niño
+  - - 🍍
+    - piña
+  - - 🕷️
+    - araña
+  - - 🎀
+    - moño
+  silabas:
+  - ña
+  - ñe
+  - ñi
+  - ño
+  - ñu
+  palabras:
+  - niño
+  - niña
+  - piña
+  - uña
+  - moño
+  - año
+  - baño
+  - caña
+  - señor
+  - sueño
+  oraciones:
+  - La niña come piña.
+  - La araña teje su red.
+  maestra: 'La ñ es una letra muy nuestra: el inglés no la tiene. Comparen «pino» y «piño»… ¡y «mono» y «moño»!'
+- id: ll
+  tipo: consonante
+  titulo: La ll (doble l)
+  consejo: 'Dos eles juntas forman un sonido nuevo: lla, lle, lli, llo, llu.'
+  dibujos:
+  - - 🔑
+    - llave
+  - - 🪑
+    - silla
+  - - ⭐
+    - estrella
+  - - 🦙
+    - llama
+  silabas:
+  - lla
+  - lle
+  - lli
+  - llo
+  - llu
+  palabras:
+  - llave
+  - pollo
+  - silla
+  - calle
+  - bello
+  - lleno
+  - llama
+  - olla
+  - pollito
+  - sello
+  oraciones:
+  - La llama come en la calle.
+  - Mi pollito se llama Lalo.
+  maestra: En México ll y y suenan casi igual (yeísmo). Igual que con b/v, se aprende qué palabra lleva cuál.
+- id: y
+  tipo: consonante
+  titulo: La letra y
+  consejo: 'Suena como ll: ya, ye, yi, yo, yu. Sola, «y» suena como i: mamá y papá.'
+  dibujos:
+  - - 🪀
+    - yoyo
+  - - 🤡
+    - payaso
+  - - 🍳
+    - yema
+  - - 🐴
+    - yegua
+  silabas:
+  - ya
+  - ye
+  - yi
+  - yo
+  - yu
+  palabras:
+  - yo
+  - yoyo
+  - mayo
+  - rayo
+  - joya
+  - yema
+  - ya
+  - suyo
+  - Yola
+  - mamá
+  - y
+  - papá
+  oraciones:
+  - Yo juego con mi yoyo.
+  - El payaso y el niño ríen.
+  maestra: Por fin pueden leer «mamá y papá». La y sola es una palabra que une; suena como i.
+- id: ch
+  tipo: consonante
+  titulo: La ch
+  consejo: 'La c y la h juntas: ch, como un tren: chu, chu, chu.'
+  dibujos:
+  - - 🍫
+    - chocolate
+  - - 🥄
+    - cuchara
+  - - 🥛
+    - leche
+  - - 🌶️
+    - chile
+  silabas:
+  - cha
+  - che
+  - chi
+  - cho
+  - chu
+  palabras:
+  - leche
+  - noche
+  - coche
+  - chile
+  - ocho
+  - mucho
+  - chivo
+  - Nacho
+  - techo
+  - chino
+  oraciones:
+  - La niña toma leche con chocolate.
+  - El coche de Nacho es rojo.
+  maestra: 'La ch son dos letras pero un solo sonido. Hagan el «tren de la ch» en fila: cha-che-chi-cho-chu.'
+- id: h
+  tipo: consonante
+  titulo: La letra h
+  consejo: '¡La h es muda! No suena: hola se lee «ola». Pero sí se escribe.'
+  dibujos:
+  - - 🍦
+    - helado
+  - - 🥚
+    - huevo
+  - - 🐜
+    - hormiga
+  - - 🍄
+    - hongo
+  silabas:
+  - ha
+  - he
+  - hi
+  - ho
+  - hu
+  palabras:
+  - hola
+  - hoja
+  - humo
+  - hilo
+  - hada
+  - helado
+  - búho
+  - hijo
+  - Hugo
+  - hermano
+  oraciones:
+  - Hola, soy Hugo.
+  - Mi hermano come helado.
+  maestra: 'Lean pares que suenan igual: «ola» del mar y «hola» de saludo. La h se escribe pero no se pronuncia.'
+- id: que
+  tipo: consonante
+  titulo: Que y qui
+  consejo: Para decir ke, ki se escribe que, qui. ¡La u no suena!
+  dibujos:
+  - - 🧀
+    - queso
+  - - 🦟
+    - mosquito
+  - - 📦
+    - paquete
+  - - 🎾
+    - raqueta
+  silabas:
+  - que
+  - qui
+  palabras:
+  - queso
+  - quiero
+  - paquete
+  - Quique
+  - máquina
+  - esquina
+  - buque
+  - quema
+  - quieto
+  - mosquito
+  oraciones:
+  - Quique quiere queso.
+  - El paquete está en la esquina.
+  maestra: 'Ahora el sonido fuerte ya está completo: ca, que, qui, co, cu. Hagan una tabla en el pizarrón con las cinco.'
+- id: ce
+  tipo: consonante
+  titulo: Ce y ci
+  consejo: 'Con e, i la c suena suave, como la s: ce, ci.'
+  dibujos:
+  - - 🧅
+    - cebolla
+  - - 🍒
+    - cerezas
+  - - 🪥
+    - cepillo
+  - - 🍬
+    - dulce
+  silabas:
+  - ce
+  - ci
+  palabras:
+  - cine
+  - cena
+  - cielo
+  - dulce
+  - doce
+  - cinco
+  - cepillo
+  - once
+  - cebolla
+  - Cecilia
+  oraciones:
+  - Cecilia cena a las once.
+  - El cielo está celeste.
+  maestra: 'Tabla de la c: ca, ce, ci, co, cu. Dos suenan suave (ce, ci) y tres fuerte (ca, co, cu).'
+- id: ge
+  tipo: consonante
+  titulo: Ge y gi
+  consejo: 'Con e, i la g suena como la j: ge, gi.'
+  dibujos:
+  - - 🌻
+    - girasol
+  - - 🧞
+    - genio
+  - - 👥
+    - gente
+  - - 🪄
+    - magia
+  silabas:
+  - ge
+  - gi
+  palabras:
+  - gente
+  - girasol
+  - gemelo
+  - genio
+  - mágico
+  - página
+  - Gilberto
+  - gel
+  - magia
+  - gigante
+  oraciones:
+  - El genio hace magia.
+  - El girasol es gigante.
+  maestra: 'Tabla de la g: ga, ge, gi, go, gu. Ge y gi suenan como je, ji.'
+- id: gue
+  tipo: consonante
+  titulo: Gue, gui y güe, güi
+  consejo: 'Para que la g suene suave con e, i se pone una u que no suena: gue, gui. Si la u sí suena, lleva dos puntitos: güe, güi.'
+  dibujos:
+  - - 🎸
+    - guitarra
+  - - 🍔
+    - hamburguesa
+  - - 🦅
+    - águila
+  - - 🐧
+    - pingüino
+  silabas:
+  - gue
+  - gui
+  - güe
+  - güi
+  palabras:
+  - guiso
+  - juguete
+  - águila
+  - Miguel
+  - guitarra
+  - sigue
+  - hoguera
+  - pingüino
+  - cigüeña
+  - guerra
+  oraciones:
+  - Miguel toca la guitarra.
+  - El pingüino juega en el hielo.
+  maestra: 'Los dos puntitos de la ü se llaman diéresis. Comparen: «guerra» (la u no suena) y «pingüino» (la u sí suena).'
+- id: z
+  tipo: consonante
+  titulo: La letra z
+  consejo: 'En México suena como la s: za, zo, zu. Z de zorro.'
+  dibujos:
+  - - 🦊
+    - zorro
+  - - 🥕
+    - zanahoria
+  - - 👟
+    - zapato
+  - - 🐟
+    - pez
+  silabas:
+  - za
+  - ze
+  - zi
+  - zo
+  - zu
+  palabras:
+  - zorro
+  - zapato
+  - taza
+  - pez
+  - luz
+  - lápiz
+  - azul
+  - zona
+  - zumo
+  - cazo
+  oraciones:
+  - El zorro come zanahoria.
+  - Mi taza es azul.
+  maestra: 'Casi siempre se usa ce, ci en lugar de ze, zi (cero, cielo). Plural de las palabras con z: pez →peces, lápiz →lápices.'
+- id: kwx
+  tipo: consonante
+  titulo: K, w y x
+  consejo: Letras que se usan poco. k suena como ca; w como gu; x como ks.
+  dibujos:
+  - - 🐨
+    - koala
+  - - 🥝
+    - kiwi
+  - - 🧇
+    - wafle
+  - - 🎷
+    - saxofón
+  silabas:
+  - ka
+  - ke
+  - ki
+  - ko
+  - ku
+  - wa
+  - we
+  - wi
+  - xa
+  - xe
+  - xi
+  - xo
+  - xu
+  palabras:
+  - kilo
+  - koala
+  - kiwi
+  - taxi
+  - Wendy
+  - sándwich
+  - México
+  - examen
+  - éxito
+  - karate
+  oraciones:
+  - Wendy come kiwi en el taxi.
+  - Yo vivo en México.
+  maestra: 'En México la x suena como j. Es una excepción que vale la pena platicar: la palabra viene del náhuatl.'
+- id: pl-bl
+  tipo: trabada
+  titulo: Sílabas pl y bl
+  consejo: 'Dos consonantes juntas que se leen de un jalón: p+l = pl.'
+  dibujos:
+  - - 🍌
+    - plátano
+  - - 🪶
+    - pluma
+  - - 🛋️
+    - mueble
+  - - 🪐
+    - planeta
+  silabas:
+  - pla
+  - ple
+  - pli
+  - plo
+  - plu
+  - bla
+  - ble
+  - bli
+  - blo
+  - blu
+  palabras:
+  - plato
+  - pluma
+  - playa
+  - blusa
+  - tabla
+  - blanco
+  - pueblo
+  - plano
+  - cable
+  - hablo
+  oraciones:
+  - Pablo come un plátano en el plato.
+- id: pr-br
+  tipo: trabada
+  titulo: Sílabas pr y br
+  consejo: 'Dos consonantes juntas que se leen de un jalón: p+r = pr.'
+  dibujos:
+  - - 🤴
+    - príncipe
+  - - 📚
+    - libros
+  - - 🥦
+    - brócoli
+  - - 🐐
+    - cabra
+  silabas:
+  - pra
+  - pre
+  - pri
+  - pro
+  - pru
+  - bra
+  - bre
+  - bri
+  - bro
+  - bru
+  palabras:
+  - primo
+  - premio
+  - pronto
+  - brazo
+  - libro
+  - cabra
+  - sombrero
+  - broma
+  - prado
+  - abrazo
+  oraciones:
+  - Mi primo lee un libro de cabras.
+- id: tr-dr
+  tipo: trabada
+  titulo: Sílabas tr y dr
+  consejo: 'Dos consonantes juntas que se leen de un jalón: t+r = tr.'
+  dibujos:
+  - - 🚆
+    - tren
+  - - 🏆
+    - trofeo
+  - - 🐊
+    - cocodrilo
+  - - 🐉
+    - dragón
+  silabas:
+  - tra
+  - tre
+  - tri
+  - tro
+  - tru
+  - dra
+  - dre
+  - dri
+  - dro
+  - dru
+  palabras:
+  - tren
+  - tres
+  - trigo
+  - otro
+  - cuatro
+  - dragón
+  - piedra
+  - madre
+  - padre
+  - Pedro
+  oraciones:
+  - Pedro viaja en tren con su padre.
+- id: cl-cr
+  tipo: trabada
+  titulo: Sílabas cl y cr
+  consejo: 'Dos consonantes juntas que se leen de un jalón: c+l = cl.'
+  dibujos:
+  - - 🚲
+    - bicicleta
+  - - 📎
+    - clip
+  - - 🖍️
+    - crayón
+  - - 🥐
+    - cruasán
+  silabas:
+  - cla
+  - cle
+  - cli
+  - clo
+  - clu
+  - cra
+  - cre
+  - cri
+  - cro
+  - cru
+  palabras:
+  - clase
+  - clavo
+  - tecla
+  - chicle
+  - crema
+  - cruz
+  - crayón
+  - escribo
+  - micro
+  - secreto
+  oraciones:
+  - En la clase escribo con crayón.
+- id: fl-fr
+  tipo: trabada
+  titulo: Sílabas fl y fr
+  consejo: 'Dos consonantes juntas que se leen de un jalón: f+l = fl.'
+  dibujos:
+  - - 🌸
+    - flor
+  - - 🦩
+    - flamenco
+  - - 🍓
+    - fresa
+  - - 🫘
+    - frijoles
+  silabas:
+  - fla
+  - fle
+  - fli
+  - flo
+  - flu
+  - fra
+  - fre
+  - fri
+  - fro
+  - fru
+  palabras:
+  - flor
+  - flaco
+  - flecha
+  - flojo
+  - fresa
+  - frijol
+  - frío
+  - fruta
+  - fresco
+  - Francisco
+  oraciones:
+  - Francisco come fresas y fruta fresca.
+- id: gl-gr
+  tipo: trabada
+  titulo: Sílabas gl y gr
+  consejo: 'Dos consonantes juntas que se leen de un jalón: g+l = gl.'
+  dibujos:
+  - - 🎈
+    - globo
+  - - 📏
+    - regla
+  - - 🦗
+    - grillo
+  - - 🐯
+    - tigre
+  silabas:
+  - gla
+  - gle
+  - gli
+  - glo
+  - glu
+  - gra
+  - gre
+  - gri
+  - gro
+  - gru
+  palabras:
+  - globo
+  - regla
+  - iglú
+  - gloria
+  - grande
+  - grillo
+  - tigre
+  - negro
+  - gracias
+  - alegre
+  oraciones:
+  - El tigre grande juega con un globo.
