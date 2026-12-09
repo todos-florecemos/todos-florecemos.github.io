@@ -70,6 +70,24 @@ secciones:
     color: durazno
     texto: Guías sencillas para mamás, papás y tutores sobre cómo apoyar en casa.
     estado: listo
+  - id: cuentos
+    titulo: Cuentos sociales
+    emoji: "📖"
+    color: lavanda
+    texto: Historias con dibujos para saber qué va a pasar en el médico, en un simulacro o al esperar turno.
+    estado: listo
+  - id: calma
+    titulo: Rincón de calma
+    emoji: "🍃"
+    color: menta
+    texto: Respira conmigo, sonidos suaves y un reloj para ver cuánto falta.
+    estado: listo
+  - id: diario
+    titulo: Diario de logros
+    emoji: "🌟"
+    color: amarillo
+    texto: Para que la familia anote los avances y los lleve a la escuela.
+    estado: listo
   - id: dua
     titulo: DUA
     emoji: "🧩"
@@ -78,7 +96,7 @@ secciones:
     estado: listo
   - id: glosario
     titulo: Glosario
-    emoji: "📖"
+    emoji: "🔎"
     color: cielo
     texto: Palabras como BAP, ajustes razonables o USAER, explicadas sin rodeos.
     estado: listo

@@ -1,0 +1,143 @@
+# Cuentos sociales: historias cortas en primera persona para anticipar situaciones.
+# Cada página: e (pictograma) y t (texto). Frases en positivo y concretas.
+cuentos:
+- id: medico
+  titulo: Voy al médico
+  emoji: 🩺
+  resumen: Para saber qué pasa en una consulta.
+  paginas:
+  - e: 🏥
+    t: A veces voy al médico. El médico es una persona que ayuda a que mi cuerpo esté sano.
+  - e: 🪑
+    t: Primero llego a una sala con sillas. Ahí espero mi turno. Puedo llevar un juguete o un libro para esperar.
+  - e: 🗣️
+    t: Cuando dicen mi nombre, entro al consultorio con mi mamá, mi papá o un adulto que me cuida.
+  - e: 📏
+    t: El médico me puede pesar y medir. Me subo a la báscula y me quedo quieto un ratito.
+  - e: 👂
+    t: Me puede revisar los oídos, la garganta o el corazón con su estetoscopio. Puede sentirse frío, pero no duele.
+  - e: 😮‍💨
+    t: Si me pongo nervioso, puedo apretar la mano de mi adulto y respirar despacio.
+  - e: 🌟
+    t: Cuando termina, nos vamos a casa. ¡Lo hice muy bien!
+- id: turno
+  titulo: Espero mi turno
+  emoji: ⏳
+  resumen: Para los juegos, la fila y las pláticas.
+  paginas:
+  - e: 👫
+    t: En la escuela hay muchos niños. Todos queremos jugar, hablar y usar las cosas.
+  - e: 🚶‍♂️
+    t: A veces hay que formarse en una fila. El primero pasa primero y yo espero mi lugar.
+  - e: 🛝
+    t: En la resbaladilla también hay turnos. Cuando el niño de adelante baja, es mi turno.
+  - e: 🙋
+    t: Si quiero hablar en clase, levanto la mano y espero a que la maestra me diga.
+  - e: 😤
+    t: Esperar puede ser difícil. Si me desespero, puedo contar despacio hasta diez o mirar cómo juegan los demás.
+  - e: 😊
+    t: Cuando espero mi turno, todos podemos jugar y mis amigos se sienten contentos de jugar conmigo.
+- id: cambio-salon
+  titulo: Un cambio en la escuela
+  emoji: 🔄
+  resumen: Cuando cambia el salón, la maestra o el horario.
+  paginas:
+  - e: 🏫
+    t: Algunas veces, en la escuela las cosas cambian. Puede cambiar mi salón, mi maestra o el horario.
+  - e: 😟
+    t: Los cambios me pueden dar nervios o miedo. Es normal sentirme así.
+  - e: 👀
+    t: Antes del cambio, puedo ir a ver mi nuevo salón o conocer a mi nueva maestra.
+  - e: 🎒
+    t: Mis cosas vienen conmigo. Mi mochila, mis colores y mis amigos siguen siendo míos.
+  - e: 🗓️
+    t: Mi maestra o mi familia me pueden enseñar un dibujo de cómo será mi nuevo día.
+  - e: 🙋
+    t: Si tengo dudas, puedo preguntar. Los adultos me van a ayudar.
+  - e: 🌱
+    t: Poco a poco el lugar nuevo se vuelve conocido. Yo también puedo crecer con los cambios.
+- id: simulacro
+  titulo: El simulacro de sismo
+  emoji: 🚨
+  resumen: Para saber qué hacer cuando suena la alarma.
+  paginas:
+  - e: 🔔
+    t: En la escuela a veces hacemos simulacros. Es una práctica para saber qué hacer si tiembla.
+  - e: 🔊
+    t: Primero se oye una alarma. Puede sonar fuerte. Si el ruido me molesta, me puedo tapar los oídos.
+  - e: 🚶
+    t: Dejo mis cosas y sigo a mi maestra. Caminamos sin correr, sin gritar y sin empujar.
+  - e: 🌳
+    t: Salimos a un lugar seguro del patio, lejos de ventanas y paredes.
+  - e: 🧍
+    t: Ahí esperamos quietos con nuestro grupo. La maestra cuenta que estemos todos.
+  - e: ✅
+    t: Cuando termina, regresamos al salón. Practicar nos ayuda a estar tranquilos y seguros.
+- id: ruido
+  titulo: Cuando hay mucho ruido
+  emoji: 🔊
+  resumen: Para los lugares con mucho ruido o mucha gente.
+  paginas:
+  - e: 🎉
+    t: 'A veces hay mucho ruido: en una fiesta, en el recreo o en el mercado.'
+  - e: 😖
+    t: A mí el ruido fuerte me puede molestar mucho. Siento que mi cuerpo se pone inquieto.
+  - e: 🎧
+    t: Puedo taparme los oídos o usar unos audífonos o tapones si los tengo.
+  - e: 🗣️
+    t: 'Puedo decirle a un adulto: «Hay mucho ruido. Necesito un descanso».'
+  - e: 🌿
+    t: Podemos ir a un lugar más tranquilo un ratito. Ahí respiro despacio.
+  - e: 👍
+    t: Cuando me siento mejor, puedo regresar si quiero. Cuidar cómo me siento está bien.
+- id: perder
+  titulo: Cuando pierdo en un juego
+  emoji: 🎲
+  resumen: Para aprender a ganar y a perder.
+  paginas:
+  - e: 🎮
+    t: Me gusta jugar con otras personas. En los juegos, a veces gano y a veces pierdo.
+  - e: 😠
+    t: Cuando pierdo me puedo sentir enojado o triste. Es normal sentirme así.
+  - e: ✋
+    t: Cuando me enojo, primero me detengo. No aviento cosas ni le pego a nadie.
+  - e: 😮‍💨
+    t: Respiro hondo tres veces y le digo a mi cuerpo que se calme.
+  - e: 🤝
+    t: Puedo decir «buen juego» a quien ganó. Así a todos les dan ganas de volver a jugar conmigo.
+  - e: 🔁
+    t: ¡Puedo jugar otra vez! Cada vez que juego, practico y aprendo.
+- id: amigo
+  titulo: Quiero jugar con alguien
+  emoji: 🤗
+  resumen: Para unirme a un juego o hacer amigos.
+  paginas:
+  - e: 👀
+    t: En el recreo veo a unos niños jugando. Me dan ganas de jugar con ellos.
+  - e: 🚶
+    t: Me acerco despacio y miro un poquito a qué están jugando.
+  - e: 🗣️
+    t: 'Puedo preguntar: «¿Puedo jugar con ustedes?».'
+  - e: 🙂
+    t: Si me dicen que sí, me uno al juego y sigo las reglas.
+  - e: 😕
+    t: Si me dicen que no, puede que me sienta triste. Puedo buscar a otro amigo o jugar a otra cosa.
+  - e: 🌈
+    t: Hacer amigos lleva tiempo. Cada día puedo intentarlo otra vez.
+- id: ayuda
+  titulo: Pido ayuda
+  emoji: 🙋
+  resumen: Para cuando algo me cuesta o no entiendo.
+  paginas:
+  - e: 🤔
+    t: A veces no entiendo algo o algo me cuesta mucho trabajo.
+  - e: 💛
+    t: Pedir ayuda está bien. Todas las personas necesitamos ayuda alguna vez.
+  - e: ✋
+    t: En el salón, levanto la mano o me acerco a mi maestra.
+  - e: 🗣️
+    t: 'Puedo decir: «No entiendo, ¿me lo explicas otra vez?» o enseñar una tarjeta de ayuda.'
+  - e: 👂
+    t: Escucho la explicación y lo intento de nuevo.
+  - e: ⭐
+    t: Cuando pido ayuda, aprendo más. ¡Pedir ayuda es de valientes!

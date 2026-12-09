@@ -422,3 +422,48 @@ img.tw{max-width:none;flex:none;height:1.1em;width:1.1em;margin:0 .14em 0 .05em;
 .termino .ejemplo{background:var(--fondo);border-radius:12px;padding:.5rem .7rem}
 .termino:target{outline:3px solid var(--lavanda-f)}
 .cabeza-seccion .emoji,.fila > .emoji,.aviso-portada .emoji{flex:none}
+
+/* Cuentos sociales */
+.cuento{margin-top:1.2rem}
+.cuento-cab{gap:.7rem;align-items:center;flex-wrap:wrap}
+.cuento-cab h1{font-size:1.4rem;margin:0}
+.cuento-pag{text-align:center;padding:1rem .5rem;min-height:15rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cuento-pag[hidden]{display:none}
+.cuento-picto{font-size:6rem;line-height:1.1;display:block;margin-bottom:.8rem}
+.cuento-pag p{font-size:1.3rem;font-weight:700;line-height:1.5;max-width:30rem;margin:0}
+.cuento-num{text-align:center;margin:.3rem 0}
+.cuento-nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.cuento-nav .boton:disabled{opacity:.4}
+.cuento-extra{justify-content:center;margin-top:1rem}
+.c-auto[aria-pressed=true]{background:var(--menta);border-color:var(--menta-f)}
+@media print{
+  body.imprime-cuento .cabecera,body.imprime-cuento .pie,body.imprime-cuento .cuento-nav,body.imprime-cuento .cuento-extra,body.imprime-cuento .cuento-num,body.imprime-cuento .acc-boton,body.imprime-cuento .cuento-cab a{display:none!important}
+  body.imprime-cuento .cuento-pag[hidden]{display:flex!important}
+  body.imprime-cuento .cuento-pag{min-height:0;border:2px dashed #ccc;border-radius:16px;margin:.4cm 0;break-inside:avoid;padding:.4cm}
+  body.imprime-cuento .cuento-picto{font-size:60pt}
+}
+
+/* Rincón de calma */
+.resp-zona{height:240px;display:flex;align-items:center;justify-content:center}
+.resp-circulo{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--cielo) 45%,var(--lavanda));border:4px solid var(--lavanda-f);display:flex;align-items:center;justify-content:center;transform:scale(1);transition:transform 4s ease-in-out,background-color 1s;font-size:2rem;font-weight:800;color:var(--lavanda-f)}
+.resp-circulo.lleno{transform:scale(2.3)}
+html.calma .resp-circulo{transform:none!important;width:150px;height:150px}
+html.calma .resp-circulo[data-fase=dentro]{background:var(--menta)}
+html.calma .resp-circulo[data-fase=fuera]{background:var(--cielo)}
+.resp-texto{text-align:center;font-size:1.3rem;font-weight:800;min-height:2em}
+.centro{justify-content:center;text-align:center}
+.sonidos .cesta[aria-pressed=true]{background:var(--menta);border-style:solid;border-color:var(--menta-f)}
+.vol{display:inline-block;font-weight:700;margin:.8rem .5rem 0 0}
+#vol{width:100%;max-width:18rem;accent-color:var(--lavanda-f)}
+.t-reloj{position:relative;width:220px;height:220px;margin:1rem auto}
+.t-reloj svg{width:100%;height:100%}
+.t-fondo{fill:var(--fondo);stroke:var(--borde);stroke-width:8}
+.t-arco{fill:none;stroke:var(--rosa-f);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.t-reloj strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+
+/* Diario de logros */
+.logro{display:flex;gap:.7rem;align-items:center;padding:.6rem;border-radius:14px;background:var(--fondo);margin:.4rem 0}
+.logro > div{flex:1;min-width:0}
+.logro strong{display:block}
+.logro-e{font-size:1.8rem;flex:none}
+.emojis-elige button[aria-pressed=true]{outline:3px solid var(--lavanda-f);border-radius:12px}

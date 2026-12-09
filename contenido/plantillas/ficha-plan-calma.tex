@@ -1,0 +1,73 @@
+% Ficha: plan personal de autorregulación con semáforo. Compilar con xelatex.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{limonf}{HTML}{C99A06}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+
+\newcommand{\casilla}{\raisebox{-1pt}{\framebox[3.4mm]{\rule{0pt}{3mm}}}\hspace{1mm}}
+\begin{document}
+{\huge\bfseries Mi plan para calmarme}\\[1pt]
+{\color{suave}Para primaria y secundaria}
+
+\datos
+\caja{lavanda}{Todos sentimos enojo, miedo o nervios. Tener un plan hecho \textbf{antes} ayuda a saber qué hacer cuando la emoción llega muy fuerte. Llénalo con calma, si quieres con un adulto, y guárdalo donde lo veas.}
+
+{\large\bfseries 1. Lo que me pone así}\par
+Me enojo, me pongo nervioso o me pongo triste cuando: \rule{8.6cm}{0.4pt}\par\vspace{3mm}\rule{\linewidth}{0.4pt}
+
+{\large\bfseries 2. Cómo me avisa mi cuerpo} {\color{suave}(encierra las tuyas)}\par
+\begin{tikzpicture}
+\foreach \i/\t in {0/Me sudan las manos,1/Se me acelera el corazón,2/Aprieto los puños,3/Me duele la panza,4/Quiero llorar,5/Grito o hablo fuerte,6/Me quedo callado,7/Me tiembla el cuerpo}{
+\pgfmathsetmacro\x{mod(\i,4)*4.6}\pgfmathsetmacro\y{-floor(\i/4)*1.0}
+\node[draw=lavandaf,rounded corners=3mm,minimum width=4.3cm,minimum height=0.75cm,font=\small] at (\x,\y) {\t};}
+\end{tikzpicture}\par
+Otra: \rule{6cm}{0.4pt}
+
+{\large\bfseries 3. Mi semáforo}\par\medskip
+\begin{tikzpicture}
+\foreach \y/\c/\t/\d in {0/mentaf/Verde: estoy tranquilo/Sigo con lo que estaba haciendo.,-1.75/limonf/Amarillo: algo me molesta/Lo que voy a hacer:,-3.5/rosaf/Rojo: ya no puedo controlarlo/Lo que voy a hacer y a quién busco:}{
+\fill[\c] (0,\y) circle (0.6);
+\node[anchor=west,text width=14.6cm] at (1,\y) {\textbf{\t}\\ \d \ifx\c\relax\fi};}
+\draw (7.6,-1.95) -- (17.6,-1.95); \draw (9.6,-3.7) -- (17.6,-3.7); \draw (1,-4.35) -- (17.6,-4.35);
+\end{tikzpicture}
+
+{\large\bfseries 4. Cosas que me ayudan} {\color{suave}(palomea las tuyas)}\par
+\begin{tabular}{@{}p{5.9cm}p{5.9cm}p{5.9cm}@{}}
+\casilla Respirar lento 3 veces & \casilla Tomar agua & \casilla Caminar o moverme\\[1mm]
+\casilla Apretar una pelota o cojín & \casilla Escuchar música & \casilla Dibujar o escribir\\[1mm]
+\casilla Alejarme un momento & \casilla Contar hasta diez & \casilla Platicar con alguien\\
+\end{tabular}
+
+{\large\bfseries 5. Mis adultos de confianza}\par
+\caja{rosa}{En la escuela: \rule{5.4cm}{0.4pt}\quad En mi casa: \rule{5.4cm}{0.4pt}\\[2mm]
+{\small Si algo te hace sentir en peligro, búscalos aunque sea de noche o aunque te hayan pedido guardar el secreto.}}
+
+\end{document}

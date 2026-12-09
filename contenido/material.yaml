@@ -39,3 +39,27 @@ materiales:
     materia: Emociones
     tipo: ficha
     archivo: ficha-termometro-emociones.pdf
+  - titulo: Respiro y me calmo
+    descripcion: Cuatro formas de respirar con dibujos (globo, flor y vela, serpiente y cuadrado) para seguir con el dedo.
+    nivel: preescolar
+    materia: Emociones
+    tipo: ficha
+    archivo: ficha-respiraciones.pdf
+  - titulo: Mi plan para calmarme
+    descripcion: Plan personal con semáforo para saber qué hacer cuando el enojo, el miedo o los nervios llegan muy fuerte.
+    nivel: secundaria
+    materia: Emociones
+    tipo: ficha
+    archivo: ficha-plan-calma.pdf
+  - titulo: "Tarjetas: cómo me llevo con los demás"
+    descripcion: Seis tarjetas para recortar con pasos para pedir ayuda, unirse a un juego, esperar turno, decir que no, pedir perdón y platicar.
+    nivel: primaria
+    materia: Habilidades sociales
+    tipo: ficha
+    archivo: ficha-habilidades-sociales.pdf
+  - titulo: Diario de logros de la semana
+    descripcion: Hoja para que la familia anote un logro cada día y la lleve a la escuela. También existe en versión para el celular.
+    nivel: familias
+    materia: Emociones
+    tipo: ficha
+    archivo: ficha-diario-logros.pdf

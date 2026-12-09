@@ -46,3 +46,9 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Verdadero o falso: tipo `vof` en juegos.yaml (frases {f, v, e?, x?}), sin reloj.
 - Imagen para compartir: `estaticos/compartir.png` (se rehace con `herramientas/compartir/compartir.html` en Playwright a 1200×630).
 - No se tomó la app instalable (PWA) ni el service worker: el usuario no quiere app por ahora.
+
+## Cuentos, calma, diario y semáforo (2026-12-09)
+- Cuentos sociales: `contenido/cuentos.yaml` (paginas {e, t}) → `cuentos.html` + `estaticos/cuentos.js` (una página a la vez, `#cuento/<id>`, imprimir).
+- Rincón de calma: `calma.html` + `estaticos/calma.js` (respiraciones globo/flor/cuadrada, sonidos con WebAudio sin archivos, temporizador SVG).
+- Diario de logros: `diario.html` + `estaticos/diario.js`, solo en el celular (`tf-diario`), hoja imprimible y copia JSON.
+- Clasifica acepta 4.º elemento en items (explicación): muestra la explicación y espera «Siguiente». Semáforos `semaforo-*`.

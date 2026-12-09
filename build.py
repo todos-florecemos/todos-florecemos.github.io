@@ -33,12 +33,14 @@ JUEGOS = cargar("juegos.yaml")
 MATERIAL = cargar("material.yaml").get("materiales") or []
 AVISOS = cargar("avisos.yaml").get("avisos") or []
 FAMILIAS = cargar("familias.yaml")
+CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
 GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
 
 TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if (ESTATICOS / "twemoji").exists() else ""
 
 MENU = [("index.html", "Inicio"), ("actividades.html", "Actividades"), ("juegos.html", "Juegos"),
         ("material.html", "Material"), ("avisos.html", "Avisos"), ("familias.html", "Familias"),
+        ("cuentos.html", "Cuentos"), ("calma.html", "Calma"),
         ("dua.html", "DUA"), ("glosario.html", "Glosario"), ("acerca.html", "Conóceme")]
 
 NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Secundaria",
@@ -304,6 +306,103 @@ def filtros(nombre, opciones):
     return f'<div class="chips-filtro" role="group" aria-label="Filtrar por {esc(nombre)}" data-filtros="{esc(nombre)}">{botones}</div>'
 
 
+def cuentos():
+    colores = ["rosa", "menta", "cielo", "lavanda", "amarillo", "durazno"]
+    tarjetas = "".join(
+        f'<a class="seccion {colores[k % len(colores)]}" href="#cuento/{esc(c["id"])}"><span class="emoji" aria-hidden="true">{c["emoji"]}</span>'
+        f'<strong>{esc(c["titulo"])}</strong><small>{esc(c["resumen"])}</small></a>' for k, c in enumerate(CUENTOS))
+    lectores = []
+    for c in CUENTOS:
+        pags = "".join(
+            f'<div class="cuento-pag"><span class="cuento-picto" aria-hidden="true">{p["e"]}</span><p>{esc(p["t"])}</p></div>'
+            for p in c["paginas"])
+        lectores.append(
+            f'<article class="cuento tarjeta" id="cuento-{esc(c["id"])}" hidden>'
+            f'<div class="fila cuento-cab"><a class="boton sec chico" href="#">← Cuentos</a><h1>{c["emoji"]} {esc(c["titulo"])}</h1></div>'
+            f'{pags}<p class="cuento-num suave" aria-live="polite"></p>'
+            '<div class="cuento-nav"><button type="button" class="boton sec c-ant">← Atrás</button>'
+            '<button type="button" class="voz c-voz" aria-label="Escuchar esta página">🔊</button>'
+            '<button type="button" class="boton c-sig">Siguiente →</button></div>'
+            '<div class="botones cuento-extra"><button type="button" class="boton sec chico c-auto" aria-pressed="false">🗣️ Leer solo cada página</button>'
+            '<button type="button" class="boton sec chico c-imprimir">🖨️ Imprimir cuento</button></div></article>')
+    cuerpo = (f'<div class="solo-lista">{cabeza("📚", "Cuentos sociales", "Historias cortas para saber qué va a pasar y qué puedo hacer. Se leen juntos, una página a la vez.", "lavanda")}</div>'
+              f'<div class="rejilla" id="cuentos-lista">{tarjetas}</div>{"".join(lectores)}'
+              '<details class="tarjeta solo-lista"><summary><strong>Para familias y maestros: cómo usarlos</strong></summary>'
+              '<ul><li>Léanlo antes de la situación (un día antes de ir al médico, la semana antes del simulacro), no en medio de una crisis.</li>'
+              '<li>Léanlo varias veces. La repetición da seguridad.</li>'
+              '<li>Pueden imprimirlo y cambiar los dibujos por fotos reales del lugar o de las personas.</li>'
+              '<li>Si necesitan un cuento para una situación especial, pídanselo a la maestra.</li></ul></details>')
+    return pagina("cuentos.html", "Cuentos sociales", cuerpo,
+                  "Cuentos sociales con pictogramas para anticipar situaciones: ir al médico, esperar turno, un simulacro, el ruido y más.",
+                  scripts=f'<script src="cuentos.js?v={v("cuentos.js")}" defer></script>')
+
+
+def calma():
+    ideas = ["🧸 Abrazo mi peluche", "💧 Tomo agua", "🟣 Aprieto una pelota", "🔢 Cuento hasta diez", "🖍️ Dibujo",
+             "🤗 Pido un abrazo", "🎧 Me tapo los oídos", "🚶 Camino despacio", "🪟 Miro por la ventana", "🗣️ Digo cómo me siento"]
+    cuerpo = f"""{cabeza("🍃", "Rincón de calma", "Para cuando el cuerpo está inquieto, enojado o nervioso. Elige lo que te ayude.", "menta")}
+<div id="rincon-calma">
+<section class="tarjeta calma-resp">
+  <h2>🌬️ Respira conmigo</h2>
+  <div class="chips-filtro" role="group" aria-label="Forma de respirar">
+    <button type="button" data-forma="globo" aria-pressed="true">🎈 Globo</button>
+    <button type="button" data-forma="flor" aria-pressed="false">🌸 Flor y vela</button>
+    <button type="button" data-forma="cuadrado" aria-pressed="false">⬜ Cuadrada</button>
+  </div>
+  <div class="resp-zona"><div id="resp-circulo" class="resp-circulo"><span id="resp-cuenta"></span></div></div>
+  <p id="resp-texto" class="resp-texto" aria-live="polite">Cuando quieras, toca Empezar</p>
+  <p id="resp-vueltas" class="suave centro"></p>
+  <div class="botones centro"><button type="button" class="boton" id="resp-boton">▶️ Empezar</button>
+  <label class="en-linea"><input type="checkbox" id="resp-voz"> Que me lo diga en voz alta</label></div>
+</section>
+<section class="tarjeta">
+  <h2>🎧 Sonidos suaves</h2>
+  <p class="suave">Se hacen en el celular, no gastan datos. Usa audífonos si estás en el salón.</p>
+  <div class="cestas sonidos">
+    <button type="button" class="cesta" data-sonido="lluvia" aria-pressed="false"><span aria-hidden="true">🌧️</span>Lluvia</button>
+    <button type="button" class="cesta" data-sonido="mar" aria-pressed="false"><span aria-hidden="true">🌊</span>Mar</button>
+    <button type="button" class="cesta" data-sonido="viento" aria-pressed="false"><span aria-hidden="true">🍃</span>Viento</button>
+  </div>
+  <label for="vol" class="vol">🔉 Volumen</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.5">
+  <button type="button" class="boton sec chico" id="sonido-parar">⏹️ Apagar sonido</button>
+</section>
+<section class="tarjeta">
+  <h2>⏳ Temporizador</h2>
+  <p class="suave">Para ver cuánto falta: tiempo de calma, de espera o para terminar una actividad.</p>
+  <div class="chips-filtro" role="group" aria-label="Minutos">
+    <button type="button" data-min="1" aria-pressed="false">1 min</button><button type="button" data-min="2" aria-pressed="true">2 min</button>
+    <button type="button" data-min="3" aria-pressed="false">3 min</button><button type="button" data-min="5" aria-pressed="false">5 min</button>
+    <button type="button" data-min="10" aria-pressed="false">10 min</button>
+  </div>
+  <div class="t-reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" class="t-fondo"/><circle id="t-arco" cx="50" cy="50" r="45" class="t-arco" transform="rotate(-90 50 50)"/></svg>
+  <strong id="t-resto" aria-live="off">2:00</strong></div>
+  <div class="botones centro"><button type="button" class="boton" id="t-boton">▶️ Empezar</button><button type="button" class="boton sec" id="t-reinicia">↩️ Reiniciar</button></div>
+</section>
+<section class="tarjeta">
+  <h2>💡 Otras cosas que me calman</h2>
+  <ul class="pictos ideas-calma">{"".join(f'<li><span aria-hidden="true">{i.split(" ", 1)[0]}</span><small>{esc(i.split(" ", 1)[1])}</small></li>' for i in ideas)}</ul>
+  <p>¿Te ayuda saber qué tan fuerte es lo que sientes? Descarga el <a href="material/ficha-termometro-emociones.pdf">termómetro de emociones</a>.</p>
+</section>
+</div>"""
+    return pagina("calma.html", "Rincón de calma", cuerpo,
+                  "Rincón de calma: respiraciones guiadas, sonidos suaves y temporizador visual para niñas, niños y jóvenes.",
+                  scripts=f'<script src="calma.js?v={v("calma.js")}" defer></script>')
+
+
+def diario():
+    cuerpo = (cabeza("🌟", "Diario de logros", "Para que la familia anote los avances de cada día, por pequeños que sean, y los lleve a la escuela.", "amarillo")
+              + '<p class="tarjeta lavanda">🔒 Lo que escriban aquí se guarda solo en este celular. No se sube a internet y la maestra no lo ve hasta que ustedes le enseñen la hoja.</p>'
+              '<div id="diario"></div>'
+              '<details class="tarjeta"><summary><strong>¿Qué cuenta como logro?</strong></summary><ul>'
+              '<li>Algo que antes no hacía y hoy hizo, aunque sea con ayuda.</li><li>Algo que hizo con menos ayuda que antes.</li>'
+              '<li>Un buen momento: se calmó más rápido, pidió algo con palabras, saludó a alguien.</li>'
+              '<li>Escríbanlo como pasó, con sus palabras. Ejemplo: «Se puso los calcetines solo».</li></ul>'
+              '<p>¿Prefieren papel? Descarguen la <a href="material/ficha-diario-logros.pdf">hoja semanal del diario</a>.</p></details>')
+    return pagina("diario.html", "Diario de logros", cuerpo,
+                  "Diario de logros para familias: anoten los avances de su hija o hijo y llévenlos a la escuela.",
+                  scripts=f'<script src="diario.js?v={v("diario.js")}" defer></script>')
+
+
 def glosario():
     PARA = {"familias": "Para familias", "maestros": "Para maestros", "todos": "Para todos"}
     items = []
@@ -397,6 +496,10 @@ def familias():
         f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in n["ideas"])}</ul></details>' for n in FAMILIAS.get("necesidades", []))
     cuerpo = (cabeza("🏡", "Para familias", "Guías sencillas para mamás, papás y tutores sobre cómo apoyar en casa.", "durazno")
               + f'<h2>Guías</h2><div class="rejilla">{tarjetas}</div>'
+              + '<h2>Herramientas para la casa</h2><div class="rejilla">'
+              '<a class="seccion amarillo" href="diario.html"><span class="emoji" aria-hidden="true">🌟</span><strong>Diario de logros</strong><small>Anoten sus avances y llévenlos a la escuela.</small></a>'
+              '<a class="seccion lavanda" href="cuentos.html"><span class="emoji" aria-hidden="true">📖</span><strong>Cuentos sociales</strong><small>Para anticipar el médico, un simulacro o un cambio.</small></a>'
+              '<a class="seccion menta" href="calma.html"><span class="emoji" aria-hidden="true">🍃</span><strong>Rincón de calma</strong><small>Respiraciones, sonidos suaves y temporizador.</small></a></div>'
               + '<h2>Ideas según la necesidad</h2><p class="suave">Toca cada una para ver ideas rápidas para la casa. Cada niño es distinto: pruebe y quédese con lo que le funcione.</p>'
               + f'<div class="necesidades">{necesidades}</div>'
               + '<div class="tarjeta lavanda"><h2>🧩 ¿Ha oído hablar del DUA?</h2><p>Es la forma en que planeamos las clases para que todos puedan aprender. '
@@ -458,7 +561,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "familias.html": familias(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "familias.html": familias(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {

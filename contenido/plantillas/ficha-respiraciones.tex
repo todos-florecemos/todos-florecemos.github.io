@@ -1,0 +1,86 @@
+% Ficha: cuatro respiraciones con dibujos. Compilar con xelatex.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,mexico]{babel}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{limonf}{HTML}{C99A06}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+{\huge\bfseries Respiro y me calmo}\\[1pt]
+{\color{suave}Para preescolar y primaria}
+
+\datos
+\caja{cielo}{\large Cuando estés enojado, nervioso o muy inquieto, elige una forma de respirar. Sigue el dibujo con tu dedo mientras respiras. Hazlo tres veces.}
+
+\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}
+\begin{tcolorbox}[colback=rosa,colframe=rosa,arc=4mm,height=8cm]
+{\Large\bfseries El globo}\par\smallskip
+\begin{center}\begin{tikzpicture}
+\fill[rosaf!60] (0,0) ellipse (0.9 and 1.1); \fill[white,opacity=.5] (-0.4,0.5) ellipse (0.2 and 0.3);
+\draw[tinta,line width=1pt] (0,-1.35) -- (-0.1,-1.5) -- (0.1,-1.5) -- cycle; \draw[tinta] (0,-1.5) .. controls (0.3,-2) and (-0.3,-2.3) .. (0,-2.7);
+\end{tikzpicture}\end{center}
+Pon las manos en tu panza. \textbf{Inhala} y siente cómo se infla como un globo. \textbf{Exhala} despacio y se desinfla.
+\end{tcolorbox}
+&
+\begin{tcolorbox}[colback=menta,colframe=menta,arc=4mm,height=8cm]
+{\Large\bfseries La flor y la vela}\par\smallskip
+\begin{center}\begin{tikzpicture}
+\foreach \a in {0,72,...,288} \fill[rosaf!70,rotate=\a] (0,0.45) circle (0.35);
+\fill[limonf] (0,0) circle (0.32); \draw[mentaf,line width=2pt] (0,-0.3) -- (0,-1.6);
+\begin{scope}[xshift=2.6cm,yshift=-0.6cm]
+\fill[lavanda!80!tinta] (-0.3,-1) rectangle (0.3,0.6); \fill[limonf] (0,1.0) .. controls (0.3,0.7) and (0.2,0.6) .. (0,0.6) .. controls (-0.2,0.6) and (-0.3,0.7) .. (0,1.0);
+\end{scope}
+\end{tikzpicture}\end{center}
+\textbf{Huele la flor} por la nariz, despacio. Luego \textbf{sopla la vela} por la boca, suave, sin apagarla.
+\end{tcolorbox}
+\\
+\begin{tcolorbox}[colback=limon,colframe=limon,arc=4mm,height=8cm]
+{\Large\bfseries La serpiente}\par\smallskip
+\begin{center}\begin{tikzpicture}
+\draw[mentaf,line width=7pt,line cap=round] (0,0) .. controls (0.8,0.9) and (1.4,-0.9) .. (2.2,0) .. controls (2.8,0.7) and (3.3,0.2) .. (3.6,0.1);
+\fill[mentaf] (3.75,0.1) ellipse (0.35 and 0.25); \fill[white] (3.85,0.2) circle (0.07); \draw[rosaf,line width=1pt] (4.1,0.1) -- (4.35,0.1) -- (4.45,0.2) (4.35,0.1) -- (4.45,0);
+\end{tikzpicture}\end{center}
+\textbf{Inhala} por la nariz. Al sacar el aire haz un sonido largo de serpiente: \textbf{sssss}, hasta que se acabe el aire.
+\end{tcolorbox}
+&
+\begin{tcolorbox}[colback=lavanda,colframe=lavanda,arc=4mm,height=8cm]
+{\Large\bfseries El cuadrado}\par\smallskip
+\begin{center}\begin{tikzpicture}
+\draw[lavandaf,line width=3pt,rounded corners=2pt,-{Stealth[length=4mm]}] (0,0) -- (0,2.2) -- (2.2,2.2) -- (2.2,0) -- (0.15,0);
+\node[left,font=\small] at (0,1.1) {Inhalo 4}; \node[above,font=\small] at (1.1,2.2) {Sostengo 4};
+\node[right,font=\small] at (2.2,1.1) {Exhalo 4}; \node[below,font=\small] at (1.1,0) {Espero 4};
+\end{tikzpicture}\end{center}
+Sigue los lados del cuadrado con tu dedo mientras cuentas hasta 4 en cada lado.
+\end{tcolorbox}
+\end{tabular}
+
+\caja{durazno}{\large\textbf{¿Cómo me siento ahora?} \quad \\[1mm] Colorea: \quad \tikz\draw[line width=1pt] (0,0) circle (3.5mm); Igual \quad \tikz\draw[line width=1pt] (0,0) circle (3.5mm); Un poco mejor \quad \tikz\draw[line width=1pt] (0,0) circle (3.5mm); Mucho mejor}
+
+\end{document}
