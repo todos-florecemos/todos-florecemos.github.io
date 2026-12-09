@@ -568,8 +568,15 @@
       if (!de.length) return;
       cont.appendChild(el("h3", { class: "grupo-tipo", texto: TIPOS[t].emoji + " " + TIPOS[t].nombre }));
       var rej = el("div", { class: "rejilla-act" });
-      de.forEach(function (a) { rej.appendChild(tarjeta(a, typeof modoDe === "function" ? modoDe(a) : modoDe)); });
+      // Solo 4 por tipo al inicio, para que la página no se vea saturada
+      de.forEach(function (a, i) { var c = tarjeta(a, typeof modoDe === "function" ? modoDe(a) : modoDe); if (i >= 4) c.hidden = true; rej.appendChild(c); });
       cont.appendChild(rej);
+      if (de.length > 4) {
+        var mas = el("button", { type: "button", class: "boton sec chico ver-mas", "aria-expanded": "false", onclick: function () {
+          rej.querySelectorAll("[hidden]").forEach(function (c) { c.hidden = false; }); mas.remove();
+        } }, ["Ver los " + de.length + " de " + TIPOS[t].nombre.toLowerCase()]);
+        cont.appendChild(mas);
+      }
     });
   }
 

@@ -26,7 +26,7 @@
       partes.forEach(function (l) {
         var u = L[l] || (l === "ch" ? null : null);
         var a = document.createElement(u ? "a" : "span");
-        a.className = "letra"; a.textContent = l.toUpperCase();
+        a.className = "lsm-letra"; a.textContent = l.toUpperCase();
         if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Video de la letra " + l.toUpperCase()); }
         let.appendChild(a);
       });

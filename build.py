@@ -395,7 +395,7 @@ def lsm_hub():
         f'<a class="seccion {u["color"]}" href="lsm-{u["n"]}.html" data-lsm-u="{u["n"]}" data-lsm-tot="{len(u["senas"])}">'
         f'<span class="emoji" aria-hidden="true">{u["emoji"]}</span><strong>{u["n"]}. {esc(u["titulo"])}</strong>'
         f'<small>{len(u["senas"])} señas</small><span class="lsm-avance pastilla" hidden></span></a>' for u in LSM["unidades"])
-    letras = "".join(f'<a class="letra" href="{u}" target="_blank" rel="noopener" aria-label="Video de la letra {esc(l)}">{esc(l)}</a>' for l, u in LSM["letras"])
+    letras = "".join(f'<a class="lsm-letra" href="{u}" target="_blank" rel="noopener" aria-label="Video de la letra {esc(l)}">{esc(l)}</a>' for l, u in LSM["letras"])
     cultura = "".join(f'<li><span aria-hidden="true">{e}</span> <strong>{esc(t)}.</strong> {esc(x)}</li>' for e, t, x in LSM["cultura"])
     pasos = "".join(f'<li><span aria-hidden="true">{e}</span><small>{esc(t)}</small></li>' for e, t in LSM["pasos"])
     letras_js = json.dumps({l.lower(): u for l, u in LSM["letras"]}, ensure_ascii=False)
@@ -723,7 +723,7 @@ def comunicacion():
     cuerpo = (cabeza("💬", "Comunicación y lenguaje", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
               + '<div class="frase-caja tarjeta"><div id="frase" class="frase" aria-live="polite"></div>'
               '<div class="botones centro"><button type="button" class="boton" id="frase-decir">🔊 Decir</button>'
-              '<button type="button" class="boton sec" id="frase-borra">⌫ Borrar uno</button><button type="button" class="boton sec" id="frase-limpia">🧽 Limpiar</button></div></div>'
+              '<button type="button" class="boton sec" id="frase-borra">⌫ Borrar</button><button type="button" class="boton sec" id="frase-limpia">🧽 Limpiar</button></div></div>'
               f'<div class="chips-filtro" role="group" aria-label="Categoría">{chips}</div>'
               f'<div id="tablero">{grupos}</div>'
               '<p class="centro"><button type="button" class="boton sec" id="tablero-imprimir">🖨️ Imprimir tablero</button></p>'

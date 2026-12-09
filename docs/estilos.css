@@ -545,9 +545,9 @@ html.contraste .puerta { border: 3px solid #000 !important; }
 .sena-dia .botones { display: flex; flex-wrap: wrap; gap: .6rem; }
 .lsm-avance { align-self: flex-start; }
 .letras { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0 1.2rem; }
-.letra { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 48px; padding: 0 .4rem; border-radius: 12px;
+.lsm-letra { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; height: 48px; padding: 0 .4rem; border-radius: 12px;
   background: var(--tarjeta); border: 2px solid var(--lavanda); font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--texto); }
-a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
+a.lsm-letra:hover, a.lsm-letra:focus-visible { background: var(--lavanda); }
 .deletreo-palabra { font-size: 2rem; font-weight: 800; margin: .3rem 0; }
 .senas { list-style: none; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .sena { background: var(--tarjeta); border: 2px solid var(--lavanda); border-radius: var(--radio); padding: .8rem; display: flex; flex-direction: column; gap: .5rem; }
@@ -616,3 +616,32 @@ a.letra:hover, a.letra:focus-visible { background: var(--lavanda); }
 .animal-filtro small { display: block; }
 .animalito { font-size: 1.3rem; cursor: help; }
 .animales-resumen { font-weight: 700; margin: .6rem 0 0; }
+/* Celulares angostos (revisión a 360 y 320 px) */
+.seccion strong, .seccion small, .act strong, .sena strong, .pictos small, .animal-filtro strong { overflow-wrap: anywhere; hyphens: auto; }
+.tab-rejilla > * { min-width: 0; }
+.picto-btn { min-width: 0; hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 400px) {
+  .leo-cabeza { flex-wrap: wrap; }
+  .leo-cabeza > div { min-width: 0; flex: 1 1 200px; }
+  .leo-grande { font-size: 2rem; min-width: 80px; min-height: 80px; }
+}
+@media (max-width: 340px) {
+  .tab-rejilla { grid-template-columns: repeat(3, 1fr); }
+  .rejilla { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .seccion { padding: .8rem; }
+  .seccion strong { font-size: 1.05rem; }
+}
+@media (max-width: 360px) { .cert-hoja { padding: 1.4rem .9rem; } .cert-hoja h1 { font-size: 1.9rem; } .cert-nombre { font-size: 1.4rem; min-width: 80%; } }
+@media (max-width: 420px) {
+  .marca { font-size: 1.05rem; white-space: nowrap; }
+  .marca img { width: 32px; height: 32px; }
+  .menu-boton { padding: .5rem .85rem; white-space: nowrap; }
+  .cabecera .contenedor { gap: .5rem; min-height: 58px; }
+  .frase-caja { top: 3.8rem; padding: .6rem; }
+  .frase-caja .botones { margin-top: .5rem; gap: .4rem; flex-wrap: nowrap; }
+  .frase-caja .boton { padding: .5rem .7rem; font-size: .95rem; min-height: 44px; white-space: nowrap; flex: 1 1 auto; justify-content: center; }
+  .frase-caja .frase { min-height: 2.6rem; }
+}
+@media (max-width: 340px) { .marca span, .marca { font-size: .95rem; } .frase-caja .boton { padding: .45rem .5rem; font-size: .88rem; } }
+@media (max-width: 340px) { .picto-btn { font-size: .72rem; } .picto-btn span { font-size: 1.8rem; } }
+.ver-mas { display: block; margin: -.4rem auto 1.2rem; }
