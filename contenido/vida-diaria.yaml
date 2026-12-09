@@ -1,0 +1,100 @@
+# Vida diaria: secuencias con pictogramas. juego: id de un juego relacionado (opcional).
+habilidades:
+- id: manos
+  emoji: 🧼
+  titulo: Lavarme las manos
+  juego: ordena:manos
+  pasos:
+  - - 💧
+    - Me mojo las manos
+  - - 🧼
+    - Me pongo jabón
+  - - 👐
+    - Tallo palmas, dorso y dedos
+  - - 🎵
+    - Cuento hasta 20 o canto
+  - - 🚿
+    - Me enjuago
+  - - 🧻
+    - Me seco
+- id: vestirme
+  emoji: 👕
+  titulo: Vestirme
+  juego: ordena:vestirme
+  pasos:
+  - - 🩲
+    - Ropa interior
+  - - 👖
+    - Pantalón o falda
+  - - 👕
+    - Playera
+  - - 🧦
+    - Calcetines
+  - - 👟
+    - Zapatos
+  - - 🪞
+    - Me miro en el espejo
+- id: dientes
+  emoji: 🪥
+  titulo: Lavarme los dientes
+  juego: ordena:dientes
+  pasos:
+  - - 🪥
+    - Tomo mi cepillo
+  - - 🧴
+    - Pongo poquita pasta
+  - - 😁
+    - Cepillo arriba y abajo
+  - - 👅
+    - Cepillo la lengua
+  - - 💦
+    - Me enjuago la boca
+  - - 🧽
+    - Lavo el cepillo
+- id: calle
+  emoji: 🚦
+  titulo: Cruzar la calle
+  juego: ordena:cruzar
+  pasos:
+  - - ✋
+    - Me detengo en la banqueta
+  - - 🤝
+    - Doy la mano a un adulto
+  - - 🚦
+    - Espero el verde o que no vengan carros
+  - - 👀
+    - Miro a los dos lados
+  - - 🚸
+    - Cruzo caminando, sin correr
+- id: dinero
+  emoji: 🪙
+  titulo: Usar el dinero
+  juego: trivia:monedas
+  pasos:
+  - - 🛒
+    - Elijo lo que quiero comprar
+  - - 🏷️
+    - Veo cuánto cuesta
+  - - 🪙
+    - Junto las monedas
+  - - 🧑‍💼
+    - Pago y espero
+  - - 🔄
+    - Reviso mi cambio
+- id: mesa
+  emoji: 🍽️
+  titulo: A la hora de comer
+  juego: null
+  pasos:
+  - - 🧼
+    - Me lavo las manos
+  - - 🪑
+    - Me siento a la mesa
+  - - 🍽️
+    - Uso cuchara o tenedor
+  - - 😋
+    - Mastico con la boca cerrada
+  - - 🙏
+    - Doy las gracias
+  - - 🧽
+    - Llevo mi plato al fregadero

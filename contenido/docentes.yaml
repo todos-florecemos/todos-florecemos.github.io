@@ -1,0 +1,152 @@
+# Para docentes: estrategias y ajustes razonables por necesidad.
+intro: 'Ideas prácticas para el salón regular. No sustituyen la evaluación de USAER ni el diagnóstico de un especialista: son puntos de partida para quitar barreras desde hoy.'
+pasos:
+- - 👀
+  - Observa
+  - Anota en qué momentos el alumno participa y en cuáles se atora. Busca la barrera, no el defecto.
+- - 🗣️
+  - Pregunta
+  - 'Platica con la familia y con el alumno: qué le funciona en casa, qué le cuesta, qué le gusta.'
+- - 🧩
+  - Ajusta
+  - Elige uno o dos ajustes y pruébalos dos semanas. Cambia una cosa a la vez para saber qué funcionó.
+- - 📝
+  - Registra
+  - Anota lo que hiciste y cómo respondió. En el panel tienes un campo de ajustes razonables por alumno.
+- - 🤝
+  - Pide apoyo
+  - Si el ajuste no alcanza, pide orientación a USAER o a dirección. Pedir apoyo es parte del trabajo.
+necesidades:
+- id: visual
+  emoji: 👁️
+  titulo: Discapacidad visual y baja visión
+  aula:
+  - Siéntalo cerca del pizarrón y lejos de reflejos de ventanas.
+  - Di en voz alta lo que escribes o señalas («aquí arriba escribí el título»).
+  - Usa letra grande (18 puntos o más), buen contraste y hojas sin adornos.
+  - 'Permite que toque los materiales: maquetas, objetos reales, relieves con pegamento.'
+  evaluacion:
+  - Exámenes en letra grande o leídos en voz alta.
+  - Respuestas orales o grabadas.
+  - Más tiempo para leer.
+  evitar:
+  - Decir «esto de aquí» sin explicar qué es.
+  - Mover sus cosas de lugar sin avisarle.
+- id: auditiva
+  emoji: 👂
+  titulo: Discapacidad auditiva e hipoacusia
+  aula:
+  - Háblale de frente, sin taparte la boca y sin hablar mientras escribes en el pizarrón.
+  - Escribe las instrucciones y las palabras clave.
+  - Usa imágenes, señas y gestos; aprende señas básicas de LSM con el grupo.
+  - Reduce el ruido del salón y asegúrate de que vea a quien habla.
+  evaluacion:
+  - Instrucciones escritas.
+  - Preguntas con apoyo visual.
+  - Permite responder por escrito, con dibujos o en LSM con intérprete si lo hay.
+  evitar:
+  - 'Gritar o exagerar la boca: deforma los labios.'
+  - Dictados sin apoyo escrito.
+- id: motriz
+  emoji: ♿
+  titulo: Discapacidad motriz
+  aula:
+  - Revisa que pueda moverse por el salón y llegar a su lugar, al baño y al patio.
+  - Usa engrosadores de lápiz, hojas fijadas con cinta o tabletas.
+  - Permite que dicte o que use la computadora o el celular para escribir.
+  - Adapta las actividades de Educación Física para que participe de otra forma.
+  evaluacion:
+  - 'Menos escritura: respuestas de opción, señalar o dictar.'
+  - Más tiempo.
+  - Evalúa lo que sabe, no su letra.
+  evitar:
+  - Hacer las cosas por él sin preguntar.
+  - Excluirlo de salidas o juegos en lugar de adaptarlos.
+- id: intelectual
+  emoji: 🧠
+  titulo: Discapacidad intelectual
+  aula:
+  - Instrucciones cortas, de una en una, con ejemplo.
+  - Material concreto antes de lo abstracto (objetos, dibujos, luego símbolos).
+  - Repite y repasa en días distintos; usa rutinas.
+  - Divide las tareas en pasos y celebra cada paso logrado.
+  evaluacion:
+  - Mismo tema con menos reactivos o de menor complejidad.
+  - Preguntas con apoyo visual.
+  - Evalúa el avance contra él mismo.
+  evitar:
+  - Darle trabajos que no tienen que ver con lo que ve el grupo.
+  - Hablarle como si fuera más pequeño.
+- id: tea
+  emoji: 🧩
+  titulo: Trastorno del espectro autista (TEA)
+  aula:
+  - Agenda visual del día y aviso previo de cambios.
+  - Instrucciones claras y literales; evita el doble sentido.
+  - Un rincón tranquilo para regularse y permiso para usarlo.
+  - Aprovecha sus intereses para enganchar el tema.
+  evaluacion:
+  - Formato predecible y en un lugar tranquilo.
+  - Instrucciones escritas o con imágenes.
+  - Permite pausas.
+  evitar:
+  - Obligarlo a mirar a los ojos.
+  - Castigar una crisis sensorial como si fuera mala conducta.
+- id: tdah
+  emoji: ⚡
+  titulo: TDAH
+  aula:
+  - Siéntalo cerca de ti y lejos de puertas y ventanas.
+  - Tareas cortas con descansos de movimiento (repartir hojas, borrar el pizarrón).
+  - Una instrucción a la vez; pídele que la repita.
+  - Reconoce en el momento lo que hace bien.
+  evaluacion:
+  - Examen dividido en partes o en dos días.
+  - Un lugar con pocas distracciones.
+  - Resalta lo importante de cada pregunta.
+  evitar:
+  - 'Quitarle el recreo como castigo: lo necesita para moverse.'
+  - Exhibirlo frente al grupo.
+- id: aprendizaje
+  emoji: 📖
+  titulo: Dificultades de aprendizaje (dislexia, discalculia, disgrafía)
+  aula:
+  - Lee en voz alta las instrucciones y los textos largos.
+  - Permite usar tabla de multiplicar, calculadora o corrector según el objetivo.
+  - Usa colores y esquemas para ordenar la información.
+  - No le pidas leer en voz alta frente al grupo sin avisarle antes.
+  evaluacion:
+  - Más tiempo.
+  - Exámenes leídos o en formato oral.
+  - No penalices la ortografía cuando no es lo que se evalúa.
+  evitar:
+  - Llamarlo flojo o distraído.
+  - Que copie mucho del pizarrón.
+- id: lenguaje
+  emoji: 🗣️
+  titulo: Dificultades de lenguaje y comunicación
+  aula:
+  - Dale tiempo para responder; no completes sus frases.
+  - Usa pictogramas o tableros para que pueda pedir y opinar.
+  - 'Modela: repite bien la frase sin corregirlo de forma directa.'
+  - Haz preguntas cerradas al principio y luego abiertas.
+  evaluacion:
+  - Respuestas señalando, con dibujos o con tablero.
+  - Preguntas con opciones.
+  evitar:
+  - Burlas o imitaciones de su forma de hablar; atiéndelas de inmediato.
+  - Hablar por él.
+- id: sobresalientes
+  emoji: 🌟
+  titulo: Aptitudes sobresalientes
+  aula:
+  - Retos más profundos sobre el mismo tema, no más ejercicios iguales.
+  - Proyectos de investigación o de su interés.
+  - Que explique o enseñe a otros, sin volverlo tu ayudante fijo.
+  - 'Trabaja también lo socioemocional: la frustración y el perfeccionismo.'
+  evaluacion:
+  - Preguntas abiertas y de aplicación.
+  - Productos más complejos (presentación, maqueta, experimento).
+  evitar:
+  - Dejarlo esperando sin hacer nada cuando termina antes.
+  - Suponer que no necesita apoyo.

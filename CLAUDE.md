@@ -52,3 +52,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Rincón de calma: `calma.html` + `estaticos/calma.js` (respiraciones globo/flor/cuadrada, sonidos con WebAudio sin archivos, temporizador SVG).
 - Diario de logros: `diario.html` + `estaticos/diario.js`, solo en el celular (`tf-diario`), hoja imprimible y copia JSON.
 - Clasifica acepta 4.º elemento en items (explicación): muestra la explicación y espera «Siguiente». Semáforos `semaforo-*`.
+
+## Navegación (2026-12-09)
+- Portada con 3 puertas: alumnos.html, familias.html, docentes.html. Menú corto (MENU en build.py).
+- HUBS define las tarjetas de cada puerta; PADRE dice de qué puerta cuelga cada página (menú marcado + botón «← Volver»). Las páginas familias-* cuelgan de familias. Al crear una sección nueva, agrégala a HUBS y PADRE.

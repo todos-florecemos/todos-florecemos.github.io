@@ -47,6 +47,10 @@ memorama:
      pares: [["🌮", Taco], ["🌵", Nopal], ["🪅", Piñata], ["💀", Calaverita], ["🌽", Maíz], ["🎺", Mariachi], ["🌶️", Chile], ["🦅", Águila]]}
   - {id: ingles, titulo: Animals in English, nivel: secundaria, gusto: perro,
      pares: [["🐶", Dog], ["🐱", Cat], ["🐴", Horse], ["🐮", Cow], ["🐷", Pig], ["🐔", Chicken], ["🐟", Fish], ["🐦", Bird]]}
+  - {id: acciones, titulo: Acciones, nivel: preescolar,
+     pares: [["🏃", Correr], ["😴", Dormir], ["🍽️", Comer], ["💧", Beber], ["📖", Leer], ["🎨", Pintar], ["🧼", Lavar], ["🎵", Cantar]]}
+  - {id: mi-casa-cosas, titulo: Cosas de mi casa, nivel: preescolar,
+     pares: [["🛏️", Cama], ["🪑", Silla], ["🚪", Puerta], ["🪟", Ventana], ["🛁", Tina], ["🧹", Escoba], ["📺", Tele], ["🍳", Sartén]]}
 
 trivia:
   - id: sonidos
@@ -304,6 +308,15 @@ trivia:
       - {p: "¿Cuál es una contraseña más segura?", o: ["Gato.Azul.2026!", "123456", "Mi nombre"], r: 0}
       - {p: "Ves una noticia increíble en redes. ¿Qué haces antes de compartirla?", o: ["Reviso si otras fuentes la confirman", "La comparto rápido", "Le agrego cosas"], r: 0}
       - {p: "Un compañero recibe burlas en un grupo de chat. ¿Qué ayuda?", o: ["No seguir la burla y avisar a un adulto", "Mandar stickers riéndome", "Salirme sin decir nada nunca"], r: 0}
+  - id: monedas
+    titulo: Uso el dinero
+    nivel: primaria
+    preguntas:
+      - {p: "¿Cuánto suman una moneda de $5 y una de $2?", e: "🪙", o: ["$7", "$52", "$3"], r: 0}
+      - {p: "Un dulce cuesta $3. Pagas con $5. ¿Cuánto te regresan?", e: "🍬", o: ["$2", "$8", "$3"], r: 0, x: "5 − 3 = 2. El cambio es lo que sobra."}
+      - {p: "¿Cuántas monedas de $1 hacen $10?", o: ["10", "1", "5"], r: 0}
+      - {p: "Tienes $10. ¿Te alcanza para una paleta de $12?", e: "🍭", o: ["No, me faltan $2", "Sí, y me sobra", "Sí, exacto"], r: 0}
+      - {p: "¿Qué billete o moneda vale más?", o: ["$20", "$10", "$5"], r: 0}
 
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
@@ -461,6 +474,10 @@ ordena:
      pasos: [["🚿", Abro la regadera con ayuda], ["🧴", Me pongo shampoo], ["🧽", Me tallo el cuerpo], ["💦", Me enjuago], ["🧺", Me seco con la toalla]]}
   - {id: exposicion, titulo: Preparo una exposición, nivel: secundaria, gusto: loro,
      pasos: [["🎯", Elijo el tema], ["🔎", Investigo en dos fuentes], ["🗂️", Ordeno mis ideas], ["🖍️", Hago mi cartel], ["🗣️", Ensayo en voz alta]]}
+  - {id: vestirme, titulo: Me visto, nivel: preescolar,
+     pasos: [["🩲", Ropa interior], ["👖", Pantalón], ["👕", Playera], ["🧦", Calcetines], ["👟", Zapatos]]}
+  - {id: cruzar, titulo: Cruzo la calle, nivel: preescolar,
+     pasos: [["✋", Me detengo en la banqueta], ["🤝", Doy la mano a un adulto], ["👀", Miro a los dos lados], ["🚸", Cruzo caminando]]}
 
 cuenta:
   - {id: contar-5, titulo: Cuento hasta 5, nivel: preescolar, max: 5, emojis: ["🍎", "⭐", "🐟", "🎈", "🐞"]}

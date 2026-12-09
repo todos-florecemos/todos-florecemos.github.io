@@ -1,0 +1,122 @@
+# Tablero de comunicación: categorías con pictogramas [emoji, palabra].
+categorias:
+- id: necesito
+  titulo: Necesito
+  color: rosa
+  items:
+  - - 🙋
+    - Ayuda
+  - - 🚽
+    - Baño
+  - - 💧
+    - Agua
+  - - 🍎
+    - Comer
+  - - 😴
+    - Descansar
+  - - 🤗
+    - Un abrazo
+  - - 🔇
+    - Silencio
+  - - ⏸️
+    - Una pausa
+- id: siento
+  titulo: Me siento
+  color: amarillo
+  items:
+  - - 😀
+    - Feliz
+  - - 😢
+    - Triste
+  - - 😠
+    - Enojado
+  - - 😨
+    - Con miedo
+  - - 😴
+    - Cansado
+  - - 🤒
+    - Enfermo
+  - - 😖
+    - Incómodo
+  - - 😌
+    - Tranquilo
+- id: quiero
+  titulo: Quiero
+  color: menta
+  items:
+  - - 🎮
+    - Jugar
+  - - 📖
+    - Leer
+  - - 🎨
+    - Pintar
+  - - 🎵
+    - Música
+  - - 🏃
+    - Correr
+  - - 🧸
+    - Mi juguete
+  - - 🏠
+    - Ir a casa
+  - - 🔁
+    - Otra vez
+- id: personas
+  titulo: Personas
+  color: cielo
+  items:
+  - - 👩
+    - Mamá
+  - - 👨
+    - Papá
+  - - 👵
+    - Abuela
+  - - 👴
+    - Abuelo
+  - - 👩‍🏫
+    - Maestra
+  - - 🧒
+    - Amigo
+  - - 👶
+    - Bebé
+  - - 🧑
+    - Yo
+- id: respuestas
+  titulo: Respuestas
+  color: lavanda
+  items:
+  - - ✅
+    - Sí
+  - - ❌
+    - 'No'
+  - - 🤷
+    - No sé
+  - - 🙏
+    - Por favor
+  - - 💖
+    - Gracias
+  - - 👋
+    - Hola
+  - - 👋
+    - Adiós
+  - - ✋
+    - Alto
+- id: lugares
+  titulo: Lugares
+  color: durazno
+  items:
+  - - 🏫
+    - Escuela
+  - - 🏠
+    - Casa
+  - - 🌳
+    - Parque
+  - - 🛒
+    - Tienda
+  - - 🏥
+    - Doctor
+  - - 🚌
+    - Camión
+  - - ⛪
+    - Iglesia
+  - - 🛝
+    - Patio

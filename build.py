@@ -34,14 +34,53 @@ MATERIAL = cargar("material.yaml").get("materiales") or []
 AVISOS = cargar("avisos.yaml").get("avisos") or []
 FAMILIAS = cargar("familias.yaml")
 CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
+DOCENTES = cargar("docentes.yaml")
+VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
+COMUNICA = cargar("comunicacion.yaml").get("categorias") or []
 GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
 
 TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if (ESTATICOS / "twemoji").exists() else ""
 
-MENU = [("index.html", "Inicio"), ("actividades.html", "Actividades"), ("juegos.html", "Juegos"),
-        ("material.html", "Material"), ("avisos.html", "Avisos"), ("familias.html", "Familias"),
-        ("cuentos.html", "Cuentos"), ("calma.html", "Calma"),
-        ("dua.html", "DUA"), ("glosario.html", "Glosario"), ("acerca.html", "Conóceme")]
+MENU = [("index.html", "🏠 Inicio"), ("alumnos.html", "🧒 Alumnos"), ("familias.html", "🏡 Familias"),
+        ("docentes.html", "👩‍🏫 Maestros"), ("avisos.html", "📣 Avisos"), ("material.html", "📚 Material"),
+        ("acerca.html", "🌷 Conóceme")]
+
+# Las tres puertas del sitio. Cada página cuelga de una para el «← Volver» y el menú.
+HUBS = {
+    "alumnos.html": ("🧒", "Para alumnos", "rosa", [
+        ("actividades.html", "⭐", "Mis actividades", "Lo que te dejó tu maestra y tu jardín.", "amarillo"),
+        ("juegos.html", "🎲", "Juegos", "Memorama, trivia, sopa de letras y más.", "rosa"),
+        ("cuentos.html", "📖", "Cuentos", "Historias para saber qué va a pasar.", "lavanda"),
+        ("calma.html", "🍃", "Rincón de calma", "Respira, escucha y descansa.", "menta"),
+        ("comunicacion.html", "💬", "Hablo con dibujos", "Toca y el celular lo dice.", "cielo"),
+        ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
+    ]),
+    "familias.html": ("🏡", "Para familias", "durazno", [
+        ("diario.html", "🌟", "Diario de logros", "Anoten sus avances.", "amarillo"),
+        ("cuentos.html", "📖", "Cuentos sociales", "Para anticipar situaciones.", "lavanda"),
+        ("vida-diaria.html", "🏠", "Vida diaria", "Pasos con dibujos para la casa.", "durazno"),
+        ("comunicacion.html", "💬", "Tablero de comunicación", "Para pedir y decir con dibujos.", "cielo"),
+        ("calma.html", "🍃", "Rincón de calma", "Para los momentos difíciles.", "menta"),
+        ("dua.html#familias", "🧩", "¿Qué es el DUA?", "Cómo aprende su hijo en la escuela.", "rosa"),
+    ]),
+    "docentes.html": ("👩‍🏫", "Para maestros", "cielo", [
+        ("panel.html", "🔐", "Panel de la maestra", "Alumnos, avance, metas y alertas.", "lavanda"),
+        ("dua.html", "🧩", "DUA", "Planear pensando en todos.", "rosa"),
+        ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
+        ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
+    ]),
+}
+PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
+         "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
+         "diario.html": "familias.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
+         "guia.html": "docentes.html", "privacidad.html": "index.html"}
+
+
+def puertas(hub):
+    """Tarjetas grandes de una puerta (alumnos, familias o docentes)."""
+    return '<div class="rejilla puertas-sub">' + "".join(
+        f'<a class="seccion {c}" href="{h}"><span class="emoji" aria-hidden="true">{e}</span><strong>{esc(t)}</strong><small>{esc(x)}</small></a>'
+        for h, e, t, x, c in HUBS[hub][3]) + "</div>"
 
 NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Secundaria",
            "familias": "Familias", "maestros": "Maestros", "todos": "Todos"}
@@ -120,7 +159,12 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
-    menu = "".join(f'<li><a href="{h}"{actual if h == archivo else ""}>{esc(t)}</a></li>' for h, t in MENU)
+    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "")
+    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre) else ""}>{esc(t)}</a></li>' for h, t in MENU)
+    volver = ""
+    if padre and padre != "index.html":
+        volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1])}</a>'
+    cuerpo = volver + cuerpo
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
     robots = "" if indexar else '<meta name="robots" content="noindex, nofollow">\n'
@@ -259,13 +303,6 @@ def juego_del_dia():
 
 
 def portada():
-    tarjetas = []
-    for s in SITIO["secciones"]:
-        pronto = '<span class="pronto">Muy pronto</span>' if s.get("estado") != "listo" else ""
-        tarjetas.append(
-            f'<a class="seccion {esc(s["color"])}" href="{esc(s["id"])}.html">{pronto}'
-            f'<span class="emoji" aria-hidden="true">{s["emoji"]}</span><strong>{esc(s["titulo"])}</strong>'
-            f'<small>{esc(s["texto"])}</small></a>')
     nombre = SITIO["nombre"].split(" ", 1)
     aviso = ""
     if AVISOS:
@@ -273,25 +310,32 @@ def portada():
         aviso = (f'<h2>📣 Último aviso</h2><a class="tarjeta aviso-portada" href="avisos.html">'
                  f'<span class="emoji" aria-hidden="true">{a.get("emoji", "📣")}</span><div><strong>{esc(a["titulo"])}</strong>'
                  f'<small>{esc(fecha_larga(a["fecha"]))} · {esc(a.get("grupo", "Todos"))}</small></div></a>')
+    textos = {"alumnos.html": ("Soy alumno", "Juegos, cuentos y mis actividades."),
+              "familias.html": ("Soy familia", "Ideas y herramientas para la casa."),
+              "docentes.html": ("Soy maestro", "Estrategias, DUA y material.")}
+    puertas_html = "".join(
+        f'<a class="puerta {HUBS[h][2]}" href="{h}"><span class="emoji" aria-hidden="true">{HUBS[h][0]}</span>'
+        f'<span><strong>{esc(t)}</strong><small>{esc(x)}</small></span></a>' for h, (t, x) in textos.items())
     cuerpo = f"""
 <section class="portada">
   <div>
     <h1>{esc(nombre[0])} <span>{esc(nombre[1] if len(nombre) > 1 else "")}</span></h1>
     <p class="lema">{esc(SITIO['lema'])}</p>
     <div class="burbuja">{foto()}<p>{esc(DOCENTE['saludo'])}</p></div>
-    <div class="botones">
-      <a class="boton" href="actividades.html">🌷 Mis actividades</a>
-      <a class="boton sec" href="familias.html">🏡 Soy mamá, papá o tutor</a>
-    </div>
   </div>
   <img class="ilustracion" src="ilustracion-portada.svg" alt="Tulipanes de colores creciendo bajo un sol sonriente" width="400" height="300">
 </section>
-<h2>¿Qué quieres hacer hoy?</h2>
-<div class="rejilla">{''.join(tarjetas)}</div>
+<h2>¿Quién eres?</h2>
+<nav class="puertas" aria-label="Elige tu camino">{puertas_html}</nav>
 {juego_del_dia()}
 {aviso}
 """
     return pagina("index.html", "", cuerpo)
+
+
+def alumnos():
+    cuerpo = (cabeza("🧒", "Para alumnos", "Elige qué quieres hacer.", "rosa") + puertas("alumnos.html") + juego_del_dia())
+    return pagina("alumnos.html", "Para alumnos", cuerpo, "Juegos, cuentos, rincón de calma y actividades para alumnas y alumnos.")
 
 
 def acerca():
@@ -410,6 +454,66 @@ def diario():
                   scripts=f'<script src="diario.js?v={v("diario.js")}" defer></script>')
 
 
+def docentes():
+    pasos = "".join(f'<li><span aria-hidden="true">{p[0]}</span><small><strong>{esc(p[1])}</strong><br>{esc(p[2])}</small></li>' for p in DOCENTES.get("pasos", []))
+    def lista(t, xs):
+        return f'<h3>{t}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in xs)}</ul>' if xs else ""
+    nec = "".join(
+        f'<details class="tarjeta necesidad" id="{esc(n["id"])}"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
+        + lista("🏫 En el salón", n.get("aula")) + lista("📝 Al evaluar", n.get("evaluacion")) + lista("🚫 Mejor evitar", n.get("evitar"))
+        + '</details>' for n in DOCENTES.get("necesidades", []))
+    cuerpo = (cabeza("👩‍🏫", "Para maestros", "Herramientas y estrategias para incluir a todos en el salón.", "cielo")
+              + puertas("docentes.html")
+              + f'<details class="tarjeta plegable"><summary>🪜 Cinco pasos para empezar</summary><p>{esc(DOCENTES.get("intro", ""))}</p><ol class="pictos pasos-docente">{pasos}</ol></details>'
+              + '<h2>Ideas según la necesidad</h2><p class="suave">Toca una para abrirla. Úsalas como menú, no como receta.</p>'
+              + f'<div class="necesidades">{nec}</div>')
+    return pagina("docentes.html", "Para maestros", cuerpo,
+                  "Estrategias de inclusión y ajustes razonables por tipo de necesidad para maestras y maestros de preescolar, primaria y secundaria.")
+
+
+def vida_diaria():
+    tarjetas = []
+    for h in VIDA:
+        juego = f'<a class="boton sec chico" href="juegos.html#jugar/{esc(h["juego"])}/solo">🎮 Jugar a ordenarlo</a>' if h.get("juego") else ""
+        tarjetas.append(f'<section class="tarjeta vida" id="{esc(h["id"])}"><h2><span aria-hidden="true">{h["emoji"]}</span> {esc(h["titulo"])}</h2>'
+                        f'{pictos(h["pasos"])}<div class="botones">{juego}<button type="button" class="boton sec chico" onclick="window.print()">🖨️ Imprimir</button></div></section>')
+    indice = "".join(f'<a href="#{esc(h["id"])}" class="pastilla">{h["emoji"]} {esc(h["titulo"])}</a> ' for h in VIDA)
+    cuerpo = (cabeza("🏠", "Vida diaria", "Pasos con dibujos para lo de todos los días. Se pueden ver en el celular o imprimir y pegar donde se usan.", "durazno")
+              + f'<p class="indice-vida">{indice}</p>' + "".join(tarjetas)
+              + '<p class="tarjeta lavanda">💡 Pegue cada secuencia donde se usa: la de las manos junto al lavabo, la de vestirse en el cuarto. '
+              'Al principio hagan juntos cada paso señalando el dibujo y poco a poco dejen que lo haga solo.</p>')
+    return pagina("vida-diaria.html", "Vida diaria", cuerpo,
+                  "Secuencias con pictogramas para la vida diaria: lavarse las manos, vestirse, cruzar la calle, usar el dinero y más.")
+
+
+def comunicacion():
+    chips = '<button type="button" data-cat="" aria-pressed="true">Todo</button>' + "".join(
+        f'<button type="button" data-cat="{esc(c["id"])}" aria-pressed="false">{esc(c["titulo"])}</button>' for c in COMUNICA)
+    grupos = "".join(
+        f'<div class="tab-cat {esc(c["color"])}" data-id="{esc(c["id"])}"><h2>{esc(c["titulo"])}</h2><div class="tab-rejilla">'
+        + "".join(f'<button type="button" class="picto-btn" data-emoji="{esc(i[0])}" data-palabra="{esc(i[1])}"><span aria-hidden="true">{i[0]}</span>{esc(i[1])}</button>' for i in c["items"])
+        + '</div></div>' for c in COMUNICA)
+    juegos = [("memorama:acciones", "🏃", "Memorama de acciones"), ("memorama:mi-casa-cosas", "🛏️", "Cosas de mi casa"),
+              ("memorama:emociones", "😀", "Memorama de emociones"), ("trivia:lectura-luna", "🌕", "Leo y entiendo")]
+    jl = "".join(f'<a class="seccion menta" href="juegos.html#jugar/{j[0]}/solo"><span class="emoji" aria-hidden="true">{j[1]}</span><strong>{esc(j[2])}</strong></a>' for j in juegos)
+    cuerpo = (cabeza("💬", "Comunicación y lenguaje", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
+              + '<div class="frase-caja tarjeta"><div id="frase" class="frase" aria-live="polite"></div>'
+              '<div class="botones centro"><button type="button" class="boton" id="frase-decir">🔊 Decir</button>'
+              '<button type="button" class="boton sec" id="frase-borra">⌫ Borrar uno</button><button type="button" class="boton sec" id="frase-limpia">🧽 Limpiar</button></div></div>'
+              f'<div class="chips-filtro" role="group" aria-label="Categoría">{chips}</div>'
+              f'<div id="tablero">{grupos}</div>'
+              '<p class="centro"><button type="button" class="boton sec" id="tablero-imprimir">🖨️ Imprimir tablero</button></p>'
+              f'<h2>Juegos de palabras</h2><div class="rejilla">{jl}</div>'
+              '<details class="tarjeta"><summary><strong>Para familias y maestros</strong></summary><ul>'
+              '<li>Usar dibujos no frena el habla: le da una forma de comunicarse mientras la desarrolla.</li>'
+              '<li>Modelen: ustedes también toquen los dibujos cuando le hablen («¿quieres <em>agua</em>?»).</li>'
+              '<li>Respondan siempre que lo use, para que vea que funciona.</li>'
+              '<li>Si su hijo usa un tablero propio, pidan a la maestra que lo adaptemos aquí.</li></ul></details>')
+    return pagina("comunicacion.html", "Comunicación y lenguaje", cuerpo,
+                  "Tablero de comunicación con pictogramas que habla en voz alta y juegos de vocabulario para niñas y niños.",
+                  scripts=f'<script src="tablero.js?v={v("tablero.js")}" defer></script>')
+
+
 def glosario():
     PARA = {"familias": "Para familias", "maestros": "Para maestros", "todos": "Para todos"}
     items = []
@@ -502,16 +606,11 @@ def familias():
     necesidades = "".join(
         f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
         f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in n["ideas"])}</ul></details>' for n in FAMILIAS.get("necesidades", []))
-    cuerpo = (cabeza("🏡", "Para familias", "Guías sencillas para mamás, papás y tutores sobre cómo apoyar en casa.", "durazno")
+    cuerpo = (cabeza("🏡", "Para familias", "Herramientas y guías para apoyar en casa.", "durazno")
+              + '<h2>Herramientas para la casa</h2>' + puertas("familias.html")
               + f'<h2>Guías</h2><div class="rejilla">{tarjetas}</div>'
-              + '<h2>Herramientas para la casa</h2><div class="rejilla">'
-              '<a class="seccion amarillo" href="diario.html"><span class="emoji" aria-hidden="true">🌟</span><strong>Diario de logros</strong><small>Anoten sus avances y llévenlos a la escuela.</small></a>'
-              '<a class="seccion lavanda" href="cuentos.html"><span class="emoji" aria-hidden="true">📖</span><strong>Cuentos sociales</strong><small>Para anticipar el médico, un simulacro o un cambio.</small></a>'
-              '<a class="seccion menta" href="calma.html"><span class="emoji" aria-hidden="true">🍃</span><strong>Rincón de calma</strong><small>Respiraciones, sonidos suaves y temporizador.</small></a></div>'
-              + '<h2>Ideas según la necesidad</h2><p class="suave">Toca cada una para ver ideas rápidas para la casa. Cada niño es distinto: pruebe y quédese con lo que le funcione.</p>'
-              + f'<div class="necesidades">{necesidades}</div>'
-              + '<div class="tarjeta lavanda"><h2>🧩 ¿Ha oído hablar del DUA?</h2><p>Es la forma en que planeamos las clases para que todos puedan aprender. '
-              + '<a href="dua.html#familias">Aquí le explicamos qué significa para su hijo.</a></p></div>')
+              + '<h2>Ideas según la necesidad</h2><p class="suave">Toca una para abrirla.</p>'
+              + f'<div class="necesidades">{necesidades}</div>')
     return pagina("familias.html", "Para familias", cuerpo, "Guías para mamás, papás y tutores sobre cómo apoyar en casa a niños con discapacidad.")
 
 
@@ -519,8 +618,7 @@ def guia_familia(g):
     secciones = "".join(
         f'<section class="tarjeta"><h2>{esc(s["titulo"])}</h2><ul>{"".join(f"<li>{esc(p)}</li>" for p in s["puntos"])}</ul></section>'
         for s in g["secciones"])
-    cuerpo = (f'<p class="migas"><a href="familias.html">← Todas las guías</a></p>'
-              + cabeza(g["emoji"], g["titulo"], g["entrada"], g["color"])
+    cuerpo = (cabeza(g["emoji"], g["titulo"], g["entrada"], g["color"])
               + secciones
               + '<div class="botones no-imprimir"><button type="button" class="boton sec" onclick="print()">🖨️ Imprimir esta guía</button>'
               + '<a class="boton sec" href="familias.html">🏡 Ver más guías</a></div>')
@@ -569,7 +667,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "familias.html": familias(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
