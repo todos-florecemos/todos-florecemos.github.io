@@ -416,8 +416,12 @@ def cuentos():
                   scripts=f'<script src="cuentos.js?v={v("cuentos.js")}" defer></script>')
 
 
+LSM_CALMA = [("😊", "Feliz"), ("😢", "Triste"), ("😠", "Enojado"), ("😨", "Miedo"), ("😬", "Nervioso"),
+             ("😴", "Cansado"), ("😟", "Preocupado"), ("😌", "Tranquilo"), ("🙋", "Ayuda")]
+
+
 def calma():
-    ideas = ["🧸 Abrazo mi peluche", "💧 Tomo agua", "🟣 Aprieto una pelota", "🔢 Cuento hasta diez", "🖍️ Dibujo",
+    ideas = ["🧸 Abrazo mi peluche", "💧 Tomo agua", "✊ Aprieto una pelota", "🔢 Cuento hasta diez", "🖍️ Dibujo",
              "🤗 Pido un abrazo", "🎧 Me tapo los oídos", "🚶 Camino despacio", "🪟 Miro por la ventana", "🗣️ Digo cómo me siento"]
     cuerpo = f"""{cabeza("🍃", "Rincón de calma", "Para cuando el cuerpo está inquieto, enojado o nervioso. Elige lo que te ayude.", "menta")}
 <div id="rincon-calma">
@@ -426,7 +430,7 @@ def calma():
   <div class="chips-filtro" role="group" aria-label="Forma de respirar">
     <button type="button" data-forma="globo" aria-pressed="true">🎈 Globo</button>
     <button type="button" data-forma="flor" aria-pressed="false">🌸 Flor y vela</button>
-    <button type="button" data-forma="cuadrado" aria-pressed="false">⬜ Cuadrada</button>
+    <button type="button" data-forma="cuadrado" aria-pressed="false">🟪 Cuadrada</button>
   </div>
   <div class="resp-zona"><div id="resp-circulo" class="resp-circulo"><span id="resp-cuenta"></span></div></div>
   <p id="resp-texto" class="resp-texto" aria-live="polite">Cuando quieras, toca Empezar</p>
@@ -459,8 +463,18 @@ def calma():
 </section>
 <section class="tarjeta">
   <h2>💡 Otras cosas que me calman</h2>
-  <ul class="pictos ideas-calma">{"".join(f'<li><span aria-hidden="true">{i.split(" ", 1)[0]}</span><small>{esc(i.split(" ", 1)[1])}</small></li>' for i in ideas)}</ul>
+  <ul class="pictos ideas-calma sin-numero">{"".join(f'<li><span aria-hidden="true">{i.split(" ", 1)[0]}</span><small>{esc(i.split(" ", 1)[1])}</small></li>' for i in ideas)}</ul>
   <p>¿Te ayuda saber qué tan fuerte es lo que sientes? Descarga el <a href="material/ficha-termometro-emociones.pdf">termómetro de emociones</a>.</p>
+</section>
+<section class="tarjeta lavanda lsm-calma">
+  <h2>🤟 Dilo con señas (LSM)</h2>
+  <p>Si no tienes ganas de hablar, puedes decir cómo te sientes con las manos. En las señas de emociones <strong>la cara también habla</strong>: practica frente a un espejo.</p>
+  <ul class="pictos sin-numero">{"".join(f'<li><span aria-hidden="true">{e}</span><small>{esc(t)}</small></li>' for e, t in LSM_CALMA)}</ul>
+  <div class="botones">
+    <a class="boton" href="https://abcsenas.com/categories/emociones-y-estados" target="_blank" rel="noopener">▶️ Ver los videos de emociones</a>
+    <a class="boton sec" href="https://abcsenas.com/categories/seguridad-y-emergencias" target="_blank" rel="noopener">🆘 Seña de «ayuda»</a>
+  </div>
+  <p class="suave">Videos de ABC Señas, del manual «Manos que hablan» de la maestra Pamela. Se abren en otra página.</p>
 </section>
 </div>"""
     return pagina("calma.html", "Rincón de calma", cuerpo,

@@ -537,3 +537,6 @@ html.contraste .puerta { border: 3px solid #000 !important; }
 .formulario .check input { width: 22px; height: 22px; flex: none; margin-top: .15rem; }
 .formulario .check label { margin: 0; font-weight: 600; }
 #buzon-form small { display: block; margin: .4rem 0 .8rem; }
+.pictos.sin-numero li::before{content:none}
+.lsm-calma .botones{display:flex;flex-wrap:wrap;gap:.6rem}
+.lsm-calma .pictos small{font-size:.78rem;overflow-wrap:anywhere}
