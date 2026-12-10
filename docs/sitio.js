@@ -15,13 +15,20 @@
     html.classList.toggle("calma", !!aj.calma);
   }
 
-  // Menú
-  var boton = document.querySelector(".menu-boton");
+  // Menú: el botón de arriba (computadora) y el "Más" de la barra de abajo (celular) abren el mismo menú.
+  var botones = document.querySelectorAll(".menu-boton");
   var menu = document.getElementById("menu");
-  if (boton && menu) {
-    boton.addEventListener("click", function () {
-      var abierto = menu.classList.toggle("abierto");
-      boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+  if (botones.length && menu) {
+    var poner = function (abierto) {
+      menu.classList.toggle("abierto", abierto);
+      botones.forEach(function (b) { b.setAttribute("aria-expanded", abierto ? "true" : "false"); });
+    };
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () { poner(!menu.classList.contains("abierto")); });
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu.classList.contains("abierto")) poner(false); });
+    document.addEventListener("click", function (e) {
+      if (menu.classList.contains("abierto") && !menu.contains(e.target) && !e.target.closest(".menu-boton")) poner(false);
     });
   }
 

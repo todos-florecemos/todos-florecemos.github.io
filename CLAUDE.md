@@ -88,3 +88,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Cabecera: logo con letras de colores (`logo()` en build.py, el lector de pantalla lee el nombre normal), botón "Buzón de dudas" y menú en tarjeta blanca con iconos (el emoji es la primera palabra de cada entrada de MENU). En celular el menú se pliega en "☰ Menú".
 - Portada (`portada()`, `pagina(..., ancho=True)`): cielo con nubes y arcoíris en CSS, 4 tarjetas de colores sólidos (alumnos, familias, maestros, material), franja "¿Por qué?", bienvenida con foto + últimos 2 avisos, juego y seña del día, banda con paisaje. Sin fotos de niños: cuando llegue la foto de Pamela sale en la bienvenida.
 - Pie verde con colinas en todas las páginas. Los colores sólidos de las tarjetas están oscurecidos para que el texto blanco se lea bien.
+
+## Celular y mascota (2026-12-10)
+- Hasta 820 px hay otro diseño: fondo crema, barra fija abajo (BARRA en build.py + botón "Más" que abre el mismo #menu como hoja), portada con el saludo de Brote y las 4 tarjetas con ojitos (`.tc-ojos`). La cabecera grande, la franja "¿Por qué?", la banda con paisaje y la bienvenida se ocultan en celular. En computadora no cambia nada.
+- Mascota: Brote, un brote con dos hojitas. `herramientas/mascota.py` genera estaticos/mascota/brote-{calma,feliz,alerta,shh,aturdido}.svg. Las caras van de menos a más ruido, para una futura app de "guardar silencio" (todavía no se hace).

@@ -49,6 +49,10 @@ MENU = [("index.html", "🏠 Inicio"), ("alumnos.html", "🧒 Alumnos"), ("famil
         ("docentes.html", "👩‍🏫 Maestros"), ("avisos.html", "📣 Avisos"), ("material.html", "📚 Material"),
         ("acerca.html", "🌷 Conóceme")]
 
+# Barra fija de abajo en el celular (más el botón "Más", que abre el menú completo).
+BARRA = [("index.html", "🏠", "Inicio"), ("alumnos.html", "🧒", "Alumnos"), ("familias.html", "🏡", "Familias"),
+         ("docentes.html", "👩‍🏫", "Maestros")]
+
 # Las tres puertas del sitio. Cada página cuelga de una para el «← Volver» y el menú.
 HUBS = {
     "alumnos.html": ("🧒", "Para alumnos", "rosa", [
@@ -190,6 +194,9 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
     hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
     menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{t.split(" ", 1)[0]}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU)
+    barra = "".join(f'<a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{e}</span><span>{t}</span></a>'
+                    for h, e, t in BARRA) + ('<button class="menu-boton mas" type="button" aria-expanded="false" aria-controls="menu">'
+                                             '<span class="ico" aria-hidden="true">☰</span><span>Más</span></button>')
     volver = ""
     if padre and padre != "index.html":
         volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
@@ -267,6 +274,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     </div>
   </div>
 </footer>
+<nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>
 {PANEL_ACC}
 <script>window.TF_TW="{TW}";</script>
 <script src="sitio.js?v={v('sitio.js')}" defer></script>
@@ -365,7 +373,7 @@ def portada():
                 ("material.html", "c-naranja", "📚", "Material", "🖨️", "Fichas y cuadernillos para imprimir.")]
     tarjetas_html = "".join(
         f'<a class="tarjeta-color {c}" href="{h}"><span class="tc-titulo"><span aria-hidden="true">{e}</span> {esc(t)}</span>'
-        f'<span class="tc-circulo" aria-hidden="true">{g}</span><span class="tc-texto">{esc(x)}</span>'
+        f'<span class="tc-ojos" aria-hidden="true"></span><span class="tc-circulo" aria-hidden="true">{g}</span><span class="tc-texto">{esc(x)}</span>'
         f'<span class="tc-boton">Entrar ›</span></a>' for h, c, e, t, g, x in tarjetas)
     porque = [("🧩", "Pensado para todos", "Cada quien aprende a su ritmo"),
               ("🔒", "Seguro y privado", "Sin nombres de alumnos en internet"),
@@ -387,6 +395,10 @@ def portada():
   <svg class="heroe-ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q60 10 120 45 T240 45 T360 40 T480 48 T600 38 T720 46 T840 40 T960 48 T1080 38 T1200 46 T1320 40 T1440 46 V80 H0Z" fill="currentColor"/></svg>
 </section>
 <div class="contenedor">
+  <section class="movil-hola">
+    <img src="mascota/brote-feliz.svg" alt="" width="84" height="76">
+    <div><p class="movil-hola-t">¡Hola! Soy Brote</p><p>¿Qué quieres hacer hoy?</p></div>
+  </section>
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
   <section class="porque" aria-labelledby="porque-t">
@@ -970,6 +982,7 @@ def main():
             shutil.copy(f, SALIDA / f.name)
     if (ESTATICOS / "twemoji").exists():
         shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
+    shutil.copytree(ESTATICOS / "mascota", SALIDA / "mascota")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
     (SALIDA / "maestra").mkdir()
