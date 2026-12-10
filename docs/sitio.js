@@ -15,6 +15,28 @@
     html.classList.toggle("calma", !!aj.calma);
   }
 
+  // Modo proyectar: esconde lo privado mientras se proyecta en clase.
+  function proyectando() { return html.classList.contains("proyectando"); }
+  function ponProyectar(si) {
+    try { if (si) localStorage.setItem("tf-proyectar", "1"); else localStorage.removeItem("tf-proyectar"); } catch (e) {}
+    html.classList.toggle("proyectando", si);
+    pintaProyectar();
+  }
+  function pintaProyectar() {
+    var si = proyectando();
+    var b = document.getElementById("proyectar-boton"), est = document.getElementById("proyectar-estado"), acc = document.getElementById("acc-proyectar");
+    if (b) { b.textContent = si ? "Apagar modo proyectar" : "📽️ Prender modo proyectar"; b.setAttribute("aria-pressed", String(si)); }
+    if (est) est.textContent = si ? "El modo proyectar está prendido: ya puedes conectar el proyector." : "El modo proyectar está apagado.";
+    if (acc) acc.setAttribute("aria-pressed", String(si));
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("#proyectar-boton, #acc-proyectar, #proyectar-salir, [data-proyectar-salir]");
+    if (!t) return;
+    if (t.id === "proyectar-boton" || t.id === "acc-proyectar") ponProyectar(!proyectando());
+    else ponProyectar(false);
+  });
+  pintaProyectar();
+
   // Menú: el botón de arriba (computadora) y el "Más" de la barra de abajo (celular) abren el mismo menú.
   var botones = document.querySelectorAll(".menu-boton");
   var menu = document.getElementById("menu");
@@ -180,7 +202,7 @@
    y avisa cuando no hay señal. */
 (function () {
   if ("serviceWorker" in navigator && !/[?&]local=1/.test(location.search)) {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { r.update(); }).catch(function () {}); });
   }
   var aviso = null;
   function pinta() {

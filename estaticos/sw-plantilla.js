@@ -17,7 +17,7 @@ self.addEventListener("fetch", function (e) {
   if (/panel\.html$/.test(u.pathname) || /\.pdf$/.test(u.pathname)) return;  // el panel y los PDF siempre en línea
   if (r.mode === "navigate") {
     // Páginas: primero internet (para ver lo más nuevo); sin señal, la copia guardada.
-    e.respondWith(fetch(r).then(function (res) {
+    e.respondWith(fetch(r, { cache: "no-cache" }).then(function (res) {
       var copia = res.clone(); if (res.ok) caches.open(CACHE).then(function (c) { c.put(u.pathname === "/" ? "./" : r, copia); });
       return res;
     }).catch(function () {
@@ -25,10 +25,16 @@ self.addEventListener("fetch", function (e) {
     }));
     return;
   }
-  // Archivos (CSS, JS, dibujos): la copia guardada y, de paso, se actualiza.
-  e.respondWith(caches.match(r).then(function (x) {
-    var red = fetch(r).then(function (res) { if (res.ok) { var c2 = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, c2); }); } return res; });
-    if (x) { red.catch(function () {}); return x; }
-    return red;
-  }));
+  // Archivos con ?v= (CSS y JS con su versión): la copia guardada sirve, porque si cambian cambia la dirección.
+  if (/[?&]v=/.test(u.search) || u.pathname.indexOf("/twemoji/") >= 0) {
+    e.respondWith(caches.match(r).then(function (x) {
+      return x || fetch(r).then(function (res) { if (res.ok) { var c2 = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, c2); }); } return res; });
+    }));
+    return;
+  }
+  // Lo demás (dibujos, mascota, datos): primero internet para ver lo más nuevo; sin señal, la copia guardada.
+  e.respondWith(fetch(r, { cache: "no-cache" }).then(function (res) {
+    if (res.ok) { var c2 = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, c2); }); }
+    return res;
+  }).catch(function () { return caches.match(r, { ignoreSearch: true }); }));
 });

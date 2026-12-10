@@ -84,12 +84,13 @@ HUBS = {
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
         ("leo.html", "📖", "¡Leo y escribo!", "Lectoescritura por letra, con hojas para imprimir.", "menta"),
         ("silencio.html", "🤫", "Guardar silencio", "Lluvi escucha el ruido del salón.", "lavanda"),
+        ("proyectar.html", "📽️", "Para proyectar en clase", "Muestra la página sin datos privados.", "amarillo"),
     ]),
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
+         "guia.html": "docentes.html", "silencio.html": "docentes.html", "proyectar.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
 NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
@@ -163,14 +164,26 @@ PANEL_ACC = """
   <button type="button" class="opcion" data-opcion="calma">🍃 Sin movimiento</button>
   <button type="button" class="opcion" id="acc-leer" aria-pressed="false">🔊 Escuchar esta página</button>
   <button type="button" class="opcion" id="acc-reiniciar">↩️ Volver a como estaba</button>
-</div>"""
+  <button type="button" class="opcion" id="acc-proyectar" aria-pressed="false">📽️ Modo proyectar (para la clase)</button>
+</div>
+<div class="proyectar-pill" role="status"><span>📽️ Modo proyectar<span class="pill-largo">: lo privado está oculto</span></span><button type="button" class="boton chico" id="proyectar-salir">Salir</button></div>"""
 
 # Se aplica antes de pintar la página para que no parpadee.
 PRE = ('<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h=document.documentElement;'
        'if(a.tam===1)h.classList.add("letra-grande");if(a.tam===2)h.classList.add("letra-enorme");'
        'if(a.contraste)h.classList.add("contraste");if(a.facil)h.classList.add("facil");'
-       'if(a.calma)h.classList.add("calma")}catch(e){}</script>')
+       'if(a.calma)h.classList.add("calma");'
+       'var q=location.search;if(/[?&]proyectar=1/.test(q))localStorage.setItem("tf-proyectar","1");'
+       'if(/[?&]proyectar=0/.test(q))localStorage.removeItem("tf-proyectar");'
+       'if(localStorage.getItem("tf-proyectar")==="1")h.classList.add("proyectando")}catch(e){}</script>')
 
+
+# Páginas que no se muestran en modo proyectar (datos de alumnos o de familias).
+PRIVADAS = {"panel.html", "diario.html", "buzon.html"}
+CUBIERTA = ('<section class="cubierta-proyectar tarjeta"><p class="cubierta-emoji" aria-hidden="true">📽️🙈</p>'
+            '<h1>Esta página no se proyecta</h1><p>Tiene información privada de alumnos o familias. Mientras el modo proyectar esté prendido, aquí no se ve nada.</p>'
+            '<div class="botones centro"><a class="boton" href="proyectar.html">Ver qué puedo proyectar</a>'
+            '<button type="button" class="boton sec" data-proyectar-salir>Salir del modo proyectar</button></div></section>')
 
 COLORES_LOGO = ["#d93d73", "#e07018", "#b88a00", "#3a8f2e", "#2b74c0", "#7a4fd0"]
 
@@ -249,8 +262,8 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     <ul class="menu" id="menu">{menu}</ul>
   </nav>
 </header>
-<main id="contenido"{' class="contenedor"' if not ancho else ' class="ancho"'}{datos_pagina}>
-{cuerpo}
+<main id="contenido"{' class="contenedor"' if not ancho else ' class="ancho"'}{datos_pagina}{' data-privada' if archivo in PRIVADAS else ''}>
+{CUBIERTA if archivo in PRIVADAS else ''}{cuerpo}
 </main>
 <footer class="pie">
   <div class="pie-paisaje" aria-hidden="true"><span>🌳</span><span>🌷</span><span>🌼</span><span>🌷</span><span>🌳</span></div>
@@ -750,6 +763,38 @@ def calma():
                   scripts=f'<script src="calma.js?v={v("calma.js")}" defer></script>')
 
 
+def proyectar():
+    cosas = [("silencio.html", "🤫", "Guardar silencio", "Lluvi mide el ruido del salón. Ideal en pantalla completa."),
+             ("juegos.html", "🎲", "Juegos", "Trivias, memoramas y sopas de letras para jugar todos juntos."),
+             ("cuentos.html", "📖", "Cuentos", "Cuentos sociales para leer en voz alta."),
+             ("calma.html", "🍃", "Rincón de calma", "Respiraciones guiadas y temporizador visual."),
+             ("leo.html", "🔤", "¡Leo y escribo!", "Letras, sílabas y cuentos cortos."),
+             ("lsm.html", "🤟", "Manos que hablan", "Señas por unidad para practicar en grupo."),
+             ("comunicacion.html", "💬", "Hablo con dibujos", "Tablero con voz."),
+             ("vida-diaria.html", "🏠", "Vida diaria", "Pasos con dibujos."),
+             ("avisos.html", "📣", "Avisos", "Los avisos para los grupos.")]
+    tarjetas = "".join(f'<a class="seccion {c}" href="{h}"><span class="emoji" aria-hidden="true">{e}</span><strong>{esc(t)}</strong><small>{esc(x)}</small></a>'
+                       for (h, e, t, x), c in zip(cosas, ["lavanda", "rosa", "amarillo", "menta", "cielo", "lavanda", "durazno", "menta", "rosa"]))
+    cuerpo = f"""{cabeza("📽️", "Para proyectar en clase", "Prende el modo proyectar antes de conectar el proyector o compartir pantalla.", "amarillo")}
+<section class="tarjeta proyectar-control">
+  <p class="proyectar-estado"><strong id="proyectar-estado">El modo proyectar está apagado.</strong></p>
+  <div class="botones"><button type="button" class="boton" id="proyectar-boton" aria-pressed="false">📽️ Prender modo proyectar</button></div>
+  <h2>¿Qué hace?</h2>
+  <ul>
+    <li>Esconde el código y el avance del alumno, el panel de la maestra, el buzón de dudas y el diario de logros.</li>
+    <li>Quita del menú y del pie el enlace al panel.</li>
+    <li>Pone la letra un poco más grande para que se lea desde atrás del salón.</li>
+    <li>Arriba aparece un aviso «Modo proyectar» con el botón para salir.</li>
+  </ul>
+  <p class="suave">Se queda prendido en este aparato hasta que lo apagues, aunque cambies de página. También se prende con la dirección <code>todos-florecemos.github.io/?proyectar=1</code>.</p>
+  <p class="suave">Antes de proyectar, cierra otras pestañas y las notificaciones del celular o la computadora: eso el sitio no lo puede esconder.</p>
+</section>
+<h2>Bueno para proyectar</h2>
+<div class="rejilla puertas-sub">{tarjetas}</div>"""
+    return pagina("proyectar.html", "Para proyectar en clase", cuerpo,
+                  "Modo proyectar: muestra Todos Florecemos en el salón sin datos privados de alumnos ni familias.")
+
+
 def silencio():
     caras = [("calma", "¡Qué tranquilo está el salón!"), ("feliz", "Muy bien, así se trabaja."),
              ("alerta", "El ruido está subiendo…"), ("shh", "Shhh… bajemos la voz."), ("aturdido", "¡Demasiado ruido! Lluvi se agita como en una tormenta.")]
@@ -1035,7 +1080,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "proyectar.html": proyectar(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {

@@ -589,7 +589,7 @@
 
   function cajaAlumno(cont) {
     var N = window.TFNube, a = N && N.alumno.actual();
-    var caja = el("div", { class: "tarjeta mi-caja" });
+    var caja = el("div", { class: "tarjeta mi-caja", "data-privado": "" });
     if (a) {
       caja.appendChild(el("div", { class: "fila" }, [
         el("span", { class: "yo-emoji", "aria-hidden": "true", texto: a.e || "🌱" }),
