@@ -19,28 +19,46 @@
 <meta name="theme-color" content="#ffd9e4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h=document.documentElement;if(a.tam===1)h.classList.add("letra-grande");if(a.tam===2)h.classList.add("letra-enorme");if(a.contraste)h.classList.add("contraste");if(a.facil)h.classList.add("facil");if(a.calma)h.classList.add("calma")}catch(e){}</script>
-<link rel="stylesheet" href="estilos.css?v=0eca11fb">
+<link rel="stylesheet" href="estilos.css?v=43f55213">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="cabecera">
-  <div class="contenedor">
-    <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="38" height="38">Todos Florecemos</a>
-    <nav aria-label="Menú principal">
-      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
-      <ul class="menu" id="menu"><li><a href="index.html">🏠 Inicio</a></li><li><a href="alumnos.html" aria-current="page">🧒 Alumnos</a></li><li><a href="familias.html">🏡 Familias</a></li><li><a href="docentes.html">👩‍🏫 Maestros</a></li><li><a href="avisos.html">📣 Avisos</a></li><li><a href="material.html">📚 Material</a></li><li><a href="acerca.html">🌷 Conóceme</a></li></ul>
-    </nav>
+  <div class="contenedor cab-arriba">
+    <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="52" height="52"><span class="marca-txt"><span class="sr">Todos Florecemos</span><span class="marca-nombre" aria-hidden="true"><span style="color:#d93d73">T</span><span style="color:#e07018">o</span><span style="color:#b88a00">d</span><span style="color:#3a8f2e">o</span><span style="color:#2b74c0">s</span> <span style="color:#7a4fd0">F</span><span style="color:#d93d73">l</span><span style="color:#e07018">o</span><span style="color:#b88a00">r</span><span style="color:#3a8f2e">e</span><span style="color:#2b74c0">c</span><span style="color:#7a4fd0">e</span><span style="color:#d93d73">m</span><span style="color:#e07018">o</span><span style="color:#b88a00">s</span></span><small>Cada quien a su ritmo, todos juntos</small></span></a>
+    <a class="boton boton-cab" href="buzon.html">📬 Buzón de dudas</a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
+  <nav class="contenedor nav-iconos" aria-label="Menú principal">
+    <ul class="menu" id="menu"><li><a href="index.html"><span class="ico" aria-hidden="true">🏠</span><span>Inicio</span></a></li><li><a href="alumnos.html" aria-current="page"><span class="ico" aria-hidden="true">🧒</span><span>Alumnos</span></a></li><li><a href="familias.html"><span class="ico" aria-hidden="true">🏡</span><span>Familias</span></a></li><li><a href="docentes.html"><span class="ico" aria-hidden="true">👩‍🏫</span><span>Maestros</span></a></li><li><a href="avisos.html"><span class="ico" aria-hidden="true">📣</span><span>Avisos</span></a></li><li><a href="material.html"><span class="ico" aria-hidden="true">📚</span><span>Material</span></a></li><li><a href="acerca.html"><span class="ico" aria-hidden="true">🌷</span><span>Conóceme</span></a></li></ul>
+  </nav>
 </header>
 <main id="contenido" class="contenedor">
 <a class="volver" href="leo.html">← ¡Leo y escribo!</a><div data-leccion="a" data-silabas="[&quot;a&quot;]" data-grupo-ids="[&quot;a&quot;, &quot;e&quot;, &quot;i&quot;, &quot;o&quot;, &quot;u&quot;]" data-grupo-titulo="Las vocales"><section class="tarjeta menta cabeza-seccion leo-cabeza"><span class="leo-grande v-a" aria-hidden="true">Aa</span><div><h1>La vocal a</h1><p>Abre bien la boca: aaa, como cuando vas al doctor.</p><button type="button" class="boton sec chico" data-di="Abre bien la boca: aaa, como cuando vas al doctor.">🔊 Escuchar</button></div></section><section class="tarjeta"><h2>👀 Mira, escucha y repite</h2><p class="suave">Toca cada dibujo para oír la palabra.</p><ul class="leo-dibujos"><li><button type="button" class="leo-dibujo" data-di="abeja"><span aria-hidden="true">🐝</span>abeja</button></li><li><button type="button" class="leo-dibujo" data-di="avión"><span aria-hidden="true">✈️</span>avión</button></li><li><button type="button" class="leo-dibujo" data-di="árbol"><span aria-hidden="true">🌳</span>árbol</button></li><li><button type="button" class="leo-dibujo" data-di="anillo"><span aria-hidden="true">💍</span>anillo</button></li></ul></section><details class="tarjeta plegable"><summary>👩‍🏫 Para la maestra o la familia</summary><p>Pide que pongan la mano frente a la boca al decir a: sienten el aire y ven la boca abierta en un espejo.</p></details><div class="centro"><button type="button" class="boton" id="leo-terminar">✅ ¡Ya me la sé!</button></div><section class="tarjeta amarillo lsm-certificado leo-certificado" hidden><h2>🏅 ¡Terminaste las vocales!</h2><p>Ya puedes descargar tu certificado. Tu nombre solo se escribe en la hoja: no se guarda en internet.</p><label for="cert-nombre">Tu nombre</label><input id="cert-nombre" type="text" maxlength="40" autocomplete="off"><button type="button" class="boton" id="cert-boton">🖨️ Ver e imprimir mi certificado</button></section><nav class="botones lsm-nav" aria-label="Letras"><a class="boton sec" href="leo-e.html">Ee →</a></nav></div>
 </main>
 <footer class="pie">
-  <div class="contenedor">
-    <p>🌷 Todos Florecemos · Pamela Gaytán Macías, Guadalupe, Zacatecas · 2026</p>
-    <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
-    <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
+  <div class="pie-paisaje" aria-hidden="true"><span>🌳</span><span>🌷</span><span>🌼</span><span>🌷</span><span>🌳</span></div>
+  <div class="pie-verde">
+    <div class="contenedor pie-rejilla">
+      <div class="pie-marca">
+        <a class="marca marca-pie" href="index.html"><img src="favicon.svg" alt="" width="52" height="52"><span class="marca-txt"><span class="sr">Todos Florecemos</span><span class="marca-nombre" aria-hidden="true"><span style="color:#d93d73">T</span><span style="color:#e07018">o</span><span style="color:#b88a00">d</span><span style="color:#3a8f2e">o</span><span style="color:#2b74c0">s</span> <span style="color:#7a4fd0">F</span><span style="color:#d93d73">l</span><span style="color:#e07018">o</span><span style="color:#b88a00">r</span><span style="color:#3a8f2e">e</span><span style="color:#2b74c0">c</span><span style="color:#7a4fd0">e</span><span style="color:#d93d73">m</span><span style="color:#e07018">o</span><span style="color:#b88a00">s</span></span><small>Cada quien a su ritmo, todos juntos</small></span></a>
+        <p>Licenciada en Inclusión Educativa. Guadalupe, Zacatecas.</p>
+      </div>
+      <div>
+        <h2>Para entrar rápido</h2>
+        <ul><li><a href="alumnos.html">Alumnos</a></li><li><a href="familias.html">Familias</a></li><li><a href="docentes.html">Maestros</a></li><li><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li></ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul><li>📍 Guadalupe, Zacatecas</li><li><a href="buzon.html">📬 Buzón de dudas</a></li><li><a href="acerca.html">🌷 Conoce a la maestra</a></li></ul>
+      </div>
+    </div>
+    <div class="contenedor pie-abajo">
+      <p>© 2026 Todos Florecemos · Pamela Gaytán Macías</p>
+      <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
+      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
+    </div>
   </div>
 </footer>
 

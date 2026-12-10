@@ -83,3 +83,8 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - En material.yaml, `privado: true` saca el PDF de la página pública y lo copia a docs/maestra/ (robots.txt lo bloquea). Se ve en el panel, sección "Mi material". Ojo: quien tenga el enlace directo sí lo puede abrir, así que ahí no va nada con datos de alumnos.
 - Lo que Pamela sube desde "Mi material" queda en Firebase (privado/ y privado-archivos/); eso sí es solo de ella.
 - Formatos privados: entrevista-familia, registro-observacion (horizontal), plan-intervencion. Públicos nuevos: guias-familias, rutina-tareas, cuadernillo-matematicas ("Mis números"). Fuentes en contenido/plantillas/, con xelatex y el paquete twemojis (`\twemoji[height=8mm]{1f34e}`).
+
+## Presentación (2026-12-10)
+- Cabecera: logo con letras de colores (`logo()` en build.py, el lector de pantalla lee el nombre normal), botón "Buzón de dudas" y menú en tarjeta blanca con iconos (el emoji es la primera palabra de cada entrada de MENU). En celular el menú se pliega en "☰ Menú".
+- Portada (`portada()`, `pagina(..., ancho=True)`): cielo con nubes y arcoíris en CSS, 4 tarjetas de colores sólidos (alumnos, familias, maestros, material), franja "¿Por qué?", bienvenida con foto + últimos 2 avisos, juego y seña del día, banda con paisaje. Sin fotos de niños: cuando llegue la foto de Pamela sale en la bienvenida.
+- Pie verde con colinas en todas las páginas. Los colores sólidos de las tarjetas están oscurecidos para que el texto blanco se lea bien.

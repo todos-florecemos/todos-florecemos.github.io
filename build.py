@@ -166,13 +166,30 @@ PRE = ('<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h
        'if(a.calma)h.classList.add("calma")}catch(e){}</script>')
 
 
-def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pagina_id=""):
+COLORES_LOGO = ["#d93d73", "#e07018", "#b88a00", "#3a8f2e", "#2b74c0", "#7a4fd0"]
+
+
+def logo():
+    """Nombre del sitio con letras de colores. El lector de pantalla lee el nombre normal."""
+    letras, i = [], 0
+    for ch in SITIO["nombre"]:
+        if ch == " ":
+            letras.append(" ")
+        else:
+            letras.append(f'<span style="color:{COLORES_LOGO[i % len(COLORES_LOGO)]}">{esc(ch)}</span>')
+            i += 1
+    return (f'<img src="favicon.svg" alt="" width="52" height="52"><span class="marca-txt">'
+            f'<span class="sr">{esc(SITIO["nombre"])}</span><span class="marca-nombre" aria-hidden="true">{"".join(letras)}</span>'
+            f'<small>{esc(SITIO["lema"])}</small></span>')
+
+
+def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pagina_id="", ancho=False):
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
     padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
     hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
-    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}>{esc(t)}</a></li>' for h, t in MENU)
+    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{t.split(" ", 1)[0]}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU)
     volver = ""
     if padre and padre != "index.html":
         volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
@@ -214,22 +231,40 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 {franja}
 <header class="cabecera">
-  <div class="contenedor">
-    <a class="marca" href="index.html"><img src="favicon.svg" alt="" width="38" height="38">{esc(SITIO['nombre'])}</a>
-    <nav aria-label="Menú principal">
-      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
-      <ul class="menu" id="menu">{menu}</ul>
-    </nav>
+  <div class="contenedor cab-arriba">
+    <a class="marca" href="index.html">{logo()}</a>
+    <a class="boton boton-cab" href="buzon.html">📬 Buzón de dudas</a>
+    <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
+  <nav class="contenedor nav-iconos" aria-label="Menú principal">
+    <ul class="menu" id="menu">{menu}</ul>
+  </nav>
 </header>
-<main id="contenido" class="contenedor"{datos_pagina}>
+<main id="contenido"{' class="contenedor"' if not ancho else ' class="ancho"'}{datos_pagina}>
 {cuerpo}
 </main>
 <footer class="pie">
-  <div class="contenedor">
-    <p>🌷 {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}, {esc(DOCENTE['lugar'])} · {date.today().year}</p>
-    <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
-    <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
+  <div class="pie-paisaje" aria-hidden="true"><span>🌳</span><span>🌷</span><span>🌼</span><span>🌷</span><span>🌳</span></div>
+  <div class="pie-verde">
+    <div class="contenedor pie-rejilla">
+      <div class="pie-marca">
+        <a class="marca marca-pie" href="index.html">{logo()}</a>
+        <p>{esc(DOCENTE['titulo'])}. {esc(DOCENTE['lugar'])}.</p>
+      </div>
+      <div>
+        <h2>Para entrar rápido</h2>
+        <ul><li><a href="alumnos.html">Alumnos</a></li><li><a href="familias.html">Familias</a></li><li><a href="docentes.html">Maestros</a></li><li><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li></ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul><li>📍 {esc(DOCENTE['lugar'])}</li><li><a href="buzon.html">📬 Buzón de dudas</a></li>{f'<li><a href="mailto:{esc(SITIO["contacto"])}">✉️ {esc(SITIO["contacto"])}</a></li>' if SITIO.get("contacto") else ""}<li><a href="acerca.html">🌷 Conoce a la maestra</a></li></ul>
+      </div>
+    </div>
+    <div class="contenedor pie-abajo">
+      <p>© {date.today().year} {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}</p>
+      <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
+      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
+    </div>
   </div>
 </footer>
 {PANEL_ACC}
@@ -320,35 +355,69 @@ def juego_del_dia():
 
 
 def portada():
-    nombre = SITIO["nombre"].split(" ", 1)
-    aviso = ""
-    if AVISOS:
-        a = AVISOS[0]
-        aviso = (f'<h2>📣 Último aviso</h2><a class="tarjeta aviso-portada" href="avisos.html">'
-                 f'<span class="emoji" aria-hidden="true">{a.get("emoji", "📣")}</span><div><strong>{esc(a["titulo"])}</strong>'
-                 f'<small>{esc(fecha_larga(a["fecha"]))} · {esc(a.get("grupo", "Todos"))}</small></div></a>')
-    textos = {"alumnos.html": ("Soy alumno", "Juegos, cuentos y mis actividades."),
-              "familias.html": ("Soy familia", "Ideas y herramientas para la casa."),
-              "docentes.html": ("Soy maestro", "Estrategias, DUA y material.")}
-    puertas_html = "".join(
-        f'<a class="puerta {HUBS[h][2]}" href="{h}"><span class="emoji" aria-hidden="true">{HUBS[h][0]}</span>'
-        f'<span><strong>{esc(t)}</strong><small>{esc(x)}</small></span></a>' for h, (t, x) in textos.items())
+    noticias = "".join(
+        f'<a class="noticia" href="avisos.html"><span class="noticia-ico" aria-hidden="true">{a.get("emoji", "📣")}</span>'
+        f'<span><strong>{esc(a["titulo"])}</strong><small>{esc(fecha_larga(a["fecha"]))} · {esc(a.get("grupo", "Todos"))}</small>'
+        f'<span class="mas">Leer más →</span></span></a>' for a in AVISOS[:2]) or '<p class="suave">Todavía no hay avisos.</p>'
+    tarjetas = [("alumnos.html", "c-azul", "🧒", "Soy alumno", "🎲", "Juegos, cuentos, señas y mis actividades."),
+                ("familias.html", "c-rosa", "🏡", "Soy familia", "💗", "Ideas, guías y herramientas para la casa."),
+                ("docentes.html", "c-verde", "👩‍🏫", "Soy maestro", "🧩", "DUA, estrategias, glosario y panel."),
+                ("material.html", "c-naranja", "📚", "Material", "🖨️", "Fichas y cuadernillos para imprimir.")]
+    tarjetas_html = "".join(
+        f'<a class="tarjeta-color {c}" href="{h}"><span class="tc-titulo"><span aria-hidden="true">{e}</span> {esc(t)}</span>'
+        f'<span class="tc-circulo" aria-hidden="true">{g}</span><span class="tc-texto">{esc(x)}</span>'
+        f'<span class="tc-boton">Entrar ›</span></a>' for h, c, e, t, g, x in tarjetas)
+    porque = [("🧩", "Pensado para todos", "Cada quien aprende a su ritmo"),
+              ("🔒", "Seguro y privado", "Sin nombres de alumnos en internet"),
+              ("🤟", "Con señas y lectura fácil", "Letra grande, voz y alto contraste"),
+              ("💸", "Gratis", "Sin instalar nada")]
+    porque_html = "".join(f'<li><span class="pq-ico" aria-hidden="true">{e}</span><strong>{esc(t)}</strong><small>{esc(x)}</small></li>'
+                          for e, t, x in porque)
     cuerpo = f"""
-<section class="portada">
-  <div>
-    <h1>{esc(nombre[0])} <span>{esc(nombre[1] if len(nombre) > 1 else "")}</span></h1>
-    <p class="lema">{esc(SITIO['lema'])}</p>
-    <div class="burbuja">{foto()}<p>{esc(DOCENTE['saludo'])}</p></div>
+<section class="heroe">
+  <div class="heroe-cielo" aria-hidden="true"><span class="nube n1"></span><span class="nube n2"></span><span class="nube n3"></span><span class="arcoiris"></span></div>
+  <div class="contenedor heroe-rejilla">
+    <div class="heroe-texto">
+      <h1>Aquí todos <span>florecemos</span></h1>
+      <p class="heroe-lema">Un lugar para <b class="t-azul">aprender</b>, <b class="t-verde">crecer</b> y <b class="t-naranja">brillar</b>, cada quien a su ritmo.</p>
+      <div class="heroe-botones"><a class="boton b-rosa" href="alumnos.html">Soy alumno ›</a><a class="boton b-borde" href="acerca.html">Conoce a la maestra ›</a></div>
+    </div>
+    <img class="heroe-ilustracion" src="ilustracion-portada.svg" alt="Tulipanes de colores creciendo bajo un sol sonriente" width="400" height="300">
   </div>
-  <img class="ilustracion" src="ilustracion-portada.svg" alt="Tulipanes de colores creciendo bajo un sol sonriente" width="400" height="300">
+  <svg class="heroe-ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q60 10 120 45 T240 45 T360 40 T480 48 T600 38 T720 46 T840 40 T960 48 T1080 38 T1200 46 T1320 40 T1440 46 V80 H0Z" fill="currentColor"/></svg>
 </section>
-<h2>¿Quién eres?</h2>
-<nav class="puertas" aria-label="Elige tu camino">{puertas_html}</nav>
-{juego_del_dia()}
-{sena_del_dia()}
-{aviso}
+<div class="contenedor">
+  <h2 class="sr">¿Quién eres?</h2>
+  <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
+  <section class="porque" aria-labelledby="porque-t">
+    <h2 id="porque-t">¿Por qué <span>Todos Florecemos?</span></h2>
+    <ul>{porque_html}</ul>
+  </section>
+  <div class="bienvenida-rejilla">
+    <section class="bienvenida">
+      <h2>Bienvenidos a Todos Florecemos <span aria-hidden="true">💗</span></h2>
+      <div class="bienvenida-cuerpo">{foto()}<div><p>{esc(DOCENTE['saludo'])}</p><a class="boton b-azul" href="acerca.html">Conóceme ›</a></div></div>
+    </section>
+    <section class="noticias">
+      <h2>Últimos avisos</h2>
+      {noticias}
+      <a class="ver-todos" href="avisos.html">Ver todos los avisos →</a>
+    </section>
+  </div>
+  {juego_del_dia()}
+  {sena_del_dia()}
+</div>
+<section class="banda-paisaje">
+  <div class="contenedor banda-rejilla">
+    <div>
+      <h2>Cada quien a su ritmo, <span>todos juntos</span></h2>
+      <a class="boton b-rosa" href="galeria.html">Ver la galería ›</a>
+    </div>
+    <div class="banda-circulo" aria-hidden="true"><span>🌻</span></div>
+  </div>
+</section>
 """
-    return pagina("index.html", "", cuerpo)
+    return pagina("index.html", "", cuerpo, ancho=True)
 
 
 def buzon():
