@@ -129,7 +129,7 @@
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -829,6 +829,32 @@
       btn.textContent = antes; btn.disabled = false;
     }).catch(function () { btn.textContent = "No se pudo. Reintentar"; btn.disabled = false; });
   }
+  function vistaProyectar() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#proyectar"));
+    raiz.appendChild(el("h1", { texto: "📽️ Proyectar en clase" }));
+    raiz.appendChild(el("p", { texto: "Prende el modo proyectar antes de conectar el proyector o compartir pantalla. Así nada privado sale en la pantalla." }));
+    function ir(url) { try { localStorage.setItem("tf-proyectar", "1"); } catch (e) {} location.href = url; }
+    var caja = el("div", { class: "tarjeta" }, [
+      el("h2", { texto: "¿Qué esconde?" }),
+      el("ul", {}, [
+        el("li", { texto: "Este panel completo: alumnos, códigos, avances, alertas, notas y buzón." }),
+        el("li", { texto: "El código y el avance del alumno en Mis actividades, el buzón de dudas y el diario de logros." }),
+        el("li", { texto: "Los enlaces al panel en el menú y en el pie de página." })
+      ]),
+      el("p", { texto: "Además pone la letra un poco más grande. Abajo aparece un aviso «Modo proyectar» con el botón Salir." }),
+      el("p", { class: "suave", texto: "Se queda prendido en este aparato hasta que toques Salir. Cierra antes las otras pestañas y las notificaciones: eso la página no lo puede esconder." }),
+      el("div", { class: "botones" }, [el("button", { type: "button", class: "boton", onclick: function () { ir("index.html"); } }, ["📽️ Prender e ir a la portada"])])
+    ]);
+    raiz.appendChild(caja);
+    var lista = [["silencio.html", "🤫 Guardar silencio", "Lluvi mide el ruido del salón."], ["juegos.html", "🎲 Juegos", "Para jugar todos juntos."],
+      ["cuentos.html", "📖 Cuentos", "Para leer en voz alta."], ["calma.html", "🍃 Rincón de calma", "Respiraciones y temporizador."],
+      ["leo.html", "🔤 ¡Leo y escribo!", "Letras y sílabas."], ["lsm.html", "🤟 Manos que hablan", "Señas por unidad."],
+      ["comunicacion.html", "💬 Hablo con dibujos", "Tablero con voz."], ["avisos.html", "📣 Avisos", "Los avisos para los grupos."]];
+    var r = el("div", { class: "tarjeta" }, [el("h2", { texto: "Prender e ir directo a…" })]);
+    var fila = el("div", { class: "botones" });
+    lista.forEach(function (x) { fila.appendChild(el("button", { type: "button", class: "boton sec", title: x[2], onclick: function () { ir(x[0]); } }, [x[1]])); });
+    r.appendChild(fila); raiz.appendChild(r);
+  }
   function vistaMiMaterial() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#mimaterial"));
     raiz.appendChild(el("h1", { texto: "📁 Mi material" }));
@@ -1000,6 +1026,7 @@
     else if (h === "#material") vistaMaterial();
     else if (h === "#buzon") vistaBuzon();
     else if (h === "#mimaterial") vistaMiMaterial();
+    else if (h === "#proyectar") vistaProyectar();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();

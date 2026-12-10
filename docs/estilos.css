@@ -851,7 +851,7 @@ main.ancho + .pie .pie-paisaje { background-color: #9ad874; }
   .pie { margin-top: 2rem; }
   .pie-paisaje, .pie-rejilla { display: none; }
   .pie-verde { padding: .9rem 0 calc(96px + env(safe-area-inset-bottom)); background: #3f7f26; border-radius: 24px 24px 0 0; }
-  .pie-abajo { margin: 0; padding: 0; border: 0; font-size: .85rem; flex-direction: column; gap: .3rem; }
+  .pie-abajo { margin: 0 auto; padding: 0; border: 0; font-size: .85rem; flex-direction: column; gap: .3rem; }
 
   /* Portada de celular: menos cosas */
   .heroe, .porque, .banda-paisaje, .bienvenida { display: none; }
