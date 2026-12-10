@@ -885,3 +885,30 @@ main.ancho + .pie .pie-paisaje { background-color: #9ad874; }
   .barra-abajo .menu-boton { background: none; box-shadow: none; padding: .2rem; min-height: 58px; border-radius: 18px; }
   .barra-abajo .menu-boton[aria-expanded="true"] { background: #c8473d; color: #fff; }
 }
+
+/* Guardar silencio */
+.silencio { --sil: #d2f4e4; background: var(--sil); border-radius: 28px; padding: 1.2rem 1rem 1.4rem; margin: 1rem 0 1.5rem; transition: background .6s; }
+.silencio[data-nivel="calma"] { --sil: #d8eeff; } .silencio[data-nivel="feliz"] { --sil: #d2f4e4; }
+.silencio[data-nivel="alerta"] { --sil: #fff0b8; } .silencio[data-nivel="shh"] { --sil: #e8dcff; } .silencio[data-nivel="aturdido"] { --sil: #ffd6cc; }
+.silencio:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 2rem; }
+.silencio:fullscreen .sil-ajustes, .silencio:fullscreen #sil-reiniciar { display: none; }
+.silencio:fullscreen .sil-brote { width: min(52vh, 80vw); }
+.sil-escena { text-align: center; }
+.sil-brote { width: min(260px, 70vw); height: auto; transition: transform .3s; }
+.escuchando .sil-brote { animation: brinco 2.6s ease-in-out infinite; }
+.silencio[data-nivel="aturdido"].escuchando .sil-brote { animation: tiembla .25s linear infinite; }
+@keyframes tiembla { 25% { transform: translateX(-4px) rotate(-2deg); } 75% { transform: translateX(4px) rotate(2deg); } }
+.sil-mensaje { font-size: 1.45rem; font-weight: 900; margin: .4rem 0 1rem; min-height: 2.2em; }
+.sil-medidor { position: relative; height: 26px; border-radius: 999px; background: #fff; overflow: hidden; max-width: 520px; margin: 0 auto;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.08); }
+.sil-barra { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px;
+  background: linear-gradient(90deg, #5aa7f0 0, #3fae6b 35%, #ffc533 60%, #a77be8 78%, #ff6f61 100%); background-size: 520px 100%; }
+.sil-limite { position: absolute; top: 0; bottom: 0; width: 4px; background: #2e3550; border-radius: 2px; }
+.sil-estrellas { font-weight: 800; font-size: 1.15rem; margin: .8rem 0 0; }
+.sil-ajustes { max-width: 520px; margin: 1.2rem auto 0; background: rgba(255,255,255,.7); border-radius: 18px; padding: .8rem 1rem; }
+.sil-ajustes input[type="range"] { width: 100%; min-height: 44px; accent-color: #7a4fd0; }
+.sil-ajustes p { margin: 0 0 .4rem; }
+.sil-check { display: flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 700; }
+.sil-check input { width: 22px; height: 22px; }
+.sil-error { background: #fff; border: 3px solid #c8473d; border-radius: 14px; padding: .6rem .9rem; font-weight: 700; }
+html.contraste .silencio { background: #fff !important; border: 3px solid #000; }

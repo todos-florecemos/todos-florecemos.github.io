@@ -65,6 +65,7 @@ HUBS = {
         ("leo.html", "📖", "¡Leo y escribo!", "Letras, sílabas y cuentos cortos.", "menta"),
         ("lsm.html", "🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana.", "lavanda"),
         ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
+        ("silencio.html", "🤫", "Guardar silencio", "Ayuda a Brote a estar tranquilo.", "cielo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
         ("buzon.html", "📬", "Buzón de dudas", "Escríbale a la maestra en privado.", "amarillo"),
@@ -82,12 +83,13 @@ HUBS = {
         ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
         ("leo.html", "📖", "¡Leo y escribo!", "Lectoescritura por letra, con hojas para imprimir.", "menta"),
+        ("silencio.html", "🤫", "Guardar silencio", "Brote escucha el ruido del salón.", "lavanda"),
     ]),
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
+         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
 NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
@@ -748,6 +750,47 @@ def calma():
                   scripts=f'<script src="calma.js?v={v("calma.js")}" defer></script>')
 
 
+def silencio():
+    caras = [("calma", "¡Qué tranquilo está el salón!"), ("feliz", "Muy bien, así se trabaja."),
+             ("alerta", "El ruido está subiendo…"), ("shh", "Shhh… bajemos la voz."), ("aturdido", "¡Demasiado ruido! Brote se tapa los oídos.")]
+    datos = json.dumps(caras, ensure_ascii=False)
+    cuerpo = f"""
+{cabeza("🤫", "Guardar silencio", "Brote escucha el ruido del salón. Si hablamos bajito, Brote está feliz. Si hay mucho ruido, se aturde.", "lavanda")}
+<section class="silencio" id="silencio" data-caras='{esc(datos)}' data-nivel="calma">
+  <div class="sil-escena">
+    <img class="sil-brote" id="sil-brote" src="mascota/brote-feliz.svg" alt="Brote contento" width="260" height="236">
+    <p class="sil-mensaje" id="sil-mensaje" aria-live="polite">Toca «Empezar» para que Brote escuche.</p>
+    <div class="sil-medidor" aria-hidden="true"><span class="sil-barra" id="sil-barra"></span><span class="sil-limite" id="sil-limite"></span></div>
+    <p class="sil-estrellas"><span id="sil-estrellas" aria-live="polite">⭐ 0</span> · <span id="sil-tiempo">0:00</span> en calma</p>
+  </div>
+  <div class="botones centro">
+    <button type="button" class="boton" id="sil-empezar">🎤 Empezar</button>
+    <button type="button" class="boton sec" id="sil-pantalla">⛶ Pantalla completa</button>
+    <button type="button" class="boton sec" id="sil-reiniciar">↩️ Reiniciar estrellas</button>
+  </div>
+  <div class="sil-ajustes">
+    <label for="sil-sensible"><strong>¿Qué tan estricto es Brote?</strong></label>
+    <input type="range" id="sil-sensible" min="1" max="5" step="1" value="3" aria-describedby="sil-sensible-txt">
+    <p id="sil-sensible-txt" class="suave">Normal: aguanta la plática en voz baja.</p>
+    <label class="sil-check"><input type="checkbox" id="sil-sonido"> Sonido suave cuando hay demasiado ruido</label>
+  </div>
+  <p class="sil-error" id="sil-error" role="alert" hidden></p>
+</section>
+<section class="tarjeta">
+  <h2>¿Cómo se usa?</h2>
+  <ol>
+    <li>Pon el celular o la computadora al frente del salón y toca <strong>Empezar</strong>. El navegador va a pedir permiso para usar el micrófono.</li>
+    <li>Acuerden con el grupo la meta: cada <strong>minuto</strong> que Brote pasa tranquilo o feliz gana una estrella.</li>
+    <li>Si el salón es muy ruidoso o muy callado, mueve <strong>qué tan estricto es Brote</strong> hasta que la línea quede donde ustedes quieran.</li>
+  </ol>
+  <p class="suave">🔒 Brote solo mide qué tan fuerte suena. No graba, no guarda y no manda el sonido a ningún lado: todo pasa dentro de este aparato y se apaga al salir de la página.</p>
+  <p class="suave">Para alumnos con hipersensibilidad auditiva, deja apagado el sonido de aviso: Brote avisa solo con su cara y con colores.</p>
+</section>"""
+    return pagina("silencio.html", "Guardar silencio", cuerpo,
+                  "Guardar silencio: Brote, la mascota de Todos Florecemos, mide el ruido del salón con el micrófono y cambia de cara. No graba nada.",
+                  scripts=f'<script src="silencio.js?v={v("silencio.js")}" defer></script>')
+
+
 def diario():
     cuerpo = (cabeza("🌟", "Diario de logros", "Para que la familia anote los avances de cada día, por pequeños que sean, y los lleve a la escuela.", "amarillo")
               + '<p class="tarjeta lavanda">🔒 Lo que escriban aquí se guarda solo en este celular. No se sube a internet y la maestra no lo ve hasta que ustedes le enseñen la hoja.</p>'
@@ -992,7 +1035,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
