@@ -65,7 +65,7 @@ HUBS = {
         ("leo.html", "📖", "¡Leo y escribo!", "Letras, sílabas y cuentos cortos.", "menta"),
         ("lsm.html", "🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana.", "lavanda"),
         ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
-        ("silencio.html", "🤫", "Guardar silencio", "Ayuda a Brote a estar tranquilo.", "cielo"),
+        ("silencio.html", "🤫", "Guardar silencio", "Ayuda a Lluvi a estar tranquila.", "cielo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
         ("buzon.html", "📬", "Buzón de dudas", "Escríbale a la maestra en privado.", "amarillo"),
@@ -83,7 +83,7 @@ HUBS = {
         ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
         ("leo.html", "📖", "¡Leo y escribo!", "Lectoescritura por letra, con hojas para imprimir.", "menta"),
-        ("silencio.html", "🤫", "Guardar silencio", "Brote escucha el ruido del salón.", "lavanda"),
+        ("silencio.html", "🤫", "Guardar silencio", "Lluvi escucha el ruido del salón.", "lavanda"),
     ]),
 }
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
@@ -398,8 +398,8 @@ def portada():
 </section>
 <div class="contenedor">
   <section class="movil-hola">
-    <img src="mascota/brote-feliz.svg" alt="" width="84" height="76">
-    <div><p class="movil-hola-t">¡Hola! Soy Brote</p><p>¿Qué quieres hacer hoy?</p></div>
+    <img src="mascota/lluvi-feliz.svg" alt="" width="84" height="81">
+    <div><p class="movil-hola-t">¡Hola! Soy Lluvi</p><p>¿Qué quieres hacer hoy?</p></div>
   </section>
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
@@ -752,14 +752,14 @@ def calma():
 
 def silencio():
     caras = [("calma", "¡Qué tranquilo está el salón!"), ("feliz", "Muy bien, así se trabaja."),
-             ("alerta", "El ruido está subiendo…"), ("shh", "Shhh… bajemos la voz."), ("aturdido", "¡Demasiado ruido! Brote se tapa los oídos.")]
+             ("alerta", "El ruido está subiendo…"), ("shh", "Shhh… bajemos la voz."), ("aturdido", "¡Demasiado ruido! Lluvi se agita como en una tormenta.")]
     datos = json.dumps(caras, ensure_ascii=False)
     cuerpo = f"""
-{cabeza("🤫", "Guardar silencio", "Brote escucha el ruido del salón. Si hablamos bajito, Brote está feliz. Si hay mucho ruido, se aturde.", "lavanda")}
+{cabeza("🤫", "Guardar silencio", "Lluvi es la gotita que ayuda a crecer a las flores. Escucha el ruido del salón: si hablamos bajito está feliz y si hay mucho ruido se agita.", "lavanda")}
 <section class="silencio" id="silencio" data-caras='{esc(datos)}' data-nivel="calma">
   <div class="sil-escena">
-    <img class="sil-brote" id="sil-brote" src="mascota/brote-feliz.svg" alt="Brote contento" width="260" height="236">
-    <p class="sil-mensaje" id="sil-mensaje" aria-live="polite">Toca «Empezar» para que Brote escuche.</p>
+    <img class="sil-brote" id="sil-brote" src="mascota/lluvi-feliz.svg" alt="Lluvi contenta" width="260" height="251">
+    <p class="sil-mensaje" id="sil-mensaje" aria-live="polite">Toca «Empezar» para que Lluvi escuche.</p>
     <div class="sil-medidor" aria-hidden="true"><span class="sil-barra" id="sil-barra"></span><span class="sil-limite" id="sil-limite"></span></div>
     <p class="sil-estrellas"><span id="sil-estrellas" aria-live="polite">⭐ 0</span> · <span id="sil-tiempo">0:00</span> en calma</p>
   </div>
@@ -769,7 +769,7 @@ def silencio():
     <button type="button" class="boton sec" id="sil-reiniciar">↩️ Reiniciar estrellas</button>
   </div>
   <div class="sil-ajustes">
-    <label for="sil-sensible"><strong>¿Qué tan estricto es Brote?</strong></label>
+    <label for="sil-sensible"><strong>¿Qué tan estricta es Lluvi?</strong></label>
     <input type="range" id="sil-sensible" min="1" max="5" step="1" value="3" aria-describedby="sil-sensible-txt">
     <p id="sil-sensible-txt" class="suave">Normal: aguanta la plática en voz baja.</p>
     <label class="sil-check"><input type="checkbox" id="sil-sonido"> Sonido suave cuando hay demasiado ruido</label>
@@ -780,14 +780,14 @@ def silencio():
   <h2>¿Cómo se usa?</h2>
   <ol>
     <li>Pon el celular o la computadora al frente del salón y toca <strong>Empezar</strong>. El navegador va a pedir permiso para usar el micrófono.</li>
-    <li>Acuerden con el grupo la meta: cada <strong>minuto</strong> que Brote pasa tranquilo o feliz gana una estrella.</li>
-    <li>Si el salón es muy ruidoso o muy callado, mueve <strong>qué tan estricto es Brote</strong> hasta que la línea quede donde ustedes quieran.</li>
+    <li>Acuerden con el grupo la meta: cada <strong>minuto</strong> que Lluvi pasa tranquila o feliz gana una estrella.</li>
+    <li>Si el salón es muy ruidoso o muy callado, mueve <strong>qué tan estricta es Lluvi</strong> hasta que la línea quede donde ustedes quieran.</li>
   </ol>
-  <p class="suave">🔒 Brote solo mide qué tan fuerte suena. No graba, no guarda y no manda el sonido a ningún lado: todo pasa dentro de este aparato y se apaga al salir de la página.</p>
-  <p class="suave">Para alumnos con hipersensibilidad auditiva, deja apagado el sonido de aviso: Brote avisa solo con su cara y con colores.</p>
+  <p class="suave">🔒 Lluvi solo mide qué tan fuerte suena. No graba, no guarda y no manda el sonido a ningún lado: todo pasa dentro de este aparato y se apaga al salir de la página.</p>
+  <p class="suave">Para alumnos con hipersensibilidad auditiva, deja apagado el sonido de aviso: Lluvi avisa solo con su cara y con colores.</p>
 </section>"""
     return pagina("silencio.html", "Guardar silencio", cuerpo,
-                  "Guardar silencio: Brote, la mascota de Todos Florecemos, mide el ruido del salón con el micrófono y cambia de cara. No graba nada.",
+                  "Guardar silencio: Lluvi, la gotita de agua mascota de Todos Florecemos, mide el ruido del salón con el micrófono y cambia de cara. No graba nada.",
                   scripts=f'<script src="silencio.js?v={v("silencio.js")}" defer></script>')
 
 

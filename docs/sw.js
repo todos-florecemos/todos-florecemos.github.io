@@ -1,5 +1,5 @@
 /* Todos Florecemos: guarda las páginas para usarlas sin internet. No es una app instalable (no hay manifest). */
-var CACHE = "tf-58e4a8116a";
+var CACHE = "tf-b46b0ba2f2";
 var PRECACHE = ["./", "actividades.html", "alumnos.html", "calma.html", "calma.js?v=86ff6e84", "certificado.js?v=d22d82f8", "comunicacion.html", "cuentos.html", "cuentos.js?v=b213fcf6", "estilos.css?v=2ee11902", "index.html", "juegos.html", "juegos.js?v=7af66f93", "leo-a.html", "leo-b.html", "leo-ca.html", "leo-ce.html", "leo-ch.html", "leo-cl-cr.html", "leo-d.html", "leo-e.html", "leo-enie.html", "leo-f.html", "leo-fl-fr.html", "leo-ga.html", "leo-ge.html", "leo-gl-gr.html", "leo-gue.html", "leo-h.html", "leo-i.html", "leo-j.html", "leo-kwx.html", "leo-l.html", "leo-ll.html", "leo-m.html", "leo-n.html", "leo-o.html", "leo-p.html", "leo-pl-bl.html", "leo-pr-br.html", "leo-que.html", "leo-r.html", "leo-s.html", "leo-t.html", "leo-tr-dr.html", "leo-u.html", "leo-v.html", "leo-y.html", "leo-z.html", "leo.html", "leo.js?v=c9cb7b8b", "nube.js?v=e7597b83", "sin-internet.html", "sitio.js?v=41d81e0b", "tablero.js?v=af760265", "vida-diaria.html"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

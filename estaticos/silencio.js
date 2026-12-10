@@ -1,10 +1,10 @@
-/* Guardar silencio: mide el volumen del micrófono y Brote cambia de cara.
+/* Guardar silencio: mide el volumen del micrófono y Lluvi cambia de cara.
    No graba ni envía audio: solo se lee el nivel en este aparato. */
 (function () {
   var raiz = document.getElementById("silencio");
   if (!raiz) return;
   var CARAS = JSON.parse(raiz.getAttribute("data-caras"));
-  var ALT = { calma: "Brote tranquilo", feliz: "Brote contento", alerta: "Brote atento: hay ruido", shh: "Brote pide silencio", aturdido: "Brote aturdido: demasiado ruido" };
+  var ALT = { calma: "Lluvi tranquila", feliz: "Lluvi contenta", alerta: "Lluvi atenta: hay ruido", shh: "Lluvi pide silencio", aturdido: "Lluvi aturdida: demasiado ruido" };
   var $ = function (id) { return document.getElementById(id); };
   var brote = $("sil-brote"), msg = $("sil-mensaje"), barra = $("sil-barra"), limite = $("sil-limite");
   var bEmp = $("sil-empezar"), bPan = $("sil-pantalla"), bRei = $("sil-reiniciar"), rango = $("sil-sensible"), txt = $("sil-sensible-txt");
@@ -36,7 +36,7 @@
     if (c === cara) return;
     cara = c;
     raiz.setAttribute("data-nivel", c);
-    brote.src = "mascota/brote-" + c + ".svg";
+    brote.src = "mascota/lluvi-" + c + ".svg";
     brote.alt = ALT[c];
     for (var i = 0; i < CARAS.length; i++) if (CARAS[i][0] === c) msg.textContent = CARAS[i][1];
     if (c === "aturdido" && chkSon.checked && Date.now() - ultimoSonido > 8000) { ultimoSonido = Date.now(); campanita(); }
@@ -92,7 +92,7 @@
     flujo = null; guardar();
     if (wake) { wake.release().catch(function () {}); wake = null; }
     bEmp.textContent = "🎤 Empezar"; raiz.classList.remove("escuchando");
-    msg.textContent = "Brote descansa. Toca «Empezar» para que vuelva a escuchar.";
+    msg.textContent = "Lluvi descansa. Toca «Empezar» para que vuelva a escuchar.";
   }
   function error(t) { err.textContent = t; err.hidden = false; }
   bEmp.addEventListener("click", empezar);
@@ -108,6 +108,6 @@
     if (document.visibilityState === "visible" && activo && navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {});
   });
   window.addEventListener("pagehide", function () { if (activo) parar(); });
-  CARAS.forEach(function (c) { new Image().src = "mascota/brote-" + c[0] + ".svg"; });
+  CARAS.forEach(function (c) { new Image().src = "mascota/lluvi-" + c[0] + ".svg"; });
   pintaRango(); pintaTiempo();
 })();
