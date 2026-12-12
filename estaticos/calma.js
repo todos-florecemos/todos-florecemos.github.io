@@ -99,11 +99,11 @@
   document.getElementById("sonido-parar").addEventListener("click", apaga);
 
   /* ---------- temporizador visual ---------- */
-  var arco = document.getElementById("t-arco"), restoTxt = document.getElementById("t-resto"), tBoton = document.getElementById("t-boton");
-  var LARGO = 2 * Math.PI * 45, total = 120, resto = 120, reloj = null;
-  arco.style.strokeDasharray = LARGO;
+  var agua = document.getElementById("t-agua"), restoTxt = document.getElementById("t-resto"), tBoton = document.getElementById("t-boton");
+  var total = 120, resto = 120, reloj = null;
   function pinta() {
-    arco.style.strokeDashoffset = LARGO * (1 - resto / total);
+    // El agua de Lluvi baja de arriba (y=16) hasta el fondo (y=216) mientras pasa el tiempo.
+    agua.setAttribute("transform", "translate(0 " + (200 * (1 - resto / total)).toFixed(1) + ")");
     var m = Math.floor(resto / 60), s = Math.ceil(resto % 60); if (s === 60) { m++; s = 0; }
     restoTxt.textContent = m + ":" + String(s).padStart(2, "0");
   }

@@ -210,7 +210,12 @@
     var frases = ["¡Lo lograste!", "¡Muy bien hecho!", "¡Tu jardín creció!", "¡Excelente trabajo!"];
     cuerpo.innerHTML = "";
     var fin = el("div", { class: "fin tarjeta" }, [
-      el("div", { class: "fin-flor", "aria-hidden": "true", texto: ["🌱", "🌷", "🌻", "🌸"][s] }),
+      el("div", { class: "riego", "aria-hidden": "true" }, [
+        el("img", { class: "riego-lluvi", src: "mascota/lluvi-feliz.svg", alt: "", width: "90", height: "87" }),
+        el("span", { class: "riego-gota g1" }), el("span", { class: "riego-gota g2" }), el("span", { class: "riego-gota g3" }),
+        el("span", { class: "riego-flor", texto: ["🌱", "🌷", "🌻", "🌸"][s] })
+      ]),
+      el("p", { class: "suave riego-txt", texto: "Lluvi regó tu flor. ¡Mira cómo creció tu jardín!" }),
       el("h2", { texto: frases[Math.floor(Math.random() * frases.length)] }),
       el("p", { class: "fin-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
       actActual.tipo !== "misiones" ? el("p", { texto: "Aciertos: " + ok + " de " + tot }) : el("p", { texto: "Misión cumplida. ¡Gracias por hacerla en familia!" }),
@@ -233,7 +238,9 @@
   function aviso(cuerpo, texto, bien) {
     var n = $(".retro", cuerpo);
     if (!n) { n = el("p", { class: "retro", role: "status" }); cuerpo.appendChild(n); }
-    n.className = "retro " + (bien ? "ok" : "mal"); n.textContent = texto;
+    n.className = "retro con-lluvi " + (bien ? "ok" : "mal"); n.textContent = "";
+    n.appendChild(el("img", { class: "retro-lluvi", src: "mascota/lluvi-" + (bien ? "feliz" : "calma") + ".svg", alt: "", width: "44", height: "43" }));
+    n.appendChild(el("span", { texto: texto }));
   }
   var ANIMO_BIEN = ["¡Muy bien!", "¡Correcto!", "¡Eso es!", "¡Súper!"];
   var ANIMO_MAL = ["¡Casi! Inténtalo otra vez.", "No pasa nada, sigue intentando.", "Ups, prueba otra opción."];
@@ -764,6 +771,10 @@
     var p = progreso();
     var flores = ["🌷", "🌻", "🌼", "🌸", "🌹", "🪻", "💐", "🌺"];
     var j = el("div", { class: "jardin", "aria-label": "Tu jardín tiene " + p.hechas.length + " flores" });
+    cont.appendChild(el("div", { class: "lluvi-dice" }, [
+      el("img", { src: "mascota/lluvi-" + (p.hechas.length ? "feliz" : "calma") + ".svg", alt: "", width: "70", height: "68" }),
+      el("p", { texto: p.hechas.length ? "¡Tienes " + p.hechas.length + (p.hechas.length === 1 ? " flor" : " flores") + "! Cada vez que terminas una actividad, yo riego una nueva." : "Soy Lluvi. Cuando termines tu primera actividad, voy a regar tu primera flor." })
+    ]));
     if (!p.hechas.length) j.appendChild(el("p", { texto: "Tu jardín está esperando su primera flor. ¡Termina una actividad para sembrarla!" }));
     p.hechas.slice(0, 60).reverse().forEach(function (h, k) {
       j.appendChild(el("span", { class: "flor", title: (busca(h.a) || { b: { titulo: h.a } }).b.titulo, texto: h.s === 3 ? flores[k % flores.length] : h.s === 2 ? "🌱" : "🌿" }));

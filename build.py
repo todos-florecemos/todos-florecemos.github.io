@@ -176,6 +176,21 @@ PRE = ('<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h
        'if(localStorage.getItem("tf-proyectar")==="1")h.classList.add("proyectando")}catch(e){}</script>')
 
 
+CUERPO_LLUVI = "M122 16 C120 50 174 94 174 148 C174 192 144 216 108 216 C72 216 42 192 42 148 C42 98 94 70 122 16Z"
+GOTA_TEMPORIZADOR = (
+    '<svg class="t-svg" viewBox="-14 6 244 236" aria-hidden="true"><defs><clipPath id="t-clip"><path d="' + CUERPO_LLUVI + '"/></clipPath>'
+    '<linearGradient id="t-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ecff"/><stop offset="1" stop-color="#6fc0f2"/></linearGradient></defs>'
+    '<ellipse cx="108" cy="230" rx="74" ry="8" fill="#2b2150" opacity=".16"/>'
+    '<path d="M80 204 C70 222 98 230 100 212Z" fill="#a98be6" stroke="#2b2150" stroke-width="4.5"/><path d="M136 204 C146 222 118 230 116 212Z" fill="#a98be6" stroke="#2b2150" stroke-width="4.5"/>'
+    '<path d="' + CUERPO_LLUVI + '" fill="#fff"/>'
+    '<g clip-path="url(#t-clip)"><g id="t-agua"><path d="M0 16 Q30 8 60 16 T120 16 T180 16 T240 16 V260 H0Z" fill="url(#t-grad)"/>'
+    '<path d="M0 16 Q30 8 60 16 T120 16 T180 16 T240 16" stroke="#7cc4ef" stroke-width="3" fill="none"/></g></g>'
+    '<path d="' + CUERPO_LLUVI + '" fill="none" stroke="#2b2150" stroke-width="5.5" stroke-linejoin="round"/>'
+    '<path d="M70 144 Q84 156 98 144" stroke="#2b2150" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+    '<path d="M118 144 Q132 156 146 144" stroke="#2b2150" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+    '<ellipse cx="70" cy="170" rx="12" ry="6.5" fill="#ffd86b" opacity=".8"/><ellipse cx="150" cy="170" rx="12" ry="6.5" fill="#ffd86b" opacity=".8"/>'
+    '<path d="M100 178 Q108 184 116 178" stroke="#2b2150" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>')
+
 # Páginas que no se muestran en modo proyectar (datos de alumnos o de familias).
 PRIVADAS = {"panel.html", "diario.html", "buzon.html"}
 CUBIERTA = ('<section class="cubierta-proyectar tarjeta"><p class="cubierta-emoji" aria-hidden="true">📽️🙈</p>'
@@ -409,8 +424,9 @@ def portada():
 </section>
 <div class="contenedor">
   <section class="movil-hola">
-    <img src="mascota/lluvi-feliz.svg" alt="" width="84" height="81">
-    <div><p class="movil-hola-t">¡Hola! Soy Lluvi</p><p>¿Qué quieres hacer hoy?</p></div>
+    <img id="lluvi-hola-img" src="mascota/lluvi-feliz.svg" alt="" width="84" height="81">
+    <div><p class="movil-hola-t" id="lluvi-hola">¡Hola! Soy Lluvi</p><p id="lluvi-hola-sub">¿Qué quieres hacer hoy?</p>
+    <p class="lluvi-sena" hidden>🤟 La seña de hoy: <a id="lluvi-sena-a" href="lsm.html"></a></p></div>
   </section>
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
@@ -479,12 +495,21 @@ def sena_del_dia():
     todas = [[x["p"], lsm_url(u, x), u["n"], u["titulo"], bool(x.get("u"))] for u in LSM["unidades"] for x in u["senas"] if x.get("u")]
     todas.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())
     datos = json.dumps(todas, ensure_ascii=False).replace("</", "<\\/")
-    return ('<section id="sena-dia" class="tarjeta lavanda sena-dia"><h2>🤟 Seña del día</h2>'
+    return ('<section id="sena-dia" class="tarjeta lavanda sena-dia"><div class="sena-lluvi-caja" aria-hidden="true"><p class="sena-burbuja">¡Hola! Hoy aprendemos esta seña.</p><img class="sena-lluvi" src="mascota/lluvi-feliz.svg" alt="" width="120" height="116"></div><h2>🤟 Seña del día</h2>'
             '<p class="sena-palabra"><strong></strong></p><p class="suave"></p>'
             '<div class="botones"><a class="boton" target="_blank" rel="noopener">▶️ Ver el video</a><a class="boton sec">Ir a la unidad</a></div></section>'
             "<script>(function(){var L=" + datos + ",d=Math.floor((Date.now()-216e5)/864e5),s=L[((d%L.length)+L.length)%L.length],c=document.getElementById('sena-dia');"
             "c.querySelector('strong').textContent='«'+s[0]+'»';c.querySelector('.suave').textContent='Unidad '+s[2]+' · '+s[3];"
-            "var a=c.querySelectorAll('a');a[0].href=s[1];a[1].href='lsm-'+s[2]+'.html';})();</script>")
+            "var a=c.querySelectorAll('a');a[0].href=s[1];a[1].href='lsm-'+s[2]+'.html';"
+            "var h=new Date().getHours(),t=document.getElementById('lluvi-hola');"
+            "c.querySelector('.sena-burbuja').textContent=(h>=5&&h<12?'¡Buenos días!':h>=12&&h<19?'¡Buenas tardes!':'¡Buenas noches!')+' Hoy aprendemos esta seña.';"
+            "c.querySelector('.sena-lluvi').src='mascota/lluvi-'+(h>=5&&h<19?'feliz':'calma')+'.svg';"
+            "if(t){"
+            "var sal=h>=5&&h<12?'¡Buenos días! Soy Lluvi':h>=12&&h<19?'¡Buenas tardes! Soy Lluvi':'¡Buenas noches! Soy Lluvi';"
+            "var cara=h>=5&&h<19?'feliz':'calma';t.textContent=sal;document.getElementById('lluvi-hola-img').src='mascota/lluvi-'+cara+'.svg';"
+                        "if(h>=19||h<5)document.getElementById('lluvi-hola-sub').textContent='Ya casi es hora de descansar. ¿Un cuento?';"
+            "var la=document.getElementById('lluvi-sena-a');la.textContent='«'+s[0]+'»';la.href='lsm-'+s[2]+'.html';la.parentNode.hidden=false;}"
+            "})();</script>")
 
 
 def lsm_hub():
@@ -705,13 +730,14 @@ def calma():
     cuerpo = f"""{cabeza("🍃", "Rincón de calma", "Para cuando el cuerpo está inquieto, enojado o nervioso. Elige lo que te ayude.", "menta")}
 <div id="rincon-calma">
 <section class="tarjeta calma-resp">
-  <h2>🌬️ Respira conmigo</h2>
+  <h2>🌬️ Respira con Lluvi</h2>
+  <p class="suave">Cuando Lluvi se infla, tomas aire. Cuando se desinfla, lo sueltas despacio.</p>
   <div class="chips-filtro" role="group" aria-label="Forma de respirar">
     <button type="button" data-forma="globo" aria-pressed="true">🎈 Globo</button>
     <button type="button" data-forma="flor" aria-pressed="false">🌸 Flor y vela</button>
     <button type="button" data-forma="cuadrado" aria-pressed="false">🟪 Cuadrada</button>
   </div>
-  <div class="resp-zona"><div id="resp-circulo" class="resp-circulo"><span id="resp-cuenta"></span></div></div>
+  <div class="resp-zona"><div id="resp-circulo" class="resp-circulo"><img class="resp-lluvi" src="mascota/lluvi-calma.svg" alt="" width="90" height="87"><span id="resp-cuenta"></span></div></div>
   <p id="resp-texto" class="resp-texto" aria-live="polite">Cuando quieras, toca Empezar</p>
   <p id="resp-vueltas" class="suave centro"></p>
   <div class="botones centro"><button type="button" class="boton" id="resp-boton">▶️ Empezar</button>
@@ -729,14 +755,14 @@ def calma():
   <button type="button" class="boton sec chico" id="sonido-parar">⏹️ Apagar sonido</button>
 </section>
 <section class="tarjeta">
-  <h2>⏳ Temporizador</h2>
-  <p class="suave">Para ver cuánto falta: tiempo de calma, de espera o para terminar una actividad.</p>
+  <h2>⏳ El temporizador de Lluvi</h2>
+  <p class="suave">Para ver cuánto falta: tiempo de calma, de espera o para terminar una actividad. Lluvi se va vaciando y, cuando se acaba el agua, se acabó el tiempo.</p>
   <div class="chips-filtro" role="group" aria-label="Minutos">
     <button type="button" data-min="1" aria-pressed="false">1 min</button><button type="button" data-min="2" aria-pressed="true">2 min</button>
     <button type="button" data-min="3" aria-pressed="false">3 min</button><button type="button" data-min="5" aria-pressed="false">5 min</button>
     <button type="button" data-min="10" aria-pressed="false">10 min</button>
   </div>
-  <div class="t-reloj"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" class="t-fondo"/><circle id="t-arco" cx="50" cy="50" r="45" class="t-arco" transform="rotate(-90 50 50)"/></svg>
+  <div class="t-gota">{GOTA_TEMPORIZADOR}
   <strong id="t-resto" aria-live="off">2:00</strong></div>
   <div class="botones centro"><button type="button" class="boton" id="t-boton">▶️ Empezar</button><button type="button" class="boton sec" id="t-reinicia">↩️ Reiniciar</button></div>
 </section>
