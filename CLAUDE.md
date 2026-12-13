@@ -45,7 +45,6 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Glosario de inclusión: `contenido/glosario.yaml` (termino, para: todos|familias|maestros, definicion, ejemplo) → `glosario.html` con buscador (`?q=`) y JSON-LD.
 - Verdadero o falso: tipo `vof` en juegos.yaml (frases {f, v, e?, x?}), sin reloj.
 - Imagen para compartir: `estaticos/compartir.png` (se rehace con `herramientas/compartir/compartir.html` en Playwright a 1200×630).
-- No se tomó la app instalable (PWA) ni el service worker: el usuario no quiere app por ahora.
 
 ## Cuentos, calma, diario y semáforo (2026-12-09)
 - Cuentos sociales: `contenido/cuentos.yaml` (paginas {e, t}) → `cuentos.html` + `estaticos/cuentos.js` (una página a la vez, `#cuento/<id>`, imprimir).
@@ -75,9 +74,9 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - 6 cuentos del cuaderno como trivias leo-* en juegos.yaml. Hojas del cuaderno partidas en 9 PDF (contenido/material/leo-*.pdf), sin la marca de Xodo.
 - La maestra asigna letras desde el panel (k "leo").
 
-## Sin internet (2026-12-09)
+## Sin internet y app instalable (2026-12-09, app 2026-12-13)
 - build.py genera docs/sw.js desde estaticos/sw-plantilla.js. Precarga las páginas de alumnos, juegos, actividades, calma, cuentos y leo-* con sus JS/CSS versionados, más sin-internet.html. Las demás páginas se guardan al visitarlas. El panel, los PDF y Firebase siempre van en línea.
-- SIN manifest a propósito: el usuario no quiere una app instalable. sitio.js registra el SW (no en ?local=1) y muestra un aviso cuando no hay señal. Si un dibujo de Twemoji no está guardado, se usa el emoji del celular.
+- App instalable (pedida 2026-12-13): build.py genera docs/manifest.webmanifest (`manifiesto()`, nombre corto «Florecemos», atajos a juegos, actividades, calma y panel). Iconos de Lluvi en estaticos/app/ (se rehacen con `node herramientas/app/iconos.js`). app.html explica cómo instalar en Android, iPhone y computadora. sitio.js muestra el aviso «Instala la app» (se cierra para siempre con ✕, `tf-app-aviso`; no sale en la app, en app.html, en el panel ni al proyectar) y usa beforeinstallprompt. En la app <html> lleva la clase `en-app`. sitio.js registra el SW (no en ?local=1) y muestra un aviso cuando no hay señal. Si un dibujo de Twemoji no está guardado, se usa el emoji del celular.
 
 ## Material solo para la maestra (2026-12-09)
 - En material.yaml, `privado: true` saca el PDF de la página pública y lo copia a docs/maestra/ (robots.txt lo bloquea). Se ve en el panel, sección "Mi material". Ojo: quien tenga el enlace directo sí lo puede abrir, así que ahí no va nada con datos de alumnos.

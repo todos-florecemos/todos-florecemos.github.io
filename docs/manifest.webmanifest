@@ -1,0 +1,84 @@
+{
+ "id": "./",
+ "name": "Todos Florecemos",
+ "short_name": "Florecemos",
+ "description": "Todos Florecemos es el sitio de la maestra Pamela Gaytán, licenciada en Inclusión Educativa en Guadalupe, Zacatecas: material, juegos, actividades y guías para familias.",
+ "lang": "es-MX",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fffaf5",
+ "theme_color": "#ffd9e4",
+ "categories": [
+  "education",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "app/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app/icono-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Juegos",
+   "url": "juegos.html",
+   "description": "Memorama, trivia, sopa de letras y más",
+   "icons": [
+    {
+     "src": "app/icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Mis actividades",
+   "url": "actividades.html",
+   "description": "Lo que dejó la maestra y mi jardín",
+   "icons": [
+    {
+     "src": "app/icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Rincón de calma",
+   "url": "calma.html",
+   "description": "Respira y descansa",
+   "icons": [
+    {
+     "src": "app/icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Panel de la maestra",
+   "url": "panel.html",
+   "description": "Alumnos, avance y metas",
+   "icons": [
+    {
+     "src": "app/icono-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

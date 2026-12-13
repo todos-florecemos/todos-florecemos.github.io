@@ -1,4 +1,4 @@
-/* Todos Florecemos: guarda las páginas para usarlas sin internet. No es una app instalable (no hay manifest). */
+/* Todos Florecemos: guarda las páginas para usarlas sin internet, en el navegador y en la app instalada. */
 var CACHE = "tf-__VERSION__";
 var PRECACHE = __PRECACHE__;
 self.addEventListener("install", function (e) {

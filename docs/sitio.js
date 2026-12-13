@@ -185,7 +185,7 @@
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 
-/* Sin internet: guarda las páginas que se visitan (service worker, sin manifest: no se instala como app)
+/* Sin internet: guarda las páginas que se visitan (service worker; también lo usa la app instalada)
    y avisa cuando no hay señal. */
 (function () {
   if ("serviceWorker" in navigator && !/[?&]local=1/.test(location.search)) {
@@ -202,4 +202,50 @@
   }
   window.addEventListener("online", pinta); window.addEventListener("offline", pinta);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pinta); else pinta();
+})();
+
+/* App instalable: botón «Instalar» (Android y computadora), pasos para iPhone y un aviso que se puede cerrar.
+   En la app ya instalada no sale nada. El aviso no sale en modo proyectar. */
+(function () {
+  var h = document.documentElement, evento = null;
+  var instalada = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (instalada) h.classList.add("en-app");
+  function todos(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function pinta() {
+    todos("[data-app-instalada]").forEach(function (x) { x.hidden = !instalada; });
+    todos("[data-app-instalable]").forEach(function (x) { x.hidden = instalada; });
+    todos("[data-instalar]").forEach(function (x) { x.hidden = !evento; });
+    todos("[data-instalar-espera]").forEach(function (x) { x.hidden = !!evento; });
+    aviso();
+  }
+  function instalar() {
+    if (!evento) { location.href = "app.html"; return; }
+    evento.prompt();
+    evento.userChoice.then(function () { evento = null; pinta(); });
+  }
+  function aviso() {
+    var ya = document.querySelector(".aviso-app");
+    var cerrado = false; try { cerrado = localStorage.getItem("tf-app-aviso") === "1"; } catch (e) {}
+    var toca = !instalada && !cerrado && (evento || ios) && !/app\.html$/.test(location.pathname) && !/panel\.html$/.test(location.pathname);
+    if (!toca) { if (ya) ya.remove(); return; }
+    if (ya || !document.body) return;
+    var d = document.createElement("div"); d.className = "aviso-app"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Instalar la app");
+    d.innerHTML = '<img src="app/icono-192.png" alt="" width="40" height="40"><p><b>Instala la app</b><span>' +
+      (evento ? "Funciona sin internet." : "Compartir ⬆️ y «Agregar a inicio»") + '</span></p>' +
+      (evento ? '<button type="button" class="boton chico" data-instalar>📲 Instalar</button>' : '<a class="boton chico" href="app.html">Ver cómo</a>') +
+      '<button type="button" class="aviso-app-x" aria-label="Cerrar aviso">✕</button>';
+    d.querySelector(".aviso-app-x").addEventListener("click", function () {
+      try { localStorage.setItem("tf-app-aviso", "1"); } catch (e) {} d.remove();
+    });
+    var b = d.querySelector("[data-instalar]"); if (b) b.addEventListener("click", instalar);
+    document.body.insertBefore(d, document.body.firstChild);
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); evento = e; pinta(); });
+  window.addEventListener("appinstalled", function () { instalada = true; evento = null; pinta(); });
+  function listo() {
+    todos("[data-instalar]").forEach(function (b) { b.addEventListener("click", instalar); });
+    pinta();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo); else listo();
 })();
