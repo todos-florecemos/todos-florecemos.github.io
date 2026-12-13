@@ -47,7 +47,7 @@ TW = ",".join(sorted(f.stem for f in (ESTATICOS / "twemoji").glob("*.svg"))) if 
 
 MENU = [("index.html", "🏠 Inicio"), ("alumnos.html", "🧒 Alumnos"), ("familias.html", "🏡 Familias"),
         ("docentes.html", "👩‍🏫 Maestros"), ("avisos.html", "📣 Avisos"), ("material.html", "📚 Material"),
-        ("acerca.html", "🌷 Conóceme")]
+        ("acerca.html", "🌷 Conóceme"), ("app.html", "📲 Instalar app")]
 
 # Barra fija de abajo en el celular (más el botón "Más", que abre el menú completo).
 BARRA = [("index.html", "🏠", "Inicio"), ("alumnos.html", "🧒", "Alumnos"), ("familias.html", "🏡", "Familias"),
@@ -89,7 +89,7 @@ HUBS = {
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
+         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
 NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
@@ -259,6 +259,12 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta name="twitter:card" content="summary_large_image">{ld}
 <meta name="theme-color" content="#ffd9e4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Florecemos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 {PRE}
 <link rel="stylesheet" href="estilos.css?v={v('estilos.css')}">
 </head>
@@ -1039,14 +1045,57 @@ def pagina_md(nombre, archivo, reemplazos=None):
                   meta.get("descripcion", ""), indexar=meta.get("indexar", True) is not False and meta.get("indexar") != "no")
 
 
+def manifiesto():
+    """Manifiesto de la app instalable (Android, iPhone y computadora)."""
+    atajos = [("Juegos", "juegos.html", "Memorama, trivia, sopa de letras y más"),
+              ("Mis actividades", "actividades.html", "Lo que dejó la maestra y mi jardín"),
+              ("Rincón de calma", "calma.html", "Respira y descansa"),
+              ("Panel de la maestra", "panel.html", "Alumnos, avance y metas")]
+    m = {"id": "./", "name": SITIO["nombre"], "short_name": "Florecemos", "description": " ".join(SITIO["descripcion"].split()),
+         "lang": "es-MX", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone",
+         "orientation": "any", "background_color": "#fffaf5", "theme_color": "#ffd9e4",
+         "categories": ["education", "kids"],
+         "icons": [{"src": "app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                   {"src": "app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                   {"src": "app/icono-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+         "shortcuts": [{"name": n, "url": u, "description": d, "icons": [{"src": "app/icono-192.png", "sizes": "192x192"}]} for n, u, d in atajos]}
+    (SALIDA / "manifest.webmanifest").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def app_pagina():
+    pasos = [
+        ("🤖", "Celular Android", "menta", ["Abre el sitio en <b>Chrome</b>.", "Toca el botón <b>📲 Instalar</b> de esta página o del aviso de arriba.",
+                                         "Si no aparece: toca los tres puntitos <b>⋮</b> y elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>."]),
+        ("🍎", "iPhone o iPad", "cielo", ["Abre el sitio en <b>Safari</b>.", "Toca el botón <b>Compartir</b> (el cuadrito con la flecha hacia arriba ⬆️).",
+                                        "Baja y elige <b>Agregar a inicio</b>. Luego toca <b>Agregar</b>."]),
+        ("💻", "Computadora", "lavanda", ["Abre el sitio en <b>Chrome</b> o <b>Edge</b>.", "Haz clic en <b>📲 Instalar</b>, o en el iconito de instalar que sale a la derecha de la barra de direcciones.",
+                                       "Se abre en su propia ventana, como un programa."]),
+    ]
+    tarjetas = "".join(f'<section class="tarjeta {c} app-pasos"><h2><span aria-hidden="true">{e}</span> {t}</h2><ol>'
+                       + "".join(f"<li>{x}</li>" for x in xs) + "</ol></section>" for e, t, c, xs in pasos)
+    cuerpo = (cabeza("📲", "Instala la app", f"Ten {SITIO['nombre']} en tu celular, junto a tus otras apps.", "rosa")
+              + '<section class="tarjeta app-caja centro"><img class="app-icono" src="app/icono-192.png" alt="" width="96" height="96">'
+              '<p class="app-lista" data-app-instalada hidden><b>✅ Ya tienes la app.</b> Búscala con el dibujo de Lluvi en tu pantalla de inicio.</p>'
+              '<div data-app-instalable><button type="button" class="boton boton-instalar" data-instalar hidden>📲 Instalar la app</button>'
+              '<p class="suave" data-instalar-espera>Si no ves el botón, sigue los pasos de tu aparato.</p></div></section>'
+              '<h2>¿Qué tiene de bueno?</h2><ul class="app-ventajas">'
+              '<li>🌷 Se abre con un toque, en pantalla completa y sin la barra del navegador.</li>'
+              '<li>📡 Los juegos, cuentos, el rincón de calma y ¡Leo y escribo! funcionan <b>sin internet</b>.</li>'
+              '<li>🔄 Se actualiza sola cada vez que la maestra agrega algo.</li>'
+              '<li>🔒 No pide permisos, no tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta.</li></ul>'
+              '<h2>Cómo instalarla</h2><div class="rejilla app-rejilla">' + tarjetas + "</div>"
+              '<p class="suave">Para quitarla, se borra como cualquier otra app (deja presionado el ícono). Tu avance en los juegos se queda guardado en el celular.</p>')
+    return pagina("app.html", "Instala la app", cuerpo, f"Instala {SITIO['nombre']} como app en tu celular o computadora. Funciona sin internet.")
+
+
 def service_worker(paginas):
-    """Guarda en el celular las páginas de alumnos para jugar sin internet. Sin manifest: no se instala como app."""
-    base = ["index.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
+    """Guarda en el celular las páginas de alumnos para jugar sin internet (también la usa la app instalada)."""
+    base = ["index.html", "app.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
             "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")]
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
-    lista = sorted(set(base) | recursos | {"./"})
+    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg"})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
     sw = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
     sw = sw.replace("__VERSION__", version).replace("__PRECACHE__", json.dumps(lista))
@@ -1063,6 +1112,7 @@ def main():
     if (ESTATICOS / "twemoji").exists():
         shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
     shutil.copytree(ESTATICOS / "mascota", SALIDA / "mascota")
+    shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
     (SALIDA / "maestra").mkdir()
@@ -1072,7 +1122,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
@@ -1095,6 +1145,7 @@ def main():
     for nombre, contenido in paginas.items():
         (SALIDA / nombre).write_text(contenido, encoding="utf-8")
     service_worker(paginas)
+    manifiesto()
     hoy = date.today().isoformat()
     publicas = [n for n in paginas if n not in ("panel.html", "guia.html")]
     urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>" for n in publicas)
