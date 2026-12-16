@@ -403,6 +403,129 @@ trivia:
       - {p: "¿Con qué construyó su cohete?", o: ["📦 Una caja", "🪵 Madera", "🧱 Ladrillos"], r: 0}
       - {p: "¿De qué color vio la Tierra?", o: ["Roja", "Azul", "Verde"], r: 1}
       - {p: "¿Quién la llamó a cenar?", o: ["Su mamá", "Su papá", "Su abuela"], r: 1}
+  # Comprensión lectora en tres niveles (tesis de la maestra): nv = literal | inferencial | critico.
+  # Las preguntas críticas sin «r» aceptan cualquier respuesta: son de opinión.
+  - id: comprende-charco
+    titulo: "Leo y comprendo: el charco"
+    nivel: preescolar
+    gusto: catarina
+    lectura: >-
+      Llovió toda la noche. En la mañana, Leo vio un charco enorme en el patio. Se puso sus botas
+      amarillas y saltó: ¡splash! Su hermana Paty se rio porque Leo quedó lleno de lodo.
+    preguntas:
+      - {nv: literal, p: "¿Qué vio Leo en el patio?", o: ["Un charco", "Un perro", "Una pelota"], r: 0}
+      - {nv: literal, p: "¿De qué color eran sus botas?", o: ["🟡", "🔴", "🔵"], r: 0}
+      - {nv: inferencial, p: "¿Por qué había un charco?", o: ["Porque llovió", "Porque hizo calor"], r: 0, x: "El cuento dice que llovió toda la noche."}
+      - {nv: inferencial, p: "¿Cómo se sentía Leo al saltar?", o: ["😀", "😢", "😠"], r: 0}
+      - {nv: critico, p: "¿A ti te gustaría saltar en un charco?", o: ["👍 Sí", "👎 No"], x: "Cuéntale a alguien por qué."}
+  - id: comprende-cumple-beto
+    titulo: "Leo y comprendo: el pastel de Beto"
+    nivel: preescolar
+    gusto: koala
+    lectura: >-
+      Hoy Beto cumple cinco años. Su abuela hizo un pastel de chocolate con cinco velitas. Beto sopló
+      fuerte y se apagaron todas. Luego repartió el pastel con sus primos.
+    preguntas:
+      - {nv: literal, p: "¿Cuántos años cumple Beto?", o: ["5", "3", "8"], r: 0}
+      - {nv: literal, p: "¿Quién hizo el pastel?", o: ["La abuela", "El papá", "Beto"], r: 0}
+      - {nv: inferencial, p: "¿Cuántas velitas quedaron prendidas?", o: ["Ninguna", "Todas", "Dos"], r: 0, x: "Sopló y se apagaron todas."}
+      - {nv: inferencial, p: "Beto compartió su pastel. ¿Cómo es Beto?", o: ["Amable", "Enojón"], r: 0}
+      - {nv: critico, p: "¿Qué harías tú con tu pastel?", o: ["🍰 Lo comparto", "🙈 Me lo como yo", "🎁 Guardo un pedazo para alguien"], x: "Todas son ideas. ¿Por qué elegiste esa?"}
+  - id: comprende-huerto
+    titulo: "Leo y comprendo: el huerto de la escuela"
+    nivel: primaria
+    gusto: catarina
+    lectura: >-
+      El grupo de tercero sembró rábanos, lechugas y cilantro en unas cajas de madera. Cada mañana,
+      dos alumnos regaban las plantas. Una semana nadie se acordó de regar y las lechugas se pusieron
+      tristes y caídas. Desde entonces pegaron un calendario en la puerta con el nombre de quien riega
+      cada día. A las cinco semanas cosecharon los rábanos y los comieron con limón en el recreo.
+    preguntas:
+      - {nv: literal, p: "¿Qué sembraron?", o: ["Rábanos, lechugas y cilantro", "Maíz y frijol", "Flores"], r: 0}
+      - {nv: literal, p: "¿Dónde pegaron el calendario?", o: ["En la puerta", "En el pizarrón", "En las cajas"], r: 0}
+      - {nv: literal, p: "¿Cuándo cosecharon los rábanos?", o: ["A las cinco semanas", "Al día siguiente", "En un año"], r: 0}
+      - {nv: inferencial, p: "¿Por qué se pusieron tristes las lechugas?", o: ["Les faltó agua", "Hacía frío", "Las pisaron"], r: 0, x: "Esa semana nadie regó."}
+      - {nv: inferencial, p: "¿Para qué sirve el calendario?", o: ["Para que no se olvide regar", "Para saber la fecha del examen"], r: 0}
+      - {nv: critico, p: "¿Qué te parece la idea del calendario?", o: ["Buena, así todos ayudan", "Prefiero que riegue siempre el mismo", "Se me ocurre otra idea"], x: "Explica tu respuesta en voz alta o en tu libreta."}
+  - id: comprende-perro-perdido
+    titulo: "Leo y comprendo: ¿dónde está Canelo?"
+    nivel: primaria
+    gusto: perro
+    lectura: >-
+      El sábado, Canelo se salió por la reja que alguien dejó abierta. Sofía y su papá lo buscaron por
+      toda la colonia. Hicieron un cartel con su foto y el teléfono de la casa. En la tarde llamó doña
+      Lupe, la de la tortillería: Canelo estaba dormido debajo de su mostrador. Esa noche, el papá puso
+      un candado en la reja.
+    preguntas:
+      - {nv: literal, p: "¿Por dónde se salió Canelo?", o: ["Por la reja", "Por la ventana", "Por la azotea"], r: 0}
+      - {nv: literal, p: "¿Qué le pusieron al cartel?", o: ["Su foto y el teléfono", "Solo su nombre", "Un dibujo de un gato"], r: 0}
+      - {nv: inferencial, p: "¿Por qué crees que Canelo llegó a la tortillería?", o: ["Por el olor de las tortillas", "Porque doña Lupe lo llamó", "Porque estaba cerrada"], r: 0, x: "El texto no lo dice; lo deducimos con lo que sabemos de los perros."}
+      - {nv: inferencial, p: "¿Para qué puso el papá un candado?", o: ["Para que Canelo no se vuelva a salir", "Para guardar las tortillas"], r: 0}
+      - {nv: critico, p: "¿Qué fue lo más útil para encontrar a Canelo?", o: ["El cartel", "Buscar por la colonia", "Que doña Lupe avisara"], x: "No hay respuesta mala. Di por qué lo crees."}
+  - id: comprende-robot
+    titulo: "Leo y comprendo: el robot de cartón"
+    nivel: primaria
+    gusto: cocodrilo
+    lectura: >-
+      Iker juntó cajas de cereal, tapas de refresco y un rollo de cinta. Quería hacer un robot para la
+      feria de ciencias. La primera vez, la cabeza se cayó porque la caja era muy pesada. Iker no se
+      rindió: cambió la cabeza por una caja más chica y le puso dos palitos por dentro. Al final, su
+      robot no ganó el primer lugar, pero los niños de kínder hicieron fila para tomarse una foto con él.
+    preguntas:
+      - {nv: literal, p: "¿Para qué quería Iker el robot?", o: ["Para la feria de ciencias", "Para regalarlo", "Para venderlo"], r: 0}
+      - {nv: literal, p: "¿Por qué se cayó la cabeza?", o: ["La caja era muy pesada", "Se acabó la cinta", "Se mojó"], r: 0}
+      - {nv: inferencial, p: "¿Para qué le puso palitos por dentro?", o: ["Para que la cabeza aguantara", "Para que se viera bonito"], r: 0}
+      - {nv: inferencial, p: "¿Qué palabra describe mejor a Iker?", o: ["Perseverante", "Flojo", "Miedoso"], r: 0, x: "Lo intentó otra vez cuando le salió mal."}
+      - {nv: critico, p: "Iker no ganó. ¿Crees que valió la pena?", o: ["Sí, aprendió y a los niños les gustó", "No, lo importante era ganar", "Más o menos"], x: "Cuenta una vez que algo te costó trabajo."}
+  - id: comprende-concierto
+    titulo: "Leo y comprendo: el concierto en la plaza"
+    nivel: secundaria
+    gusto: mono
+    lectura: >-
+      El municipio anunció un concierto gratis en la plaza para el viernes a las 7. Daniela convenció a
+      su mamá con un trato: si terminaba la tarea de matemáticas antes, la dejaba ir con su prima. Llegaron
+      temprano y quedaron hasta adelante. A mitad del concierto empezó a llover. Mucha gente se fue, pero el
+      grupo siguió tocando bajo una lona y la gente que se quedó cantó más fuerte. Daniela grabó un video
+      de diez segundos y lo subió con la frase: «La lluvia no nos ganó».
+    preguntas:
+      - {nv: literal, p: "¿Qué día fue el concierto?", o: ["El viernes", "El sábado", "El domingo"], r: 0}
+      - {nv: literal, p: "¿Qué trato hizo Daniela con su mamá?", o: ["Terminar la tarea antes", "Lavar los trastes", "Llevar a su hermano"], r: 0}
+      - {nv: inferencial, p: "¿Por qué quedaron hasta adelante?", o: ["Porque llegaron temprano", "Porque eran amigas del grupo", "Porque compraron boleto VIP"], r: 0, x: "Era gratis, así que no hubo boletos."}
+      - {nv: inferencial, p: "¿Qué quiere decir «La lluvia no nos ganó»?", o: ["Que se quedaron y lo disfrutaron aunque llovía", "Que no llovió", "Que hubo un concurso"], r: 0}
+      - {nv: critico, p: "¿Fue buena idea que el grupo siguiera tocando?", o: ["Sí, por la gente que se quedó", "No, era peligroso con la lluvia", "Depende de qué tan fuerte llovía"], x: "Defiende tu opinión con una razón."}
+      - {nv: critico, p: "¿Qué opinas del trato entre Daniela y su mamá?", o: ["Justo", "Injusto", "Yo haría otro trato"], x: "Si haces otro trato, escríbelo o grábalo en un audio."}
+  - id: comprende-noticia-agua
+    titulo: "Leo y comprendo: la noticia del agua"
+    nivel: secundaria
+    gusto: dinosaurio
+    lectura: >-
+      En varias colonias, el agua llega solo tres días a la semana. Un grupo de secundaria midió cuánta
+      agua se tira en su escuela y encontró dos llaves que goteaban todo el día. Calcularon que por esas
+      fugas se perdían más de 40 litros diarios. Le escribieron una carta al director con las fotos y los
+      cálculos. En dos semanas cambiaron los empaques y ahora el grupo revisa las llaves cada lunes.
+    preguntas:
+      - {nv: literal, p: "¿Cuántos días llega el agua a varias colonias?", o: ["Tres días a la semana", "Todos los días", "Un día al mes"], r: 0}
+      - {nv: literal, p: "¿Qué encontró el grupo?", o: ["Dos llaves que goteaban", "Una tubería rota en la calle", "Un tinaco vacío"], r: 0}
+      - {nv: inferencial, p: "¿Por qué crees que mandaron fotos y cálculos en la carta?", o: ["Para que les creyeran y vieran el problema", "Para decorar la carta", "Porque se los pidió el director"], r: 0}
+      - {nv: inferencial, p: "¿Qué significa «cambiaron los empaques»?", o: ["Arreglaron las llaves", "Cambiaron las cajas de la cooperativa"], r: 0, x: "El empaque es la pieza de hule que evita que la llave gotee."}
+      - {nv: critico, p: "¿Qué tan importante es una fuga de 40 litros al día?", o: ["Mucho, en un mes son más de mil litros", "Poco, es muy chiquita", "Depende de cuánta agua haya en la colonia"], x: "Haz la cuenta: 40 × 30 días."}
+      - {nv: critico, p: "¿Qué podrían revisar en tu escuela o en tu casa?", o: ["Llaves y baños", "La luz que se queda prendida", "La basura que no se separa"], x: "Elige uno y propón cómo medirlo."}
+  - id: comprende-mensaje
+    titulo: "Leo y comprendo: el mensaje del grupo"
+    nivel: secundaria
+    gusto: panda
+    lectura: >-
+      En el chat del salón alguien mandó una foto de Mateo dormido en el camión con la frase «el bello
+      durmiente». En cinco minutos había cuarenta stickers de risa. Mateo vio el chat y no dijo nada, pero
+      al día siguiente no quiso entrar al salón. Carla escribió en el chat: «Si fuera mi foto no me daría
+      risa. ¿La borramos?». Dos compañeros contestaron que sí y quien la mandó la borró.
+    preguntas:
+      - {nv: literal, p: "¿Qué mostraba la foto?", o: ["A Mateo dormido en el camión", "A Mateo jugando", "Un perro dormido"], r: 0}
+      - {nv: literal, p: "¿Qué propuso Carla?", o: ["Borrar la foto", "Mandar más stickers", "Salirse del chat"], r: 0}
+      - {nv: inferencial, p: "¿Cómo se sintió Mateo?", o: ["Avergonzado", "Orgulloso", "Feliz"], r: 0, x: "No quiso entrar al salón al día siguiente."}
+      - {nv: inferencial, p: "¿Por qué crees que nadie más dijo nada antes que Carla?", o: ["Les dio pena ir contra el grupo", "No vieron el chat", "Porque Mateo lo pidió"], r: 0}
+      - {nv: critico, p: "¿Qué opinas de lo que hizo Carla?", o: ["Hizo bien", "Debió hablar en privado con quien la mandó", "Debió avisar a un adulto"], x: "Todas pueden servir. ¿Cuál harías tú y por qué?"}
+      - {nv: critico, p: "Mandar un sticker de risa, ¿es participar en la burla?", o: ["Sí", "No", "Depende"], x: "Piensa en cómo lo vio Mateo."}
 sopa:
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
   - {id: frutas, titulo: Frutas, nivel: primaria, palabras: [PERA, UVA, MANGO, FRESA, PIÑA, KIWI, LIMON]}

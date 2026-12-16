@@ -16,15 +16,17 @@
     if (!palabras.length) { var p = document.createElement("span"); p.className = "suave"; p.textContent = "Toca los dibujos para armar lo que quieres decir"; frase.appendChild(p); return; }
     palabras.forEach(function (w) {
       var s = document.createElement("span"); s.className = "frase-picto";
-      var e = document.createElement("span"); e.textContent = w[0]; e.setAttribute("aria-hidden", "true");
+      var e;
+      if (w[2]) { e = document.createElement("img"); e.src = "arasaac/" + w[2] + ".png"; e.alt = ""; e.className = "arasaac"; }
+      else { e = document.createElement("span"); e.textContent = w[0]; e.setAttribute("aria-hidden", "true"); }
       var x = document.createElement("small"); x.textContent = w[1];
       s.appendChild(e); s.appendChild(x); frase.appendChild(s);
     });
   }
   t.addEventListener("click", function (ev) {
-    var b = ev.target.closest("[data-palabra]");
+    var b = ev.target.closest("[data-emoji]");
     if (!b) return;
-    palabras.push([b.dataset.emoji, b.dataset.palabra]);
+    palabras.push([b.dataset.emoji, b.dataset.palabra, b.dataset.a]);
     if (palabras.length > 8) palabras.shift();
     hablar(b.dataset.palabra); pinta();
   });
@@ -43,4 +45,42 @@
     setTimeout(function () { document.body.classList.remove("imprime-tablero"); }, 500);
   });
   pinta();
+
+  /* Agenda visual del día: [índice, hecho] en localStorage tf-agenda. Se guarda con la fecha para empezar limpia cada día si se quiere. */
+  var A = window.TF_AGENDA, hoy = document.getElementById("agenda-hoy");
+  if (!A || !hoy) return;
+  var ag = [];
+  try { ag = JSON.parse(localStorage.getItem("tf-agenda") || "[]"); } catch (e) { ag = []; }
+  ag = ag.filter(function (x) { return A[x[0]]; });
+  function guarda() { try { localStorage.setItem("tf-agenda", JSON.stringify(ag)); } catch (e) {} }
+  function pintaAgenda() {
+    hoy.innerHTML = "";
+    ag.forEach(function (x, k) {
+      var a = A[x[0]], li = document.createElement("li"), b = document.createElement("button");
+      b.type = "button"; b.dataset.k = k; b.className = "agenda-item" + (x[1] ? " hecho" : "");
+      b.setAttribute("aria-pressed", String(!!x[1]));
+      if (a[2]) { var im = document.createElement("img"); im.src = "arasaac/" + a[2] + ".png"; im.alt = ""; im.className = "arasaac"; b.appendChild(im); }
+      else { var e = document.createElement("span"); e.textContent = a[0]; e.setAttribute("aria-hidden", "true"); b.appendChild(e); }
+      var t = document.createElement("small"); t.textContent = a[1] + (x[1] ? " ✔" : ""); b.appendChild(t);
+      li.appendChild(b); hoy.appendChild(li);
+    });
+    document.getElementById("agenda-vacia").hidden = ag.length > 0;
+  }
+  document.querySelector(".agenda-opciones").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-ag]"); if (!b) return;
+    if (ag.length >= 12) return;
+    ag.push([+b.dataset.ag, 0]); hablar(b.dataset.palabra); guarda(); pintaAgenda();
+  });
+  hoy.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-k]"); if (!b) return;
+    var x = ag[+b.dataset.k]; x[1] = x[1] ? 0 : 1;
+    hablar(A[x[0]][1] + (x[1] ? ", ¡listo!" : "")); guarda(); pintaAgenda();
+  });
+  document.getElementById("agenda-quita").addEventListener("click", function () { ag.pop(); guarda(); pintaAgenda(); });
+  document.getElementById("agenda-nueva").addEventListener("click", function () { ag = []; guarda(); pintaAgenda(); });
+  document.getElementById("agenda-imprimir").addEventListener("click", function () {
+    document.body.classList.add("imprime-agenda"); window.print();
+    setTimeout(function () { document.body.classList.remove("imprime-agenda"); }, 500);
+  });
+  pintaAgenda();
 })();

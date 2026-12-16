@@ -1,4 +1,4 @@
-# Vida diaria: secuencias con pictogramas. juego: id de un juego relacionado (opcional).
+# Vida diaria: secuencias con pictogramas [emoji, texto, pictograma ARASAAC opcional]. juego: id de un juego relacionado (opcional).
 habilidades:
 - id: manos
   emoji: 🧼
@@ -7,16 +7,22 @@ habilidades:
   pasos:
   - - 💧
     - Me mojo las manos
+    - mojar-manos
   - - 🧼
     - Me pongo jabón
+    - jabon
   - - 👐
     - Tallo palmas, dorso y dedos
+    - tallar
   - - 🎵
     - Cuento hasta 20 o canto
+    - cantar
   - - 🚿
     - Me enjuago
+    - enjuagar-manos
   - - 🧻
     - Me seco
+    - secar-manos
 - id: vestirme
   emoji: 👕
   titulo: Vestirme
@@ -24,16 +30,22 @@ habilidades:
   pasos:
   - - 🩲
     - Ropa interior
+    - ropa-interior
   - - 👖
     - Pantalón o falda
+    - pantalon
   - - 👕
     - Playera
+    - playera
   - - 🧦
     - Calcetines
+    - calcetines
   - - 👟
     - Zapatos
+    - zapatos
   - - 🪞
     - Me miro en el espejo
+    - espejo
 - id: dientes
   emoji: 🪥
   titulo: Lavarme los dientes
@@ -41,16 +53,21 @@ habilidades:
   pasos:
   - - 🪥
     - Tomo mi cepillo
+    - cepillo
   - - 🧴
     - Pongo poquita pasta
+    - pasta
   - - 😁
     - Cepillo arriba y abajo
+    - cepillar
   - - 👅
     - Cepillo la lengua
   - - 💦
     - Me enjuago la boca
+    - enjuagar-boca
   - - 🧽
     - Lavo el cepillo
+    - lavar-cepillo
 - id: calle
   emoji: 🚦
   titulo: Cruzar la calle
@@ -58,14 +75,18 @@ habilidades:
   pasos:
   - - ✋
     - Me detengo en la banqueta
+    - banqueta
   - - 🤝
     - Doy la mano a un adulto
   - - 🚦
     - Espero el verde o que no vengan carros
+    - semaforo-verde
   - - 👀
     - Miro a los dos lados
+    - mirar
   - - 🚸
     - Cruzo caminando, sin correr
+    - cruzar
 - id: dinero
   emoji: 🪙
   titulo: Usar el dinero
@@ -73,6 +94,7 @@ habilidades:
   pasos:
   - - 🛒
     - Elijo lo que quiero comprar
+    - elegir
   - - 🏷️
     - Veo cuánto cuesta
   - - 🪙
@@ -88,13 +110,18 @@ habilidades:
   pasos:
   - - 🧼
     - Me lavo las manos
+    - lavar-manos
   - - 🪑
     - Me siento a la mesa
+    - sentarse
   - - 🍽️
     - Uso cuchara o tenedor
+    - cuchara
   - - 😋
     - Mastico con la boca cerrada
   - - 🙏
     - Doy las gracias
+    - gracias
   - - 🧽
     - Llevo mi plato al fregadero
+    - fregadero
