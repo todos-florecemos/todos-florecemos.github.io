@@ -1,0 +1,280 @@
+# Tecnología que incluye: apps y herramientas por necesidad.
+# Sale del libro de la maestra «Tecnología que incluye» (2026), que a su vez creció de su
+# «Catálogo de plataformas y herramientas digitales» de la licenciatura.
+# Enlaces revisados por la maestra en noviembre de 2026. Antes de agregar una app, pásala por las 8 preguntas.
+# Cada app: n (nombre), que, para (opcional), donde, costo, url, ojo (opcional).
+intro: >-
+  Apps y funciones del celular que ayudan a quitar barreras, revisadas una por una. Casi todas se
+  proponen para usarse acompañadas: un adulto al lado, con un propósito claro y por poco tiempo.
+
+celular:
+  texto: >-
+    Antes de descargar nada, abre Ajustes en el celular y busca «Accesibilidad». Muchas veces ahí ya
+    está lo que necesitas, gratis y sin anuncios.
+  tabla:
+  - ["Leer la pantalla en voz alta", "TalkBack", "VoiceOver"]
+  - ["Agrandar", "Lupa y tamaño de texto", "Zoom"]
+  - ["Usar el teléfono con la voz", "Voice Access", "Control por voz"]
+  - ["Usar botones externos o gestos", "Accesibilidad con interruptores", "Control por botón y AssistiveTouch"]
+  - ["Subtítulos de cualquier audio", "Subtítulos instantáneos", "Subtítulos generados"]
+  - ["Límites de tiempo", "Bienestar digital y Family Link", "Tiempo de uso"]
+  consejo: >-
+    Cuando una familia pregunte qué app descargar, muchas veces la mejor respuesta es «ninguna, ya la
+    tienes; te enseño dónde está».
+
+preguntas:
+- ["🗣️", "¿Está en la lengua que necesita mi alumno?", "Una app de señas de España o Guatemala no enseña Lengua de Señas Mexicana."]
+- ["💸", "¿Es gratis de verdad?", "Muchas son gratis al principio y luego cobran."]
+- ["📢", "¿Tiene anuncios?", "Pruébala unos minutos antes de dársela a un niño."]
+- ["🎂", "¿Es para su edad?", "Hay apps que piden 13 o 17 años."]
+- ["🔒", "¿Qué datos pide?", "Desconfía si una app para niños pide ubicación, contactos o micrófono sin necesidad."]
+- ["📶", "¿Funciona sin internet?", "En muchas escuelas no hay buena señal."]
+- ["🔄", "¿Sigue actualizada?", "Mira la fecha de la última actualización."]
+- ["🔬", "¿Lo que promete está comprobado?", "Desconfía de «mejora la memoria» o «aumenta la inteligencia»."]
+
+pantalla: >-
+  La OMS recomienda que los menores de 2 años no pasen tiempo sentados frente a una pantalla y que
+  de 2 a 4 años sea una hora al día como máximo. La app es un apoyo dentro de una actividad: no
+  sustituye al juego, al cuento ni a la plática.
+
+necesidades:
+- id: auditiva
+  emoji: 👂
+  titulo: Discapacidad auditiva
+  idea: >-
+    Antes de buscar apps, revisa cómo das la clase: que te vean la cara, primero escribe y luego
+    explica, videos con subtítulos y señas básicas para todo el grupo.
+  casa: Subtítulos siempre activados en la tele y los videos. Es práctica de lectura diaria.
+  apps:
+  - n: Transcripción instantánea
+    que: Escribe en pantalla lo que se dice cerca del celular y avisa de sonidos como el timbre.
+    para: Alumnos con hipoacusia o sordos que ya leen.
+    donde: Android
+    costo: Gratis
+    url: https://play.google.com/store/apps/details?id=com.google.audio.hearing.visualization.accessibility.scribe
+    ojo: Necesita internet para transcribir y funciona mejor cuando habla una sola persona.
+  - n: InterSeña
+    que: Curso de LSM con más de 120 lecciones, diccionario, videos y juegos.
+    para: Familias y maestros que empiezan.
+    donde: iPhone
+    costo: Gratis
+    url: https://apps.apple.com/us/app/id1570543920
+    ojo: Las señas cambian según la región. Confírmalas con USAER o la comunidad sorda.
+  - n: "Dilo en señas: El origen"
+    que: Juego con 89 señas de LSM en 7 categorías. No hace falta saber leer.
+    para: Niños sordos pequeños y sus familias.
+    donde: iPhone y iPad
+    costo: Gratis
+    url: https://apps.apple.com/us/app/id6445926999
+  - n: Manos con voz
+    que: Diccionario de LSM con cientos de fotos, en el sitio de Educación Especial de la SEP.
+    donde: PDF
+    costo: Gratis
+    url: https://educacionespecial.sep.gob.mx/storage/recursos/2023/05/xzrfl019nV-4Diccionario_lengua_%20Senas.pdf
+    ojo: Una foto no muestra el movimiento. Combínalo con videos, como los de Manos que hablan.
+  - n: Curso de LSM (Fundación Carlos Slim)
+    que: Curso en línea de 4 niveles, de lo básico a cómo se arman oraciones. Busca «Lengua de señas mexicana».
+    donde: Web
+    costo: Gratis, con registro
+    url: https://capacitateparaelempleo.org
+  evitar: "StorySign, TeCuento y Kitsord usan señas de otros países. La idea de TeCuento sí sirve: graben cuentos propios en LSM con el celular."
+
+- id: visual
+  emoji: 👁️
+  titulo: Discapacidad visual
+  idea: >-
+    Di en voz alta lo que escribes y cambia «esto» por «la operación de la izquierda». Un archivo
+    digital lo puede leer el celular en voz alta; una fotocopia, muchas veces no.
+  casa: Prueben juntos TalkBack o VoiceOver. El teclado braille de TalkBack funciona en español.
+  apps:
+  - n: Seeing AI
+    que: Usa la cámara para leer textos y documentos, describir escenas y reconocer billetes.
+    para: Personas ciegas o con baja visión.
+    donde: Android y iPhone
+    costo: Gratis
+    url: https://www.seeingai.com/android
+  - n: Lookout
+    que: Lee textos, billetes, etiquetas de alimentos y objetos, en español.
+    donde: Android
+    costo: Gratis
+    url: https://play.google.com/store/search?q=Lookout%20Google&c=apps
+  - n: Be My Eyes
+    que: Videollamada con un voluntario que ve y ayuda a leer o encontrar algo.
+    donde: Android y iPhone
+    costo: Gratis
+    url: https://bemyeyes.com/mobile-app
+    ojo: En iPhone es para mayores de 17. Úsala con adolescentes mayores y adultos de la familia.
+  - n: "Brailliac: Braille Tutor"
+    que: Enseña braille con ejercicios; funciona con lector de pantalla y vibración.
+    para: Docentes de apoyo, familias y alumnos.
+    donde: Android
+    costo: Gratis con funciones de pago
+    url: https://play.google.com/store/apps/details?id=com.lukeneedham.brailletutor
+    ojo: Está en inglés.
+
+- id: motriz
+  emoji: ♿
+  titulo: Discapacidad motriz
+  idea: >-
+    Más tiempo, fotos del pizarrón para no copiar y otras formas de responder: en voz alta,
+    señalando o con un audio. Pregunta antes de ayudar.
+  casa: El alumno y su familia suelen saber qué le funciona. Pídanle que les enseñe.
+  apps:
+  - n: HeadMouse
+    que: Mueve el cursor con la cabeza y hace clic con gestos de la cara, usando la cámara web.
+    donde: Computadora con Windows
+    costo: Gratis
+    url: http://robotica.udl.cat/headmouse.htm
+  - n: Voice Access
+    que: Usa el teléfono solo con la voz. Pone un número junto a cada botón para tocarlo diciéndolo.
+    para: Quien tiene dificultad con la pantalla táctil por parálisis, temblor o una lesión.
+    donde: Android (en iPhone, Control por voz)
+    costo: Gratis
+    url: https://play.google.com/store/apps/details?id=com.google.android.apps.accessibility.voiceaccess
+
+- id: intelectual
+  emoji: 🧠
+  titulo: Discapacidad intelectual
+  idea: >-
+    Una instrucción a la vez, con un dibujo al lado. Primero lo concreto (contar fichas) y luego lo
+    abstracto. Repetir en contextos distintos: juego, canción, tarea.
+  casa: Un horario del día con pictogramas en el refrigerador ayuda a saber qué sigue.
+  apps:
+  - n: Yo también leo
+    que: Enseña a leer con el método global, uniendo imagen, texto y audio personalizables.
+    para: Niños desde 4 años con síndrome de Down, autismo u otras dificultades.
+    donde: Varias
+    costo: Ver página
+    url: https://yotambienleo.com/descarga-yo-tambien-leo/
+  - n: ARASAAC
+    que: Más de 11 500 pictogramas para horarios, instrucciones, cuentos adaptados y tableros.
+    donde: Web
+    costo: Gratis (CC BY-NC-SA)
+    url: https://arasaac.org
+  - n: SoniGrama
+    que: El niño escucha un sonido y toca la imagen que corresponde.
+    donde: Android
+    costo: Gratis
+    url: https://play.google.com/store/apps/details?id=com.globant.labs.sonigrama.android
+  - n: Silabando
+    que: Sílabas directas y trabadas, contar sílabas y escribir la palabra.
+    donde: Android y iPad
+    costo: Gratis con compras
+    url: https://play.google.com/store/apps/details?id=com.appsbergman.silabando
+
+- id: psicosocial
+  emoji: 💛
+  titulo: Discapacidad psicosocial y emociones
+  idea: >-
+    Aquí las apps ayudan menos. Rutinas claras, un rincón de calma y palabras para nombrar lo que se
+    siente. La maestra observa, escucha y canaliza; el diagnóstico le toca a un especialista.
+  casa: "Pregunten en la cena «¿qué fue lo mejor y lo más difícil de tu día?». Abre la puerta para cuando haga falta."
+  apps:
+  - n: iSecuencias Lite
+    que: Secuencias de imágenes de la vida diaria para ordenar y anticipar qué pasa después.
+    donde: Android y iPad
+    costo: Gratis (10 secuencias; la completa es de pago)
+    url: https://play.google.com/store/apps/details?id=air.com.fundacionplanetaimaginario.isequenceslite
+  - n: Proyect@ Emociones
+    que: Ayuda a reconocer expresiones emocionales propias y de los demás.
+    donde: Android
+    costo: Gratis
+    url: https://play.google.com/store/search?q=Proyect%40%20Emociones&c=apps
+  evitar: "Wysa no se recomienda para alumnos: no es para crisis y Common Sense Media la calificó de riesgo inaceptable para adolescentes. Si alguien necesita hablar, que hable con una persona: la Línea de la Vida es 800 911 2000, gratis y las 24 horas."
+
+- id: tea
+  emoji: 🧩
+  titulo: Autismo (TEA)
+  idea: >-
+    Anticipa los cambios con imágenes, usa una agenda visual y di exactamente lo que esperas, sin
+    ironías. Sus intereses son la mejor puerta: si le encantan los dinosaurios, que el problema sea de dinosaurios.
+  casa: Vean fotos de los lugares a los que van a ir antes de ir. Saber qué esperar baja la ansiedad.
+  apps:
+  - n: Día a Día
+    que: Diario visual con calendario para anticipar lo que viene y platicar de lo que pasó.
+    donde: Android y iPhone
+    costo: Revisar en la tienda
+    url: https://apps.apple.com/mx/app/d%C3%ADa-a-d%C3%ADa/id723667300
+  - n: ARASAAC
+    que: Pictogramas gratis para agendas visuales, historias sociales y tableros.
+    donde: Web
+    costo: Gratis
+    url: https://arasaac.org
+
+- id: tdah
+  emoji: ⚡
+  titulo: TDAH
+  idea: >-
+    Instrucciones cortas, tareas en partes con palomita al terminar, pausas con propósito (repartir
+    hojas, llevar un recado) y tiempo visible. Elogia lo que sí hizo, de forma concreta y en el momento.
+  casa: Un lugar fijo para la tarea, sin tele, en bloques cortos con descansos para moverse.
+  apps:
+  - n: El temporizador del celular
+    que: Muestra cuánto falta y organiza los bloques de tarea. Ya viene instalado.
+    donde: Cualquier celular
+    costo: Incluido
+    url: ""
+  - n: TDAH Trainer
+    que: Juegos diarios de 10 minutos de atención, cálculo y coordinación, para 4 a 12 años.
+    donde: Android
+    costo: Revisar en la tienda
+    url: https://play.google.com/store/search?q=TDAH%20Trainer&c=apps
+    ojo: Es un complemento, no un tratamiento.
+  evitar: "Los «juegos para entrenar el cerebro» como Lumosity no tienen pruebas de mejorar la escuela o la vida diaria; la empresa pagó 2 millones de dólares en EE. UU. por anunciarlo sin pruebas. Pueden ser un rato entretenido, pero no los presentes como tratamiento."
+
+- id: sobresalientes
+  emoji: 🚀
+  titulo: Aptitudes sobresalientes
+  idea: >-
+    Enriquecer en lugar de dar más de lo mismo: una pregunta abierta, un problema más profundo o un
+    proyecto con producto visible. Que enseñe a veces, pero sin volverlo tu ayudante permanente.
+  casa: Pregúntenle qué le gustaría inventar o investigar y búsquenlo juntos.
+  apps:
+  - n: Scratch y ScratchJr
+    que: Programar historias y juegos con bloques de colores. ScratchJr es para 5 a 7 años.
+    donde: Web y tableta
+    costo: Gratis
+    url: https://scratch.mit.edu
+  - n: Khan Academy
+    que: Lecciones y ejercicios de matemáticas y ciencias a su ritmo, más allá de su grado.
+    donde: Web y apps
+    costo: Gratis, sin compras
+    url: https://es.khanacademy.org
+  - n: Rey de las Matemáticas
+    que: Juego de cálculo mental donde subes de granjero a rey.
+    donde: Android y iPhone
+    costo: Gratis con versión de pago
+    url: https://play.google.com/store/search?q=Rey%20de%20las%20Matematicas&c=apps
+  evitar: "Brainly sirve para comparar y discutir respuestas, no para copiarlas: las escriben otros usuarios o una IA y pueden estar mal."
+
+- id: lectoescritura
+  emoji: ✏️
+  titulo: Dificultades para leer y escribir
+  idea: >-
+    Juegos de rimas y sílabas con palmadas, letras que se ven, se dicen y se trazan en arena o
+    plastilina. En ciencias, léele las preguntas: evalúa lo que sabe, no cómo lee. Nunca lo pongas a
+    leer en voz alta sin avisarle antes.
+  casa: Lean juntos un ratito cada día, una parte cada quien. Que sea un momento agradable.
+  apps:
+  - n: "Aprender a Leer: Silabario"
+    que: Método silábico con unos cien niveles, una sílaba nueva por nivel.
+    donde: Android y iPhone
+    costo: Gratis
+    url: https://apps.apple.com/us/app/aprender-a-leer-silabario/id1198421649
+  - n: Silabando
+    que: Contar sílabas, encontrar la sílaba tónica, leer y escribir la palabra.
+    donde: Android y iPad
+    costo: Gratis con compras
+    url: https://play.google.com/store/apps/details?id=com.appsbergman.silabando
+  - n: ¡Leo y escribo!
+    que: Las 36 lecciones de este sitio, con voz, juegos de sonidos y hojas para imprimir.
+    donde: Este sitio
+    costo: Gratis
+    url: leo.html
+
+familia:
+- Pruébala tú primero con las 8 preguntas.
+- "Explica para qué: «le ayuda a practicar las sílabas que estamos viendo»."
+- Enséñales a usarla. Cinco minutos a la salida valen más que un enlace.
+- "Pon un tiempo: «diez minutos, tres veces por semana»."
+- A las dos semanas pregunta cómo les fue. Si no funciona, se cambia.
