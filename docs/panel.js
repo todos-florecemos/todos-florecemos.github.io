@@ -128,8 +128,9 @@
 
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
+    var nc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto).length : 0;
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -943,6 +944,10 @@
     Object.keys(datos.alertas).forEach(function (c) { if (datos.alumnos[c]) alertasDe(c).forEach(function (x) { todas.push([c, x]); }); });
     todas.sort(function (a, b) { return (a[1].v ? 1 : 0) - (b[1].v ? 1 : 0) || b[1].t - a[1].t; });
     if (!todas.length) raiz.appendChild(el("p", { class: "tarjeta", texto: "No hay alertas. 🌷" }));
+    var pc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto) : [];
+    if (pc.length) raiz.appendChild(el("div", { class: "tarjeta amarillo" }, [el("h2", { texto: "⏰ Plan de la escuela: acciones por vencer" }),
+      el("ul", {}, pc.slice(0, 8).map(function (x) { return el("li", { texto: x.p + " · " + (x.dias < 0 ? "vencida hace " + (-x.dias) + " días" : x.dias === 0 ? "vence hoy" : "vence en " + x.dias + " días") }); })),
+      el("a", { class: "boton sec chico", href: "#contexto", texto: "Ir al análisis del contexto" })]));
     todas.slice(0, 80).forEach(function (par) {
       var c = par[0], a = datos.alumnos[c], p = datos.perfiles[c] || {};
       raiz.appendChild(el("div", { class: "tarjeta fila alerta-tarjeta" }, [
@@ -1094,7 +1099,7 @@
         };
         lector.readAsDataURL(f);
       } }, ["Guardar"]), estado]));
-    var pr = datos.privado || {}, ids = Object.keys(pr).sort(function (a, b) { return pr[b].t - pr[a].t; });
+    var pr = datos.privado || {}, ids = Object.keys(pr).filter(function (k) { return k !== "contexto"; }).sort(function (a, b) { return pr[b].t - pr[a].t; });
     var mios = el("div", { class: "tarjeta" }, [el("h2", { texto: "Mis PDF privados (" + ids.length + ")" })]);
     if (!ids.length) mios.appendChild(el("p", { class: "suave", texto: "Todavía no guardas ninguno." }));
     ids.forEach(function (id) {
@@ -1187,6 +1192,23 @@
     raiz.appendChild(t);
   }
 
+  /* ---------- análisis del contexto de la escuela (contexto.js) ---------- */
+  function vistaContexto() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#contexto"));
+    raiz.appendChild(el("h1", { texto: "🏫 Análisis del contexto de la escuela" }));
+    raiz.appendChild(el("p", { texto: "El formato oficial de inicio de ciclo: cuestionario de cultura, política y práctica, diagnóstico y plan de prioridades. Solo tu cuenta lo ve. " }, [
+      el("a", { href: "contexto.html", target: "_blank", rel: "noopener", texto: "Cómo se llena" })]));
+    var caja = el("div", { class: "ctx" }); raiz.appendChild(caja);
+    if (!window.TFContexto) { caja.appendChild(el("p", { texto: "No se pudo cargar la herramienta. Recarga la página." })); return; }
+    window.TFContexto.montar(caja, { panel: true, store: {
+      ciclos: function () { return N.panel.contexto().then(function (x) { datos.privado = datos.privado || {}; datos.privado.contexto = x; return JSON.parse(JSON.stringify(x)); }); },
+      guardar: function (c, d) { return N.panel.guardarContexto(c, d).then(function () { datos.privado = datos.privado || {}; (datos.privado.contexto = datos.privado.contexto || {})[c] = d; }); },
+      subirFoto: N.panel.fotoEvidencia, verFoto: N.panel.verFotoEvidencia, borrarFoto: N.panel.borrarFotoEvidencia,
+      encuestas: N.panel.encuestas, respuestas: N.panel.respuestasEncuestas,
+      crearEncuesta: N.panel.crearEncuesta, abrirEncuesta: N.panel.abrirEncuesta, borrarEncuesta: N.panel.borrarEncuesta
+    } });
+  }
+
   /* ---------- contextos ---------- */
   function vistaContextos() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#contextos"));
@@ -1232,6 +1254,7 @@
     else if (h === "#material") vistaMaterial();
     else if (h === "#buzon") vistaBuzon();
     else if (h === "#mimaterial") vistaMiMaterial();
+    else if (h === "#contexto") vistaContexto();
     else if (h === "#proyectar") vistaProyectar();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();

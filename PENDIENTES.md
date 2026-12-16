@@ -13,6 +13,10 @@ Sin esto el sitio funciona, pero los alumnos juegan sin código y el panel no ab
 7. ✅ **Authentication → Usuarios** → copia el **UID** de la cuenta de Pamela y pásaselo a Claude.
 8. ✅ El UID ya está en `herramientas/firebase/reglas.json`. Hecho (2026-12-08): copiado ese archivo completo en **Realtime Database → Reglas** y publicar.
 
+## 1a. Reglas nuevas para las encuestas del análisis del contexto (2026-12-16)
+
+Copia otra vez **todo** `herramientas/firebase/reglas.json` en **Realtime Database → Reglas** y publica. Agrega `encuestas-contexto` y `resp-contexto`. Sin esto el cuestionario, el plan y las fotos sí funcionan, pero no se pueden crear encuestas para colegas y familias.
+
 ## 1b. Prueba de punta a punta en el celular (10 minutos)
 
 Ya se probó completa en modo demostración (`?local=1`). Falta hacerla con Firebase real, porque desde el servidor de Claude no se llega a Firebase. Usa dos aparatos: la computadora (maestra) y un celular (alumno).
