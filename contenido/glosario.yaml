@@ -100,3 +100,30 @@ terminos:
 - termino: Corresponsabilidad
   para: familias
   definicion: Idea de que la escuela y la familia trabajan juntas y se comparten la tarea de apoyar al alumno. Ninguna de las dos lo logra sola.
+- termino: Comprensión lectora
+  para: todos
+  definicion: 'Entender lo que se lee, no solo pronunciar las palabras. Se trabaja en tres niveles: literal (lo que el texto dice), inferencial (lo que da a entender) y crítico (lo que opino del texto y por qué).'
+  ejemplo: Después de leer un cuento, preguntar quién era el personaje (literal), cómo se sentía (inferencial) y si estuvo bien lo que hizo (crítico).
+- termino: TICCAD
+  para: maestros
+  definicion: Tecnologías de la Información, Comunicación, Conocimiento y Aprendizaje Digitalizado. Es usar la tecnología para aprender, crear y participar, no solo para consumir información.
+  ejemplo: Que un equipo lea un texto y grabe un pódcast con su opinión, en lugar de copiar un resumen.
+- termino: Aprendizaje en el Servicio (ApS)
+  para: maestros
+  definicion: Forma de trabajar en la que el grupo aprende mientras hace algo útil para su escuela o su comunidad. Participan todos, cada quien desde lo que puede hacer.
+  ejemplo: Un huerto escolar donde se aprenden las partes de la planta y la alimentación sana mientras se cultiva para la escuela.
+- termino: Investigación-acción
+  para: maestros
+  definicion: Forma de mejorar la propia práctica en ciclos de planear, actuar, observar y reflexionar. Lo que se observa en un ciclo cambia la planeación del siguiente.
+- termino: Ejercicios Integradores del Aprendizaje (EIA)
+  para: maestros
+  definicion: Ejercicios de diagnóstico que la SEP aplica al inicio del ciclo, de 3.º de primaria a 3.º de secundaria. Sirven para planear según lo que el grupo ya sabe; no son para calificar.
+- termino: Lectura fácil
+  para: todos
+  definicion: Forma de escribir con frases cortas, palabras de todos los días e imágenes de apoyo, para que más personas entiendan.
+- termino: Lector de pantalla
+  para: todos
+  definicion: Función del celular o la computadora que lee en voz alta lo que aparece en la pantalla. En Android se llama TalkBack y en iPhone, VoiceOver.
+- termino: Método global
+  para: maestros
+  definicion: Forma de enseñar a leer que empieza con palabras completas unidas a una imagen, luego pasa a sílabas y al final a letras. Se usa mucho con alumnos con síndrome de Down.

@@ -95,3 +95,10 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Service worker: páginas y archivos sin `?v=` van primero a internet (`cache: "no-cache"`); solo lo que tiene `?v=` y twemoji/ sale de la copia. Así la mascota y las páginas se actualizan solas.
 - Modo proyectar (solo desde el panel, vista #proyectar; también `?proyectar=1`, sin enlazar en lo público): clase `proyectando` en <html> desde PRE, guardada en localStorage `tf-proyectar`. Oculta `[data-privado]`, enlaces a panel/diario/buzón y las páginas de PRIVADAS (se ve una cubierta). Todo lo que muestre datos de alumnos o familias debe llevar `data-privado` o entrar en PRIVADAS.
 - Lluvi en el sitio (2026-12-12): en los juegos aparece en la retroalimentación (`aviso()` en juegos.js: feliz si acierta, calma si falla); al terminar, riega la flor (`.riego`); en el jardín da un mensaje (`.lluvi-dice`). En calma respira (img dentro de #resp-circulo) y el temporizador es una gota que se vacía (GOTA_TEMPORIZADOR en build.py; calma.js mueve #t-agua). En la portada saluda según la hora del aparato y da la seña del día (script de `sena_del_dia()`).
+
+## Documentos de la maestra (2026-12-16)
+- FUNDAMENTOS.md: lo que dicen su tesis (comprensión lectora con TICCAD), su libro «Tecnología que incluye» y sus otros documentos, cómo se refleja en el sitio y la lista de revisión antes de agregar algo. Leerlo antes de crear secciones nuevas.
+- apps.html (`contenido/apps.yaml`): apps por necesidad, lo que trae el celular, 8 preguntas para elegir. El libro completo en Material (`tecnologia-que-incluye.pdf`, sin la marca de Xodo).
+- leer.html (`contenido/leer.yaml`): niveles literal/inferencial/crítico, 11 actividades con ajuste inclusivo, recomendaciones y rúbrica. Juego `clasifica:niveles-lectura`.
+- docentes.yaml `proyectos`: Sembrando salud (huerto ApS), elogios y disciplina, diagnóstico EIA. `boton_juego()` en build.py falla si el id del juego no existe.
+- No se publican la tesis, el informe de prácticas ni el catálogo original (datos de personas y escuelas; el catálogo quedó superado por el libro).

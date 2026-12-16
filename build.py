@@ -37,6 +37,8 @@ AVISOS = cargar("avisos.yaml").get("avisos") or []
 FAMILIAS = cargar("familias.yaml")
 CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
 DOCENTES = cargar("docentes.yaml")
+APPS = cargar("apps.yaml")
+LEER = cargar("leer.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
 COMUNICA = cargar("comunicacion.yaml").get("categorias") or []
 LSM = cargar("lsm.yaml")
@@ -75,10 +77,13 @@ HUBS = {
         ("comunicacion.html", "💬", "Tablero de comunicación", "Para pedir y decir con dibujos.", "cielo"),
         ("calma.html", "🍃", "Rincón de calma", "Para los momentos difíciles.", "menta"),
         ("dua.html#familias", "🧩", "¿Qué es el DUA?", "Cómo aprende su hijo en la escuela.", "rosa"),
+        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas y lo que ya trae su celular.", "menta"),
     ]),
     "docentes.html": ("👩‍🏫", "Para maestros", "cielo", [
         ("panel.html", "🔐", "Panel de la maestra", "Alumnos, avance, metas y alertas.", "lavanda"),
         ("dua.html", "🧩", "DUA", "Planear pensando en todos.", "rosa"),
+        ("leer.html", "🔍", "Leer para comprender", "Actividades probadas para los tres niveles de lectura.", "durazno"),
+        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "menta"),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
         ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
@@ -89,7 +94,8 @@ HUBS = {
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html"}
+         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
+         "apps.html": "docentes.html", "leer.html": "docentes.html"}
 NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
@@ -860,9 +866,107 @@ def docentes():
               + puertas("docentes.html")
               + f'<details class="tarjeta plegable"><summary>🪜 Cinco pasos para empezar</summary><p>{esc(DOCENTES.get("intro", ""))}</p><ol class="pictos pasos-docente">{pasos}</ol></details>'
               + '<h2>Ideas según la necesidad</h2><p class="suave">Toca una para abrirla. Úsalas como menú, no como receta.</p>'
-              + f'<div class="necesidades">{nec}</div>')
+              + f'<div class="necesidades">{nec}</div>'
+              + '<h2>Proyectos y guías cortas</h2>' + proyectos_docente())
     return pagina("docentes.html", "Para maestros", cuerpo,
                   "Estrategias de inclusión y ajustes razonables por tipo de necesidad para maestras y maestros de preescolar, primaria y secundaria.")
+
+
+def nombre_juego(jid):
+    tipo, i = jid.split(":", 1)
+    for b in JUEGOS.get(tipo, []):
+        if b["id"] == i:
+            return b["titulo"]
+    raise SystemExit(f"Juego {jid} no existe en juegos.yaml")
+
+
+def boton_juego(jid, clase="boton sec chico"):
+    return f'<a class="{clase}" href="juegos.html#jugar/{esc(jid)}/solo">🎮 {esc(nombre_juego(jid))}</a>'
+
+
+def proyectos_docente():
+    out = []
+    for pr in DOCENTES.get("proyectos", []):
+        secs = "".join(f'<h3>{esc(t)}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in xs)}</ul>' for t, xs in pr["secciones"])
+        juegos = pr.get("juegos") or []
+        jl = f'<p class="botones">{"".join(boton_juego(j) for j in juegos)}</p>' if juegos else ""
+        out.append(f'<details class="tarjeta necesidad" id="{esc(pr["id"])}"><summary><span aria-hidden="true">{pr["emoji"]}</span> {esc(pr["titulo"])}</summary>'
+                   f'<p>{esc(pr["resumen"])}</p>{secs}{jl}</details>')
+    return f'<div class="necesidades">{"".join(out)}</div>'
+
+
+def apps_pagina():
+    def enlace(a):
+        u = a.get("url") or ""
+        if not u:
+            return ""
+        ext = u.startswith("http")
+        attrs = ' target="_blank" rel="noopener"' if ext else ""
+        return f'<a class="boton sec chico" href="{esc(u)}"{attrs}>{"Abrir ↗" if ext else "Abrir"}</a>'
+    def app(a):
+        para = f'<p><strong>Para quién:</strong> {esc(a["para"])}</p>' if a.get("para") else ""
+        ojo = f'<p class="app-ojo">⚠️ {esc(a["ojo"])}</p>' if a.get("ojo") else ""
+        return (f'<article class="app"><h4>{esc(a["n"])}</h4><p class="etiquetas"><span class="pastilla">{esc(a["donde"])}</span>'
+                f'<span class="pastilla">{esc(a["costo"])}</span></p><p>{esc(a["que"])}</p>{para}{ojo}{enlace(a)}</article>')
+    nec = []
+    for n in APPS["necesidades"]:
+        evitar = f'<p class="tarjeta amarillo app-evitar">🚫 {esc(n["evitar"])}</p>' if n.get("evitar") else ""
+        nec.append(f'<details class="tarjeta necesidad" id="{esc(n["id"])}"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
+                   f'<p><strong>🏫 Primero, en el salón:</strong> {esc(n["idea"])}</p><p><strong>🏡 En casa:</strong> {esc(n["casa"])}</p>'
+                   f'<div class="apps">{"".join(app(a) for a in n["apps"])}</div>{evitar}</details>')
+    cel = APPS["celular"]
+    filas = "".join(f"<tr><th scope=\"row\">{esc(f[0])}</th><td>{esc(f[1])}</td><td>{esc(f[2])}</td></tr>" for f in cel["tabla"])
+    preg = "".join(f'<li><span aria-hidden="true">{p[0]}</span><div><strong>{esc(p[1])}</strong><br><small>{esc(p[2])}</small></div></li>' for p in APPS["preguntas"])
+    fam = "".join(f"<li>{esc(x)}</li>" for x in APPS["familia"])
+    libro = next((m for m in MATERIAL if m["archivo"] == "tecnologia-que-incluye.pdf"), None)
+    bl = (f'<p class="tarjeta lavanda">📘 Todo esto sale del libro <strong>Tecnología que incluye</strong> de la maestra Pamela, con más detalle, '
+          f'lo que dice la ley y las fuentes de cada dato. <a class="boton chico" href="material/{libro["archivo"]}" download>⬇️ Descargar el libro (PDF)</a></p>') if libro else ""
+    indice = "".join(f'<a href="#{esc(n["id"])}" class="pastilla">{n["emoji"]} {esc(n["titulo"])}</a> ' for n in APPS["necesidades"])
+    cuerpo = (cabeza("📱", "Tecnología que incluye", APPS["intro"], "menta") + bl
+              + f'<section class="tarjeta"><h2>📲 Lo que ya trae tu celular</h2><p>{esc(cel["texto"])}</p>'
+              f'<div class="tabla-scroll"><table class="tabla-apps"><thead><tr><th scope="col">Para</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead><tbody>{filas}</tbody></table></div>'
+              f'<p class="suave">💡 {esc(cel["consejo"])}</p></section>'
+              + f'<h2>Por necesidad</h2><p class="indice-vida">{indice}</p><div class="necesidades">{"".join(nec)}</div>'
+              + f'<section class="tarjeta" id="elegir"><h2>🧐 Ocho preguntas antes de recomendar una app</h2><ol class="preguntas-app">{preg}</ol>'
+              f'<p class="suave">⏳ {esc(APPS["pantalla"])}</p></section>'
+              + f'<section class="tarjeta" id="familias"><h2>🤝 Cómo recomendar una app a una familia</h2><ol>{fam}</ol></section>')
+    return pagina("apps.html", "Tecnología que incluye", cuerpo,
+                  "Apps y funciones del celular revisadas para alumnos con discapacidad auditiva, visual, motriz, intelectual, autismo, TDAH, aptitudes sobresalientes y dificultades de lectura.")
+
+
+def leer_pagina():
+    niv = {n["id"]: n for n in LEER["niveles"]}
+    escalera = "".join(
+        f'<div class="seccion {esc(n["color"])} nivel-lectura"><span class="emoji" aria-hidden="true">{n["emoji"]}</span>'
+        f'<strong>{esc(n["titulo"])}</strong><small><em>{esc(n["lema"])}</em></small><small>{esc(n["texto"])}</small>'
+        f'<ul class="preguntas-nivel">{"".join(f"<li>{esc(q)}</li>" for q in n["preguntas"])}</ul></div>' for n in LEER["niveles"])
+    bloques = []
+    for nid, n in niv.items():
+        acts = []
+        for a in [a for a in LEER["actividades"] if a["nivel"] == nid]:
+            juego = f'<p>{boton_juego(a["juego"], "boton chico")}</p>' if a.get("juego") else ""
+            acts.append(f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{a["emoji"]}</span> {esc(a["titulo"])}</summary>'
+                        f'<p>{esc(a["que"])}</p><ol>{"".join(f"<li>{esc(x)}</li>" for x in a["pasos"])}</ol>'
+                        f'<p class="app-ojo">🧩 <strong>Para que nadie se quede fuera:</strong> {esc(a["ajuste"])}</p>{juego}</details>')
+        bloques.append(f'<h3 class="titulo-nivel"><span aria-hidden="true">{n["emoji"]}</span> Nivel {esc(n["titulo"].lower())}</h3><div class="necesidades">{"".join(acts)}</div>')
+    rec = "".join(f'<li><span aria-hidden="true">{r[0]}</span><div><strong>{esc(r[1])}</strong><br><small>{esc(r[2])}</small></div></li>' for r in LEER["recomendaciones"])
+    rb = LEER["rubrica"]
+    filas = "".join(f'<tr><th scope="row">{r[0]} · {esc(r[1])}</th><td>{esc(r[2])}</td></tr>' for r in rb["niveles"])
+    cuerpo = (cabeza("🔍", "Leer para comprender", LEER["intro"], "durazno")
+              + f'<p class="tarjeta lavanda">📈 {esc(LEER["resultado"])}</p>'
+              + f'<h2>Los tres escalones</h2><div class="rejilla escalera-lectura">{escalera}</div>'
+              + '<p class="suave">Las preguntas de cada escalón sirven con cualquier texto, cuento o video. Las familias también pueden usarlas al leer en casa.</p>'
+              + '<h2>Actividades probadas</h2><p class="suave">Están pensadas para secundaria. En primaria funcionan con textos más cortos y más dibujos.</p>'
+              + "".join(bloques)
+              + f'<section class="tarjeta"><h2>Lo que aprendió en el camino</h2><ol class="preguntas-app">{rec}</ol></section>'
+              + f'<section class="tarjeta"><h2>📏 Para valorar la lectura en voz alta</h2><p>{esc(rb["texto"])}</p>'
+              f'<p class="etiquetas">{"".join(f"<span class=\"pastilla\">{esc(x)}</span>" for x in rb["aspectos"])}</p>'
+              f'<div class="tabla-scroll"><table class="tabla-apps"><tbody>{filas}</tbody></table></div>'
+              '<p class="suave">Compara a cada alumno con su propio punto de partida, no con el grupo.</p></section>'
+              + '<p class="tarjeta lavanda">🔗 Más para leer: <a href="leo.html">¡Leo y escribo!</a> para quien empieza, '
+              '<a href="cuentos.html">cuentos sociales</a> y <a href="juegos.html">trivias de comprensión</a> en los juegos.</p>')
+    return pagina("leer.html", "Leer para comprender", cuerpo,
+                  "Estrategias de comprensión lectora en tres niveles (literal, inferencial y crítico) con actividades inclusivas probadas en secundaria.")
 
 
 def vida_diaria():
@@ -1122,7 +1226,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {

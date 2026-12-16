@@ -994,3 +994,23 @@ html.proyectando .aviso-app { display: none !important; }
 .aviso-app { padding: .4rem .6rem; gap: .55rem; }
 .aviso-app img { width: 34px; height: 34px; }
 .aviso-app .tw { width: 1.1em; height: 1.1em; vertical-align: -.2em; }
+
+/* Tecnología que incluye y Leer para comprender */
+.apps { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin: .8rem 0; }
+.app { border: 2px solid var(--borde); border-radius: 16px; padding: .9rem; background: var(--fondo); }
+.app h4 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.app p { margin: .35rem 0; }
+.app .etiquetas .pastilla { font-size: .78rem; margin: 0 .25rem .25rem 0; }
+.app-ojo { font-size: .92rem; }
+.app-evitar { margin-top: .6rem; font-size: .95rem; }
+.tabla-scroll { overflow-x: auto; }
+.tabla-apps { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla-apps th, .tabla-apps td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+.preguntas-app { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.preguntas-app li { display: flex; gap: .6rem; align-items: flex-start; }
+.preguntas-app li > span { font-size: 1.6rem; line-height: 1; }
+.escalera-lectura { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.nivel-lectura { cursor: default; }
+.nivel-lectura:hover { transform: none; }
+.preguntas-nivel { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+.titulo-nivel { margin: 1.4rem 0 .6rem; }

@@ -1,0 +1,173 @@
+# Leer para comprender: estrategias de la tesis de la maestra (2026), «Las TICCAD como estrategia
+# inclusiva para favorecer la comprensión lectora en alumnos de segundo de secundaria».
+# Aquí van las actividades ya adaptadas para cualquier grupo. Sin nombre de la escuela ni datos de alumnos.
+intro: >-
+  Entender lo que se lee se aprende por escalones. Primero encontrar lo que el texto dice, luego
+  descubrir lo que da a entender y al final opinar con argumentos.
+resultado: >-
+  Estas actividades las probó la
+  maestra Pamela en un grupo de secundaria durante un ciclo escolar. Al empezar, 8 de 31 alumnos
+  dejaban la hoja en blanco porque no recordaban lo que acababan de leer; al terminar, solo 3
+  seguían necesitando apoyo y el resto había subido de nivel.
+
+niveles:
+- id: literal
+  emoji: 🔍
+  titulo: Literal
+  lema: Lo que dice el texto
+  texto: Encontrar datos que están escritos tal cual. Quién, qué, dónde, cuándo y en qué orden pasó.
+  color: cielo
+  preguntas:
+  - ¿Quiénes aparecen?
+  - ¿Dónde y cuándo pasa?
+  - ¿Qué pasó primero, después y al final?
+  - Busca en el texto la palabra que dice…
+- id: inferencial
+  emoji: 🕵️
+  titulo: Inferencial
+  lema: Lo que el texto da a entender
+  texto: >-
+    Leer entre líneas como un detective: juntar pistas del texto con lo que ya sé para deducir lo
+    que no está escrito.
+  color: lavanda
+  preguntas:
+  - ¿Por qué crees que el personaje hizo eso?
+  - ¿Cómo se sentía? ¿Qué pista te lo dice?
+  - ¿Qué crees que pasará después?
+  - ¿Qué quiso decir con…?
+- id: critico
+  emoji: 💬
+  titulo: Crítico
+  lema: Lo que yo pienso del texto
+  texto: >-
+    Opinar con argumentos, descubrir qué quiere el autor y comparar con la vida real. Leer «tras las
+    líneas», como dice Daniel Cassany.
+  color: durazno
+  preguntas:
+  - ¿Estás de acuerdo? ¿Por qué?
+  - ¿Qué quería lograr quien lo escribió?
+  - ¿Esta información es confiable? ¿Cómo lo sabes?
+  - ¿Qué harías tú en su lugar?
+
+actividades:
+- nivel: literal
+  emoji: 🎵
+  titulo: La canción con lista
+  que: Una canción que conozcan sirve de texto. La música atrapa la atención desde el primer segundo.
+  pasos:
+  - Pon un fragmento y pide que anoten 10 palabras o ideas que escuchen.
+  - Que escriban en pocas líneas qué dice la canción.
+  - Cierren dibujando la portada con los objetos que menciona la letra.
+  ajuste: Ten la letra impresa para quien oye poco o se pierde con el ritmo. El dibujo vale igual que el texto.
+- nivel: literal
+  emoji: 🎧
+  titulo: El pódcast sin final
+  que: Una historia en audio con imagen de portada, para seguir el orden de los hechos.
+  pasos:
+  - Proyecta o muestra la portada. Que describan solo lo que ven, sin inventar.
+  - Pon el audio. Anotan los personajes y el orden en que pasan las cosas.
+  - Detén el audio antes del final. Escriben un desenlace que siga lo que ya pasó.
+  ajuste: Para quien no escribe todavía, una tira de 4 dibujos para ordenar. Si alguno inventa un final fantasioso, regrésalo a las pistas que ya escuchó.
+- nivel: literal
+  emoji: 🎱
+  titulo: Lectura robada y bingo
+  que: Cambia la lectura por turnos de lista por un juego donde todos siguen el texto con la vista.
+  pasos:
+  - Cada alumno arma su cartón de bingo copiando palabras del texto que escribes en el pizarrón.
+  - Uno empieza a leer en voz alta. Si se traba, otro le «roba» la lectura y sigue.
+  - Mientras escuchan, marcan en su cartón las palabras que van saliendo.
+  ajuste: >-
+    En la tesis los lectores más lentos se frustraban porque les robaban la lectura antes de poder
+    corregirse. Pon reglas: esperar tres segundos antes de robar y que quien lea despacio pueda
+    preparar su párrafo antes. Nadie lee en voz alta si no quiere.
+- nivel: literal
+  emoji: 🏃
+  titulo: Carreras de dictado
+  que: Leer, recordar y dictar palabra por palabra. Mueve al grupo y obliga a trabajar en equipo.
+  pasos:
+  - Equipos de cinco. Cada equipo escribe de qué trataría un texto con la imagen que les muestras.
+  - Dos corredores salen al patio, leen un fragmento pegado en la pared y vuelven a dictarlo a tres escritores.
+  - Al final ordenan los fragmentos y revisan que esté igual que el original.
+  ajuste: Los roles se reparten según lo que cada quien puede hacer. Un alumno en silla de ruedas o con baja visión puede ser escritor o revisor; los fragmentos van en letra grande.
+- nivel: inferencial
+  emoji: ☁️
+  titulo: La nube de palabras
+  que: Para empezar el tema. Todos responden en una palabra y se ve lo que piensa el grupo.
+  pasos:
+  - 'Pregunta: «En una palabra, ¿qué es comprender un texto?».'
+  - Cada quien responde (con el celular y un código QR, o en un papelito).
+  - Comenten las palabras que más se repiten y explica los tres niveles.
+  ajuste: Sin internet, los papelitos se pegan en el pizarrón y se agrupan. Quien no escribe puede decirla o dibujarla.
+- nivel: inferencial
+  emoji: 🎭
+  titulo: Ponte en sus zapatos
+  que: Leer un tema que el propio grupo propuso y responder desde otro papel.
+  pasos:
+  - Elijan un tema que les interese a ellos. En la tesis fue el 8 de marzo, a propuesta de las alumnas.
+  - Lean o vean el material y respondan primero preguntas de datos.
+  - Cada quien toma un papel (ciudadano, policía, político, estudiante) y propone una acción desde ahí.
+  ajuste: Da tarjetas con el papel y una frase de inicio («Como policía, yo…») para quien se bloquea.
+- nivel: inferencial
+  emoji: 🖼️
+  titulo: Tres formas de mostrar lo que entendí
+  que: Cada equipo entrega su interpretación del texto en un formato distinto.
+  pasos:
+  - Reparte lecturas distintas por equipo.
+  - Un equipo hace un meme con el mensaje escondido, otro una publicación con la intención del autor y otro una imagen que resuma el sentido.
+  - Revisa que no sea una copia del texto, sino una interpretación.
+  ajuste: Es el principio de acción y expresión del DUA. Quien no escribe puede dibujar, actuar o grabar un audio.
+- nivel: inferencial
+  emoji: 🎮
+  titulo: ¿Qué tipo de pregunta es?
+  que: Un juego para distinguir preguntas literales, inferenciales y críticas.
+  pasos:
+  - Abre el juego en el celular o proyéctalo.
+  - Por turnos o en equipos, clasifican cada pregunta.
+  - Pide que inventen una pregunta de cada tipo sobre la lectura del día.
+  ajuste: Se juega sin reloj y sin castigo por equivocarse.
+  juego: clasifica:niveles-lectura
+- nivel: critico
+  emoji: 📰
+  titulo: La noticia del momento
+  que: Una noticia de la que ya hablan fuera del salón se vuelve debate con argumentos.
+  pasos:
+  - Pregunta qué saben de la noticia. Proyecta un video objetivo, sin violencia ni groserías.
+  - Numera al grupo del 1 al 4. 1 es mamá o papá, 2 la presidenta, 3 una autoridad de seguridad y 4 un actor político.
+  - Cada quien propone una solución desde su papel y cierran con una plenaria.
+  ajuste: Guía para que las respuestas salgan de argumentos y no del enojo o de rumores de internet. Bancas en herradura para que se vean la cara.
+- nivel: critico
+  emoji: 🎬
+  titulo: El video con tres preguntas
+  que: Los equipos leen un tema y crean un video corto o un pódcast que responde tres preguntas hechas por ellos.
+  pasos:
+  - Arma equipos al azar. Si hay quejas, platica por qué sirve trabajar con gente distinta.
+  - Cada equipo escribe una pregunta literal, una inferencial y una crítica sobre su lectura.
+  - Escriben un guion y graban un video o un pódcast que las responda.
+  ajuste: Para quien le cuesta escribir, el audio con su propia voz es su forma de participar. Si no hay celulares, se presenta en vivo.
+- nivel: critico
+  emoji: ⏱️
+  titulo: Reto de los dos minutos
+  que: Escritura en cadena. Cada quien lee lo que escribió el anterior, deduce su idea y la continúa.
+  pasos:
+  - Cada alumno escribe un título y un párrafo con su postura sobre un tema.
+  - A los dos minutos pasa la hoja atrás. El siguiente lee y continúa el argumento.
+  - El último de la fila escribe la conclusión. Leen los textos completos en voz alta.
+  ajuste: Si dos minutos son pocos para alguien, que tenga más tiempo o que dicte a un compañero. El reloj es para el juego, no para evaluar.
+
+recomendaciones:
+- ["📄", "Siempre un plan B", "Si vas a usar internet, QR o redes, ten copias impresas por si falla la señal o se acaban los datos."]
+- ["🔋", "Revisa antes los recursos", "Celulares cargados, enlaces listos y la app probada. Así no se va la clase explicando cómo abrirla."]
+- ["🪑", "Bancas en herradura", "Para debatir y defender opiniones ayuda verse la cara."]
+- ["🚶", "Pasa mesa por mesa", "Muchos alumnos tienen dudas y no las dicen por vergüenza. Un acercamiento amable les da confianza."]
+- ["🎙️", "Que también cuente la voz", "Grabadoras de voz y audios para que quien tiene problemas para escribir dé su opinión."]
+- ["⚖️", "Ni muy fácil ni imposible", "Si siempre damos toda la ayuda o textos muy fáciles, se acostumbran a que el maestro haga el esfuerzo. Sube la dificultad poco a poco."]
+- ["🤫", "Evalúa en confianza", "La evaluación final fue individual, en un ambiente tranquilo, para quitar el miedo a equivocarse frente a los demás."]
+- ["📝", "Pide permiso antes de publicar", "Si los trabajos se van a compartir, primero el permiso firmado de la familia. En este sitio está el formato y la galería con permiso."]
+
+rubrica:
+  texto: Para la lectura en voz alta, uno por uno. Cada aspecto se califica de 1 a 3.
+  aspectos: [Fluidez, Precisión, Palabras difíciles, Uso de la voz, Seguridad al leer, Comprensión]
+  niveles:
+  - ["3", "Avanzado", "Lee con fluidez y buena entonación, respeta la puntuación y da opiniones con argumentos sobre lo que leyó."]
+  - ["2", "Medio", "Se detiene a veces en palabras difíciles. Rescata las ideas generales, pero necesita apoyo para deducir u opinar."]
+  - ["1", "Requiere apoyo", "Lee sílaba por sílaba, con inseguridad, y repite datos sueltos sin llegar a la idea principal."]

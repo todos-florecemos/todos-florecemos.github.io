@@ -150,3 +150,79 @@ necesidades:
   evitar:
   - Dejarlo esperando sin hacer nada cuando termina antes.
   - Suponer que no necesita apoyo.
+
+# Proyectos y guías cortas para maestros. Salen de documentos de la maestra (su informe de prácticas,
+# una actividad de clase) y de la guía de la SEP para los Ejercicios Integradores del Aprendizaje.
+proyectos:
+- id: sembrando-salud
+  emoji: 🌱
+  titulo: "Proyecto: Sembrando salud"
+  resumen: >-
+    Un huerto escolar para aprender a sembrar, cuidar plantas y comer mejor, con alumnos, familias y
+    maestros trabajando juntos. La maestra Pamela lo diseñó en sus prácticas para un Centro de
+    Atención Múltiple con alumnos de preescolar. Funciona igual en patio, jardín o macetas.
+  secciones:
+  - - Seis sesiones en tres semanas
+    - - "¿Qué es un huerto escolar? Video corto y plática con el grupo."
+      - Conozcamos las plantas. Partes de la planta y lo que necesita para vivir.
+      - Preparemos el terreno. Limpiar el espacio y decorarlo con piedras pintadas.
+      - Sembremos todos juntos, con la maestra y las familias acompañando.
+      - Cuidemos nuestro huerto. Regar y platicar para qué sirve lo que sembramos.
+      - Observemos los avances. Ver qué cambió y reforzar los cuidados.
+  - - Por qué funciona en un grupo diverso
+    - - "Es Aprendizaje en el Servicio: el grupo aprende mientras hace algo útil para su escuela."
+      - Cada alumno participa como puede. Hay tareas para tocar la tierra, para regar, para dibujar lo que crece y para contar.
+      - Las familias entran al salón y comparten lo que saben de sembrar.
+      - "Toca tres ejes de la Nueva Escuela Mexicana: vida saludable, interculturalidad crítica y pensamiento crítico."
+  - - Para llevarlo a otra escuela
+    - - Si no hay terreno, usen macetas, botes reciclados o una jardinera.
+      - Invita a las familias desde el principio; pueden turnarse para regar.
+      - Mete el huerto en la planeación de varias materias. Se cuenta, se mide, se escribe y se dibuja.
+      - Pidan permiso antes de tomar fotos y no muestren caras de alumnos.
+  juegos: ["ordena:huerto", "ordena:semilla", "trivia:plantas", "clasifica:sano"]
+
+- id: elogios
+  emoji: 👏
+  titulo: Elogios y disciplina que sí ayudan
+  resumen: >-
+    Ideas de una actividad que la maestra preparó sobre disciplina y reforzamiento positivo. Sirven
+    para cualquier grupo y pesan más con alumnos que ya cargan muchas llamadas de atención.
+  secciones:
+  - - Una disciplina que funciona
+    - - Mantener un orden que todos conozcan.
+      - Pocas reglas, justas y claras, explicadas antes de que haga falta usarlas.
+      - El castigo solo como excepción. Usarlo de más vuelve el ambiente tenso y negativo.
+  - - Cómo dar un elogio que sirva
+    - - Por una respuesta correcta o por un avance, aunque todavía no sea perfecto.
+      - Que sea merecido. Un «muy bien» a todo y por nada pierde valor.
+      - En el momento. Entre menos tiempo pase, mejor entiende qué hizo bien.
+      - "Concreto: «leíste la oración completa sin detenerte» dice más que «bien»."
+  - - Lo que se gana
+    - - El alumno empieza a disfrutar el logro por sí mismo, sin depender del premio.
+      - Un elogio frente al grupo también le enseña a los demás qué se espera.
+      - Se puede reforzar más que lo académico. Ayudar a un compañero, esperar turno o calmarse también merecen reconocimiento.
+
+- id: eia
+  emoji: 📋
+  titulo: Diagnóstico de inicio de ciclo (EIA) sin barreras
+  resumen: >-
+    Los Ejercicios Integradores del Aprendizaje de la SEP se aplican al inicio del ciclo de 3.º de
+    primaria a 3.º de secundaria (fases 4, 5 y 6). Su propósito es dar un diagnóstico para planear,
+    no calificar. Así se pueden aplicar pensando en todo el grupo.
+  secciones:
+  - - Lo que pide la guía oficial
+    - - Dos ejercicios en dos días, uno por día. En primaria los aplica la maestra del grupo; en secundaria, tutoría o asesoría.
+      - Leer en voz alta los textos en mayúsculas de los recuadros y las instrucciones de la portada.
+      - Observar y anotar las dudas mientras contestan. Desde ahí ya se obtiene información para el diagnóstico.
+      - Quien no termine en un día recibe más tiempo para resolver todo.
+      - Después se valoran las respuestas con las rúbricas de la fase y se capturan en el formato de Excel para dirección.
+  - - Ajustes que puedes considerar
+    - - Leer también las consignas a quien todavía no lee con soltura o tiene baja visión.
+      - Copia ampliada, buena luz y un lugar sin ruido para quien lo necesite.
+      - Pausas cortas para alumnos con TDAH o autismo, avisadas desde antes.
+      - "Anticipa: un día antes explica con dibujos qué va a pasar, sobre todo a quien le angustian los cambios."
+      - Acuerda con dirección y USAER qué ajustes se registran, para que el resultado se lea bien.
+  - - Después de aplicar
+    - - Usa tus notas de observación, no solo la rúbrica. Lo que dijeron al contestar dice mucho.
+      - Anota en el panel las barreras que viste y los ajustes que funcionaron.
+      - Planea las primeras semanas con los resultados del grupo completo, como recomienda la guía.

@@ -418,6 +418,21 @@ sopa:
   - {id: valores, titulo: Valores, nivel: secundaria, palabras: [RESPETO, AMISTAD, HONESTO, AYUDA, PAZ, EMPATIA]}
 
 clasifica:
+  - id: niveles-lectura
+    titulo: ¿Qué tipo de pregunta es?
+    nivel: secundaria
+    gusto: loro
+    grupos: [["🔍", Literal], ["🕵️", Inferencial], ["💬", Crítica]]
+    items:
+      - ["👤", "¿Cómo se llama el personaje principal?", 0, "La respuesta está escrita tal cual en el texto."]
+      - ["📍", "¿En qué ciudad pasa la historia?", 0, "Es un dato que el texto dice directamente."]
+      - ["🔢", "¿Qué pasó después de que sonó la alarma?", 0, "Basta con buscar el orden de los hechos."]
+      - ["😟", "¿Cómo crees que se sentía Ana cuando cerró la puerta?", 1, "El texto no lo dice: lo deduces con pistas."]
+      - ["❓", "¿Por qué crees que el autor puso ese título?", 1, "Hay que juntar pistas para adivinar la razón."]
+      - ["🔮", "¿Qué crees que pasará en el siguiente capítulo?", 1, "Predecir es leer entre líneas."]
+      - ["🗳️", "¿Estás de acuerdo con la decisión del personaje? ¿Por qué?", 2, "Pide tu opinión con argumentos."]
+      - ["📱", "¿Esta noticia de internet es confiable? ¿Cómo lo sabes?", 2, "Juzgar la fuente es lectura crítica."]
+      - ["🎯", "¿Qué quería lograr el autor al escribir esto?", 2, "Descubrir la intención del autor es leer tras las líneas."]
   - id: vivo
     titulo: ¿Tiene vida o no?
     nivel: preescolar
@@ -538,6 +553,8 @@ clasifica:
     grupos: [["✅", Mejor así], ["🚫", Mejor evitar]]
     items: [["🧏", Persona sorda, 0, "Es la forma correcta."], ["🙊", Sordomudo, 1, "Las personas sordas no son mudas."], ["🤟", Lengua de Señas Mexicana, 0, "Es una lengua completa."], ["✋", Lenguaje de señas, 1, "Es una lengua, no un lenguaje."], ["🧑‍🏫", Intérprete de LSM, 0, "Es una profesión."], ["📝", Traductor de señas, 1, "Se dice intérprete."], ["👂", Oyente, 0, "Para quien escucha."], ["❌", Persona normal, 1, "Ser sordo no es ser «anormal»."]]
 ordena:
+  - {id: huerto, titulo: Hacemos un huerto, nivel: preescolar, gusto: catarina,
+     pasos: [["🧤", Limpiamos el lugar], ["🪨", Preparamos la tierra], ["🌰", Sembramos las semillas], ["💧", Regamos], ["🥕", Cosechamos]]}
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
      pasos: [["🚰", Mojo mis manos], ["🧼", Pongo jabón], ["👐", Tallo bien], ["💦", Me enjuago], ["🧻", Me seco]]}
   - {id: dientes, titulo: Me cepillo los dientes, nivel: preescolar,

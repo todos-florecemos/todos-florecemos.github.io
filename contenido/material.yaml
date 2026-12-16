@@ -3,6 +3,12 @@
 # tipo: ficha | cuadernillo | guia | juego-imprimible | lista
 # materia: texto libre (Lenguaje, Matemáticas, Ciencias, Emociones, Vida diaria, DUA...)
 materiales:
+  - titulo: "Tecnología que incluye: apps y plataformas digitales para la educación inclusiva"
+    descripcion: "Libro de la maestra Pamela (80 páginas). Qué es la inclusión, lo que dice la ley, cómo elegir una app, lo que ya trae el celular y un capítulo por necesidad con apps revisadas y sus fuentes."
+    nivel: todos
+    materia: Tecnología
+    tipo: guia
+    archivo: tecnologia-que-incluye.pdf
   - titulo: Lista de cotejo DUA para planear una clase
     descripcion: Una hoja para revisar, antes de dar la clase, si tu planeación ofrece varias formas de motivar, presentar y dejar que los alumnos muestren lo que aprendieron.
     nivel: maestros
