@@ -19,7 +19,11 @@ Sin esto el sitio funciona, pero los alumnos juegan sin código y el panel no ab
 - Revisar el saludo y la presentación en `contenido/sitio.yaml`.
 - Correo de contacto para el aviso de privacidad: `contacto` en `contenido/sitio.yaml`.
 
-## 3. Más adelante
+## 3. Fotos de Zacatecas (opcional)
+
+- El memorama y el rompecabezas de Zacatecas usan dibujos propios. Para usar fotos: mándaselas a Claude (propias o de Wikimedia Commons con licencia libre) y van en `contenido/zacatecas/` con su crédito en `contenido/zacatecas.yaml`.
+
+## 4. Más adelante
 
 - Calificaciones en el panel (pospuesto).
 - Más material en PDF y más bancos de juegos (`contenido/juegos.yaml`).

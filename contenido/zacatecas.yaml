@@ -1,0 +1,36 @@
+# Memorama y rompecabezas de Zacatecas (zacatecas.html).
+# cosas: n = nombre, e = dibujo (emoji), k = tipo, dato = para primaria y «Conoce Zacatecas», par = la carta pareja en secundaria.
+# Fotos (opcional): pon el archivo en contenido/zacatecas/ y escribe foto: archivo.jpg y credito: "Autor, licencia, fuente".
+#   Solo fotos propias o con licencia libre (CC BY, CC BY-SA, dominio público), siempre con su crédito.
+cosas:
+- {n: Cerro de la Bufa, e: ⛰️, k: lugar, dato: 'El cerro que se ve desde todo el centro de la ciudad. Arriba hay una capilla, un museo y un mirador.', par: 'Ahí fue la Toma de Zacatecas, el 23 de junio de 1914'}
+- {n: Teleférico, e: 🚡, k: lugar, dato: 'Cruza por el aire encima del centro histórico, del cerro del Grillo al cerro de la Bufa.', par: 'Une el cerro del Grillo con la Bufa, por encima del centro'}
+- {n: Catedral de Zacatecas, e: ⛪, k: lugar, dato: 'Está hecha de cantera rosa y su fachada tiene muchísimos detalles tallados en piedra.', par: 'Fachada barroca de cantera rosa del siglo XVIII'}
+- {n: Centro histórico, e: 🏛️, k: lugar, dato: 'Calles de piedra, callejones y edificios de cantera. Es Patrimonio de la Humanidad.', par: 'Patrimonio de la Humanidad de la UNESCO desde 1993'}
+- {n: Mina El Edén, e: ⛏️, k: lugar, dato: 'Una mina de donde sacaban plata. Hoy se puede recorrer por dentro en un trenecito.', par: 'Mina de plata que se trabajó desde la época colonial'}
+- {n: Acueducto El Cubo, e: 🌉, k: lugar, dato: 'Sus arcos de piedra llevaban agua a la ciudad hace más de 200 años.', par: 'Arcos de cantera que llevaban agua a la ciudad'}
+- {n: La Quemada, e: 🏺, k: lugar, dato: 'Una zona arqueológica cerca de Villanueva, con columnas y escaleras de piedra muy antiguas.', par: 'Zona arqueológica cerca de Villanueva'}
+- {n: Jerez, e: 🏘️, k: lugar, dato: 'Un Pueblo Mágico con un teatro, plazas y portales. Ahí nació un poeta muy famoso.', par: 'Pueblo Mágico donde nació Ramón López Velarde'}
+- {n: Tamborazo, e: 🥁, k: tradicion, dato: 'Música de banda con tambora, trompetas y saxofón. Se escucha en las fiestas y callejoneadas.', par: 'Banda de tambora, trompetas y saxofones de Jerez y Villanueva'}
+- {n: Marcha de Zacatecas, e: 🎺, k: tradicion, dato: 'La canción más famosa del estado. Se toca en los desfiles y en las fiestas.', par: 'Compuesta por Genaro Codina en 1891'}
+- {n: Morismas de Bracho, e: ⚔️, k: tradicion, dato: 'Una gran representación de batallas entre moros y cristianos, con miles de participantes.', par: 'Representación de moros y cristianos a finales de agosto'}
+- {n: Callejoneada, e: 🎶, k: tradicion, dato: 'La gente camina por los callejones del centro con música de tambora, cantando y bailando.', par: 'Recorrido nocturno con tambora por los callejones'}
+- {n: Asado de boda, e: 🍲, k: comida, dato: 'Carne de cerdo en una salsa de chile ancho. Se sirve en las bodas y fiestas.', par: 'Guiso de cerdo con chile ancho de las bodas'}
+- {n: Gorditas, e: 🫓, k: comida, dato: 'Tortillas gorditas de maíz rellenas de guisos: chicharrón, rajas, frijoles y más.', par: 'Masa de maíz rellena de guisados'}
+- {n: Queso de tuna, e: 🍬, k: comida, dato: 'Un dulce que se hace cociendo el jugo de la tuna cardona hasta que espesa.', par: 'Dulce hecho con el jugo de la tuna cardona'}
+- {n: Pan de horno, e: 🍞, k: comida, dato: 'Pan dulce cocido en horno de leña, muy rico con un café de olla o un atole.', par: 'Pan dulce cocido en horno de leña'}
+- {n: Venado cola blanca, e: 🦌, k: animal, dato: 'Vive en los cerros y la sierra. Cuando se asusta levanta la cola y se ve lo blanco.', par: 'Levanta la cola blanca como señal de alarma'}
+- {n: Águila real, e: 🦅, k: animal, dato: 'Hace su nido en los acantilados. Es el ave que está en la bandera de México.', par: 'El ave del escudo nacional, anida en Zacatecas'}
+- {n: Coyote, e: 🐺, k: animal, dato: 'Se le escucha aullar en las noches del campo. Come casi de todo.', par: 'Mamífero que aúlla de noche y come casi de todo'}
+- {n: Correcaminos, e: 🐦, k: animal, dato: 'Un pájaro que prefiere correr en vez de volar. Corre muy rápido entre los matorrales.', par: 'Ave que prefiere correr en lugar de volar'}
+- {n: Liebre, e: 🐇, k: animal, dato: 'Tiene orejas muy largas que le sirven para oír y para quitarse el calor.', par: 'Sus orejas largas le ayudan a soltar el calor'}
+- {n: Nopal, e: 🌵, k: planta, dato: 'Sus pencas se comen y su fruto es la tuna. Aguanta muy bien la falta de agua.', par: 'Planta del semidesierto: da tunas y nopalitos'}
+- {n: Maguey, e: 🪴, k: planta, dato: 'Una planta grande con hojas gruesas y puntiagudas. De él se saca el aguamiel.', par: 'De su centro se saca el aguamiel'}
+- {n: Mezquite, e: 🌳, k: planta, dato: 'Un árbol del campo zacatecano. Sus vainas se usaban como alimento.', par: 'Árbol del semidesierto con vainas comestibles'}
+
+# Rompecabezas: dibujos propios en estaticos/ (zac-*.svg). Con foto: foto: archivo.jpg y credito.
+rompecabezas:
+- {id: bufa, titulo: La Bufa y el teleférico, img: zac-bufa.svg, dato: 'Desde arriba de la Bufa se ve toda la ciudad. El teleférico cruza el cielo del centro.', pregunta: '¿Qué pasó en la Bufa el 23 de junio de 1914?', o: [La Toma de Zacatecas, Se fundó la ciudad, Se construyó la Catedral], ok: 0}
+- {id: catedral, titulo: La Catedral de cantera rosa, img: zac-catedral.svg, dato: 'La fachada de la Catedral está tallada en cantera rosa. Se terminó en el siglo XVIII.', pregunta: '¿De qué piedra está hecha la Catedral?', o: [Cantera rosa, Mármol blanco, Ladrillo rojo], ok: 0}
+- {id: campo, titulo: El campo zacatecano, img: zac-campo.svg, dato: 'En el semidesierto viven nopales, magueyes, mezquites, venados y correcaminos.', pregunta: '¿Por qué el nopal y el maguey aguantan bien la sequía?', o: [Guardan agua en sus hojas y pencas gruesas, Tienen raíces de metal, Solo crecen cuando llueve mucho], ok: 0}
+- {id: tamborazo, titulo: ¡Que suene la tambora!, img: zac-tamborazo.svg, dato: 'El tamborazo zacatecano lleva tambora, trompetas y saxofones. No falta en las fiestas.', pregunta: '¿Qué instrumento le da nombre al tamborazo?', o: [La tambora, La guitarra, El violín], ok: 0}
