@@ -1291,7 +1291,7 @@ def app_pagina():
 def service_worker(paginas):
     """Guarda en el celular las páginas de alumnos para jugar sin internet (también la usa la app instalada)."""
     base = ["index.html", "app.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
-            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")]
+            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
@@ -1332,6 +1332,7 @@ def main():
             "fecha": fecha_larga(date.today()), "docente": DOCENTE["nombre"], "titulo": DOCENTE["titulo"].lower(),
             "lugar": DOCENTE["lugar"], "contacto": contacto}),
     }
+    paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
@@ -1359,6 +1360,9 @@ def main():
     aviso = "" if firebase_listo() else " (Firebase sin configurar: el sitio funciona sin códigos)"
     print(f"Listo: {len(paginas)} páginas en {SALIDA}{aviso}")
 
+
+import aprender  # noqa: E402  (Aprende jugando: páginas en aprender.py)
+aprender.registrar(__import__(__name__))
 
 if __name__ == "__main__":
     main()

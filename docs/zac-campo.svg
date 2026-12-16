@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#ffe7b8"/>
+<circle cx="110" cy="110" r="60" fill="#ffb74a"/>
+<path d="M0 330 C120 260 200 300 300 270 C420 235 500 290 600 260 V600 H0Z" fill="#c9a26b"/>
+<path d="M0 360 C150 330 260 370 600 330 V600 H0Z" fill="#e0bf82"/>
+<g fill="#5aa35a" stroke="#3d7a3d" stroke-width="3">
+<ellipse cx="120" cy="470" rx="34" ry="48"/><ellipse cx="80" cy="400" rx="26" ry="38" transform="rotate(-25 80 400)"/><ellipse cx="160" cy="395" rx="26" ry="38" transform="rotate(25 160 395)"/><ellipse cx="120" cy="350" rx="22" ry="32"/>
+</g>
+<g fill="#e53970"><ellipse cx="120" cy="316" rx="9" ry="12"/><ellipse cx="62" cy="366" rx="8" ry="11"/><ellipse cx="180" cy="362" rx="8" ry="11"/></g>
+<g fill="#7fb56a" stroke="#4f8a45" stroke-width="3">
+<path d="M480 520 L420 380 L470 500Z"/><path d="M480 520 L450 340 L490 505Z"/><path d="M480 520 L500 330 L505 505Z"/><path d="M480 520 L545 360 L512 510Z"/><path d="M480 520 L580 420 L520 515Z"/><path d="M480 520 L380 440 L455 515Z"/>
+</g>
+<g fill="#6b8f4e"><circle cx="330" cy="215" r="45"/><circle cx="290" cy="235" r="35"/><circle cx="375" cy="232" r="35"/></g>
+<path d="M330 330 L330 240 M330 270 L300 245 M330 260 L360 238" stroke="#7a5233" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(280 430)">
+<ellipse cx="0" cy="0" rx="55" ry="26" fill="#b5835a"/>
+<path d="M-40 15 L-44 70 M-20 18 L-18 72 M25 18 L22 72 M42 12 L46 68" stroke="#8a5f3d" stroke-width="9" stroke-linecap="round"/>
+<path d="M40 -10 L62 -48 L82 -44 L80 -30 L60 -20Z" fill="#b5835a"/>
+<path d="M62 -48 L55 -75 M62 -60 L50 -66 M70 -47 L78 -76 M76 -60 L88 -66" stroke="#7a5233" stroke-width="4" stroke-linecap="round"/>
+<circle cx="72" cy="-40" r="4" fill="#3a3150"/>
+<path d="M-55 -5 Q-68 -12 -62 -20" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/>
+</g>
+<g transform="translate(400 560)">
+<ellipse cx="0" cy="0" rx="26" ry="12" fill="#7a6a58"/><path d="M20 -6 L40 -22 L46 -16 L28 2Z" fill="#7a6a58"/><path d="M-22 -2 L-58 -18" stroke="#5a4a3a" stroke-width="7" stroke-linecap="round"/>
+<path d="M-6 10 L-10 26 M6 10 L10 26" stroke="#c98b2c" stroke-width="4"/><circle cx="40" cy="-18" r="3" fill="#fff"/><path d="M40 -24 L36 -36 L44 -28" fill="#5a4a3a"/>
+</g>
+</svg>

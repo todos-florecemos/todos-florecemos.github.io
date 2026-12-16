@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#cfeaff"/>
+<g fill="#fff"><ellipse cx="90" cy="80" rx="55" ry="20"/><ellipse cx="500" cy="120" rx="60" ry="22"/></g>
+<rect x="0" y="540" width="600" height="60" fill="#c9a48e"/>
+<g fill="#e7a99a" stroke="#b8705f" stroke-width="4">
+<rect x="70" y="200" width="110" height="340"/><rect x="420" y="200" width="110" height="340"/>
+<rect x="180" y="250" width="240" height="290"/>
+<rect x="85" y="120" width="80" height="80"/><rect x="435" y="120" width="80" height="80"/>
+</g>
+<g fill="#e7a99a" stroke="#b8705f" stroke-width="4"><path d="M85 120 Q125 50 165 120Z"/><path d="M435 120 Q475 50 515 120Z"/><path d="M180 250 L300 150 L420 250Z"/></g>
+<g stroke="#b8705f" stroke-width="5"><path d="M125 62 V35 M115 45 H135 M475 62 V35 M465 45 H485 M300 150 V115 M288 127 H312"/></g>
+<g fill="#7b4b3f"><path d="M105 200 V165 Q125 140 145 165 V200Z"/><path d="M455 200 V165 Q475 140 495 165 V200Z"/><path d="M100 330 V280 Q125 255 150 280 V330Z"/><path d="M450 330 V280 Q475 255 500 280 V330Z"/></g>
+<circle cx="300" cy="215" r="26" fill="#f6d1c6" stroke="#b8705f" stroke-width="4"/>
+<g fill="none" stroke="#b8705f" stroke-width="3"><circle cx="300" cy="215" r="14"/><path d="M300 189 V241 M274 215 H326 M282 197 L318 233 M318 197 L282 233"/></g>
+<g fill="#f6d1c6" stroke="#b8705f" stroke-width="3">
+<rect x="200" y="270" width="200" height="120" rx="6"/>
+</g>
+<g fill="#d98c79"><circle cx="230" cy="300" r="10"/><circle cx="270" cy="300" r="10"/><circle cx="330" cy="300" r="10"/><circle cx="370" cy="300" r="10"/><circle cx="230" cy="350" r="10"/><circle cx="370" cy="350" r="10"/></g>
+<rect x="290" y="280" width="20" height="40" rx="10" fill="#d98c79"/>
+<g fill="#f6d1c6" stroke="#b8705f" stroke-width="3"><rect x="195" y="395" width="20" height="145"/><rect x="235" y="395" width="20" height="145"/><rect x="345" y="395" width="20" height="145"/><rect x="385" y="395" width="20" height="145"/></g>
+<path d="M262 540 V440 Q300 395 338 440 V540Z" fill="#6b3f33" stroke="#b8705f" stroke-width="4"/>
+<path d="M300 420 V540" stroke="#4f2c23" stroke-width="3"/>
+<g fill="#7aa35a"><circle cx="30" cy="520" r="28"/><circle cx="575" cy="520" r="28"/></g>
+</svg>
