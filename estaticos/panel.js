@@ -130,7 +130,7 @@
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var nc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto).length : 0;
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -1099,7 +1099,7 @@
         };
         lector.readAsDataURL(f);
       } }, ["Guardar"]), estado]));
-    var pr = datos.privado || {}, ids = Object.keys(pr).filter(function (k) { return k !== "contexto"; }).sort(function (a, b) { return pr[b].t - pr[a].t; });
+    var pr = datos.privado || {}, ids = Object.keys(pr).filter(function (k) { return k !== "contexto" && k !== "usicamm"; }).sort(function (a, b) { return pr[b].t - pr[a].t; });
     var mios = el("div", { class: "tarjeta" }, [el("h2", { texto: "Mis PDF privados (" + ids.length + ")" })]);
     if (!ids.length) mios.appendChild(el("p", { class: "suave", texto: "Todavía no guardas ninguno." }));
     ids.forEach(function (id) {
@@ -1209,6 +1209,46 @@
     } });
   }
 
+  /* ---------- examen USICAMM (examen.js) ---------- */
+  function cacheGuia(id, txt) { try { if (txt) localStorage.setItem("tf-examen-g-" + id, txt); else localStorage.removeItem("tf-examen-g-" + id); } catch (e) { /* sin espacio: se baja cada vez */ } }
+  var guiasAbiertas = {};
+  var guardaAvanceT = null;
+  var storeExamen = {
+    lista: function () { return N.panel.examenGuias(); },
+    guia: function (id) {
+      if (guiasAbiertas[id]) return Promise.resolve(guiasAbiertas[id]);
+      var local = null; try { local = localStorage.getItem("tf-examen-g-" + id); } catch (e) { local = null; }
+      var p = local ? Promise.resolve(local) : N.panel.examenGuia(id).then(function (t) { cacheGuia(id, t); return t; });
+      return p.then(function (t) { if (!t) return null; var g = JSON.parse(t); guiasAbiertas[id] = g; return g; });
+    },
+    agregar: function (g) {
+      var txt = JSON.stringify(g);
+      var meta = { t: g.titulo, c: g.ciclo || "", a: g.autora || "", x: g.examen || "", nt: g.temas.length, nr: g.reactivos.length, s: Date.now() };
+      return N.panel.examenAgregar(g.id, meta, txt).then(function () { cacheGuia(g.id, txt); guiasAbiertas[g.id] = g; });
+    },
+    borrar: function (id) { cacheGuia(id, null); delete guiasAbiertas[id]; return N.panel.examenBorrar(id); },
+    avance: function (id) {
+      var a = ((datos.privado || {}).usicamm || {}).avance;
+      if (a && a[id]) return Promise.resolve(a[id]);
+      return N.panel.examenAvance(id).then(function (x) { x = x || {}; datos.privado = datos.privado || {}; datos.privado.usicamm = datos.privado.usicamm || {}; (datos.privado.usicamm.avance = datos.privado.usicamm.avance || {})[id] = x; return x; });
+    },
+    guardarAvance: function (id, av) {
+      // Se junta en un solo envío para no escribir en la nube con cada clic.
+      clearTimeout(guardaAvanceT);
+      guardaAvanceT = setTimeout(function () { N.panel.examenGuardarAvance(id, JSON.parse(JSON.stringify(av))).catch(function () { msg("No se guardó tu avance. Revisa tu internet.", true); }); }, 800);
+      return Promise.resolve();
+    }
+  };
+  function vistaExamen(sub) {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#examen"));
+    raiz.appendChild(el("h1", { texto: "🎓 Examen USICAMM" }));
+    var caja = el("div", { class: "examen" }); raiz.appendChild(caja);
+    if (!window.TFExamen) { caja.appendChild(el("p", { texto: "No se pudo cargar la herramienta. Recarga la página." })); return; }
+    window.TFExamen.montar(caja, sub, storeExamen);
+    // Dentro de una guía, que se vea directo el contenido y no el menú del panel.
+    if (sub) setTimeout(function () { caja.scrollIntoView(); }, 0);
+  }
+
   /* ---------- contextos ---------- */
   function vistaContextos() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#contextos"));
@@ -1255,6 +1295,7 @@
     else if (h === "#buzon") vistaBuzon();
     else if (h === "#mimaterial") vistaMiMaterial();
     else if (h === "#contexto") vistaContexto();
+    else if (h === "#examen" || h.indexOf("#examen/") === 0) vistaExamen(h.slice(8));
     else if (h === "#proyectar") vistaProyectar();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
