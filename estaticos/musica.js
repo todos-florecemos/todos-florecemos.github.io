@@ -28,7 +28,7 @@
   function golpeVisual(retraso, nodo) {
     setTimeout(function () {
       var x = nodo || lluviImg; if (x) { x.classList.remove("brinca"); void x.offsetWidth; x.classList.add("brinca"); }
-      if (navigator.vibrate) try { navigator.vibrate(50); } catch (e) {}
+      if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) try { navigator.vibrate(50); } catch (e) {}
     }, Math.max(0, retraso * 1000));
   }
   function lluvi() { lluviImg = el("img", { class: "mu-lluvi", src: "mascota/lluvi-feliz.svg", alt: "", width: "110", height: "106" }); return lluviImg; }

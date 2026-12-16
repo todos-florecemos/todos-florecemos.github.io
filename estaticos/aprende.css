@@ -71,7 +71,7 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
 .ap-pal .bloque { cursor: inherit; transform: scale(.6); }
 .ap-pal .bloque.b10 { height: 40px; } .ap-pal .bloque.b100 { width: 34px; height: 34px; }
 .ap-fichas { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
-.ficha { font: inherit; font-weight: 800; color: #1b3a17; border: 2px solid #3d7a3d; background: #a8e6a1; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.ficha { font: inherit; font-weight: 800; white-space: nowrap; color: #1b3a17; border: 2px solid #3d7a3d; background: #a8e6a1; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .ficha.neg { background: #ffb3b3; border-color: #b33; color: #5a1010; }
 .ficha.f-x2 { width: 74px; height: 74px; } .ficha.f-x { width: 26px; height: 74px; writing-mode: vertical-rl; } .ficha.f-1 { width: 26px; height: 26px; font-size: .75rem; }
 .ap-pal.ficha { width: auto; height: auto; writing-mode: horizontal-tb; padding: .4rem .7rem; font-size: .95rem; }
@@ -79,7 +79,7 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
 .ap-pista { position: relative; padding: .4rem 0; }
 .ap-meta { height: 40px; border: 3px dashed var(--texto); border-radius: 8px; background: repeating-linear-gradient(45deg, transparent 0 8px, rgba(0,0,0,.05) 8px 16px); }
 .ap-entero { height: 26px; margin-bottom: .4rem; background: #b9b3c9; border-radius: 6px; color: #2a2440; font-size: .8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.ap-tren { display: flex; margin-top: .4rem; min-height: 40px; }
+.ap-tren { display: flex; flex-wrap: wrap; row-gap: 4px; margin-top: .4rem; min-height: 40px; }
 .regleta { display: inline-block; height: 40px; border: 2px solid rgba(0,0,0,.35); border-radius: 6px; padding: 0; cursor: pointer; }
 .ap-tren .regleta { flex: none; }
 .regleta-b .regleta { height: 22px; cursor: inherit; }
@@ -123,16 +123,17 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
 /* Zacatecas */
 .zac-memo { display: grid; gap: .5rem; grid-template-columns: repeat(3, 1fr); margin: .6rem 0; }
 .zac-memo.n4 { grid-template-columns: repeat(4, 1fr); }
-.zac-carta { position: relative; aspect-ratio: 3/4; border: 0; padding: 0; border-radius: 14px; cursor: pointer; font: inherit; background: transparent; perspective: 600px; }
-.zac-memo.texto .zac-carta { aspect-ratio: 3/4; }
-.zac-reverso, .zac-frente { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; border-radius: 14px; padding: .3rem; backface-visibility: hidden; transition: transform .35s; }
+.zac-carta { position: relative; display: grid; aspect-ratio: 3/4; border: 0; padding: 0; border-radius: 14px; cursor: pointer; font: inherit; background: transparent; perspective: 600px; }
+/* Las dos caras van en la misma celda: si el texto no cabe, la carta crece en vez de cortarlo. */
+.zac-memo.texto .zac-carta { aspect-ratio: auto; min-height: 7.5rem; }
+.zac-reverso, .zac-frente { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; border-radius: 14px; padding: .3rem; backface-visibility: hidden; transition: transform .35s; }
 .zac-reverso { background: linear-gradient(135deg, var(--durazno-f), var(--rosa-f)); font-size: 1.8rem; box-shadow: var(--sombra); }
-.zac-frente { background: var(--tarjeta); border: 3px solid var(--durazno); transform: rotateY(180deg); color: var(--texto); overflow: hidden; }
+.zac-frente { background: var(--tarjeta); border: 3px solid var(--durazno); transform: rotateY(180deg); color: var(--texto); }
 .zac-carta.abierta .zac-reverso { transform: rotateY(180deg); }
 .zac-carta.abierta .zac-frente { transform: rotateY(0); }
 .zac-carta.hecha .zac-frente { border-color: var(--menta-f); background: var(--menta); }
-.zac-frente strong { font-size: .85rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
-.zac-frente small { font-size: .72rem; line-height: 1.25; text-align: center; }
+.zac-frente strong { font-size: .85rem; line-height: 1.2; text-align: center; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
+.zac-frente small { font-size: .8rem; line-height: 1.25; text-align: center; overflow-wrap: break-word; hyphens: auto; max-width: 100%; }
 .zac-e { font-size: 2.4rem; line-height: 1; }
 .zac-e.chica { font-size: 1.4rem; } .zac-e.grande { font-size: 3rem; }
 .zac-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
@@ -232,10 +233,12 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
 .mu-sena { font-weight: 800; color: var(--lavanda-f); text-decoration: none; background: var(--lavanda); border-radius: 8px; padding: 0 .3rem; white-space: nowrap; }
 .mu-sena.sin { color: var(--texto); }
 .mu-cancion-b { font: inherit; text-align: left; border: 0; cursor: pointer; }
+.mu-cancion-b strong, .mu-cancion-b small { overflow-wrap: break-word; hyphens: auto; }
 
 @media (max-width: 520px) {
-  .zac-memo.n4 { gap: .35rem; }
-  .zac-frente small { font-size: .62rem; }
+  .zac-memo.n4 { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .zac-memo.texto { grid-template-columns: repeat(2, 1fr); }
+  .zac-frente strong, .zac-frente small { font-size: .82rem; }
   .ap-dibujo { font-size: 3rem; }
   .bloque.b100 { width: 56px; height: 56px; }
 }
