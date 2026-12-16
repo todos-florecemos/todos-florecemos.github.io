@@ -26,7 +26,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   // Archivos con ?v= (CSS y JS con su versión): la copia guardada sirve, porque si cambian cambia la dirección.
-  if (/[?&]v=/.test(u.search) || u.pathname.indexOf("/twemoji/") >= 0) {
+  if (/[?&]v=/.test(u.search) || u.pathname.indexOf("/twemoji/") >= 0 || u.pathname.indexOf("/arasaac/") >= 0) {
     e.respondWith(caches.match(r).then(function (x) {
       return x || fetch(r).then(function (res) { if (res.ok) { var c2 = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, c2); }); } return res; });
     }));

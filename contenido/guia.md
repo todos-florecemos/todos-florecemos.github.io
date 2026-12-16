@@ -57,7 +57,15 @@ En la ficha del alumno, en «🎯 Metas», escribe un objetivo y elige cómo se 
 
 ## Reporte para la familia
 
-En la ficha del alumno toca «📄 Reporte para la familia». Elige el periodo, escribe un mensaje y toca «Ver e imprimir». Se abre una hoja con su avance, lo que practicó y sus metas. Desde ahí puedes imprimirla o guardarla en PDF para mandarla por WhatsApp. El reporte no muestra su contexto ni tus observaciones, y el nombre que escribas no se guarda en internet.
+En la ficha del alumno toca «📄 Reporte para la familia». Elige el periodo (de entrada sale «Este mes»), escribe un mensaje y toca «Ver e imprimir». La hoja trae su avance, su jardín (una flor por actividad), sus insignias, su escalón de lectura, lo que practicó y sus metas. Desde ahí la imprimes o la guardas en PDF.
+
+Con «📲 Mandar por WhatsApp» se abre WhatsApp con un resumen corto ya escrito; tú eliges a quién mandarlo. También puedes copiar el mensaje. El reporte no muestra su contexto ni tus observaciones, y el nombre que escribas no se guarda en internet.
+
+En el menú del panel, «📄 Reportes del mes» saca de una vez la hoja de cada alumno de un grupo, una por página.
+
+## Plan de lectura
+
+En la ficha del alumno, en «📖 Plan de lectura», toca el escalón que está trabajando: literal (lo que dice el texto), inferencial (lo que da a entender) o crítico (lo que opina). Puedes anotar la lectura en voz alta de 1 a 3 en seis aspectos y una nota. El sitio sugiere la siguiente actividad de [Leer para comprender](leer.html) que todavía no hacen juntos, y te deja asignarle juegos de los tres escalones. Abajo queda el historial: dónde empezó y dónde va.
 
 ## Crear tus propias trivias
 

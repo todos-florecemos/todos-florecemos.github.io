@@ -129,7 +129,7 @@
   function barra(actual) {
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -404,6 +404,7 @@
     } else prog.appendChild(el("p", { class: "suave", texto: "Cuando el alumno termine actividades con su código, aquí verás su avance." }));
     raiz.appendChild(prog);
     raiz.appendChild(tarjetaMetas(c, a, regs));
+    raiz.appendChild(tarjetaLectura(c, a));
     var tareas = el("div", { class: "tarjeta" }, [el("h2", { texto: "📌 Tareas asignadas" })]);
     var actuales = lista(p.tareas).sort(function (x, y) { return y.t - x.t; });
     if (!actuales.length) tareas.appendChild(el("p", { class: "suave", texto: "No tiene tareas. Las que asignes le aparecen arriba en su página de Actividades." }));
@@ -446,6 +447,94 @@
       t2.appendChild(tb2); hist.appendChild(el("div", { class: "tabla-scroll" }, [t2])); raiz.appendChild(hist);
     }
     raiz.appendChild(el("div", { class: "tarjeta lavanda" }, [el("h2", { texto: "📝 Calificaciones" }), el("p", { texto: "Este apartado se agregará más adelante." })]));
+  }
+
+  /* ---------- plan de lectura (literal → inferencial → crítico) ---------- */
+  function tarjetaLectura(c, a) {
+    var L = a.lectura || {}, niveles = LEER.niveles, actual = L.n || "";
+    var idx = niveles.findIndex(function (n) { return n.id === actual; });
+    var box = el("div", { class: "tarjeta plan-lectura" }, [el("h2", { texto: "📖 Plan de lectura" }),
+      el("p", { class: "suave", texto: "Marca el escalón que está trabajando. Primero se domina lo literal, luego lo inferencial y al final lo crítico. Compáralo con su propio punto de partida, no con el grupo." })]);
+    var form = el("div", { class: "formulario lectura-form", hidden: true });
+    var escalera = el("div", { class: "escalera-panel", role: "group", "aria-label": "Escalón de lectura" });
+    niveles.forEach(function (n, k) {
+      escalera.appendChild(el("button", { type: "button", class: "escalon" + (k < idx ? " logrado" : "") + (k === idx ? " actual" : ""), "aria-pressed": String(k === idx), onclick: function () { abreForm(n); } }, [
+        el("span", { "aria-hidden": "true", texto: k < idx ? "✅" : n.emoji }), el("strong", { texto: n.titulo }), el("small", { texto: n.lema })]));
+    });
+    box.appendChild(escalera);
+    function abreForm(n) {
+      form.innerHTML = ""; form.hidden = false;
+      var sels = LEER.aspectos.map(function (asp) {
+        return el("select", { "aria-label": asp }, [el("option", { value: "", texto: "–" })].concat(LEER.escala.slice().reverse().map(function (e) { return el("option", { value: e[0], texto: e[0] + " · " + e[1] }); })));
+      });
+      var nota = el("textarea", { rows: "2", maxlength: "400", placeholder: "Ej. Encontró los personajes sin ayuda; le costó decir por qué pasó." });
+      form.appendChild(el("h3", { texto: n.emoji + " Registrar: escalón " + n.titulo.toLowerCase() }));
+      form.appendChild(el("p", { class: "suave", texto: "Preguntas para comprobarlo con cualquier texto: " + n.preguntas.join(" ") }));
+      form.appendChild(el("details", {}, [el("summary", { texto: "📏 Lectura en voz alta (opcional, de 1 a 3)" }),
+        el("div", { class: "rubrica-mini" }, LEER.aspectos.map(function (asp, k) { return el("label", {}, [asp, sels[k]]); }))]));
+      form.appendChild(el("label", { texto: "Nota (opcional)" })); form.appendChild(nota);
+      form.appendChild(el("div", { class: "botones" }, [
+        el("button", { type: "button", class: "boton", onclick: function () {
+          var reg = { n: n.id, t: Date.now() }, r = sels.map(function (s) { return parseInt(s.value, 10) || 0; });
+          if (r.some(Boolean)) reg.r = r;
+          if (nota.value.trim()) reg.x = nota.value.trim();
+          N.panel.nivelLectura(c, reg).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); msg("Escalón guardado."); })
+            .catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
+        } }, ["Guardar"]),
+        el("button", { type: "button", class: "boton sec", onclick: function () { form.hidden = true; } }, ["Cancelar"])]));
+      form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    box.appendChild(form);
+    if (idx < 0) {
+      box.appendChild(el("p", { texto: "Todavía no registras su escalón. Lean juntos un texto corto, hazle las preguntas de cada escalón y toca hasta dónde llegó sin ayuda." }));
+    } else {
+      var n = niveles[idx], hechas = L.hechas || {};
+      var acts = LEER.actividades.map(function (x, i) { x.i = i; return x; }).filter(function (x) { return x.n === n.id; });
+      var sig = acts.find(function (x) { return !hechas[x.i]; });
+      var sug = el("div", { class: "sugerencia" }, [el("h3", { texto: "💡 Siguiente actividad sugerida" })]);
+      if (sig) {
+        sug.appendChild(el("p", {}, [el("strong", { texto: sig.e + " " + sig.t + ". " }), sig.q]));
+        sug.appendChild(el("p", { class: "suave", texto: "🧩 " + sig.aj }));
+        sug.appendChild(el("div", { class: "botones" }, [
+          el("button", { type: "button", class: "boton chico", onclick: function () { N.panel.actividadLectura(c, sig.i, true).then(function () { L.hechas = L.hechas || {}; L.hechas[sig.i] = Date.now(); a.lectura = L; vistaAlumno(c); }); } }, ["✔ Ya la hicimos"]),
+          el("a", { class: "boton sec chico", href: "leer.html", target: "_blank", texto: "Ver los pasos" })]));
+      } else {
+        sug.appendChild(el("p", { texto: "Ya hicieron todas las actividades de este escalón. Cuando lo domine sin ayuda, márcale el siguiente." }));
+      }
+      var hechasLista = acts.filter(function (x) { return hechas[x.i]; });
+      if (hechasLista.length) sug.appendChild(el("p", { class: "suave" }, ["Ya hechas: " + hechasLista.map(function (x) { return x.t; }).join(", ") + " ",
+        el("button", { type: "button", class: "enlace", onclick: function () { Promise.all(hechasLista.map(function (x) { return N.panel.actividadLectura(c, x.i, false); })).then(function () { L.hechas = {}; vistaAlumno(c); }); } }, ["(volver a empezar)"])]));
+      box.appendChild(sug);
+      var js = LEER.juegos.filter(function (j) { return !a.nivel || j.n === a.nivel || j.n === "todos"; });
+      if (js.length) {
+        var lj = el("ul", { class: "juegos-lectura" });
+        js.forEach(function (j) {
+          lj.appendChild(el("li", {}, [j.t.replace(/^Leo y comprendo: /, "") + " ", el("button", { type: "button", class: "boton sec chico", onclick: function () {
+            var b = this;
+            N.panel.asignar(c, j.id, "solo").then(function () { return N.panel.perfiles(); }).then(function (pp) { datos.perfiles = pp; b.textContent = "✔ Asignado"; b.disabled = true; });
+          } }, ["Asignar"])]));
+        });
+        box.appendChild(el("h3", { texto: "🎮 Juegos de los tres escalones" }));
+        box.appendChild(el("p", { class: "suave", texto: "Cada juego trae un texto corto con preguntas literales, inferenciales y de opinión, en ese orden." }));
+        box.appendChild(lj);
+      }
+    }
+    var hist = lista(L.h).sort(function (x, y) { return y.t - x.t; });
+    if (hist.length) {
+      var primero = hist[hist.length - 1], nv = function (id) { var x = niveles.find(function (n) { return n.id === id; }); return x ? x.emoji + " " + x.titulo : id; };
+      box.appendChild(el("h3", { texto: "🕑 Cómo ha avanzado" }));
+      if (hist.length > 1) box.appendChild(el("p", { texto: "Empezó en " + nv(primero.n) + " (" + fecha(primero.t) + ") y ahora está en " + nv(hist[0].n) + "." }));
+      var ul = el("ul", { class: "hist-lectura" });
+      hist.forEach(function (h) {
+        var suma = (h.r || []).reduce(function (s, v) { return s + v; }, 0), cuantos = (h.r || []).filter(Boolean).length;
+        ul.appendChild(el("li", {}, [el("strong", { texto: fecha(h.t) + " · " + nv(h.n) }),
+          cuantos ? el("span", { class: "pastilla", title: LEER.aspectos.map(function (asp, k) { return asp + ": " + ((h.r || [])[k] || "–"); }).join(", "), texto: "Voz alta " + suma + "/" + cuantos * 3 }) : null,
+          h.x ? el("p", { class: "suave", texto: h.x }) : null,
+          dosToques(el("button", { type: "button", class: "enlace" }, ["Borrar"]), "¿Seguro?", function () { N.panel.borrarRegistroLectura(c, h._k).then(function () { delete L.h[h._k]; vistaAlumno(c); }); })]));
+      });
+      box.appendChild(ul);
+    }
+    return box;
   }
 
   /* ---------- metas ---------- */
@@ -520,36 +609,131 @@
 
   /* ---------- reporte para la familia ---------- */
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  function periodoReporte(v, c) {
+    var d = new Date(), a = datos.alumnos[c] || {};
+    if (v === "mes") return { desde: new Date(d.getFullYear(), d.getMonth(), 1).getTime(), hasta: Date.now(), nombre: MESES[d.getMonth()] + " de " + d.getFullYear() };
+    if (v === "pasado") {
+      var i = new Date(d.getFullYear(), d.getMonth() - 1, 1);
+      return { desde: i.getTime(), hasta: new Date(d.getFullYear(), d.getMonth(), 1).getTime() - 1, nombre: MESES[i.getMonth()] + " de " + i.getFullYear() };
+    }
+    var dias = parseInt(v, 10);
+    return { desde: dias ? Date.now() - dias * 86400000 : (a.creado || 0), hasta: Date.now(), nombre: "" };
+  }
+  /* Las mismas insignias que gana el alumno en su celular (juegos.js), calculadas con lo que llegó a la nube. */
+  var INSIGNIAS_R = [
+    ["primera", "🌱", "Primera flor"], ["cinco", "🌷", "Jardín creciendo"], ["veinte", "🌳", "Gran jardín"], ["perfecto", "⭐", "Tres estrellas"],
+    ["racha3", "🔥", "Tres días seguidos"], ["familia", "🏡", "Equipo familiar"], ["explorador", "🧭", "Explorador"], ["persistente", "💪", "No me rindo"]
+  ];
+  function insigniasHasta(regs, hasta) {
+    var r = regs.filter(function (x) { return x.t <= hasta; }).sort(function (x, y) { return x.t - y.t; });
+    var g = {}, tipos = {}, mejor = {}, dias = {}, n = 0;
+    function dia(t) { var d = new Date(t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+    r.forEach(function (x) {
+      n++; var tipo = (x.a || "").split(":")[0];
+      function gana(k) { if (!g[k]) g[k] = x.t; }
+      gana("primera");
+      if (n >= 5) gana("cinco");
+      if (n >= 20) gana("veinte");
+      if (x.s === 3) gana("perfecto");
+      if (tipo === "misiones") gana("familia");
+      tipos[tipo] = 1; if (Object.keys(tipos).length >= 5) gana("explorador");
+      if (mejor[x.a] && (x.s || 0) > mejor[x.a]) gana("persistente");
+      mejor[x.a] = Math.max(mejor[x.a] || 0, x.s || 0);
+      dias[dia(x.t)] = 1;
+      var d0 = new Date(x.t), d1 = new Date(x.t - 86400000), d2 = new Date(x.t - 2 * 86400000);
+      if (dias[dia(d1)] && dias[dia(d2)] && dias[dia(d0)]) gana("racha3");
+    });
+    return g;
+  }
+  function datosReporte(c, o) {
+    var a = datos.alumnos[c] || {}, p = datos.perfiles[c] || {}, per = periodoReporte(o.periodo, c);
+    var todos = registros(c), regs = todos.filter(function (r) { return r.t >= per.desde && r.t <= per.hasta; }), r = resumen(regs);
+    var dias = {}; regs.forEach(function (x) { dias[new Date(x.t).toDateString()] = 1; });
+    var ins = insigniasHasta(todos, per.hasta);
+    return { a: a, p: p, per: per, todos: todos, regs: regs, r: r, dias: Object.keys(dias).length, ins: ins,
+             nuevas: INSIGNIAS_R.filter(function (i) { return ins[i[0]] && ins[i[0]] >= per.desde; }),
+             flores: todos.filter(function (x) { return x.t <= per.hasta; }).length, nombre: o.nombre || "Código " + c };
+  }
+  function jardinHTML(regs) {
+    var flores = ["🌷", "🌻", "🌼", "🌸", "🌹", "🪻", "💐", "🌺"];
+    return regs.slice().sort(function (x, y) { return x.t - y.t; }).slice(-60).map(function (h, k) { return h.s === 3 ? flores[k % flores.length] : h.s === 2 ? "🌱" : "🌿"; }).join("");
+  }
+  function textoWhatsApp(c, o) {
+    var d = datosReporte(c, o), L = [];
+    L.push("🌷 *Todos Florecemos*" + (d.per.nombre ? " · Reporte de " + d.per.nombre : ""));
+    L.push("");
+    L.push("*" + d.nombre + "*");
+    if (d.regs.length) {
+      L.push("✅ " + d.r.n + (d.r.n === 1 ? " actividad en " : " actividades en ") + d.dias + (d.dias === 1 ? " día" : " días") + (d.r.pct != null ? ", con " + d.r.pct + "% de aciertos" : "") + ".");
+      L.push("🌷 Su jardín ya tiene " + d.flores + (d.flores === 1 ? " flor." : " flores."));
+    } else L.push("Este periodo no hay actividades registradas con su código.");
+    if (d.nuevas.length) L.push("🏅 Insignias nuevas: " + d.nuevas.map(function (i) { return i[1] + " " + i[2]; }).join(", ") + ".");
+    if (o.lectura && d.a.lectura && d.a.lectura.n) { var nv = LEER.niveles.find(function (x) { return x.id === d.a.lectura.n; }); if (nv) L.push("📖 En lectura trabaja el escalón " + nv.titulo.toLowerCase() + ": " + nv.lema.toLowerCase() + "."); }
+    if (o.comentario) { L.push(""); L.push("💬 " + o.comentario); }
+    L.push("");
+    L.push("Para practicar en casa: " + location.origin + location.pathname.replace(/panel\.html$/, "actividades.html") + " con el código " + c + ".");
+    if (window.TF_DOCENTE) L.push("Maestra " + window.TF_DOCENTE);
+    return L.join("\n");
+  }
+  var LEER = window.TF_LEER || { niveles: [], actividades: [], juegos: [], aspectos: [], escala: [] };
   function vistaReporte(c) {
     var a = datos.alumnos[c];
     if (!a) { location.hash = "#alumnos"; return; }
-    var p = datos.perfiles[c] || {};
     raiz.innerHTML = ""; raiz.appendChild(barra(""));
     raiz.appendChild(el("p", {}, [el("a", { href: "#alumno/" + c, texto: "← Volver al alumno" })]));
     raiz.appendChild(el("h1", { texto: "📄 Reporte para la familia" }));
-    raiz.appendChild(el("p", { texto: "Arma una hoja con el avance de tu alumno para entregarla en una junta o mandarla por mensaje. Al abrirla, elige «Guardar como PDF» o imprímela. No incluye su contexto ni tus observaciones." }));
+    raiz.appendChild(el("p", { texto: "Arma el reporte del mes con su avance, su jardín y sus insignias. Puedes imprimirlo, guardarlo en PDF o mandar un resumen por WhatsApp. No incluye su contexto ni tus observaciones." }));
     var nom = el("input", { type: "text", maxlength: "80", value: nombres()[c] || datos.alumnos[c].ap || "", placeholder: "Si lo dejas vacío, sale su código" });
-    var per = el("select", {}, [["30", "Último mes"], ["60", "Últimos 2 meses"], ["90", "Últimos 3 meses"], ["0", "Desde que empezó"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
+    var per = el("select", {}, [["mes", "Este mes"], ["pasado", "El mes pasado"], ["30", "Últimos 30 días"], ["90", "Últimos 3 meses"], ["0", "Desde que empezó"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
     var com = el("textarea", { rows: "4", maxlength: "1200", placeholder: "Ej. Este mes avanzó mucho en contar hasta 10. En casa le ayuda jugar a la tiendita." });
     var conMetas = el("input", { type: "checkbox", checked: true, id: "r-metas" });
     var conLista = el("input", { type: "checkbox", checked: true, id: "r-lista" });
+    var conLectura = el("input", { type: "checkbox", checked: true, id: "r-lectura" });
+    function opciones() { return { nombre: nom.value.trim(), periodo: per.value, comentario: com.value.trim(), metas: conMetas.checked, lista: conLista.checked, lectura: conLectura.checked }; }
+    var vista = el("pre", { class: "whats-vista", "aria-live": "polite" });
+    function pintaWhats() { vista.textContent = textoWhatsApp(c, opciones()); }
+    [nom, per, com, conLectura].forEach(function (x) { x.addEventListener("input", pintaWhats); x.addEventListener("change", pintaWhats); });
     raiz.appendChild(el("div", { class: "tarjeta formulario" }, [
       el("label", { texto: "Nombre que aparece en la hoja" }), nom,
-      el("small", { class: "suave", texto: "El nombre no se guarda en internet; solo se imprime." }),
+      el("small", { class: "suave", texto: "El nombre no se guarda en internet; solo se imprime o va en tu mensaje." }),
       el("label", { texto: "Periodo" }), per,
       el("label", { texto: "Mensaje para la familia" }), com,
       el("p", {}, [conMetas, el("label", { for: "r-metas", class: "en-linea", texto: " Incluir metas" })]),
       el("p", {}, [conLista, el("label", { for: "r-lista", class: "en-linea", texto: " Incluir lista de actividades" })]),
-      el("button", { type: "button", class: "boton", onclick: function () {
-        abrirReporte(c, { nombre: nom.value.trim(), dias: parseInt(per.value, 10), comentario: com.value.trim(), metas: conMetas.checked, lista: conLista.checked });
-      } }, ["Ver e imprimir"])
+      el("p", {}, [conLectura, el("label", { for: "r-lectura", class: "en-linea", texto: " Incluir su escalón de lectura" })]),
+      el("div", { class: "botones" }, [
+        el("button", { type: "button", class: "boton", onclick: function () { abrirReporte([c], opciones()); } }, ["🖨️ Ver e imprimir"]),
+        el("button", { type: "button", class: "boton whats", onclick: function () { window.open("https://wa.me/?text=" + encodeURIComponent(textoWhatsApp(c, opciones())), "_blank", "noopener"); } }, ["📲 Mandar por WhatsApp"]),
+        el("button", { type: "button", class: "boton sec", onclick: function () {
+          var t = textoWhatsApp(c, opciones());
+          (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { msg("Mensaje copiado."); }, function () { msg("No se pudo copiar. Selecciona el texto de abajo.", true); });
+        } }, ["📋 Copiar mensaje"])
+      ]),
+      el("small", { class: "suave", texto: "WhatsApp se abre para que elijas a quién mandarlo. Así se verá el mensaje:" }), vista
     ]));
+    pintaWhats();
   }
-  function abrirReporte(c, o) {
-    var a = datos.alumnos[c] || {}, p = datos.perfiles[c] || {};
-    var ahora = Date.now(), desde = o.dias ? ahora - o.dias * 86400000 : (a.creado || 0);
-    var todos = registros(c), regs = todos.filter(function (r) { return r.t >= desde; }), r = resumen(regs);
-    var dias = {}; regs.forEach(function (x) { dias[new Date(x.t).toDateString()] = 1; });
+  /* Reportes de todo un grupo en una sola hoja (una página por alumno). */
+  function vistaReportesGrupo() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#reportes"));
+    raiz.appendChild(el("h1", { texto: "📄 Reportes del mes" }));
+    raiz.appendChild(el("p", { texto: "Saca de una vez el reporte de cada alumno de un grupo, una hoja por alumno, para imprimir o guardar en PDF. Para WhatsApp, entra a cada alumno." }));
+    var grupos = {}; Object.keys(datos.alumnos).forEach(function (c) { grupos[datos.alumnos[c].grupo || "Sin grupo"] = 1; });
+    var g = el("select", {}, Object.keys(grupos).sort().map(function (x) { return el("option", { value: x, texto: x }); }));
+    var per = el("select", {}, [["mes", "Este mes"], ["pasado", "El mes pasado"]].map(function (o) { return el("option", { value: o[0], texto: o[1] }); }));
+    var com = el("textarea", { rows: "3", maxlength: "600", placeholder: "Mensaje para todas las familias (opcional)" });
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [el("label", { texto: "Grupo" }), g, el("label", { texto: "Periodo" }), per, el("label", { texto: "Mensaje" }), com,
+      el("button", { type: "button", class: "boton", onclick: function () {
+        var cs = Object.keys(datos.alumnos).filter(function (c) { return (datos.alumnos[c].grupo || "Sin grupo") === g.value; });
+        if (!cs.length) { msg("Ese grupo no tiene alumnos.", true); return; }
+        var nm = nombres();
+        abrirReporte(cs.sort(function (x, y) { return (nm[x] || x).localeCompare(nm[y] || y); }), { periodo: per.value, comentario: com.value.trim(), metas: true, lista: false, lectura: true, nombres: nm });
+      } }, ["🖨️ Ver e imprimir"])]));
+  }
+  function hojaReporte(c, o) {
+    var d = datosReporte(c, Object.assign({}, o, { nombre: o.nombre || (o.nombres && (o.nombres[c] || (datos.alumnos[c] || {}).ap)) || "" }));
+    var a = d.a, p = d.p, regs = d.regs, r = d.r;
     var porModo = {}, porTipo = {}, mejores = {};
     regs.forEach(function (x) {
       porModo[x.m] = (porModo[x.m] || 0) + 1;
@@ -557,17 +741,28 @@
       porTipo[k].n++; porTipo[k].ok += x.ok || 0; porTipo[k].tot += x.tot || 0;
       var m = mejores[x.a] || { n: 0, s: 0 }; m.n++; m.s = Math.max(m.s, x.s || 0); mejores[x.a] = m;
     });
-    var v = window.open("", "_blank");
-    if (!v) { msg("Permite las ventanas emergentes para ver el reporte.", true); return; }
     var h = [];
-    h.push('<header><div class="logo">🌷 Todos Florecemos</div><h1>Reporte de avance</h1></header>');
-    h.push('<section class="alumno"><span class="emoji">' + esc(p.e || a.e || "🌱") + '</span><div><strong>' + esc(o.nombre || "Código " + c) + "</strong><br>" +
-      esc([NIVELES[a.nivel], a.grupo].filter(Boolean).join(" · ")) + "<br>Periodo: " + esc(desde ? fecha(desde) : "inicio") + " al " + esc(fecha(ahora)) +
+    h.push('<header><div class="logo">🌷 Todos Florecemos</div><h1>Reporte de avance' + (d.per.nombre ? "<small>" + esc(d.per.nombre) + "</small>" : "") + "</h1></header>");
+    h.push('<section class="alumno"><span class="emoji">' + esc(p.e || a.e || "🌱") + '</span><div><strong>' + esc(d.nombre) + "</strong><br>" +
+      esc([NIVELES[a.nivel], a.grupo].filter(Boolean).join(" · ")) + "<br>Periodo: " + esc(d.per.desde ? fecha(d.per.desde) : "inicio") + " al " + esc(fecha(d.per.hasta)) +
       (window.TF_DOCENTE ? "<br>Maestra: " + esc(window.TF_DOCENTE) : "") + "</div></section>");
     if (!regs.length) h.push('<p class="nota">En este periodo no hay actividades registradas con su código.</p>');
     else {
       h.push('<div class="stats"><div class="rosa"><b>' + r.n + '</b>actividades</div><div class="menta"><b>' + (r.pct != null ? r.pct + "%" : "–") +
-        '</b>de aciertos</div><div class="amarillo"><b>' + r.est + '</b>estrellas en promedio (de 3)</div><div class="cielo"><b>' + Object.keys(dias).length + "</b>días que practicó</div></div>");
+        '</b>de aciertos</div><div class="amarillo"><b>' + r.est + '</b>estrellas en promedio (de 3)</div><div class="cielo"><b>' + d.dias + "</b>días que practicó</div></div>");
+    }
+    h.push('<h2>Su jardín</h2><p class="jardin-r" aria-label="' + d.flores + ' flores">' + (jardinHTML(d.todos.filter(function (x) { return x.t <= d.per.hasta; })) || "🌰") +
+      '</p><p class="suave">Cada actividad terminada es una flor: 🌷 con 3 estrellas, 🌱 con 2 y 🌿 con 1. Lleva ' + d.flores + (d.flores === 1 ? " flor" : " flores") + " en total.</p>");
+    h.push('<h2>Insignias</h2><div class="ins">' + INSIGNIAS_R.map(function (i) {
+      var t = d.ins[i[0]], nueva = t && t >= d.per.desde;
+      return '<div class="' + (t ? (nueva ? "nueva" : "") : "apagada") + '"><span>' + (t ? i[1] : "🔒") + "</span>" + esc(i[2]) + (nueva ? "<em>¡nueva!</em>" : "") + "</div>";
+    }).join("") + "</div>");
+    if (o.lectura && a.lectura && a.lectura.n) {
+      var nv = LEER.niveles.find(function (x) { return x.id === a.lectura.n; });
+      if (nv) h.push("<h2>Lectura</h2><p>Está trabajando el escalón <b>" + esc(nv.emoji + " " + nv.titulo) + "</b>: " + esc(nv.lema.toLowerCase()) +
+        '. En casa pueden leer algo juntos y preguntarle: <i>' + esc(nv.preguntas.slice(0, 2).join(" ")) + "</i></p>");
+    }
+    if (regs.length) {
       h.push("<h2>Dónde practicó</h2><p>" + Object.keys(MODOS).map(function (m) { return esc(MODOS[m]) + ": <b>" + (porModo[m] || 0) + "</b>"; }).join(" &nbsp;·&nbsp; ") + "</p>");
       h.push("<h2>Qué practicó</h2><table><tr><th>Tipo de actividad</th><th>Veces</th><th>Aciertos</th></tr>" + Object.keys(porTipo).map(function (k) {
         var t = porTipo[k]; return "<tr><td>" + esc(TIPOS[k] || k) + "</td><td>" + t.n + "</td><td>" + (t.tot && k !== "misiones" ? Math.round(t.ok * 100 / t.tot) + "%" : "–") + "</td></tr>";
@@ -582,7 +777,7 @@
     if (o.metas) {
       var metas = lista(a.metas).sort(function (x, y) { return x.t - y.t; });
       if (metas.length) h.push("<h2>Metas</h2><ul>" + metas.map(function (m) {
-        var av = avanceMeta(m, todos);
+        var av = avanceMeta(m, d.todos);
         return "<li>" + (av.ok ? "✅ " : "🎯 ") + esc(m.x) + (m.k !== "manual" ? " <small>(" + av.v + " de " + av.n + ")</small>" : "") + (av.ok ? " <b>¡Lograda!</b>" : " <small>en proceso</small>") + "</li>";
       }).join("") + "</ul>");
     }
@@ -590,18 +785,28 @@
     h.push('<h2>Para apoyar en casa</h2><p>Entren a <b>' + esc(location.host + location.pathname.replace(/panel\.html$/, "actividades.html")) + '</b>, escriban el código <b>' + c +
       '</b> y elijan la pestaña «Con mi familia». Las misiones están pensadas para hacerse juntos en 15 minutos.</p>');
     h.push('<div class="firmas"><div>Maestra</div><div>Mamá, papá o tutor</div></div>');
+    return '<article class="hoja">' + h.join("") + "</article>";
+  }
+  function abrirReporte(cs, o) {
+    var v = window.open("", "_blank");
+    if (!v) { msg("Permite las ventanas emergentes para ver el reporte.", true); return; }
     var css = "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#3a3150;max-width:780px;margin:0 auto;padding:18px;font-size:14px}" +
-      "header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e8dcff;padding-bottom:6px}.logo{font-weight:800;color:#8f66e0}h1{font-size:22px;margin:0}" +
-      "h2{font-size:16px;margin:16px 0 6px;color:#6b48b8}.alumno{display:flex;gap:12px;align-items:center;margin:12px 0}.alumno .emoji{font-size:44px}" +
+      "header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e8dcff;padding-bottom:6px}.logo{font-weight:800;color:#8f66e0}h1{font-size:22px;margin:0;text-align:right}h1 small{display:block;font-size:14px;color:#6b48b8}" +
+      "h2{font-size:16px;margin:14px 0 6px;color:#6b48b8}.alumno{display:flex;gap:12px;align-items:center;margin:12px 0}.alumno .emoji{font-size:44px}" +
       ".stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stats div{border-radius:12px;padding:8px;text-align:center;font-size:12px}.stats b{display:block;font-size:24px}" +
       ".rosa{background:#ffd9e4}.menta{background:#d2f4e4}.amarillo{background:#fff3bf}.cielo{background:#d8eeff}" +
+      ".jardin-r{font-size:22px;line-height:1.3;letter-spacing:2px;background:linear-gradient(#fffaf0,#e6f7d9);border-radius:12px;padding:8px;margin:0}.suave{color:#7a7090;font-size:12px}" +
+      ".ins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ins div{border:2px solid #e8dcff;border-radius:12px;padding:6px;text-align:center;font-size:11px;font-weight:700}.ins span{display:block;font-size:24px}" +
+      ".ins .apagada{opacity:.4}.ins .nueva{border-color:#f2b705;background:#fff8d6}.ins em{display:block;color:#b07d00;font-style:normal}" +
       "table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #eee}th{background:#f6f0ff}" +
       ".cols{columns:2;padding-left:18px}.cols li{break-inside:avoid}.est{color:#c99a06}.nota{background:#fff4f7;border-radius:12px;padding:10px}" +
-      ".firmas{display:flex;gap:40px;margin-top:46px}.firmas div{flex:1;border-top:1px solid #3a3150;text-align:center;padding-top:4px;font-size:12px}" +
+      ".firmas{display:flex;gap:40px;margin-top:40px}.firmas div{flex:1;border-top:1px solid #3a3150;text-align:center;padding-top:4px;font-size:12px}" +
+      ".hoja+.hoja{break-before:page;margin-top:40px}" +
       ".barra{position:sticky;top:0;background:#fff;padding:8px 0;text-align:right}.barra button{font:inherit;font-weight:700;background:#8f66e0;color:#fff;border:0;border-radius:999px;padding:8px 16px}" +
-      "@media print{.barra{display:none}body{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
-    v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporte ' + esc(o.nombre || c) + "</title><style>" + css +
-      '</style><div class="barra"><button onclick="print()">🖨️ Imprimir o guardar en PDF</button></div>' + h.join("") + "</html>");
+      "@media print{.barra{display:none}body{padding:0}.hoja+.hoja{margin-top:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}";
+    var titulo = cs.length === 1 ? "Reporte " + (o.nombre || cs[0]) : "Reportes del grupo";
+    v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(titulo) + "</title><style>" + css +
+      '</style><div class="barra"><button onclick="print()">🖨️ Imprimir o guardar en PDF</button></div>' + cs.map(function (c) { return hojaReporte(c, o); }).join("") + "</html>");
     v.document.close();
   }
 
@@ -1019,6 +1224,7 @@
     else if ((m = h.match(/^#editar\/([A-Z0-9]{6})/))) vistaFormulario(m[1]);
     else if (h === "#nuevo") vistaFormulario(null);
     else if ((m = h.match(/^#reporte\/([A-Z0-9]{6})/))) vistaReporte(m[1]);
+    else if (h === "#reportes") vistaReportesGrupo();
     else if ((m = h.match(/^#juego\/(m-[a-z0-9]+)/))) vistaEditorJuego(m[1]);
     else if (h === "#juego-nuevo") vistaEditorJuego(null);
     else if (h === "#juegos") vistaJuegos();

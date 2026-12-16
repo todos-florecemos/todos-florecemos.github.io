@@ -102,3 +102,10 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - leer.html (`contenido/leer.yaml`): niveles literal/inferencial/crítico, 11 actividades con ajuste inclusivo, recomendaciones y rúbrica. Juego `clasifica:niveles-lectura`.
 - docentes.yaml `proyectos`: Sembrando salud (huerto ApS), elogios y disciplina, diagnóstico EIA. `boton_juego()` en build.py falla si el id del juego no existe.
 - No se publican la tesis, el informe de prácticas ni el catálogo original (datos de personas y escuelas; el catálogo quedó superado por el libro).
+
+## Pictogramas, plan de lectura y reportes (2026-12-16)
+- Pictogramas ARASAAC (Sergio Palao, Gobierno de Aragón, CC BY-NC-SA) en estaticos/arasaac/<nombre>.png (200 px). Tercer elemento opcional en los pictos de comunicacion.yaml y vida-diaria.yaml (`[emoji, texto, nombre]`); sin él sale el emoji. `dibujo()` en build.py falla si falta el PNG. Crédito en el pie y en cada página que los usa. arasaac.org está bloqueado en el contenedor: los dibujos salen del repositorio público InteraactionGroup/olpapi-arasaac (índice en francés); lista y script en herramientas/arasaac/ (elegidos a mano, sin letreros en otros idiomas ni euros).
+- Agenda del día en comunicacion.html (`agenda:` en comunicacion.yaml, tablero.js, localStorage `tf-agenda`, imprimible).
+- Trivias de comprensión `comprende-*`: preguntas con `nv` (literal|inferencial|critico). Con nv no se mezclan (van en orden), muestran la pastilla del escalón, «Volver a leer» y, si no tienen `r`, son de opinión (cualquier respuesta vale). Se listan en leer.html (`juegos_comprension()`).
+- Panel, plan de lectura: alumnos/<C>/lectura = {n, h/<push>: {n, t, r?: [6 × 1-3], x?}, hechas/<i>: t}. Datos en window.TF_LEER. No requiere reglas nuevas (alumnos ya es solo de la maestra).
+- Reporte: periodo «Este mes» o «El mes pasado», jardín e insignias calculados desde progreso (insigniasHasta, mismas reglas que juegos.js), escalón de lectura, texto para WhatsApp (wa.me sin número) y #reportes para todo un grupo.
