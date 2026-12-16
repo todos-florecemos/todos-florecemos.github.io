@@ -13,6 +13,21 @@ Sin esto el sitio funciona, pero los alumnos juegan sin código y el panel no ab
 7. ✅ **Authentication → Usuarios** → copia el **UID** de la cuenta de Pamela y pásaselo a Claude.
 8. ✅ El UID ya está en `herramientas/firebase/reglas.json`. Hecho (2026-12-08): copiado ese archivo completo en **Realtime Database → Reglas** y publicar.
 
+## 1b. Prueba de punta a punta en el celular (10 minutos)
+
+Ya se probó completa en modo demostración (`?local=1`). Falta hacerla con Firebase real, porque desde el servidor de Claude no se llega a Firebase. Usa dos aparatos: la computadora (maestra) y un celular (alumno).
+
+1. Computadora: entra a `todos-florecemos.github.io/panel.html` con tu Google. Debe salir la lista de alumnos (aunque esté vacía), no «Esta cuenta no tiene permiso».
+2. Toca **➕ Nuevo alumno**, ponle grupo «Prueba» y nivel primaria, y toca **Crear alumno**. Anota el código.
+3. En la ficha, en **📖 Plan de lectura**, toca **Literal** y **Guardar**. En «Juegos de los tres escalones» toca **Asignar** en «el huerto de la escuela».
+4. Celular (en una ventana de incógnito): entra a `todos-florecemos.github.io/actividades.html`, escribe el código y elige un emoji. Arriba debe salir la tarea del huerto.
+5. Juega la tarea hasta el final.
+6. Computadora: recarga el panel y abre al alumno. En **🕑 Últimas actividades** debe salir el juego con su hora, y en **📌 Tareas** la tarea con ✅.
+7. Toca **📄 Reporte para la familia** → **Ver e imprimir** (debe salir su flor y la insignia «Primera flor») y prueba **📲 Mandar por WhatsApp**.
+8. Si todo salió, borra al alumno de prueba (dos toques en **🗑️ Borrar alumno**).
+
+Si algo falla, manda a Claude el número del paso y una captura.
+
 ## 2. Datos de la maestra (al final)
 
 - Foto: guardarla en `estaticos/` y poner el nombre en `docente.foto` de `contenido/sitio.yaml`.

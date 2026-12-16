@@ -294,9 +294,13 @@
     cuerpo.appendChild(info); cuerpo.appendChild(rejilla);
   };
 
+  var NIVEL_LECTURA = { literal: ["🔍", "Lo que dice el texto"], inferencial: ["🕵️", "Lee entre líneas, como detective"], critico: ["💭", "Tu opinión: aquí no hay respuesta mala"] };
+  var ANIMO_OPINION = ["¡Gracias por decir lo que piensas!", "Buena idea.", "Tu opinión cuenta."];
   JUEGOS.trivia = function (b, cuerpo, fin) {
-    var preguntas = mezcla(b.preguntas);
-    if (ajustes().corta) preguntas = preguntas.slice(0, 4);
+    // Con niveles de comprensión (nv) se respeta el orden literal → inferencial → crítico.
+    var ORDEN_NV = { literal: 0, inferencial: 1, critico: 2 }, conNiveles = b.preguntas.some(function (q) { return q.nv; });
+    var preguntas = conNiveles ? b.preguntas.slice().sort(function (x, y) { return (ORDEN_NV[x.nv] || 0) - (ORDEN_NV[y.nv] || 0); }) : mezcla(b.preguntas);
+    if (ajustes().corta) preguntas = conNiveles ? preguntas.filter(function (q, k) { return !k || q.nv !== preguntas[k - 1].nv; }) : preguntas.slice(0, 4);
     var i = 0, ok = 0;
     function lectura() {
       cuerpo.innerHTML = "";
@@ -313,6 +317,7 @@
       var orden = mezcla(q.o.map(function (o, k) { return k; }));
       var texto = q.p + " " + orden.map(function (k) { return q.o[k]; }).join(", ");
       cuerpo.appendChild(el("p", { class: "juego-info", texto: "Pregunta " + (i + 1) + " de " + preguntas.length }));
+      if (q.nv && NIVEL_LECTURA[q.nv]) cuerpo.appendChild(el("p", { class: "nv-pastilla nv-" + q.nv }, [el("span", { "aria-hidden": "true", texto: NIVEL_LECTURA[q.nv][0] + " " }), NIVEL_LECTURA[q.nv][1]]));
       cuerpo.appendChild(el("div", { class: "pregunta" }, [
         q.e ? el("span", { class: "p-emoji", "aria-hidden": "true", texto: q.e }) : null,
         el("h2", { texto: q.p }), botonVoz(texto)
@@ -322,11 +327,12 @@
         var corto = q.o[k].length <= 3 && /\p{Extended_Pictographic}/u.test(q.o[k]);
         ops.appendChild(el("button", { type: "button", class: "opcion" + (corto ? " grande" : ""), onclick: function () {
           if (this.disabled) return;
-          if (k === q.r) {
+          var opinion = q.r == null;   // pregunta de opinión: no hay respuesta mala
+          if (opinion || k === q.r) {
             this.classList.add("correcta"); sonido("bien");
             if (!intentado) ok++;
             ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-            aviso(cuerpo, azar(ANIMO_BIEN) + (q.x ? " " + q.x : ""), true);
+            aviso(cuerpo, (opinion ? azar(ANIMO_OPINION) : azar(ANIMO_BIEN)) + (q.x ? " " + q.x : ""), true);
             var sig = el("button", { type: "button", class: "boton siguiente", onclick: function () { i++; if (i < preguntas.length) pregunta(); else fin(ok, preguntas.length); } }, [i + 1 < preguntas.length ? "Siguiente →" : "Terminar 🌷"]);
             cuerpo.appendChild(sig); sig.focus();
           } else {
@@ -336,6 +342,7 @@
         } }, [q.o[k]]));
       });
       cuerpo.appendChild(ops);
+      if (b.lectura) cuerpo.appendChild(el("details", { class: "releer" }, [el("summary", { texto: "📖 Volver a leer el texto" }), el("p", { texto: b.lectura }), botonVoz(b.lectura)]));
       if (ajustes().voz) hablar(texto);
     }
     if (b.lectura) lectura(); else pregunta();

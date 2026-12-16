@@ -499,12 +499,27 @@ html.calma .resp-circulo[data-fase=fuera]{background:var(--cielo)}
 .tab-rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
 .picto-btn{font:inherit;font-weight:800;font-size:.8rem;background:#fff;border:2px solid var(--borde);border-radius:14px;padding:.4rem .2rem;display:flex;flex-direction:column;align-items:center;gap:.2rem;cursor:pointer;color:var(--texto)}
 .picto-btn span{font-size:2.1rem;line-height:1.1}
+img.arasaac{display:block;width:4rem;height:4rem;margin:0 auto;object-fit:contain;background:#fff;border-radius:8px}
+.picto-btn img.arasaac{width:3.6rem;height:3.6rem}
+.frase-picto img.arasaac{width:2.6rem;height:2.6rem}
+.pictos li img.arasaac{width:4.2rem;height:4.2rem;margin-bottom:.2rem}
+.credito-arasaac{font-size:.75rem;text-align:center}
+.agenda-hoy{grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr))}
+.agenda-hoy li{padding:0;border:0;background:none}
+.agenda-item{font:inherit;width:100%;background:#fff;border:2px solid var(--borde);border-radius:14px;padding:.6rem .3rem .4rem;cursor:pointer;color:var(--texto)}
+.agenda-item small{display:block;font-weight:800;line-height:1.2}
+.agenda-item span{font-size:2.2rem}
+.agenda-item.hecho{background:var(--menta);opacity:.75}
+.agenda-item.hecho img{filter:grayscale(.6)}
+.agenda-opciones summary{cursor:pointer;font-weight:800;margin:.6rem 0}
 .picto-btn:active{transform:scale(.95)}
 .indice-vida{display:flex;flex-wrap:wrap;gap:.4rem}.indice-vida a{text-decoration:none;color:inherit}
 .vida .pictos{grid-template-columns:repeat(auto-fit,minmax(5rem,1fr))}
 .pasos-docente small{font-weight:400}
 @media print{
-  body.imprime-tablero .cabecera,body.imprime-tablero .pie,body.imprime-tablero .cabeza-seccion,body.imprime-tablero .frase-caja,body.imprime-tablero .chips-filtro,body.imprime-tablero h2:not(.tab-cat h2),body.imprime-tablero .rejilla,body.imprime-tablero details,body.imprime-tablero .acc-boton,body.imprime-tablero #tablero-imprimir{display:none!important}
+  body.imprime-agenda main > *:not(#agenda),body.imprime-agenda #agenda .botones,body.imprime-agenda #agenda details,body.imprime-agenda #agenda p,body.imprime-agenda .cabecera,body.imprime-agenda .pie,body.imprime-agenda .acc-boton{display:none!important}
+  body.imprime-agenda .agenda-item{border-width:3px}
+  body.imprime-tablero #agenda,body.imprime-tablero .cabecera,body.imprime-tablero .pie,body.imprime-tablero .cabeza-seccion,body.imprime-tablero .frase-caja,body.imprime-tablero .chips-filtro,body.imprime-tablero h2:not(.tab-cat h2),body.imprime-tablero .rejilla,body.imprime-tablero details,body.imprime-tablero .acc-boton,body.imprime-tablero #tablero-imprimir{display:none!important}
   body.imprime-tablero .tab-cat[hidden]{display:block!important}
   body.imprime-tablero .tab-cat{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
@@ -1014,3 +1029,23 @@ html.proyectando .aviso-app { display: none !important; }
 .nivel-lectura:hover { transform: none; }
 .preguntas-nivel { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
 .titulo-nivel { margin: 1.4rem 0 .6rem; }
+/* Comprensión lectora por niveles en las trivias */
+.nv-pastilla{display:inline-block;font-weight:800;font-size:.85rem;border-radius:999px;padding:.2rem .7rem;margin:.2rem 0}
+.nv-literal{background:var(--cielo)}.nv-inferencial{background:var(--lavanda)}.nv-critico{background:var(--amarillo)}
+.releer{margin-top:.8rem;background:var(--tarjeta);border:2px dashed var(--borde);border-radius:14px;padding:.4rem .8rem}
+.releer summary{cursor:pointer;font-weight:800}
+/* Panel: plan de lectura y reportes */
+.escalera-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.6rem 0}
+.escalon{font:inherit;color:var(--texto);background:var(--tarjeta);border:2px solid var(--borde);border-radius:14px;padding:.5rem .3rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.1rem}
+.escalon span{font-size:1.6rem}.escalon small{font-size:.72rem;line-height:1.2}
+.escalon.logrado{background:var(--menta)}.escalon.actual{background:var(--amarillo);border-color:#e0b400;box-shadow:0 0 0 3px #fff3bf}
+.lectura-form{border-top:2px dashed var(--borde);margin-top:.6rem;padding-top:.6rem}
+.rubrica-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.4rem;margin:.4rem 0}
+.rubrica-mini label{display:flex;flex-direction:column;font-size:.85rem;font-weight:700}
+.sugerencia{background:var(--cielo);border-radius:14px;padding:.6rem .8rem;margin:.6rem 0}
+.sugerencia h3,.plan-lectura h3{font-size:1rem;margin:.4rem 0}
+.juegos-lectura{list-style:none;padding:0;margin:0}.juegos-lectura li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:1px solid var(--borde)}
+.hist-lectura{list-style:none;padding:0}.hist-lectura li{padding:.4rem 0;border-bottom:1px solid var(--borde)}.hist-lectura .pastilla{margin-left:.4rem}
+.enlace{font:inherit;background:none;border:0;color:var(--enlace,#6b48b8);text-decoration:underline;cursor:pointer;padding:0}
+.boton.whats{background:#1f9d55;color:#fff}
+.whats-vista{white-space:pre-wrap;font:inherit;font-size:.85rem;background:#e7f8ec;border-radius:12px;padding:.6rem .8rem;margin:.3rem 0 0}

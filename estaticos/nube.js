@@ -186,6 +186,12 @@ window.TFNube = (function () {
     // Metas: alumnos/<C>/metas/<k> = { x: texto, k: tipo, n: cantidad, t: desde, h: cumplida a mano }
     ponMeta: function (c, meta) { return db.push("alumnos/" + c + "/metas", meta); },
     quitarMeta: function (c, k) { return db.remove("alumnos/" + c + "/metas/" + k); },
+    // Plan de lectura: alumnos/<C>/lectura = { n: nivel actual, h: { <push>: { n, t, r?: [1-3 x 6], x?: nota } }, hechas: { <i>: t } }
+    nivelLectura: function (c, reg) {
+      return db.set("alumnos/" + c + "/lectura/n", reg.n).then(function () { return db.push("alumnos/" + c + "/lectura/h", reg); });
+    },
+    borrarRegistroLectura: function (c, k) { return db.remove("alumnos/" + c + "/lectura/h/" + k); },
+    actividadLectura: function (c, i, hecha) { return db.set("alumnos/" + c + "/lectura/hechas/" + i, hecha ? Date.now() : null); },
     marcarMeta: function (c, k, h) { return db.set("alumnos/" + c + "/metas/" + k + "/h", h || null); },
     // Juegos que crea la maestra: juegos/<id> = { tipo, titulo, nivel, emoji, lectura, preguntas, t }
     alertas: function () { return db.get("alertas").then(function (x) { return x || {}; }); },

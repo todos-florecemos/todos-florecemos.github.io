@@ -45,8 +45,8 @@ de secundaria* (investigación-acción, modelo de Kemmis, tres ciclos).
 
 | Hallazgo | Dónde está en el sitio |
 |---|---|
-| Niveles de lectura y actividades de la tesis | `leer.html` (`contenido/leer.yaml`), juego `clasifica:niveles-lectura`, trivias de comprensión, ¡Leo y escribo! |
-| Varias formas de responder | Juegos con voz 🔊, tablero de comunicación, galería con permiso, buzón |
+| Niveles de lectura y actividades de la tesis | `leer.html` (`contenido/leer.yaml`), juego `clasifica:niveles-lectura`, trivias `comprende-*` con preguntas en los tres escalones, plan de lectura por alumno en el panel, ¡Leo y escribo! |
+| Varias formas de responder | Juegos con voz 🔊, tablero de comunicación con pictogramas ARASAAC, agenda del día, galería con permiso, buzón |
 | Sin presión ni castigo | Juegos sin reloj, reintentos sin castigo, Lluvi calma cuando fallan |
 | Partir de sus gustos | Animales de gustos en el panel y «Para ti» en actividades |
 | Plan B sin internet | Service worker, fichas en PDF para imprimir |
@@ -73,4 +73,3 @@ de secundaria* (investigación-acción, modelo de Kemmis, tres ciclos).
 - Ficha imprimible con la rúbrica de lectura en voz alta (6 aspectos, escala de 1 a 3).
 - Ficha imprimible para evaluar una app y recado para la familia (capítulos 3 y 14 del libro).
 - Banco de juegos «¿Qué tipo de pregunta es?» por nivel (primaria con dibujos).
-- En el panel, registrar el nivel de lectura de cada alumno (literal, inferencial, crítico) al inicio y al final.

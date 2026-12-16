@@ -40,7 +40,23 @@ DOCENTES = cargar("docentes.yaml")
 APPS = cargar("apps.yaml")
 LEER = cargar("leer.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
-COMUNICA = cargar("comunicacion.yaml").get("categorias") or []
+COMUNICA_YAML = cargar("comunicacion.yaml")
+COMUNICA = COMUNICA_YAML.get("categorias") or []
+AGENDA = COMUNICA_YAML.get("agenda") or []
+ARASAAC = {f.stem for f in (ESTATICOS / "arasaac").glob("*.png")} if (ESTATICOS / "arasaac").exists() else set()
+CREDITO_ARASAAC = ('<p class="credito-arasaac suave">Pictogramas: Sergio Palao. Origen: <a href="https://arasaac.org" rel="noopener">ARASAAC</a>. '
+                   'Licencia CC BY-NC-SA. Propiedad: Gobierno de Aragón (España).</p>')
+
+
+def dibujo(p):
+    """El dibujo de un pictograma [emoji, texto, arasaac?]: imagen de ARASAAC si existe; si no, el emoji."""
+    if len(p) > 2 and p[2]:
+        if p[2] not in ARASAAC:
+            raise SystemExit(f"Falta el pictograma estaticos/arasaac/{p[2]}.png")
+        return f'<img class="arasaac" src="arasaac/{p[2]}.png" alt="" width="200" height="200" loading="lazy">'
+    return f'<span aria-hidden="true">{p[0]}</span>'
+
+
 LSM = cargar("lsm.yaml")
 LEO = cargar("leo.yaml")
 GLOSARIO = sorted(cargar("glosario.yaml").get("terminos") or [], key=lambda t: unicodedata.normalize("NFKD", t["termino"]).lower())
@@ -310,7 +326,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     <div class="contenedor pie-abajo">
       <p>© {date.today().year} {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}</p>
       <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
-      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0.</p>
+      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA.</p>
     </div>
   </div>
 </footer>
@@ -353,6 +369,11 @@ def datos_js(con_juegos=False, con_panel=False):
         for u in LSM["unidades"]:
             act[f"lsm:{u['n']}"] = {"t": f"Señas {u['n']}: {u['titulo']}", "n": "todos", "k": "lsm", "u": f"lsm-{u['n']}.html"}
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
+        partes.append("window.TF_LEER=" + j({
+            "niveles": [{k: n[k] for k in ("id", "emoji", "titulo", "lema", "preguntas")} for n in LEER["niveles"]],
+            "actividades": [{"n": x["nivel"], "e": x["emoji"], "t": x["titulo"], "q": x["que"], "aj": x["ajuste"], "j": x.get("juego", "")} for x in LEER["actividades"]],
+            "juegos": [{"id": "trivia:" + t["id"], "t": t["titulo"], "n": t.get("nivel", "todos")} for t in comprension_ids()],
+            "aspectos": LEER["rubrica"]["aspectos"], "escala": LEER["rubrica"]["niveles"]}) + ";")
         partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
         partes.append("window.TF_MI_MATERIAL=" + j([{"t": m["titulo"], "d": m.get("descripcion", ""), "u": "maestra/" + m["archivo"]} for m in MATERIAL_MAESTRA]) + ";")
         partes.append("window.TF_MATERIAL=" + j([{"k": m["archivo"].replace(".", "_"), "t": m["titulo"], "n": m.get("nivel", "todos"), "u": "material/" + m["archivo"]} for m in MATERIAL]) + ";")
@@ -934,6 +955,23 @@ def apps_pagina():
                   "Apps y funciones del celular revisadas para alumnos con discapacidad auditiva, visual, motriz, intelectual, autismo, TDAH, aptitudes sobresalientes y dificultades de lectura.")
 
 
+def comprension_ids():
+    """Trivias con preguntas marcadas por nivel de comprensión (nv): literal, inferencial, critico."""
+    return [t for t in JUEGOS.get("trivia", []) if any(q.get("nv") for q in t.get("preguntas", []))]
+
+
+def juegos_comprension():
+    bancos = comprension_ids()
+    if not bancos:
+        return ""
+    filas = "".join(
+        f'<p><strong>{esc(NIVELES[n])}:</strong> {" ".join(boton_juego("trivia:" + t["id"]) for t in bancos if t.get("nivel") == n)}</p>'
+        for n in NIVELES if any(t.get("nivel") == n for t in bancos))
+    return ('<section class="tarjeta menta"><h2>🎮 Juegos de los tres escalones</h2>'
+            '<p>Textos cortos con preguntas en orden: primero lo que dice el texto, luego lo que da a entender y al final su opinión. '
+            'Las de opinión no tienen respuesta mala, y siempre se puede volver a leer el texto o escucharlo.</p>' + filas + '</section>')
+
+
 def leer_pagina():
     niv = {n["id"]: n for n in LEER["niveles"]}
     escalera = "".join(
@@ -958,6 +996,7 @@ def leer_pagina():
               + '<p class="suave">Las preguntas de cada escalón sirven con cualquier texto, cuento o video. Las familias también pueden usarlas al leer en casa.</p>'
               + '<h2>Actividades probadas</h2><p class="suave">Están pensadas para secundaria. En primaria funcionan con textos más cortos y más dibujos.</p>'
               + "".join(bloques)
+              + juegos_comprension()
               + f'<section class="tarjeta"><h2>Lo que aprendió en el camino</h2><ol class="preguntas-app">{rec}</ol></section>'
               + f'<section class="tarjeta"><h2>📏 Para valorar la lectura en voz alta</h2><p>{esc(rb["texto"])}</p>'
               f'<p class="etiquetas">{"".join(f"<span class=\"pastilla\">{esc(x)}</span>" for x in rb["aspectos"])}</p>'
@@ -979,9 +1018,27 @@ def vida_diaria():
     cuerpo = (cabeza("🏠", "Vida diaria", "Pasos con dibujos para lo de todos los días. Se pueden ver en el celular o imprimir y pegar donde se usan.", "durazno")
               + f'<p class="indice-vida">{indice}</p>' + "".join(tarjetas)
               + '<p class="tarjeta lavanda">💡 Pegue cada secuencia donde se usa: la de las manos junto al lavabo, la de vestirse en el cuarto. '
-              'Al principio hagan juntos cada paso señalando el dibujo y poco a poco dejen que lo haga solo.</p>')
+              'Al principio hagan juntos cada paso señalando el dibujo y poco a poco dejen que lo haga solo.</p>' + CREDITO_ARASAAC)
     return pagina("vida-diaria.html", "Vida diaria", cuerpo,
                   "Secuencias con pictogramas para la vida diaria: lavarse las manos, vestirse, cruzar la calle, usar el dinero y más.")
+
+
+def agenda_html():
+    """Agenda visual del día: se arma tocando actividades, se palomea lo hecho y se guarda en el aparato (tf-agenda)."""
+    if not AGENDA:
+        return ""
+    opciones = "".join(f'<button type="button" class="picto-btn" data-ag="{i}" data-palabra="{esc(a[1])}">{dibujo(a)}{esc(a[1])}</button>'
+                       for i, a in enumerate(AGENDA))
+    datos = json.dumps([[a[0], a[1], a[2] if len(a) > 2 else ""] for a in AGENDA], ensure_ascii=False).replace("</", "<\\/")
+    return ('<section class="tarjeta agenda" id="agenda"><h2>🗓️ Mi agenda del día</h2>'
+            '<p>Toca las actividades en el orden en que van hoy. Cuando termines una, tócala en la agenda para palomearla.</p>'
+            '<ol id="agenda-hoy" class="pictos agenda-hoy" aria-live="polite"></ol>'
+            '<p id="agenda-vacia" class="suave">Todavía no hay nada en la agenda de hoy.</p>'
+            '<div class="botones centro"><button type="button" class="boton sec chico" id="agenda-quita">⌫ Quitar la última</button>'
+            '<button type="button" class="boton sec chico" id="agenda-nueva">🧽 Empezar otra</button>'
+            '<button type="button" class="boton sec chico" id="agenda-imprimir">🖨️ Imprimir</button></div>'
+            f'<details class="agenda-opciones" open><summary>Actividades para agregar</summary><div class="tab-rejilla">{opciones}</div></details>'
+            f'<script>window.TF_AGENDA={datos};</script></section>')
 
 
 def comunicacion():
@@ -989,24 +1046,25 @@ def comunicacion():
         f'<button type="button" data-cat="{esc(c["id"])}" aria-pressed="false">{esc(c["titulo"])}</button>' for c in COMUNICA)
     grupos = "".join(
         f'<div class="tab-cat {esc(c["color"])}" data-id="{esc(c["id"])}"><h2>{esc(c["titulo"])}</h2><div class="tab-rejilla">'
-        + "".join(f'<button type="button" class="picto-btn" data-emoji="{esc(i[0])}" data-palabra="{esc(i[1])}"><span aria-hidden="true">{i[0]}</span>{esc(i[1])}</button>' for i in c["items"])
+        + "".join(f'<button type="button" class="picto-btn" data-emoji="{esc(i[0])}" data-a="{esc(i[2] if len(i) > 2 else "")}" data-palabra="{esc(i[1])}">{dibujo(i)}{esc(i[1])}</button>' for i in c["items"])
         + '</div></div>' for c in COMUNICA)
     juegos = [("memorama:acciones", "🏃", "Memorama de acciones"), ("memorama:mi-casa-cosas", "🛏️", "Cosas de mi casa"),
               ("memorama:emociones", "😀", "Memorama de emociones"), ("trivia:lectura-luna", "🌕", "Leo y entiendo")]
     jl = "".join(f'<a class="seccion menta" href="juegos.html#jugar/{j[0]}/solo"><span class="emoji" aria-hidden="true">{j[1]}</span><strong>{esc(j[2])}</strong></a>' for j in juegos)
     cuerpo = (cabeza("💬", "Comunicación y lenguaje", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
-              + '<div class="frase-caja tarjeta"><div id="frase" class="frase" aria-live="polite"></div>'
+              + '<div class="tablero-zona"><div class="frase-caja tarjeta"><div id="frase" class="frase" aria-live="polite"></div>'
               '<div class="botones centro"><button type="button" class="boton" id="frase-decir">🔊 Decir</button>'
               '<button type="button" class="boton sec" id="frase-borra">⌫ Borrar</button><button type="button" class="boton sec" id="frase-limpia">🧽 Limpiar</button></div></div>'
               f'<div class="chips-filtro" role="group" aria-label="Categoría">{chips}</div>'
               f'<div id="tablero">{grupos}</div>'
-              '<p class="centro"><button type="button" class="boton sec" id="tablero-imprimir">🖨️ Imprimir tablero</button></p>'
+              '<p class="centro"><button type="button" class="boton sec" id="tablero-imprimir">🖨️ Imprimir tablero</button></p></div>'
+              + agenda_html() +
               f'<h2>Juegos de palabras</h2><div class="rejilla">{jl}</div>'
               '<details class="tarjeta"><summary><strong>Para familias y maestros</strong></summary><ul>'
               '<li>Usar dibujos no frena el habla: le da una forma de comunicarse mientras la desarrolla.</li>'
               '<li>Modelen: ustedes también toquen los dibujos cuando le hablen («¿quieres <em>agua</em>?»).</li>'
               '<li>Respondan siempre que lo use, para que vea que funciona.</li>'
-              '<li>Si su hijo usa un tablero propio, pidan a la maestra que lo adaptemos aquí.</li></ul></details>')
+              '<li>Si su hijo usa un tablero propio, pidan a la maestra que lo adaptemos aquí.</li></ul></details>' + CREDITO_ARASAAC)
     return pagina("comunicacion.html", "Comunicación y lenguaje", cuerpo,
                   "Tablero de comunicación con pictogramas que habla en voz alta y juegos de vocabulario para niñas y niños.",
                   scripts=f'<script src="tablero.js?v={v("tablero.js")}" defer></script>')
@@ -1071,7 +1129,7 @@ def pictos(lista):
     """Tira de pictogramas: [[emoji, texto], ...]. Apoyo visual para quien aún no lee o lee con dificultad."""
     if not lista:
         return ""
-    items = "".join(f'<li><span aria-hidden="true">{p[0]}</span><small>{esc(p[1])}</small></li>' for p in lista)
+    items = "".join(f'<li>{dibujo(p)}<small>{esc(p[1])}</small></li>' for p in lista)
     return f'<ol class="pictos" aria-label="Pasos con dibujos">{items}</ol>'
 
 
@@ -1199,7 +1257,8 @@ def service_worker(paginas):
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
-    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg"})
+    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg"}
+                  | {f"arasaac/{a}.png" for a in sorted(ARASAAC)})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
     sw = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
     sw = sw.replace("__VERSION__", version).replace("__PRECACHE__", json.dumps(lista))
@@ -1216,6 +1275,8 @@ def main():
     if (ESTATICOS / "twemoji").exists():
         shutil.copytree(ESTATICOS / "twemoji", SALIDA / "twemoji")
     shutil.copytree(ESTATICOS / "mascota", SALIDA / "mascota")
+    if (ESTATICOS / "arasaac").exists():
+        shutil.copytree(ESTATICOS / "arasaac", SALIDA / "arasaac")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
