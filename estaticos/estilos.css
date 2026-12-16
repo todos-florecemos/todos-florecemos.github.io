@@ -263,7 +263,9 @@ html.contraste .act-estrellas { color: #000; }
 .carta .frente { background: var(--tarjeta); transform: rotateY(180deg); border: 3px solid var(--borde); }
 .carta .frente span { font-size: 2.2rem; line-height: 1; }
 .carta .frente small { font-size: .8rem; font-weight: 800; text-align: center; line-height: 1.1; }
-.carta .frente:not(.img) small { font-size: .95rem; }
+.carta .frente:not(.img) small { font-size: clamp(.72rem, 3.4vw, .95rem); }
+.carta .frente small { max-width: 100%; overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 420px) { .memo-6, .memo-8 { grid-template-columns: repeat(3, 1fr); } }
 .carta.vuelta .dorso, .carta.hecha .dorso { transform: rotateY(180deg); }
 .carta.vuelta .frente, .carta.hecha .frente { transform: rotateY(0); }
 .carta.hecha .frente { background: var(--menta); border-color: var(--menta-f); }
@@ -606,9 +608,9 @@ a.lsm-letra:hover, a.lsm-letra:focus-visible { background: var(--lavanda); }
 .leo-cabeza { align-items: center; }
 .leo-grande { flex: none; min-width: 96px; min-height: 96px; padding: .3rem .6rem; border-radius: 22px; display: flex; align-items: center; justify-content: center;
   background: var(--vc, #f7a8c4); color: #2d2440; font-size: 2.4rem; font-weight: 900; text-align: center; line-height: 1.1; }
-.leo-dibujos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .6rem; }
+.leo-dibujos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: .6rem; }
 .leo-dibujo { display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 100%; padding: .8rem .4rem; border-radius: 18px;
-  background: var(--tarjeta); border: 2px solid var(--lavanda); font: inherit; font-size: 1.25rem; font-weight: 800; color: var(--texto); cursor: pointer; }
+  background: var(--tarjeta); border: 2px solid var(--lavanda); font: inherit; font-size: 1.25rem; font-weight: 800; color: var(--texto); cursor: pointer; overflow-wrap: break-word; hyphens: auto; }
 .leo-dibujo span { font-size: 3rem; line-height: 1; }
 .leo-dibujo.chico { width: auto; min-width: 130px; }
 .leo-palabras { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -1086,7 +1088,8 @@ html.perfil-elegido .tarjetas-color > * { flex: 1 1 220px; max-width: 340px; }
 .ver-mas > summary::-webkit-details-marker { display: none; }
 .ver-mas[open] > summary { margin-bottom: 1rem; }
 .ver-mas > summary small { color: var(--suave); }
-.tema-enlaces { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.tema-enlaces { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+.tema-enlaces a { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 759px) { .seccion.tema { grid-column: 1 / -1; } }
 
 /* Análisis del contexto de la escuela (contexto.js) */

@@ -621,7 +621,7 @@ def lsm_unidad(u):
     n = u["n"]
     senas = "".join(
         f'<li class="sena"><strong>{esc(x["p"])}</strong>'
-        f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>'
+        f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener" aria-label="{"Ver video de" if x.get("u") else "Buscar la seña"} {esc(x["p"])} (se abre en otra pestaña)">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>'
         f'<label class="check"><input type="checkbox" data-lsm="{n}:{i}"> Ya la aprendí</label></li>'
         for i, x in enumerate(u["senas"]))
     cats = "".join(f'<a class="boton sec chico" href="{esc(c["u"])}" target="_blank" rel="noopener">📂 {esc(c["n"])}</a>' for c in u["cats"])

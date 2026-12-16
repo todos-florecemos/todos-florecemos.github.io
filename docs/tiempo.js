@@ -37,7 +37,7 @@
     for (var h = 1; h <= 12; h++) {
       var b = h * Math.PI / 6, t = s("text", { x: 100 + 66 * Math.sin(b), y: 100 - 66 * Math.cos(b) + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#3a3150" });
       t.textContent = h; svg.appendChild(t);
-      if (opciones.minutos) { var t2 = s("text", { x: 100 + 102 * Math.sin(b), y: 100 - 102 * Math.cos(b) + 4, "text-anchor": "middle", "font-size": 9, fill: "#8f66e0" }); t2.textContent = (h * 5) % 60 === 0 ? "00" : h * 5; svg.appendChild(t2); }
+      if (opciones.minutos) { var t2 = s("text", { x: 100 + 102 * Math.sin(b), y: 100 - 102 * Math.cos(b) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#7a4fd6" }); t2.textContent = (h * 5) % 60 === 0 ? "00" : h * 5; svg.appendChild(t2); }
     }
     if (opciones.minutos) svg.setAttribute("viewBox", "-14 -14 228 228");
     var hh = s("line", { x1: 100, y1: 100, x2: 100, y2: 52, stroke: "#e0743a", "stroke-width": 8, "stroke-linecap": "round", class: "ap-mh" });
