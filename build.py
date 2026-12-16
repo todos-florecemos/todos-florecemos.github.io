@@ -1340,7 +1340,7 @@ def actividades_pagina():
 def panel_pagina():
     cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
     return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
-                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "panel.js"))
+                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "panel.js"))
 
 
 def pagina_md(nombre, archivo, reemplazos=None):

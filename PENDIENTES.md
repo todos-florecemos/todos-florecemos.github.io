@@ -32,6 +32,12 @@ Ya se probó completa en modo demostración (`?local=1`). Falta hacerla con Fire
 
 Si algo falla, manda a Claude el número del paso y una captura.
 
+## 1c. Cargar la guía de Miss Ilse en el panel (una sola vez, 2 minutos)
+
+1. Descarga de la carpeta del proyecto el archivo `todos-florecemos/usicamm-privado/guia-ilse-primaria-2026-2027.json`.
+2. Entra al panel con tu cuenta o la de Pamela → «🎓 Examen USICAMM» → «Elegir archivo de guía» y elige ese archivo.
+3. Listo: queda en la nube privada y la ven las dos cuentas del panel. No subas ese archivo al repositorio.
+
 ## 2. Datos de la maestra (al final)
 
 - Foto: guardarla en `estaticos/` y poner el nombre en `docente.foto` de `contenido/sitio.yaml`.

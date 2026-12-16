@@ -225,6 +225,14 @@ window.TFNube = (function () {
     fotoEvidencia: function (id, dataURL) { return db.set("privado-archivos/" + id, { d: dataURL }); },
     verFotoEvidencia: function (id) { return db.get("privado-archivos/" + id).then(function (x) { return x && x.d; }); },
     borrarFotoEvidencia: function (id) { return db.remove("privado-archivos/" + id); },
+    // Examen USICAMM: lista en privado/usicamm/guias/<id>, avance en privado/usicamm/avance/<id>,
+    // contenido de la guía (JSON en texto) en privado-archivos/g-<id>. Solo la maestra y el administrador.
+    examenGuias: function () { return db.get("privado/usicamm/guias").then(function (x) { return x || {}; }); },
+    examenGuia: function (id) { return db.get("privado-archivos/g-" + id).then(function (x) { return x && x.d; }); },
+    examenAgregar: function (id, meta, texto) { return db.set("privado-archivos/g-" + id, { d: texto }).then(function () { return db.set("privado/usicamm/guias/" + id, meta); }); },
+    examenBorrar: function (id) { return Promise.all([db.remove("privado-archivos/g-" + id), db.remove("privado/usicamm/guias/" + id), db.remove("privado/usicamm/avance/" + id)]); },
+    examenAvance: function (id) { return db.get("privado/usicamm/avance/" + id); },
+    examenGuardarAvance: function (id, av) { return db.set("privado/usicamm/avance/" + id, av); },
     // Encuestas anónimas: encuestas-contexto/<id> = {c: ciclo, p: docentes|familias, a: abierta, t} (lectura pública)
     // y resp-contexto/<id>/<k> = {r, t} (escribe cualquiera mientras esté abierta; solo ella lee).
     encuestas: function () { return db.get("encuestas-contexto").then(function (x) { return x || {}; }); },

@@ -1194,3 +1194,24 @@ html.contraste .ctx-escala button[aria-checked="true"] { background: #000; color
 .us-letra.ok { box-shadow: 0 0 0 3px #2e8b57; }
 .us-letra.mal { background: #c0392b; border-color: #c0392b; color: #fff; }
 .us-mal { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .25rem 0; }
+
+/* Panel: Examen USICAMM (examen.js) */
+.examen .ex-guia h2 { margin-top: 0; }
+.examen .ex-sig-tit { font-size: 1.15rem; font-weight: 700; }
+.examen .ex-temas { padding-left: 1.6rem; }
+.examen .ex-temas li { margin: .35rem 0; }
+.examen .ex-temas li.hecho a { color: var(--texto); opacity: .75; }
+.examen .ex-tema-tit { line-height: 1.3; }
+.examen .ex-lectura { background: var(--tarjeta); border-radius: var(--radio); padding: 1rem 1.1rem; box-shadow: var(--sombra); max-width: 46rem; }
+.examen .ex-lectura p, .examen .ex-lectura li { font-size: 1.08rem; line-height: 1.75; }
+.examen .ex-lectura h3 { font-size: 1.05rem; margin: 1.1rem 0 .3rem; color: var(--lavanda-f); }
+.examen .ex-pag { border-top: 2px dashed var(--borde); margin: 1.2rem 0 .4rem; padding-top: .4rem; font-size: .85rem; color: var(--texto); opacity: .75; display: flex; justify-content: space-between; }
+.examen .ex-pag:first-child { border-top: 0; margin-top: 0; }
+.examen .ex-pie-tema { margin: 1.2rem 0; display: grid; gap: .6rem; justify-items: start; }
+.examen .ex-q { white-space: pre-line; }
+.examen .ex-letra { text-align: center; font-size: 1.2rem; }
+.examen .us-opciones:has(.ex-letra) { grid-template-columns: repeat(3, 1fr); }
+.examen .ex-sim-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.examen .ex-glosario dt { font-weight: 700; margin-top: .8rem; }
+.examen .ex-glosario dd { margin: .2rem 0 0; line-height: 1.6; }
+.examen input[type=search] { font: inherit; padding: .5rem; border-radius: 10px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); width: 100%; max-width: 26rem; }
