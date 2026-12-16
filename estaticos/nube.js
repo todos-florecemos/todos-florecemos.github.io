@@ -219,6 +219,19 @@ window.TFNube = (function () {
     },
     archivoPrivado: function (id) { return db.get("privado-archivos/" + id); },
     borrarPrivado: function (id) { return Promise.all([db.remove("privado-archivos/" + id), db.remove("privado/" + id)]); },
+    // Análisis del contexto: privado/contexto/<ciclo> (solo ella), fotos de evidencia en privado-archivos/<id>.
+    contexto: function () { return db.get("privado/contexto").then(function (x) { return x || {}; }); },
+    guardarContexto: function (c, d) { return db.set("privado/contexto/" + c, d); },
+    fotoEvidencia: function (id, dataURL) { return db.set("privado-archivos/" + id, { d: dataURL }); },
+    verFotoEvidencia: function (id) { return db.get("privado-archivos/" + id).then(function (x) { return x && x.d; }); },
+    borrarFotoEvidencia: function (id) { return db.remove("privado-archivos/" + id); },
+    // Encuestas anónimas: encuestas-contexto/<id> = {c: ciclo, p: docentes|familias, a: abierta, t} (lectura pública)
+    // y resp-contexto/<id>/<k> = {r, t} (escribe cualquiera mientras esté abierta; solo ella lee).
+    encuestas: function () { return db.get("encuestas-contexto").then(function (x) { return x || {}; }); },
+    respuestasEncuestas: function () { return db.get("resp-contexto").then(function (x) { return x || {}; }); },
+    crearEncuesta: function (id, cfg) { return db.set("encuestas-contexto/" + id, cfg); },
+    abrirEncuesta: function (id, a) { return db.set("encuestas-contexto/" + id + "/a", !!a); },
+    borrarEncuesta: function (id) { return db.remove("resp-contexto/" + id).then(function () { return db.remove("encuestas-contexto/" + id); }); },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
   };
@@ -246,6 +259,11 @@ window.TFNube = (function () {
     }
   };
 
+  var encuesta = {
+    config: function (id) { return lecturaPublica("encuestas-contexto/" + id); },
+    responder: function (id, r) { return conTiempo(db.push("resp-contexto/" + id, { r: String(r).replace(/[^0-5]/g, "").slice(0, 30), t: Date.now() }), 10000); }
+  };
+
   /* ---------- Juegos de la maestra (lectura pública, sin iniciar sesión) ---------- */
   var CLAVE_JUEGOS = "tf-juegos-maestra";
   var juegos = {
@@ -268,5 +286,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, encuesta: encuesta, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();
