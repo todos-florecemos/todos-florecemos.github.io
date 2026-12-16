@@ -40,6 +40,7 @@ DOCENTES = cargar("docentes.yaml")
 APPS = cargar("apps.yaml")
 LEER = cargar("leer.yaml")
 CONTEXTO = cargar("contexto.yaml")
+USICAMM = cargar("usicamm.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
 COMUNICA_YAML = cargar("comunicacion.yaml")
 COMUNICA = COMUNICA_YAML.get("categorias") or []
@@ -110,6 +111,7 @@ HUBS = {
             ("leer.html", "🔍", "Leer para comprender"), ("leo.html", "🔤", "¡Leo y escribo!")]),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
         ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "amarillo"),
+        ("usicamm.html", "🎓", "Prepárate para USICAMM", "Plan de estudio, lecturas y simulador del examen de admisión.", "durazno"),
     ], [
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
         ("silencio.html", "🤫", "Guardar silencio", "Lluvi escucha el ruido del salón.", "lavanda"),
@@ -119,7 +121,7 @@ PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cue
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
          "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
-         "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html"}
+         "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html", "usicamm.html": "docentes.html"}
 # «¿Quién eres?»: a qué perfil le sirve cada entrada. Lo que no está aquí lo ven todos.
 PERFIL_DE = {"alumnos.html": "alumno", "familias.html": "familia", "docentes.html": "maestra",
              "material.html": "familia maestra", "buzon.html": "familia maestra"}
@@ -1049,6 +1051,70 @@ def leer_pagina():
                   "Estrategias de comprensión lectora en tres niveles (literal, inferencial y crítico) con actividades inclusivas probadas en secundaria.")
 
 
+
+def usicamm_pagina():
+    U = USICAMM
+    EX = U["examenes"]
+    tiles = "".join(f'<li><span aria-hidden="true">{e}</span><div><strong>{esc(t)}</strong><br><small>{esc(x)}</small></div></li>' for e, t, x in U["examen"])
+    guias = " · ".join(f'<a href="{esc(x["guia"])}" target="_blank" rel="noopener">Guía oficial de {esc(x["nombre"].lower())}</a>' for x in EX.values())
+    cuenta = {}
+    for r in U["reactivos"]:
+        cuenta[r["l"]] = cuenta.get(r["l"], 0) + 1
+    bloques = []
+    for a, (ae, at, ax) in U["areas"].items():
+        tarjetas = []
+        for l in [l for l in U["lecturas"] if l["area"] == a]:
+            ex = l.get("examen", {})
+            marcas = list(ex) + (["complementaria"] if l.get("complementaria") or l.get("complementaria_primaria") else [])
+            pastillas = "".join(f'<span class="pastilla">{EX[k]["emoji"]} {esc(EX[k]["nombre"])} · n.º {n}: {esc(q)}</span>' for k, (n, q) in ex.items())
+            if l.get("complementaria"):
+                pastillas += f'<span class="pastilla us-comp">➕ Complementaria</span>'
+            if l.get("complementaria_primaria"):
+                pastillas += f'<span class="pastilla us-comp" data-ex-solo="primaria">➕ Complementaria en primaria</span>'
+            nota = f'<p class="suave">{esc(l["complementaria"])}</p>' if l.get("complementaria") else ""
+            ideas = "".join(f"<li>{esc(i)}</li>" for i in l["ideas"])
+            enlace = (f'<a class="boton sec chico" href="{esc(l["enlace"])}" target="_blank" rel="noopener">📄 Documento oficial</a>' if l.get("enlace")
+                      else f'<span class="suave">📄 Búscalo en la bibliografía oficial de tu examen.</span>')
+            practicar = (f'<button type="button" class="boton chico" data-practicar="{l["id"]}">✍️ Practicar ({cuenta[l["id"]]})</button>' if l["id"] in cuenta else "")
+            tarjetas.append(
+                f'<details class="tarjeta necesidad us-lectura" id="l-{l["id"]}" data-id="{l["id"]}" data-ex="{" ".join(marcas)}">'
+                f'<summary><span aria-hidden="true">{l["emoji"]}</span> {esc(l["titulo"])} <span class="us-hecha" hidden>✅</span></summary>'
+                f'<p class="etiquetas">{pastillas}</p>{nota}<h3>Ideas clave</h3><ul>{ideas}</ul>'
+                f'<p class="app-ojo">👀 <strong>Ojo:</strong> {esc(l["ojo"])}</p>'
+                f'<p class="botones">{enlace}{practicar}</p>'
+                f'<p class="us-marcar"><label><input type="checkbox" data-estudie="{l["id"]}"> Ya la estudié</label></p>'
+                f'<div class="us-miguia" data-miguia="{l["id"]}" data-privado></div></details>')
+        bloques.append(f'<h3 class="titulo-nivel" id="area-{a}"><span aria-hidden="true">{ae}</span> Área {a}. {esc(at)}</h3>'
+                       f'<p class="suave">{esc(ax)}</p><div class="necesidades">{"".join(tarjetas)}</div>')
+    glos = "".join(f'<details class="tarjeta necesidad"><summary>{esc(t)}</summary><p>{esc(d)}</p></details>' for t, d in U["glosario"])
+    consejos = "".join(f"<li>{esc(x)}</li>" for x in U["plan"]["consejos"])
+    dia = "".join(f"<li>{esc(x)}</li>" for x in U["plan"]["dia_examen"])
+    datos = {"ex": {k: {"n": x["nombre"], "e": x["emoji"]} for k, x in EX.items()},
+             "areas": {str(k): v[1] for k, v in U["areas"].items()},
+             "l": [{"id": l["id"], "t": l["titulo"], "e": l["emoji"], "a": l["area"], "x": list(l.get("examen", {})),
+                    "c": bool(l.get("complementaria") or l.get("complementaria_primaria")),
+                    "w": 3 if l["id"] == "plan" else 2 if l["id"] in ("lge", "lgdnna", "fase2", "fase3", "fase4", "fase5", "fase6", "herramientas", "lsr3") else 1}
+                   for l in U["lecturas"]],
+             "r": U["reactivos"]}
+    cuerpo = (cabeza("🎓", "Prepárate para USICAMM", U["intro"], "durazno")
+              + f'<section class="tarjeta"><h2>¿Cómo es el examen?</h2><ul class="preguntas-app us-examen">{tiles}</ul>'
+              f'<p class="suave">{esc(U["nota_examen"])}</p><p class="suave">{guias}</p></section>'
+              + '<h2 id="mi-plan">🗓️ Mi plan de estudio</h2><div id="us-plan" class="tarjeta lavanda"><p class="suave">Cargando…</p></div>'
+              + '<h2 id="lecturas">📚 Las lecturas</h2><p class="suave">Ábrelas para ver las ideas clave. Si ya elegiste tu examen arriba, solo ves las que te tocan.</p>'
+              + '<div class="chips-filtro" role="group" aria-label="Mostrar lecturas de" id="us-filtro"></div>'
+              + "".join(bloques)
+              + '<h2 id="simulador">✍️ Simulador</h2><div id="us-sim" class="tarjeta"><p class="suave">Cargando…</p></div>'
+              + '<section data-privado><h2 id="mi-guia">📖 Mi guía en PDF</h2><div id="us-guia" class="tarjeta"><p class="suave">Cargando…</p></div></section>'
+              + f'<h2 id="glosario-us">🔎 Palabras que debes dominar</h2><div class="necesidades">{glos}</div>'
+              + f'<section class="tarjeta menta"><h2>💡 Cómo estudiar</h2><ul>{consejos}</ul></section>'
+              + f'<section class="tarjeta amarillo"><h2>📅 El día del examen</h2><ul>{dia}</ul></section>'
+              + '<p class="suave">Resúmenes y preguntas hechos para este sitio a partir de documentos oficiales públicos. No es material oficial de la USICAMM ni sustituye leer los documentos. '
+              'Tu plan y tus resultados se guardan solo en este aparato.</p>')
+    return pagina("usicamm.html", "Prepárate para USICAMM", cuerpo,
+                  "Guía gratuita para el examen de admisión docente USICAMM (primaria y educación especial): lecturas oficiales con ideas clave, plan de estudio a tu medida y simulador con explicaciones.",
+                  scripts="<script>window.TF_USICAMM=" + json.dumps(datos, ensure_ascii=False).replace("</", "<\\/") + f';</script><script src="usicamm.js?v={v("usicamm.js")}" defer></script>')
+
+
 def contexto_pagina():
     G = CONTEXTO["guia"]
     dims = "".join(
@@ -1365,7 +1431,7 @@ def main():
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "contexto.html": contexto_pagina(), "encuesta.html": encuesta_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "contexto.html": contexto_pagina(), "usicamm.html": usicamm_pagina(), "encuesta.html": encuesta_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
