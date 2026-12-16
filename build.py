@@ -72,38 +72,45 @@ BARRA = [("index.html", "🏠", "Inicio"), ("alumnos.html", "🧒", "Alumnos"), 
          ("docentes.html", "👩‍🏫", "Maestros")]
 
 # Las tres puertas del sitio. Cada página cuelga de una para el «← Volver» y el menú.
+# Cada puerta: (emoji, título, color, principales, ver_mas). Las principales son 4 a 6 tarjetas grandes;
+# lo demás queda plegado en «Ver más». Una tarjeta es (enlace, emoji, título, texto, color) y un tema
+# que junta varias páginas es ("tema", emoji, título, texto, color, [(enlace, emoji, nombre), ...]).
 HUBS = {
     "alumnos.html": ("🧒", "Para alumnos", "rosa", [
         ("actividades.html", "⭐", "Mis actividades", "Lo que te dejó tu maestra y tu jardín.", "amarillo"),
         ("juegos.html", "🎲", "Juegos", "Memorama, trivia, sopa de letras y más.", "rosa"),
-        ("cuentos.html", "📖", "Cuentos", "Historias para saber qué va a pasar.", "lavanda"),
-        ("calma.html", "🍃", "Rincón de calma", "Respira, escucha y descansa.", "menta"),
-        ("comunicacion.html", "💬", "Hablo con dibujos", "Toca y el celular lo dice.", "cielo"),
+        ("tema", "📖", "Leer y escribir", "Letras, sílabas y cuentos.", "menta", [
+            ("leo.html", "🔤", "¡Leo y escribo!"), ("cuentos.html", "📚", "Cuentos")]),
+        ("tema", "💬", "Comunicarnos", "Con dibujos y con señas.", "cielo", [
+            ("comunicacion.html", "🗣️", "Hablo con dibujos"), ("lsm.html", "🤟", "Manos que hablan")]),
+        ("tema", "🍃", "Estar tranquilo", "Respira, descansa y guarda silencio.", "lavanda", [
+            ("calma.html", "🍃", "Rincón de calma"), ("silencio.html", "🤫", "Guardar silencio")]),
+    ], [
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
-        ("leo.html", "📖", "¡Leo y escribo!", "Letras, sílabas y cuentos cortos.", "menta"),
-        ("lsm.html", "🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana.", "lavanda"),
         ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
-        ("silencio.html", "🤫", "Guardar silencio", "Ayuda a Lluvi a estar tranquila.", "cielo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
         ("buzon.html", "📬", "Buzón de dudas", "Escríbale a la maestra en privado.", "amarillo"),
-        ("diario.html", "🌟", "Diario de logros", "Anoten sus avances.", "amarillo"),
-        ("cuentos.html", "📖", "Cuentos sociales", "Para anticipar situaciones.", "lavanda"),
-        ("vida-diaria.html", "🏠", "Vida diaria", "Pasos con dibujos para la casa.", "durazno"),
-        ("comunicacion.html", "💬", "Tablero de comunicación", "Para pedir y decir con dibujos.", "cielo"),
-        ("calma.html", "🍃", "Rincón de calma", "Para los momentos difíciles.", "menta"),
-        ("dua.html#familias", "🧩", "¿Qué es el DUA?", "Cómo aprende su hijo en la escuela.", "rosa"),
+        ("diario.html", "🌟", "Diario de logros", "Anoten sus avances.", "rosa"),
+        ("tema", "🏠", "Apoyos para la casa", "Rutinas, cuentos y calma.", "durazno", [
+            ("vida-diaria.html", "🏠", "Vida diaria"), ("cuentos.html", "📖", "Cuentos sociales"),
+            ("calma.html", "🍃", "Rincón de calma")]),
+        ("tema", "💬", "Comunicarnos", "Para pedir y decir con dibujos o señas.", "cielo", [
+            ("comunicacion.html", "🗣️", "Tablero de comunicación"), ("lsm.html", "🤟", "Manos que hablan")]),
+    ], [
+        ("dua.html#familias", "🧩", "¿Qué es el DUA?", "Cómo aprende su hijo en la escuela.", "lavanda"),
         ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas y lo que ya trae su celular.", "menta"),
     ]),
     "docentes.html": ("👩‍🏫", "Para maestros", "cielo", [
         ("panel.html", "🔐", "Panel de la maestra", "Alumnos, avance, metas y alertas.", "lavanda"),
-        ("dua.html", "🧩", "DUA", "Planear pensando en todos.", "rosa"),
-        ("leer.html", "🔍", "Leer para comprender", "Actividades probadas para los tres niveles de lectura.", "durazno"),
-        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "menta"),
+        ("tema", "🧩", "Planear para todos", "DUA y las palabras de la inclusión.", "rosa", [
+            ("dua.html", "🧩", "DUA"), ("glosario.html", "🔎", "Glosario")]),
+        ("tema", "📖", "Leer y escribir", "Comprensión lectora y lectoescritura.", "durazno", [
+            ("leer.html", "🔍", "Leer para comprender"), ("leo.html", "🔤", "¡Leo y escribo!")]),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
-        ("glosario.html", "🔎", "Glosario", "BAP, USAER, ajustes razonables…", "amarillo"),
+        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "amarillo"),
+    ], [
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
-        ("leo.html", "📖", "¡Leo y escribo!", "Lectoescritura por letra, con hojas para imprimir.", "menta"),
         ("silencio.html", "🤫", "Guardar silencio", "Lluvi escucha el ruido del salón.", "lavanda"),
     ]),
 }
@@ -112,14 +119,40 @@ PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cue
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
          "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
          "apps.html": "docentes.html", "leer.html": "docentes.html"}
+# «¿Quién eres?»: a qué perfil le sirve cada entrada. Lo que no está aquí lo ven todos.
+PERFIL_DE = {"alumnos.html": "alumno", "familias.html": "familia", "docentes.html": "maestra",
+             "material.html": "familia maestra", "buzon.html": "familia maestra"}
+
+
+def dp(h):
+    """Atributo data-perfil para esconder lo que no le toca a quien visita."""
+    return f' data-perfil="{PERFIL_DE[h]}"' if h in PERFIL_DE else ""
+
+
 NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
 
 
+def tarjeta_puerta(t):
+    """Una tarjeta de puerta: enlace sencillo o tema con varias páginas adentro."""
+    if t[0] == "tema":
+        _, e, titulo, x, c, paginas = t
+        i = "tema-" + slug(titulo)
+        enlaces = "".join(f'<li><a href="{h}"><span aria-hidden="true">{pe}</span> {esc(n)}</a></li>' for h, pe, n in paginas)
+        return (f'<div class="seccion tema {c}" role="group" aria-labelledby="{i}"><span class="emoji" aria-hidden="true">{e}</span>'
+                f'<strong id="{i}">{esc(titulo)}</strong><small>{esc(x)}</small><ul class="tema-enlaces">{enlaces}</ul></div>')
+    h, e, titulo, x, c = t
+    return (f'<a class="seccion {c}" href="{h}"><span class="emoji" aria-hidden="true">{e}</span>'
+            f'<strong>{esc(titulo)}</strong><small>{esc(x)}</small></a>')
+
+
 def puertas(hub):
-    """Tarjetas grandes de una puerta (alumnos, familias o docentes)."""
-    return '<div class="rejilla puertas-sub">' + "".join(
-        f'<a class="seccion {c}" href="{h}"><span class="emoji" aria-hidden="true">{e}</span><strong>{esc(t)}</strong><small>{esc(x)}</small></a>'
-        for h, e, t, x, c in HUBS[hub][3]) + "</div>"
+    """Tarjetas grandes de una puerta (alumnos, familias o docentes) y el resto plegado en «Ver más»."""
+    _, _, _, principales, mas = HUBS[hub]
+    html_ = '<div class="rejilla puertas-sub">' + "".join(tarjeta_puerta(t) for t in principales) + "</div>"
+    if mas:
+        html_ += (f'<details class="ver-mas"><summary><span aria-hidden="true">➕</span> Ver más <small>({len(mas)})</small></summary>'
+                  '<div class="rejilla puertas-sub">' + "".join(tarjeta_puerta(t) for t in mas) + "</div></details>")
+    return html_
 
 NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Secundaria",
            "familias": "Familias", "maestros": "Maestros", "todos": "Todos"}
@@ -195,7 +228,10 @@ PRE = ('<script>try{var a=JSON.parse(localStorage.getItem("tf-ajustes")||"{}"),h
        'if(a.calma)h.classList.add("calma");'
        'var q=location.search;if(/[?&]proyectar=1/.test(q))localStorage.setItem("tf-proyectar","1");'
        'if(/[?&]proyectar=0/.test(q))localStorage.removeItem("tf-proyectar");'
-       'if(localStorage.getItem("tf-proyectar")==="1")h.classList.add("proyectando")}catch(e){}</script>')
+       'if(localStorage.getItem("tf-proyectar")==="1")h.classList.add("proyectando");'
+       'var p=(JSON.parse(localStorage.getItem("tf-perfil")||"[]")||[]).filter(function(x){return /^(alumno|familia|maestra)$/.test(x)});if(p.length&&p.length<3){h.classList.add("perfil-elegido");'
+       'var st=document.createElement("style");st.id="tf-perfil-css";st.textContent="[data-perfil]"+p.map(function(x){return\':not([data-perfil~="\'+x+\'"])\'}).join("")+"{display:none!important}";'
+       'document.head.appendChild(st)}}catch(e){}</script>')
 
 
 CUERPO_LLUVI = "M122 16 C120 50 174 94 174 148 C174 192 144 216 108 216 C72 216 42 192 42 148 C42 98 94 70 122 16Z"
@@ -243,8 +279,9 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     actual = ' aria-current="page"'
     padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
     hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
-    menu = "".join(f'<li><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{t.split(" ", 1)[0]}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU)
-    barra = "".join(f'<a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{e}</span><span>{t}</span></a>'
+    menu = "".join(f'<li{dp(h)}><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{t.split(" ", 1)[0]}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU) + (
+        '<li><button type="button" class="menu-perfil" data-perfil-cambiar><span class="ico" aria-hidden="true">👥</span><span>¿Quién soy?</span></button></li>')
+    barra = "".join(f'<a href="{h}"{dp(h)}{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{e}</span><span>{t}</span></a>'
                     for h, e, t in BARRA) + ('<button class="menu-boton mas" type="button" aria-expanded="false" aria-controls="menu">'
                                              '<span class="ico" aria-hidden="true">☰</span><span>Más</span></button>')
     volver = ""
@@ -296,7 +333,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <header class="cabecera">
   <div class="contenedor cab-arriba">
     <a class="marca" href="index.html">{logo()}</a>
-    <a class="boton boton-cab" href="buzon.html">📬 Buzón de dudas</a>
+    <a class="boton boton-cab" href="buzon.html"{dp("buzon.html")}>📬 Buzón de dudas</a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
   <nav class="contenedor nav-iconos" aria-label="Menú principal">
@@ -316,7 +353,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
       </div>
       <div>
         <h2>Para entrar rápido</h2>
-        <ul><li><a href="alumnos.html">Alumnos</a></li><li><a href="familias.html">Familias</a></li><li><a href="docentes.html">Maestros</a></li><li><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li></ul>
+        <ul><li{dp("alumnos.html")}><a href="alumnos.html">Alumnos</a></li><li{dp("familias.html")}><a href="familias.html">Familias</a></li><li{dp("docentes.html")}><a href="docentes.html">Maestros</a></li><li{dp("material.html")}><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><button type="button" class="enlace-boton" data-perfil-cambiar>👥 Cambiar quién soy</button></li></ul>
       </div>
       <div>
         <h2>Contacto</h2>
@@ -433,7 +470,7 @@ def portada():
                 ("docentes.html", "c-verde", "👩‍🏫", "Soy maestro", "🧩", "DUA, estrategias, glosario y panel."),
                 ("material.html", "c-naranja", "📚", "Material", "🖨️", "Fichas y cuadernillos para imprimir.")]
     tarjetas_html = "".join(
-        f'<a class="tarjeta-color {c}" href="{h}"><span class="tc-titulo"><span aria-hidden="true">{e}</span> {esc(t)}</span>'
+        f'<a class="tarjeta-color {c}" href="{h}"{dp(h)}><span class="tc-titulo"><span aria-hidden="true">{e}</span> {esc(t)}</span>'
         f'<span class="tc-ojos" aria-hidden="true"></span><span class="tc-circulo" aria-hidden="true">{g}</span><span class="tc-texto">{esc(x)}</span>'
         f'<span class="tc-boton">Entrar ›</span></a>' for h, c, e, t, g, x in tarjetas)
     porque = [("🧩", "Pensado para todos", "Cada quien aprende a su ritmo"),
@@ -449,7 +486,7 @@ def portada():
     <div class="heroe-texto">
       <h1>Aquí todos <span>florecemos</span></h1>
       <p class="heroe-lema">Un lugar para <b class="t-azul">aprender</b>, <b class="t-verde">crecer</b> y <b class="t-naranja">brillar</b>, cada quien a su ritmo.</p>
-      <div class="heroe-botones"><a class="boton b-rosa" href="alumnos.html">Soy alumno ›</a><a class="boton b-borde" href="acerca.html">Conoce a la maestra ›</a></div>
+      <div class="heroe-botones"><a class="boton b-rosa" href="alumnos.html" data-perfil="alumno">Soy alumno ›</a><a class="boton b-borde" href="acerca.html">Conoce a la maestra ›</a></div>
     </div>
     <img class="heroe-ilustracion" src="ilustracion-portada.svg" alt="Tulipanes de colores creciendo bajo un sol sonriente" width="400" height="300">
   </div>
@@ -463,6 +500,7 @@ def portada():
   </section>
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
+  <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>👥 Cambiar quién soy</button></p>
   <section class="porque" aria-labelledby="porque-t">
     <h2 id="porque-t">¿Por qué <span>Todos Florecemos?</span></h2>
     <ul>{porque_html}</ul>
