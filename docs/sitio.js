@@ -249,3 +249,71 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo); else listo();
 })();
+
+/* «¿Quién eres?»: alumno, familia o maestra (se pueden marcar varias; con las tres se ve todo).
+   Se guarda en localStorage "tf-perfil" y el script del <head> esconde lo que tiene data-perfil y no toca. */
+(function () {
+  var html = document.documentElement;
+  var CLAVE = "tf-perfil";
+  var OPCIONES = [["alumno", "🧒", "Soy alumno o alumna", "Juegos, cuentos y mis actividades."],
+                  ["familia", "🏡", "Soy familia", "Guías y apoyos para la casa."],
+                  ["maestra", "👩‍🏫", "Soy maestra o maestro", "Panel, DUA y material."]];
+  function leer() {
+    try { var p = JSON.parse(localStorage.getItem(CLAVE) || "null"); return Array.isArray(p) ? p : null; } catch (e) { return null; }
+  }
+  function aplicar(p) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(p)); } catch (e) {}
+    var viejo = document.getElementById("tf-perfil-css"); if (viejo) viejo.remove();
+    var filtra = p.length > 0 && p.length < 3;
+    html.classList.toggle("perfil-elegido", filtra);
+    if (!filtra) return;
+    var st = document.createElement("style"); st.id = "tf-perfil-css";
+    st.textContent = "[data-perfil]" + p.map(function (x) { return ':not([data-perfil~="' + x + '"])'; }).join("") + "{display:none!important}";
+    document.head.appendChild(st);
+  }
+  var dlg = null;
+  function crear() {
+    dlg = document.createElement("dialog");
+    dlg.className = "perfil-dialogo";
+    dlg.setAttribute("aria-labelledby", "perfil-t");
+    dlg.innerHTML = '<form method="dialog">' +
+      '<img src="mascota/lluvi-feliz.svg" alt="" width="70" height="68" class="perfil-lluvi">' +
+      '<h2 id="perfil-t">¿Quién eres?</h2>' +
+      '<p class="perfil-ayuda">Así te muestro primero lo tuyo. Puedes marcar más de una. Si marcas las tres, ves todo el sitio.</p>' +
+      '<div class="perfil-opciones">' + OPCIONES.map(function (o) {
+        return '<label class="perfil-op"><input type="checkbox" name="perfil" value="' + o[0] + '">' +
+          '<span class="perfil-emoji" aria-hidden="true">' + o[1] + '</span><span><strong>' + o[2] + '</strong><small>' + o[3] + '</small></span></label>';
+      }).join("") + '</div>' +
+      '<p class="perfil-nota">Lo puedes cambiar cuando quieras en el menú, en «¿Quién soy?».</p>' +
+      '<div class="botones centro"><button type="button" class="boton sec" data-todo>👀 Ver todo</button>' +
+      '<button type="submit" class="boton" value="listo">✅ Listo</button></div></form>';
+    document.body.appendChild(dlg);
+    dlg.querySelector("[data-todo]").addEventListener("click", function () {
+      dlg.querySelectorAll("input").forEach(function (c) { c.checked = true; });
+      dlg.close();
+    });
+    dlg.addEventListener("close", function () {
+      var p = [];
+      dlg.querySelectorAll("input:checked").forEach(function (c) { p.push(c.value); });
+      // Si no marcó nada o cerró sin elegir, se ve todo.
+      aplicar(p.length ? p : ["alumno", "familia", "maestra"]);
+    });
+  }
+  function abrir() {
+    if (!dlg) crear();
+    var p = leer() || [];
+    dlg.querySelectorAll("input").forEach(function (c) { c.checked = p.indexOf(c.value) >= 0; });
+    var menu = document.getElementById("menu"); if (menu) menu.classList.remove("abierto");
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  }
+  window.TFPerfil = { abrir: abrir, leer: leer };
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-perfil-cambiar]")) { e.preventDefault(); abrir(); }
+  });
+  function inicio() {
+    // Se pregunta una sola vez, en la portada. Nunca mientras se proyecta.
+    var portada = /(\/|index\.html)$/.test(location.pathname);
+    if (portada && !leer() && !html.classList.contains("proyectando")) abrir();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicio); else inicio();
+})();

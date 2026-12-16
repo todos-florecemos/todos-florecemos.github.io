@@ -109,3 +109,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Trivias de comprensión `comprende-*`: preguntas con `nv` (literal|inferencial|critico). Con nv no se mezclan (van en orden), muestran la pastilla del escalón, «Volver a leer» y, si no tienen `r`, son de opinión (cualquier respuesta vale). Se listan en leer.html (`juegos_comprension()`).
 - Panel, plan de lectura: alumnos/<C>/lectura = {n, h/<push>: {n, t, r?: [6 × 1-3], x?}, hechas/<i>: t}. Datos en window.TF_LEER. No requiere reglas nuevas (alumnos ya es solo de la maestra).
 - Reporte: periodo «Este mes» o «El mes pasado», jardín e insignias calculados desde progreso (insigniasHasta, mismas reglas que juegos.js), escalón de lectura, texto para WhatsApp (wa.me sin número) y #reportes para todo un grupo.
+
+## Sitio más simple: ¿Quién eres?, temas y «Ver más» (2026-12-16)
+- HUBS ahora es (emoji, título, color, principales, ver_mas). Principales: 4 a 6 tarjetas; lo demás va plegado en «Ver más». Un tema junta páginas: ("tema", emoji, título, texto, color, [(enlace, emoji, nombre)]). No se quita ninguna página.
+- «¿Quién eres?» (sitio.js, `window.TFPerfil`): diálogo con casillas alumno/familia/maestra, se pregunta una vez en la portada (no al proyectar) y se cambia con «¿Quién soy?» en el menú, en el pie y bajo las tarjetas. localStorage `tf-perfil`. Con 1 o 2 marcados, PRE esconde lo que lleva `data-perfil` y no coincide; con las tres (o ninguna) se ve todo. `PERFIL_DE` + `dp()` en build.py marcan menú, barra, pie, tarjetas de portada y botón de buzón.
