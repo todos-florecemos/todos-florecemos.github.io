@@ -54,6 +54,7 @@ de secundaria* (investigación-acción, modelo de Kemmis, tres ciclos).
 | Apps revisadas y lo que trae el celular | `apps.html` (`contenido/apps.yaml`) y el libro en Material |
 | Proyecto comunitario (huerto, ApS) | Maestros → «Sembrando salud», juegos `ordena:huerto`, `ordena:semilla`, `trivia:plantas` |
 | Elogio concreto e inmediato | Retroalimentación de los juegos, estrellas, jardín e insignias |
+| Mismo tema, reto distinto por nivel | Aprende jugando (`aprende.html`): preescolar, primaria y secundaria en cada actividad; cuentos para elegir con preguntas por nivel de lectura |
 | Diagnóstico para planear, no para calificar | Maestros → «Diagnóstico EIA sin barreras», metas y evolución en el panel |
 
 ## Antes de agregar algo nuevo

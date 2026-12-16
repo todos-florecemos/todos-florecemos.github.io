@@ -1,0 +1,82 @@
+# Rincón de música (musica.html). Canciones con señas: letra propia de Todos Florecemos.
+# Las palabras entre {llaves} tienen seña en LSM: se enlazan al video si el manual «Manos que hablan» lo tiene.
+# bpm = velocidad del ritmo de fondo. nivel = preescolar | primaria | secundaria.
+canciones:
+- id: hola-lluvi
+  titulo: Hola, Lluvi
+  emoji: 💧
+  nivel: preescolar
+  bpm: 84
+  letra:
+  - '{Hola}, {hola}, ¿{cómo estás}?'
+  - 'Muy bien, muy bien, ¿y tú qué tal?'
+  - 'Plic, plic, plic, dice Lluvi al pasar,'
+  - 'y las flores del jardín se ponen a bailar.'
+  - '{Adiós}, {adiós}, {nos vemos}, ya me voy,'
+  - '{gracias} por cantar conmigo hoy.'
+- id: colores-jardin
+  titulo: Los colores del jardín
+  emoji: 🌈
+  nivel: preescolar
+  bpm: 88
+  letra:
+  - '{Rojo}, {rojo} el tomate,'
+  - '{amarillo}, {amarillo} el sol,'
+  - '{verde}, {verde} las hojitas,'
+  - '{azul}, {azul} el cielo y yo.'
+  - '{Morado} la uva, {naranja} el melón,'
+  - 'con todos los colores te canto esta canción.'
+- id: semana
+  titulo: Siete días
+  emoji: 📅
+  nivel: primaria
+  bpm: 96
+  letra:
+  - 'El {lunes} voy a la {escuela},'
+  - 'el {martes} hago la {tarea},'
+  - 'el {miércoles} juego en el {recreo},'
+  - 'el {jueves} leo mi {libro} entero.'
+  - 'El {viernes} pinto de {color},'
+  - 'el {sábado} ayudo en la {casa},'
+  - 'el {domingo} toca {descansar},'
+  - 'y la {semana} vuelve a empezar.'
+- id: mochila
+  titulo: Mi mochila
+  emoji: 🎒
+  nivel: primaria
+  bpm: 100
+  letra:
+  - 'En mi mochila traigo un {lápiz} y una {goma},'
+  - 'un {cuaderno} con estrellas y una {regla} que no se dobla.'
+  - 'Con mi {maestro} aprendo {matemáticas} y {español},'
+  - 'y en la clase de {ciencia} descubrimos el sol.'
+  - '{Por favor} y {gracias} digo a cada rato,'
+  - 'en la {escuela} todos juntos la pasamos chido un rato.'
+- id: manos-voz
+  titulo: Mis manos, mi voz
+  emoji: 🤟
+  nivel: secundaria
+  bpm: 88
+  letra:
+  - '{Yo} hablo con las manos y {tú} con la voz,'
+  - 'pero en este salón nos entendemos los dos.'
+  - 'La {escuela} es de todos, eso no se discute,'
+  - 'si alguien se queda fuera, el grupo no se luce.'
+  - '{Hola} al que llega, {adiós} al que se va,'
+  - '{nosotros} somos el cambio, y el cambio ya está.'
+  - 'Si no me entiendes, pregúntame otra vez:'
+  - 'con señas, con dibujos o escrito, lo que te sirva, ¿ves?'
+  reto: 'Escribe tu propia estrofa de cuatro líneas sobre algo que te importe. Usa al menos tres palabras que sepas decir en señas y ensáyala con la base que armes en «Crea tu ritmo».'
+- id: tiempo-rap
+  titulo: No hay tiempo que perder
+  emoji: ⏰
+  nivel: secundaria
+  bpm: 92
+  letra:
+  - 'Cada {día} tiene horas, cada {hora} su {minuto},'
+  - 'y cada {minuto} cuenta, eso te lo discuto.'
+  - 'La {semana} se va rápido, el {mes} ni se diga,'
+  - 'el {año} da la vuelta y la meta sigue viva.'
+  - 'Si hoy no salió, {mañana} lo intento,'
+  - 'paso a paso se llega, aunque vaya lento.'
+  reto: '¿Qué meta tienes para este mes? Escríbela como una rima de dos líneas y compártela si quieres.'
