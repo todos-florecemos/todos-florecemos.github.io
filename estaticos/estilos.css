@@ -1149,3 +1149,48 @@ html.perfil-elegido .tarjetas-color > * { flex: 1 1 220px; max-width: 340px; }
 .ctx-dims .seccion { gap: .35rem; }
 .voz.chica { width: 36px; height: 36px; font-size: 1rem; vertical-align: middle; }
 html.contraste .ctx-escala button[aria-checked="true"] { background: #000; color: #fff; }
+
+/* Prepárate para USICAMM (usicamm.html) */
+.us-examen li { align-items: flex-start; }
+.us-barra { height: 14px; background: var(--fondo); border: 2px solid var(--borde); border-radius: 999px; overflow: hidden; margin: .6rem 0 .2rem; }
+.us-barra span { display: block; height: 100%; background: var(--menta-f, #6cc4a1); }
+.us-aviso { background: var(--tarjeta); border: 2px dashed var(--borde); border-radius: 12px; padding: .6rem .8rem; }
+.us-tareas { list-style: none; padding: 0; margin: .4rem 0; }
+.us-tareas li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .3rem 0; }
+.us-tareas.grande li { font-size: 1.05rem; background: var(--tarjeta); border-radius: 12px; padding: .5rem .7rem; margin-bottom: .4rem; }
+.us-tareas input[type=checkbox] { width: 1.3rem; height: 1.3rem; flex: none; }
+.us-tareas label { flex: 1 1 12rem; }
+.us-ir { font-size: .9rem; }
+.us-sesiones { padding-left: 1.2rem; }
+.us-sesiones > li { margin: .4rem 0; }
+.us-sesiones > li.pasada { opacity: .7; }
+.us-sesiones > li.hoy > strong { background: var(--amarillo, #ffe9a8); border-radius: 6px; padding: 0 .3rem; }
+.us-ajustes input[type=date] { font-size: 1rem; padding: .4rem; border-radius: 10px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); }
+.us-sim-form { display: grid; gap: .3rem; max-width: 26rem; }
+.us-sim-form select { font-size: 1rem; padding: .45rem; border-radius: 10px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); }
+.us-pregunta { font-size: 1.1rem; font-weight: 600; line-height: 1.5; }
+.us-opciones { display: grid; gap: .5rem; }
+.us-op { text-align: left; font: inherit; color: var(--texto); background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 12px; padding: .7rem .8rem; cursor: pointer; min-height: 48px; }
+.us-op:hover:not(:disabled) { border-color: var(--lavanda-f); }
+.us-op.correcta { border-color: #2e8b57; background: #e3f6ea; color: #14442a; }
+.us-op.incorrecta { border-color: #c0392b; background: #fde8e6; color: #5a1610; }
+.us-op:disabled { cursor: default; }
+.us-veredicto { font-weight: 700; margin-top: .8rem; }
+.us-resultado { font-size: 1.6rem; font-weight: 700; margin: .2rem 0; }
+.us-historial { padding-left: 1.2rem; }
+.us-lectura h3 { font-size: 1rem; margin: .8rem 0 .2rem; }
+.us-marcar label { display: inline-flex; gap: .4rem; align-items: center; font-weight: 600; }
+.us-marcar input { width: 1.2rem; height: 1.2rem; }
+.us-guia-oculto, #us-pdf { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.us-indice-lista { display: grid; grid-template-columns: 1fr 7rem; gap: .3rem .6rem; align-items: center; }
+.us-indice-lista input, .us-hoja textarea, .us-hoja input[type=number], .us-mal select { font: inherit; padding: .35rem; border-radius: 8px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); }
+.us-hoja textarea { width: 100%; font-family: monospace; }
+.us-mal select { max-width: 100%; }
+.us-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: .3rem .8rem; margin: .5rem 0 1rem; }
+.us-fila { display: flex; align-items: center; gap: .25rem; }
+.us-num { width: 2.3rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.us-letra { width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.us-letra[aria-pressed="true"] { background: var(--lavanda-f); border-color: var(--lavanda-f); color: #fff; }
+.us-letra.ok { box-shadow: 0 0 0 3px #2e8b57; }
+.us-letra.mal { background: #c0392b; border-color: #c0392b; color: #fff; }
+.us-mal { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; padding: .25rem 0; }

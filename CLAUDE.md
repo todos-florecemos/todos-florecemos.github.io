@@ -126,3 +126,10 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Encuestas anónimas: `encuestas-contexto/<id>` {c, p: docentes|familias, a} (lectura pública) y `resp-contexto/<id>/<k>` {r: dígitos, 0 = «No sé», t}. Página `encuesta.html?e=<id>` (noindex). Reglas nuevas en reglas.json.
 - Guía pública `contexto.html` (Maestros → Planear para todos): explica, descarga Excel y PDF, y deja contestarlo guardando solo en el aparato (`tf-contexto`). El nombre de la escuela solo vive en `tf-escuela` para la hoja impresa.
 - PDF para imprimir: `python3 herramientas/contexto/hacer_tex.py` genera `contenido/plantillas/analisis-contexto.tex` (no editar a mano); compilar con xelatex (ojo: si usas -output-directory, que no haya otra copia del .tex ahí).
+
+## Prepárate para USICAMM (2026-12-16)
+- `usicamm.html` (Maestros, tarjeta principal): `contenido/usicamm.yaml` (examen, lecturas de primaria y educación especial con número y páginas de la guía oficial 2025-2026, ideas clave, glosario, 63 reactivos propios {l, p, o[3], r, e}) + `estaticos/usicamm.js`.
+- Plan a la medida (examen, días, fecha → calendario, reacomodar, imprimir), filtro de lecturas, simulador con explicación y repaso de falladas. Todo en localStorage `tf-usicamm`.
+- «Mi guía en PDF» (data-privado): la maestra guarda su PDF en IndexedDB `tf-usicamm-guia` (nunca se sube), índice de páginas por lectura (preset de la guía de Miss Ilse: solo números de página) y hoja de respuestas con la clave que ella escribe (`tf-miguia`).
+- La guía comercial de Miss Ilse PROHÍBE publicarla o copiarla: no subir el PDF, sus resúmenes, reactivos ni su clave al repositorio (es público).
+- Cada año revisar la guía oficial nueva de la USICAMM (lecturas y páginas pueden cambiar).

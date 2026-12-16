@@ -1,0 +1,488 @@
+# Prepárate para USICAMM: examen de admisión docente (educación básica).
+# Todo el texto es propio. Temario y páginas tomados de las guías oficiales de la USICAMM
+# (admisión 2025-2026, primaria y educación especial). No se copia ninguna guía comercial.
+intro: >-
+  Una guía para estudiar el examen de admisión de la USICAMM a tu ritmo. Elige tu examen,
+  las lecturas y los días que tienes, y el sitio te arma un calendario. Cada lectura trae
+  las ideas clave y preguntas de práctica con su explicación.
+
+examen:
+  - ["📝", "90 preguntas", "Todas de opción múltiple, con tres respuestas y solo una correcta."]
+  - ["⚖️", "30 de 100 puntos", "El examen es uno de los elementos. También cuentan el promedio, la experiencia, los cursos y la formación docente."]
+  - ["💻", "En línea", "Desde tu computadora, con cámara encendida todo el tiempo, folio y contraseña."]
+  - ["🧩", "Cuatro formas de preguntar", "Pregunta directa, completar, ordenar pasos y relacionar columnas."]
+nota_examen: >-
+  Datos de las guías oficiales de admisión 2025-2026. Cada año la USICAMM publica una guía nueva
+  (suele salir con la convocatoria, a inicios de año). Revisa que las lecturas y las páginas no hayan cambiado.
+
+examenes:
+  primaria:
+    nombre: "Primaria"
+    emoji: "🏫"
+    guia: "https://usicamm.sep.gob.mx/usicamm_dsk08/2025-2026/compilacion/EB/GUIAS/Guia_admision_primaria.pdf"
+    biblio: "https://guias.usicamm.gob.mx/ADEB/primaria"
+  especial:
+    nombre: "Educación especial"
+    emoji: "🧩"
+    guia: "https://usicamm.sep.gob.mx/usicamm_dsk08/2025-2026/compilacion/EB/GUIAS/Guia_admision_especial.pdf"
+    biblio: "https://guias.usicamm.gob.mx/ADEB/especial"
+
+areas:
+  1: ["⚖️", "Aspectos normativos", "Las leyes y acuerdos que dicen qué educación debe recibir cada niña y niño."]
+  2: ["🍎", "Intervención docente", "Cómo aprenden las y los alumnos y cómo se trabaja con el plan y los programas de la Nueva Escuela Mexicana."]
+  3: ["🤝", "Escuela y comunidad", "Consejo Técnico, mejora continua, familias, convivencia y escuelas seguras."]
+
+lecturas:
+- id: cpeum
+  emoji: "📜"
+  titulo: "Constitución: artículos 3.º y 4.º"
+  area: 1
+  examen: {primaria: [5, "Artículos 3.º y 4.º"], especial: [3, "Artículos 3.º y 4.º"]}
+  enlace: "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
+  ideas:
+    - "El 3.º dice que toda persona tiene derecho a la educación y que la del Estado es obligatoria, universal, inclusiva, pública, gratuita y laica."
+    - "El Estado pone por delante el interés superior de niñas, niños, adolescentes y jóvenes para entrar, quedarse y participar en la escuela."
+    - "Las maestras y los maestros son agentes de transformación social. Tienen derecho a formación y su ingreso y promoción se hacen por procesos públicos (de ahí la USICAMM)."
+    - "La educación debe ser equitativa, inclusiva, intercultural, integral y de excelencia (el máximo logro de aprendizaje con desarrollo humano integral)."
+    - "El 4.º reconoce la igualdad entre mujeres y hombres, el derecho a la alimentación, la salud y un medio ambiente sano, y el interés superior de la niñez en todas las decisiones del Estado."
+  ojo: "Muchas preguntas piden distinguir el 3.º (educación) del 4.º (alimentación, salud, interés superior de la niñez)."
+
+- id: lge
+  emoji: "📘"
+  titulo: "Ley General de Educación"
+  area: 1
+  examen: {primaria: [7, "Artículos 5 al 9, 11 al 16 y 128 al 130"], especial: [5, "Artículos 5 al 9, 11 al 16 y 128"]}
+  enlace: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGE.pdf"
+  ideas:
+    - "La educación es un derecho que sirve para aprender toda la vida y contribuir al bienestar y a transformar la sociedad (art. 5)."
+    - "Además de obligatoria, la educación del Estado es universal, inclusiva, pública, gratuita y laica (art. 7)."
+    - "La Nueva Escuela Mexicana busca equidad, excelencia y mejora continua, con el máximo logro de aprendizaje al centro (art. 11)."
+    - "La escuela es un centro de aprendizaje comunitario y se revaloriza a las y los maestros (art. 14). El art. 15 enumera los fines, como el desarrollo integral y la cultura de paz."
+    - "Madres, padres y tutores tienen derechos (art. 128) y obligaciones (art. 129): que sus hijos vayan a la escuela, revisar su avance, colaborar y acudir cuando los llamen."
+    - "Las asociaciones de madres y padres colaboran y gestionan, pero no intervienen en lo pedagógico ni en lo laboral (art. 130)."
+  ojo: "Si la pregunta es de familias, piensa en los artículos 128, 129 y 130. Si es de fines o criterios, en el 15 y el 16."
+
+- id: lgdnna
+  emoji: "🧒"
+  titulo: "Ley General de los Derechos de Niñas, Niños y Adolescentes"
+  area: 1
+  examen: {primaria: [6, "Artículos seleccionados (2, 3, 13 al 17, 19 al 22, 36 al 101 Bis 2)"], especial: [4, "Los mismos artículos que en primaria"]}
+  enlace: "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGDNNA.pdf"
+  ideas:
+    - "Niñas, niños y adolescentes son titulares de derechos, no solo personas a las que se protege."
+    - "El interés superior de la niñez guía toda decisión que les afecte (art. 2)."
+    - "El art. 13 enumera sus derechos: a la vida, a la identidad, a vivir en familia, a la igualdad, a no ser discriminados, a una vida libre de violencia, a la educación, a la participación y más."
+    - "Tienen derecho a la inclusión: las niñas y los niños con discapacidad gozan de todos los derechos en igualdad de condiciones."
+    - "Tienen derecho a opinar y a ser escuchados según su edad y madurez, en la familia, en la escuela y en la comunidad."
+    - "Quien sepa de una violación a sus derechos debe avisar a las autoridades (en la escuela, a la dirección y a la Procuraduría de Protección)."
+  ojo: "En los casos prácticos, la respuesta correcta casi siempre protege primero a la niña o al niño y escucha su opinión."
+
+- id: acoso
+  emoji: "🛑"
+  titulo: "Protocolo para erradicar el acoso escolar (Acuerdo 14/12/23)"
+  area: 1
+  examen: {primaria: [1, "Artículos 23 al 43"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/primaria/1.pdf"
+  ideas:
+    - "La atención a un caso tiene cuatro momentos: detección, notificación, intervención y seguimiento."
+    - "Cualquiera puede detectar o notificar un caso: alumnos, familias, cualquier figura educativa, incluso de forma anónima."
+    - "Vías de notificación: queja (la víctima o su familia), denuncia (un tercero) y solicitud de atención (derechos humanos o procuración de justicia)."
+    - "La intervención empieza cuando el cuerpo colegiado confirma el caso: actas de hechos, cartas de compromiso del alumno y de su familia, medidas de protección y prácticas restaurativas."
+    - "El seguimiento incluye acompañamiento pedagógico, bitácoras, revisar acuerdos y una ruta de comunicación con las familias."
+    - "Tipos: físico, verbal, socioemocional (aislar, ignorar, avergonzar) y ciberacoso."
+  ojo: "Memoriza el orden de los cuatro momentos y el de las acciones de intervención: son preguntas de ordenar."
+
+- id: alimentos
+  emoji: "🥕"
+  titulo: "Alimentación saludable en las escuelas (Acuerdo del 30/09/24)"
+  area: 1
+  complementaria: "Aparece en guías de estudio 2026-2027. No estaba en la guía oficial 2025-2026."
+  enlace: "https://www.dof.gob.mx/nota_detalle.php?codigo=5740005&fecha=30/09/2024"
+  ideas:
+    - "Se basa en el art. 4.º constitucional (derecho a la alimentación y a la salud) y en el interés superior de la niñez."
+    - "Las escuelas promueven estilos de vida saludables y el consumo de frutas, verduras y alimentos naturales, de la región y de temporada."
+    - "Dentro de la escuela no se venden ni se distribuyen productos con sellos de advertencia por exceso de nutrimentos."
+    - "El agua simple potable es la bebida que se promueve para hidratarse."
+  ojo: "Si una opción menciona productos con sellos de advertencia dentro del plantel, es la incorrecta."
+
+- id: herramientas
+  emoji: "🧠"
+  titulo: "Herramientas de la mente (Bodrova y Leong)"
+  area: 2
+  examen: {primaria: [3, "pp. 16-24 y 34-47"], especial: [2, "pp. 34-47"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/primaria/3.pdf"
+  ideas:
+    - "Cuatro principios de Vygotsky: el niño construye el conocimiento, el desarrollo no se separa del contexto social, el aprendizaje puede ir delante del desarrollo y el lenguaje es central."
+    - "Las herramientas de la mente (lenguaje, signos, mapas, rutinas) amplían la atención, la memoria y el pensamiento, igual que una herramienta amplía la fuerza del cuerpo."
+    - "Funciones mentales inferiores: las que trae cualquier persona (atención y memoria espontáneas). Superiores: las que se aprenden con la cultura y se usan a propósito."
+    - "La zona de desarrollo próximo es la distancia entre lo que el niño hace solo y lo que logra con ayuda."
+    - "Para trabajar en la ZDP: elegir un nivel de dificultad adecuado, dar ayuda y luego evaluar lo que hace solo."
+    - "El habla privada (hablar en voz alta consigo mismo) es un paso hacia el pensamiento interno, no un mal hábito."
+  ojo: "Si en el caso el alumno lo logra con ayuda pero no solo, esa tarea está en su zona de desarrollo próximo."
+
+- id: chaves
+  emoji: "🗣️"
+  titulo: "Implicaciones educativas de la teoría de Vigotsky (Chaves)"
+  area: 2
+  examen: {primaria: [4, "Artículo completo (pp. 59-65)"]}
+  enlace: "https://www.redalyc.org/pdf/440/44025206.pdf"
+  ideas:
+    - "El conocimiento se construye en la interacción social y después se interioriza."
+    - "Toda función aparece dos veces: primero entre personas (interpsicológica) y luego dentro de la persona (intrapsicológica)."
+    - "El maestro media: organiza la ayuda, propone retos y la retira poco a poco (andamiaje)."
+    - "El lenguaje es la herramienta que permite pensar, comunicarse y regular la propia conducta."
+    - "El trabajo entre compañeros con distinto nivel de dominio favorece el aprendizaje."
+  ojo: "Andamiaje = ayuda temporal que se retira cuando el alumno ya puede solo."
+
+- id: meece
+  emoji: "🧸"
+  titulo: "Desarrollo del niño y del adolescente (Meece): Piaget"
+  area: 2
+  examen: {primaria: [8, "pp. 101-127"], especial: [6, "pp. 99-127 y 131-135"]}
+  ideas:
+    - "Para Piaget el niño construye activamente su conocimiento al actuar sobre los objetos."
+    - "Los esquemas son estructuras que se organizan y se vuelven más complejas con la experiencia."
+    - "Dos funciones que no cambian: organización y adaptación. La adaptación tiene dos partes: asimilación (meter lo nuevo en un esquema que ya existe) y acomodación (cambiar el esquema)."
+    - "El equilibrio llega cuando lo nuevo ya cabe en los esquemas. El desequilibrio (conflicto cognitivo) empuja a aprender."
+    - "Etapas: sensoriomotora (0-2 años), preoperacional (2-7), operaciones concretas (7-11) y operaciones formales (11 en adelante)."
+    - "En preoperacional hay egocentrismo y falta conservación. En concretas aparecen conservación, clasificación y seriación. En formales, el razonamiento hipotético."
+  ojo: "Ubica la edad del alumno del caso en su etapa antes de leer las opciones."
+
+- id: naturaleza
+  emoji: "👨‍👩‍👧"
+  titulo: "La naturaleza del aprendizaje: la familia y el aprendizaje"
+  area: 2
+  examen: {primaria: [9, "pp. 190-205"]}
+  enlace: "https://siteal.iiep.unesco.org/sites/default/files/sit_investigacion_pdf/1561.pdf"
+  ideas:
+    - "La familia es el primer sistema social donde la niña o el niño adquiere capacidades cognitivas y sociales."
+    - "El apoyo, la sensibilidad y el interés de quien cría se relacionan con el lenguaje, la solución de problemas y la relación con otros."
+    - "Genética y ambiente actúan juntos. El ambiente pesa más en quienes viven en desventaja económica y social."
+    - "Lo que más ayuda es una crianza cálida y con límites claros, y que la familia se involucre en el aprendizaje, en casa y en la escuela."
+    - "La escuela puede fortalecer ese vínculo con comunicación respetuosa y actividades que la familia sí pueda hacer."
+  ojo: "Ante un caso de rezago, la respuesta suele buscar trabajar con la familia, no culparla."
+
+- id: plan
+  emoji: "🗺️"
+  titulo: "Plan de Estudio 2022 (Educación Preescolar, Primaria y Secundaria)"
+  area: 2
+  examen: {primaria: [13, "pp. 8-11, 77-85, 90-137 y 157-160"], especial: [12, "pp. 8-34, 65-72 y 95-153"]}
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Plan-de-Estudio-ISBN-ELECTRONICO.pdf"
+  ideas:
+    - "Cuatro elementos lo articulan: integración curricular, autonomía profesional del magisterio, la comunidad como núcleo integrador y el derecho humano a la educación."
+    - "Cuatro campos formativos: Lenguajes; Saberes y pensamiento científico; Ética, naturaleza y sociedades; De lo humano y lo comunitario."
+    - "Siete ejes articuladores: inclusión, pensamiento crítico, interculturalidad crítica, igualdad de género, vida saludable, apropiación de las culturas a través de la lectura y la escritura, y artes y experiencias estéticas."
+    - "Seis fases: 1 inicial, 2 preescolar, 3 (1.º y 2.º de primaria), 4 (3.º y 4.º), 5 (5.º y 6.º) y 6 secundaria."
+    - "El programa sintético es nacional. Con él, el colectivo hace su programa analítico (codiseño) según su comunidad."
+    - "La evaluación es formativa: sirve para acompañar y mejorar, no solo para calificar."
+  ojo: "Aprende de memoria los campos, los ejes y qué grados tiene cada fase. Salen en casi todos los exámenes."
+
+- id: fase2
+  emoji: "🧺"
+  titulo: "Programa sintético, Fase 2 (preescolar)"
+  area: 2
+  examen: {especial: [13, "Documento completo"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/especial/13.pdf"
+  ideas:
+    - "Abarca los tres grados de preescolar."
+    - "Trabaja los mismos cuatro campos formativos, con contenidos y procesos de desarrollo de aprendizaje (PDA) por grado."
+    - "El juego, la exploración y la convivencia son la base del trabajo en esta fase."
+    - "Para educación especial importa ver cómo se gradúan los PDA y ajustarlos a cada alumno sin cambiar el contenido."
+  ojo: "Contenido = qué se aprende. PDA = cómo se va avanzando en ese contenido por grado."
+
+- id: fase3
+  emoji: "🔤"
+  titulo: "Programa sintético, Fase 3 (1.º y 2.º de primaria)"
+  area: 2
+  examen: {primaria: [14, "pp. 19-76"], especial: [14, "Documento completo"]}
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_3.pdf"
+  ideas:
+    - "Primero y segundo de primaria. Aquí se consolida la lectura y la escritura inicial."
+    - "Cada campo trae su descripción, sus contenidos y los PDA de cada grado."
+    - "En Lenguajes se lee y escribe con sentido, en situaciones reales y con distintos tipos de texto."
+    - "Saberes y pensamiento científico parte de la curiosidad: observar, contar, medir y explicar lo cercano."
+  ojo: "Una pregunta típica da un PDA y pide decir a qué campo o grado pertenece."
+
+- id: fase4
+  emoji: "🔬"
+  titulo: "Programa sintético, Fase 4 (3.º y 4.º de primaria)"
+  area: 2
+  examen: {primaria: [15, "pp. 21-76"], especial: [15, "Documento completo"]}
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_4.pdf"
+  ideas:
+    - "Tercero y cuarto de primaria."
+    - "Los contenidos se vuelven más amplios: textos más largos, operaciones con números más grandes, la historia de la comunidad y de la entidad."
+    - "Se sigue trabajando por proyectos que unen varios campos alrededor de un problema real."
+  ojo: "Relaciona cada contenido con el campo formativo al que pertenece."
+
+- id: fase5
+  emoji: "🌎"
+  titulo: "Programa sintético, Fase 5 (5.º y 6.º de primaria)"
+  area: 2
+  examen: {primaria: [16, "pp. 19-86"], especial: [16, "Documento completo"]}
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Programa_Sintetico_Fase_5.pdf"
+  ideas:
+    - "Quinto y sexto de primaria, el cierre de la primaria."
+    - "Los alumnos argumentan, investigan y participan en la toma de decisiones de su comunidad."
+    - "Los contenidos ya se conectan con México y el mundo: derechos, democracia, medio ambiente, salud."
+  ojo: "Fíjate en los verbos de los PDA: en esta fase piden analizar, argumentar y proponer."
+
+- id: fase6
+  emoji: "🎒"
+  titulo: "Programa sintético, Fase 6 (secundaria)"
+  area: 2
+  examen: {especial: [17, "Documento completo"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/especial/17.pdf"
+  ideas:
+    - "Los tres grados de secundaria."
+    - "Los campos se organizan en disciplinas (Español, Matemáticas, Biología, Historia y otras), pero se sigue buscando trabajar entre ellas."
+    - "Para educación especial importa planear ajustes y apoyos para adolescentes, cuidando su autonomía y su voz."
+  ojo: "Si la pregunta habla de adolescentes, piensa en participación y autonomía, no en sobreproteger."
+
+- id: lsr3
+  emoji: "🧭"
+  titulo: "Un libro sin recetas, Fase 3"
+  area: 2
+  examen: {primaria: [17, "pp. 8-10, 44-49 y 74-86"], especial: [18, "pp. 45-49 y 74-86"]}
+  enlace: "https://libros.conaliteg.gob.mx/2024/P1LPM.htm"
+  ideas:
+    - "Explica cómo se relacionan los nuevos libros de texto con el plan y los programas."
+    - "La evaluación formativa sale del trabajo diario y sirve para que alumno y maestro sepan qué sigue. La calificación es otra cosa y no debe volverse la meta."
+    - "El programa analítico tiene tres planos: lectura de la realidad, contextualización (codiseño) y plano didáctico."
+    - "Cuatro metodologías sugeridas: proyectos comunitarios (Lenguajes), indagación con enfoque STEAM (Saberes), aprendizaje basado en problemas (Ética, naturaleza y sociedades) y aprendizaje servicio (De lo humano y lo comunitario)."
+    - "Los proyectos se trabajan en tres escenarios: aula, escuela y comunidad."
+  ojo: "Relacionar metodología con campo formativo es una de las preguntas que más se repiten."
+
+- id: lsr4
+  emoji: "🧪"
+  titulo: "Un libro sin recetas, Fase 4"
+  area: 2
+  examen: {primaria: [18, "pp. 11-19"]}
+  enlace: "https://libros.conaliteg.gob.mx/2024/P3LPM.htm"
+  ideas:
+    - "Trata la interdisciplina: estudiar un problema real desde varios campos a la vez."
+    - "Se construye sobre los cuatro elementos del plan: integración curricular, autonomía profesional, comunidad y derecho a la educación."
+    - "Un buen tema interdisciplinario parte de una pregunta de la comunidad (por ejemplo, el agua y la electricidad) y la conecta con varios contenidos."
+  ojo: "Si una opción trabaja cada materia por separado, no es interdisciplina."
+
+- id: lsr5
+  emoji: "🛠️"
+  titulo: "Un libro sin recetas, Fase 5"
+  area: 2
+  examen: {especial: [19, "pp. 59-63"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/especial/19.pdf"
+  ideas:
+    - "Libro para maestras y maestros de 5.º y 6.º: orienta cómo usar los libros de texto con autonomía."
+    - "Insiste en partir del contexto y de los intereses del grupo, no en seguir el libro como receta."
+    - "Lee las páginas indicadas en la guía y anota en una frase la idea principal de cada una."
+  ojo: "Este tramo es corto: léelo completo en el documento oficial."
+
+- id: bap
+  emoji: "🚧"
+  titulo: "Barreras para el aprendizaje y la participación (BAP)"
+  area: 2
+  complementaria: "Aparece en guías de estudio 2026-2027 (insumo del CTE). Muy útil para el enfoque inclusivo de los dos exámenes."
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/10/2324_S2_E_INSUMO_SEGUNDA_SESION_17_OCTUBRE_2023_17_25.pdf"
+  ideas:
+    - "Las barreras no las tiene el alumno: están en la relación entre la niña o el niño y su contexto."
+    - "Se buscan en cuatro contextos: aula, escuela, familia y comunidad."
+    - "Tres tipos: estructurales (acceso, distancia, falta de recursos o infraestructura), didácticas (enseñanza igual para todos, materiales homogéneos) y actitudinales (prejuicios, rechazo, segregación)."
+    - "Un maestro que todavía no trabaja con enfoque inclusivo puede ser la primera barrera."
+  ojo: "Nunca elijas «el alumno tiene barreras». La forma correcta es «el alumno enfrenta barreras»."
+
+- id: cte
+  emoji: "👥"
+  titulo: "Consejos Técnicos Escolares (Acuerdo 05/04/24)"
+  area: 3
+  examen: {primaria: [2, "Documento completo"], especial: [1, "Documento completo"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/primaria/2.pdf"
+  ideas:
+    - "El CTE es el órgano colegiado con más peso técnico pedagógico en la escuela."
+    - "Sesiona 13 días por ciclo: fase intensiva (5 días antes de iniciar clases) y fase ordinaria (8 días a lo largo del ciclo). Puede haber sesiones extraordinarias."
+    - "Decide cómo organizar sus sesiones, define objetivos y metas del Programa de mejora continua y elige al Comité de Planeación y Evaluación."
+    - "Las escuelas multigrado con menos de cuatro docentes pueden formar un solo CTE con otras de la zona."
+    - "Todos sus integrantes deben asistir, participar y cumplir los acuerdos."
+  ojo: "13 = 5 + 8. Es la pregunta más segura del área 3."
+
+- id: mejora
+  emoji: "📈"
+  titulo: "El proceso de mejora continua: orientaciones"
+  area: 3
+  complementaria: "Aparece en guías de estudio 2026-2027. Conecta con el CTE y el programa analítico."
+  enlace: "https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/09/2425_insumos_direc_proceso_mejora_continua.pdf"
+  ideas:
+    - "Cinco fases: diagnóstico socioeducativo, planeación, implementación, seguimiento y evaluación, y comunicación de avances y logros."
+    - "Empieza con la lectura de la realidad de la escuela y la comunidad."
+    - "Conviene priorizar una o dos problemáticas para que el esfuerzo dé resultados de verdad."
+    - "Es progresivo, gradual, sistemático, diferenciado y territorial. Se concreta en el Programa de mejora continua."
+  ojo: "Ordena las cinco fases. Es pregunta de ordenamiento segura."
+
+- id: paoli
+  emoji: "🏡"
+  titulo: "Construyendo equidad (Paoli)"
+  area: 3
+  examen: {primaria: [10, "pp. 7-25"], especial: [7, "pp. 8-23"]}
+  enlace: "https://libros.conaliteg.gob.mx/20/CC02.htm"
+  ideas:
+    - "Propone secuencias de actividades para que escuela y familias dialoguen y colaboren."
+    - "Cada secuencia tiene actividad inicial, momento creativo, asamblea-taller con madres y padres y reflexión final."
+    - "En la asamblea se escucha a todos, se toman acuerdos y se deja un acta."
+    - "La equidad empieza por reconocer lo que cada familia sabe y puede aportar."
+  ojo: "Si la opción trata a las familias como receptoras de avisos y nada más, no es la que propone el texto."
+
+- id: entornos
+  emoji: "🛡️"
+  titulo: "Entornos escolares seguros"
+  area: 3
+  examen: {primaria: [11, "pp. 18-37 y 45-49"], especial: [8, "pp. 27-32 y 38-44"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/primaria/11.pdf"
+  ideas:
+    - "Propone prevenir con convivencia pacífica, inclusión, igualdad de género y trabajo con la comunidad."
+    - "La revisión de mochilas solo se hace con el acuerdo de la asamblea escolar y la participación voluntaria de las familias. Cada alumno muestra sus cosas y nunca hay revisión corporal."
+    - "Ante una situación de riesgo con armas: mantener la calma, que los alumnos se pongan en el piso lejos de puertas y ventanas, apoyar a quienes tienen discapacidad, llamar al 911 y avisar a la supervisión."
+    - "Se recomiendan simulacros de riesgo cada seis meses."
+    - "Trae señales de alerta de violencia (marcas, miedo a ir a la escuela, aislamiento, ausentismo) y cómo canalizar y denunciar."
+  ojo: "«Por ningún motivo revisión corporal» y «participación voluntaria» son detalles que suelen preguntar."
+
+- id: conflictos
+  emoji: "🕊️"
+  titulo: "Resolución de conflictos en los centros escolares"
+  area: 3
+  examen: {primaria: [12, "Documento completo"], especial: [10, "Documento completo"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/primaria/12.pdf"
+  ideas:
+    - "El conflicto es parte de las relaciones humanas, tiene etapas y se puede resolver con estrategias."
+    - "Cuatro formas de enfrentarlo: competición (gano yo, pierdes tú), acomodación (pierdo yo, ganas tú), evasión (perdemos los dos) y cooperación (ganamos los dos)."
+    - "En la escuela: reconocer el conflicto, dialogar, proponer soluciones y dar seguimiento a los acuerdos."
+    - "Técnicas: negociación entre las partes y mediación con una tercera persona imparcial. La mediación es voluntaria y confidencial."
+    - "Ayudan la regulación emocional, la empatía, la escucha activa y la solidaridad en el grupo."
+  ojo: "La respuesta correcta casi siempre es la de cooperación: gano y ganas."
+
+- id: paz
+  emoji: "☮️"
+  titulo: "Promover la cultura de paz en y desde nuestra escuela (fichero)"
+  area: 3
+  examen: {especial: [9, "Fichas 1, 37 y 47"]}
+  enlace: "https://guias.usicamm.gob.mx/documentos/ADEB/especial/9.pdf"
+  ideas:
+    - "Fichero de actividades para construir convivencia pacífica en el aula y en la escuela."
+    - "La cultura de paz se aprende: rechazar la violencia, dialogar y resolver conflictos sin dañar."
+    - "Las actividades se pueden adaptar a cualquier grado y a cualquier alumno."
+    - "Lee las tres fichas de la guía y anota su propósito, sus pasos y cómo la ajustarías para un alumno con discapacidad."
+  ojo: "En educación especial preguntan cómo ajustar una actividad sin sacar al alumno del grupo."
+
+- id: todos
+  emoji: "🙌"
+  titulo: "Todas y todos contra el acoso escolar (guía para docentes)"
+  area: 3
+  examen: {especial: [11, "pp. 12-19"]}
+  complementaria_primaria: true
+  enlace: "https://formacioncontinua.sep.gob.mx/storage/recursos/2024/05/svAO1BPIfk/Guia%20para%20Docentes_Todas%20y%20todos%20vs%20el%20Acoso%20Escolar.pdf"
+  ideas:
+    - "El acoso escolar es una conducta intencional, dirigida, repetida y con desigualdad de poder entre alumnas y alumnos, casi siempre lejos de los adultos."
+    - "Lo distinguen tres rasgos: intención, repetición y duración."
+    - "Propone cuatro estrategias de convivencia: resolución pacífica de conflictos, habilidades socioemocionales, clima escolar inclusivo y gestión escolar democrática."
+    - "Trae experiencias de aprendizaje para preescolar, primaria y secundaria ligadas a los libros de texto."
+  ojo: "Una pelea aislada entre dos alumnos del mismo tamaño no es acoso: falta repetición y desigualdad de poder."
+
+plan:
+  consejos:
+    - "Empieza por el área 1 (leyes): son preguntas de memoria y te dan seguridad."
+    - "Cada sesión: lee, escribe tres ideas con tus palabras y contesta las preguntas de práctica."
+    - "Cada semana dedica una sesión al simulador mezclado, sin ver tus notas."
+    - "Repasa las que fallaste al día siguiente y otra vez a la semana."
+  dia_examen:
+    - "Prueba la computadora, la cámara y el internet un día antes."
+    - "Ten a la mano tu folio y tu contraseña."
+    - "Lee el caso completo antes de ver las opciones."
+    - "Descarta primero la opción que culpa al alumno o a la familia."
+    - "Si dudas, elige la que protege los derechos de la niña o el niño y trabaja en colectivo."
+
+glosario:
+  - ["Ajustes razonables", "Cambios que se hacen para un alumno en particular (en materiales, tiempos, forma de evaluar o de comunicar) para que participe en igualdad."]
+  - ["Andamiaje", "Ayuda temporal que da el adulto o un compañero y se va retirando conforme el alumno ya puede solo."]
+  - ["BAP", "Barreras para el aprendizaje y la participación. Obstáculos del contexto (no del alumno) que limitan su aprendizaje o su participación."]
+  - ["Campo formativo", "Cada una de las cuatro grandes áreas del plan 2022 que agrupan contenidos: Lenguajes; Saberes y pensamiento científico; Ética, naturaleza y sociedades; De lo humano y lo comunitario."]
+  - ["Codiseño", "Trabajo del colectivo docente para sumar al programa contenidos y decisiones propias de su escuela y su comunidad."]
+  - ["Cuerpo colegiado", "Grupo de la escuela que valora y confirma un caso de acoso escolar y decide las acciones."]
+  - ["CTE", "Consejo Técnico Escolar: el colectivo docente con la dirección, que toma las decisiones técnico pedagógicas de la escuela."]
+  - ["Ejes articuladores", "Siete temas que cruzan todo el plan: inclusión, pensamiento crítico, interculturalidad crítica, igualdad de género, vida saludable, lectura y escritura, y artes."]
+  - ["Evaluación formativa", "Evaluación que ocurre durante el aprendizaje para dar retroalimentación y decidir qué sigue."]
+  - ["Fase", "Etapa del plan 2022 que agrupa grados. Primaria tiene las fases 3, 4 y 5."]
+  - ["Interés superior de la niñez", "Principio que obliga a poner por delante el bienestar y los derechos de niñas, niños y adolescentes en toda decisión."]
+  - ["Mediación", "Forma de resolver un conflicto con una tercera persona imparcial que ayuda a dialogar. Es voluntaria y confidencial."]
+  - ["NEM", "Nueva Escuela Mexicana: el proyecto educativo que pone en el centro a la comunidad y el desarrollo humano integral."]
+  - ["PDA", "Proceso de desarrollo de aprendizaje: lo que se espera que el alumno vaya logrando en cada contenido y grado."]
+  - ["PEMC", "Programa escolar de mejora continua: el plan de la escuela para atender sus problemas prioritarios."]
+  - ["Prácticas restaurativas", "Formas de atender un daño que buscan reparar las relaciones en lugar de castigar."]
+  - ["Programa analítico", "Lo que construye cada escuela a partir del programa sintético: lectura de la realidad, contextualización y plano didáctico."]
+  - ["Programa sintético", "El programa nacional de cada fase con sus contenidos y PDA."]
+  - ["Zona de desarrollo próximo", "Lo que el alumno todavía no hace solo pero sí logra con ayuda."]
+
+reactivos:
+# Área 1
+- {l: cpeum, p: "Según el artículo 3.º constitucional, además de obligatoria, la educación que imparte el Estado debe ser…", o: ["Universal, inclusiva, pública, gratuita y laica", "Universal, competitiva, pública, gratuita y religiosa opcional", "Inclusiva, privada, gratuita y laica"], r: 0, e: "El 3.º enumera universal, inclusiva, pública, gratuita y laica. La educación pública no puede ser religiosa ni privada."}
+- {l: cpeum, p: "Una escuela niega la inscripción a un niño porque su familia no pagó la cuota voluntaria. ¿Qué principio del artículo 3.º se está violando?", o: ["Laicidad", "Gratuidad", "Excelencia"], r: 1, e: "La educación pública es gratuita: las cuotas son voluntarias y nunca condicionan la inscripción."}
+- {l: cpeum, p: "¿Qué artículo constitucional reconoce el derecho a la alimentación nutritiva, a la salud y el interés superior de la niñez en todas las decisiones del Estado?", o: ["El 3.º", "El 4.º", "El 123"], r: 1, e: "El 4.º reúne alimentación, salud, medio ambiente sano, igualdad y el interés superior de la niñez."}
+- {l: lge, p: "Una madre pregunta si la asociación de padres puede decidir cómo evalúa la maestra. Según el artículo 130 de la LGE…", o: ["Sí, si lo vota la mayoría de la asamblea", "No: las asociaciones no intervienen en aspectos pedagógicos ni laborales", "Solo si lo autoriza la supervisión"], r: 1, e: "El art. 130 dice que las asociaciones colaboran y gestionan, pero se abstienen de intervenir en lo pedagógico y lo laboral."}
+- {l: lge, p: "Un alumno cambia de forma notable su conducta. Según el artículo 129, ¿qué obligación tiene su familia?", o: ["Informar a las autoridades educativas los cambios de conducta para buscar las causas", "Cambiarlo de escuela", "Esperar a que la escuela lo detecte"], r: 0, e: "Una de las obligaciones del art. 129 es informar los cambios de conducta y actitud para que se hagan los estudios necesarios."}
+- {l: lge, p: "Completa: según la LGE, la Nueva Escuela Mexicana busca la equidad, la excelencia y ______ en la educación.", o: ["la competitividad", "la mejora continua", "la estandarización"], r: 1, e: "El art. 11 habla de equidad, excelencia y mejora continua, con el máximo logro de aprendizaje al centro."}
+- {l: lge, p: "Según el artículo 14 de la LGE, la escuela se concibe como…", o: ["Un espacio exclusivo para alumnos y maestros", "Un centro de aprendizaje comunitario", "Una oficina de trámites del Estado"], r: 1, e: "La LGE pide ver a la escuela como centro de aprendizaje comunitario donde se construyen saberes con la comunidad."}
+- {l: lgdnna, p: "En una asamblea sobre el reglamento del salón, la maestra pide la opinión de los alumnos y la toma en cuenta. ¿Qué derecho de la LGDNNA está garantizando?", o: ["Derecho a la participación", "Derecho a la identidad", "Derecho a la intimidad"], r: 0, e: "Opinar y ser escuchados en los asuntos que les afectan es el derecho a la participación."}
+- {l: lgdnna, p: "¿Qué principio debe guiar cualquier decisión de la escuela que afecte a una alumna?", o: ["La opinión de la mayoría de las familias", "El interés superior de la niñez", "El reglamento interno por encima de todo"], r: 1, e: "La LGDNNA y el art. 4.º constitucional ponen el interés superior de la niñez por encima de otras consideraciones."}
+- {l: lgdnna, p: "Una docente nota marcas de golpes recurrentes en un alumno. ¿Qué debe hacer primero?", o: ["Preguntar a los compañeros y esperar", "Avisar de inmediato a la dirección para notificar a las autoridades de protección", "Hablar solo con la familia para no exponerla"], r: 1, e: "Quien conozca una posible violación de derechos debe notificarla a las autoridades. En la escuela, el primer paso es la dirección."}
+- {l: acoso, p: "Ordena los cuatro momentos de atención a un caso de acoso escolar: 1) Seguimiento 2) Detección 3) Intervención 4) Notificación", o: ["2, 4, 3, 1", "4, 2, 3, 1", "2, 3, 4, 1"], r: 0, e: "Primero se detecta, luego se notifica, después se interviene y al final se da seguimiento."}
+- {l: acoso, p: "Un grupo de alumnos deja de hablarle a una compañera, la excluye de los equipos y se burla de ella en público con frecuencia. ¿Qué tipo de acoso es?", o: ["Físico", "Socioemocional", "Ciberacoso"], r: 1, e: "Aislar, ignorar, marginar y avergonzar en público para dañar sus relaciones es acoso socioemocional."}
+- {l: acoso, p: "Un vecino de la escuela avisa al director que vio a un alumno ser agredido varias veces a la salida. ¿Qué vía de notificación es?", o: ["Queja", "Denuncia", "Solicitud de atención"], r: 1, e: "La queja la presenta la víctima o su familia. Cuando la presenta un tercero, es denuncia."}
+- {l: acoso, p: "Según el protocolo, ¿quién confirma un caso de acoso para iniciar la intervención?", o: ["La familia de la víctima", "El cuerpo colegiado de la escuela", "La supervisión de zona"], r: 1, e: "La intervención inicia cuando el cuerpo colegiado confirma el caso."}
+- {l: acoso, p: "¿Cuál de estas acciones corresponde al seguimiento de un caso?", o: ["Elaborar el acta de hechos", "Documentar el acompañamiento en bitácoras y verificar acuerdos", "Recibir la queja de la familia"], r: 1, e: "El acta es parte de la intervención y la queja es notificación. El seguimiento usa bitácoras y revisa acuerdos."}
+- {l: alimentos, p: "¿Qué bebida promueve el acuerdo de alimentación saludable como la opción para hidratarse en la escuela?", o: ["Jugos naturales con azúcar", "Agua simple potable", "Bebidas deportivas"], r: 1, e: "El acuerdo promueve el agua para consumo humano como la opción saludable."}
+- {l: alimentos, p: "La cooperativa quiere vender papitas con sellos de advertencia en el recreo. Según el acuerdo…", o: ["Se permite si es solo un día a la semana", "No se permite dentro de la escuela", "Se permite si las familias firman"], r: 1, e: "En las escuelas no se venden ni distribuyen productos con sellos de advertencia por exceso de nutrimentos."}
+# Área 2
+- {l: herramientas, p: "Un alumno arma un rompecabezas solo hasta la mitad y lo termina cuando la maestra le da pistas. Según Vygotsky, esa tarea está en su…", o: ["Nivel de desarrollo real", "Zona de desarrollo próximo", "Función mental inferior"], r: 1, e: "Lo que logra con ayuda pero no solo está en su zona de desarrollo próximo."}
+- {l: herramientas, p: "Una niña dice en voz baja «primero el rojo, luego el azul» mientras hace su trabajo. Según Bodrova y Leong, esto es…", o: ["Una distracción que se debe corregir", "Habla privada que le ayuda a regular su pensamiento", "Señal de un problema de lenguaje"], r: 1, e: "El habla privada es un paso hacia el pensamiento interno y ayuda a organizar la conducta."}
+- {l: herramientas, p: "¿Cuál es un ejemplo de función mental superior?", o: ["Reaccionar a un ruido fuerte", "Usar una lista para recordar qué comprar", "Ver un color llamativo"], r: 1, e: "La memoria deliberada con apoyo de una herramienta (la lista) es una función superior, aprendida con la cultura."}
+- {l: herramientas, p: "Ordena los pasos para trabajar en la ZDP: 1) Dar ayuda 2) Evaluar lo que hace solo 3) Fijar un nivel de dificultad adecuado", o: ["3, 1, 2", "1, 3, 2", "2, 3, 1"], r: 0, e: "Primero se elige un reto que quede en la zona, luego se apoya y al final se revisa lo que ya hace sin ayuda."}
+- {l: chaves, p: "La maestra modela cómo resolver un problema, luego lo resuelven juntos y al final los alumnos lo hacen solos. ¿Qué concepto aplica?", o: ["Andamiaje", "Conductismo", "Asimilación"], r: 0, e: "Dar ayuda y retirarla poco a poco es andamiaje."}
+- {l: chaves, p: "Para Vygotsky, toda función aparece primero ______ y después ______.", o: ["dentro del niño / entre personas", "entre personas / dentro del niño", "en la familia / en la escuela"], r: 1, e: "Primero es interpsicológica (entre personas) y luego se interioriza (intrapsicológica)."}
+- {l: meece, p: "Un niño de 5 años cree que hay más agua en el vaso alto y delgado que en el bajo y ancho, aunque vio que era la misma. ¿En qué etapa de Piaget está?", o: ["Sensoriomotora", "Preoperacional", "Operaciones concretas"], r: 1, e: "Aún no domina la conservación, rasgo de la etapa preoperacional (2 a 7 años)."}
+- {l: meece, p: "Una niña llama «perrito» a todos los animales de cuatro patas. Cuando aprende la palabra «gato» y cambia su idea, ocurre…", o: ["Asimilación", "Acomodación", "Equilibrio inicial"], r: 1, e: "Cambiar el esquema para que entre lo nuevo es acomodación. Meter todo en el esquema que ya tenía era asimilación."}
+- {l: meece, p: "Relaciona la etapa con su rasgo: A) Operaciones concretas B) Operaciones formales. 1) Razonamiento hipotético 2) Clasificación y seriación con objetos reales", o: ["A-1, B-2", "A-2, B-1", "A-2, B-2"], r: 1, e: "Las operaciones concretas trabajan con lo real (clasificar, seriar). Las formales permiten razonar con hipótesis."}
+- {l: naturaleza, p: "Según el capítulo sobre familia y aprendizaje, ¿qué influye más en el desarrollo de los niños que viven en desventaja social?", o: ["Solo la genética", "El ambiente y las condiciones de su entorno", "El número de hermanos"], r: 1, e: "La investigación citada muestra que el ambiente pesa más para quienes viven en desventaja."}
+- {l: naturaleza, p: "¿Qué forma de crianza se asocia más con buenos resultados escolares?", o: ["Cálida y con límites claros", "Permisiva y sin reglas", "Estricta y sin diálogo"], r: 0, e: "El calor afectivo con límites claros y participación en el aprendizaje es lo que más ayuda."}
+- {l: plan, p: "¿Cuál NO es un campo formativo del plan 2022?", o: ["Saberes y pensamiento científico", "Pensamiento matemático", "De lo humano y lo comunitario"], r: 1, e: "Los campos son Lenguajes; Saberes y pensamiento científico; Ética, naturaleza y sociedades; y De lo humano y lo comunitario."}
+- {l: plan, p: "¿Qué grados abarca la fase 4?", o: ["1.º y 2.º de primaria", "3.º y 4.º de primaria", "5.º y 6.º de primaria"], r: 1, e: "Fase 3: 1.º y 2.º. Fase 4: 3.º y 4.º. Fase 5: 5.º y 6.º."}
+- {l: plan, p: "¿Cuál de estos es un eje articulador?", o: ["Interculturalidad crítica", "Competencias digitales", "Educación financiera"], r: 0, e: "Los siete ejes son inclusión, pensamiento crítico, interculturalidad crítica, igualdad de género, vida saludable, lectura y escritura, y artes y experiencias estéticas."}
+- {l: plan, p: "El colectivo docente agrega al programa un contenido sobre el cuidado del río de su localidad. ¿Cómo se llama este proceso?", o: ["Codiseño", "Adecuación curricular individual", "Programa sintético"], r: 0, e: "Incorporar contenidos propios de la comunidad al programa analítico es codiseño."}
+- {l: plan, p: "¿Cuál de estos NO es uno de los cuatro elementos que articulan el plan 2022?", o: ["La comunidad como núcleo integrador", "La autonomía profesional del magisterio", "La estandarización de los aprendizajes"], r: 2, e: "Los cuatro son integración curricular, autonomía profesional, comunidad como núcleo y derecho humano a la educación."}
+- {l: fase3, p: "Un PDA dice que el alumno lee y escribe palabras y frases para comunicar algo de su vida. ¿A qué campo y fase corresponde mejor?", o: ["Lenguajes, fase 3", "Saberes, fase 5", "Ética, fase 4"], r: 0, e: "La lectura y escritura inicial se trabaja en Lenguajes, en 1.º y 2.º (fase 3)."}
+- {l: fase4, p: "En 4.º, el grupo investiga la historia de su localidad con entrevistas a personas mayores y hace una línea del tiempo. ¿Qué campo formativo se trabaja sobre todo?", o: ["Ética, naturaleza y sociedades", "Lenguajes, solo ortografía", "Saberes y pensamiento científico, solo cálculo"], r: 0, e: "La historia de la comunidad y la entidad se trabaja en Ética, naturaleza y sociedades, aunque el proyecto también usa Lenguajes."}
+- {l: fase5, p: "En 6.º, los alumnos investigan la contaminación de su comunidad, la discuten y proponen acciones a la autoridad local. ¿Qué rasgo de la fase 5 se ve?", o: ["Memorizar datos", "Argumentar y participar en las decisiones de la comunidad", "Copiar del libro de texto"], r: 1, e: "En la fase 5 se espera que analicen, argumenten y propongan."}
+- {l: lsr3, p: "Relaciona la metodología con su campo: A) Aprendizaje servicio B) Indagación con enfoque STEAM. 1) Saberes y pensamiento científico 2) De lo humano y lo comunitario", o: ["A-1, B-2", "A-2, B-1", "A-2, B-2"], r: 1, e: "Aprendizaje servicio va con De lo humano y lo comunitario. STEAM con Saberes."}
+- {l: lsr3, p: "¿Qué metodología se sugiere para el campo Lenguajes?", o: ["Aprendizaje basado en proyectos comunitarios", "Aprendizaje basado en problemas", "Aprendizaje servicio"], r: 0, e: "Lenguajes: proyectos comunitarios. Ética, naturaleza y sociedades: problemas."}
+- {l: lsr3, p: "Ordena los planos del programa analítico: 1) Plano didáctico 2) Lectura de la realidad 3) Contextualización", o: ["2, 3, 1", "3, 2, 1", "2, 1, 3"], r: 0, e: "Primero se lee la realidad, luego se contextualiza (codiseño) y al final se concreta en lo didáctico."}
+- {l: lsr3, p: "Según Un libro sin recetas, ¿para qué sirve sobre todo la evaluación formativa?", o: ["Para asignar la calificación del periodo", "Para que alumno y maestro sepan cómo va el aprendizaje y qué sigue", "Para comparar grupos"], r: 1, e: "La evaluación formativa acompaña el aprendizaje. La calificación es una necesidad del sistema, pero no es la meta."}
+- {l: lsr4, p: "Un proyecto sobre el agua une operaciones con medidas, textos informativos y el cuidado de la comunidad. ¿Qué enfoque es?", o: ["Interdisciplinario", "Por asignaturas separadas", "Remedial"], r: 0, e: "Estudiar un problema real desde varios campos a la vez es interdisciplina."}
+- {l: bap, p: "¿Cuál es la forma correcta de hablar de las BAP?", o: ["«El alumno tiene barreras»", "«El alumno enfrenta barreras en su contexto»", "«El alumno es una barrera para el grupo»"], r: 1, e: "Las barreras están en la interacción del alumno con su contexto, no en el alumno."}
+- {l: bap, p: "La escuela no tiene rampa y un alumno en silla de ruedas no puede llegar a la biblioteca. ¿Qué tipo de barrera es?", o: ["Estructural", "Didáctica", "Actitudinal"], r: 0, e: "La infraestructura que no permite el acceso es una barrera estructural."}
+- {l: bap, p: "Un maestro da a todos el mismo texto largo sin imágenes y evalúa solo con examen escrito. ¿Qué barrera genera?", o: ["Estructural", "Didáctica", "Familiar"], r: 1, e: "Materiales homogéneos y una sola forma de evaluar son barreras didácticas."}
+- {l: bap, p: "Algunos padres piden que un niño con autismo no participe en el festival «para que no se vea mal». Es una barrera…", o: ["Actitudinal", "Didáctica", "Estructural"], r: 0, e: "Los prejuicios y el rechazo son barreras actitudinales."}
+# Área 3
+- {l: cte, p: "¿Cuántos días sesiona el CTE en un ciclo escolar y cómo se reparten?", o: ["10: 5 intensivos y 5 ordinarios", "13: 5 intensivos y 8 ordinarios", "13: 3 intensivos y 10 ordinarios"], r: 1, e: "Son 13 días: fase intensiva de 5 días antes de iniciar clases y fase ordinaria de 8 días durante el ciclo."}
+- {l: cte, p: "Tres escuelas multigrado de la misma zona tienen dos docentes cada una. Según el acuerdo, pueden…", o: ["No sesionar en CTE", "Integrarse en un solo CTE", "Sesionar solo por internet"], r: 1, e: "Las escuelas multigrado con menos de cuatro docentes pueden formar un solo CTE con otras de la zona."}
+- {l: cte, p: "¿Quién elige a los integrantes del Comité de Planeación y Evaluación?", o: ["La asociación de padres", "El CTE", "La supervisión"], r: 1, e: "Entre sus funciones, el CTE elige al Comité de Planeación y Evaluación."}
+- {l: mejora, p: "Ordena las fases del proceso de mejora continua: 1) Planeación 2) Diagnóstico socioeducativo 3) Comunicación de avances 4) Implementación 5) Seguimiento y evaluación", o: ["2, 1, 4, 5, 3", "1, 2, 4, 3, 5", "2, 4, 1, 5, 3"], r: 0, e: "Diagnóstico, planeación, implementación, seguimiento y evaluación, y comunicación de avances y logros."}
+- {l: mejora, p: "Al hacer su diagnóstico, una escuela encuentra ocho problemas. ¿Qué recomienda el documento?", o: ["Atender los ocho al mismo tiempo", "Priorizar uno o dos para atenderlos a fondo", "Esperar al siguiente ciclo"], r: 1, e: "Concentrar el esfuerzo en una o dos problemáticas da resultados más profundos y duraderos."}
+- {l: paoli, p: "¿Qué momento de las secuencias de Construyendo equidad reúne a madres y padres para dialogar y tomar acuerdos?", o: ["Actividad inicial", "Asamblea-taller", "Momento creativo"], r: 1, e: "La asamblea-taller es el espacio de diálogo con las familias, con acta de acuerdos."}
+- {l: paoli, p: "Desde el enfoque de Construyendo equidad, ¿qué relación con las familias se busca?", o: ["Que solo reciban avisos y firmen", "Que dialoguen y colaboren con la escuela reconociendo lo que saben", "Que vigilen el trabajo docente"], r: 1, e: "La propuesta es de diálogo y colaboración, valorando los saberes de cada familia."}
+- {l: entornos, p: "Sobre la revisión de mochilas, ¿qué es correcto según Entornos escolares seguros?", o: ["Puede incluir revisión corporal si hay sospecha", "Requiere acuerdo de la asamblea y participación voluntaria; nunca hay revisión corporal", "La hace la policía sin aviso"], r: 1, e: "Debe acordarse en asamblea, con participación voluntaria; cada alumno muestra sus cosas y por ningún motivo hay revisión corporal."}
+- {l: entornos, p: "Durante una situación de riesgo con armas cerca de la escuela, ¿qué debe pedir la maestra a sus alumnos?", o: ["Salir corriendo al patio", "Tirarse al piso boca abajo, lejos de puertas y ventanas", "Asomarse para ver qué pasa"], r: 1, e: "El protocolo pide calma, piso boca abajo lejos de puertas y ventanas, y no asomarse."}
+- {l: entornos, p: "¿Cada cuánto se recomiendan los simulacros de situación de riesgo?", o: ["Cada mes", "Cada seis meses", "Una vez por ciclo"], r: 1, e: "Se recomiendan cada seis meses."}
+- {l: conflictos, p: "Dos alumnos quieren el mismo balón; deciden turnarse y jugar juntos el último rato. ¿Qué estilo usaron?", o: ["Acomodación", "Evasión", "Cooperación"], r: 2, e: "Gano yo y ganas tú: es cooperación (negociación razonada)."}
+- {l: conflictos, p: "Una alumna siempre cede para no discutir aunque salga perdiendo. ¿Qué estilo es?", o: ["Acomodación", "Competición", "Cooperación"], r: 0, e: "Pierdo yo para que ganes tú: acomodación."}
+- {l: conflictos, p: "¿Cuál es una característica de la mediación escolar?", o: ["Es obligatoria y pública", "Es voluntaria y confidencial", "La decide el director sin escuchar a las partes"], r: 1, e: "La mediación es voluntaria, confidencial y con una tercera persona imparcial."}
+- {l: paz, p: "Una maestra de USAER quiere usar una ficha de cultura de paz con un grupo donde hay un alumno sordo. ¿Qué es lo más adecuado?", o: ["Sacar al alumno del salón durante la actividad", "Ajustar la actividad con apoyos visuales o LSM para que participe con su grupo", "Dejar que solo observe"], r: 1, e: "La inclusión pide ajustar la actividad para que participe con su grupo, no separarlo."}
+- {l: todos, p: "¿Qué tres rasgos distinguen al acoso escolar de otras formas de violencia?", o: ["Intención, repetición y duración", "Edad, género y grado", "Lugar, hora y testigos"], r: 0, e: "La guía señala intención, repetición y duración, además de la desigualdad de poder."}
+- {l: todos, p: "¿Cuál NO es una de las cuatro estrategias de convivencia que propone la guía?", o: ["Gestión escolar democrática", "Clima escolar inclusivo", "Expulsión inmediata del agresor"], r: 2, e: "Las cuatro son resolución pacífica de conflictos, habilidades socioemocionales, clima escolar inclusivo y gestión escolar democrática."}
+- {l: fase2, p: "En preescolar, una niña con discapacidad motriz no puede recortar con tijeras. ¿Qué ajuste respeta el contenido y le permite participar?", o: ["Exentarla de la actividad", "Darle tijeras adaptadas o que rasgue con los dedos para lograr el mismo propósito", "Que otra persona haga el trabajo por ella"], r: 1, e: "Un ajuste razonable cambia el medio, no el propósito, y la deja participar con su grupo."}
+- {l: fase6, p: "Un adolescente con discapacidad intelectual en secundaria necesita apoyo en Matemáticas. ¿Qué acción va con el enfoque del plan?", o: ["Darle trabajos de primaria aparte", "Trabajar el mismo contenido del grupo con apoyos y ajustes en la forma y el nivel", "Ponerlo a colorear mientras el grupo trabaja"], r: 1, e: "Se mantiene el contenido del grupo y se ajustan apoyos, materiales y nivel de exigencia."}
