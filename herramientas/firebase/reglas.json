@@ -82,6 +82,23 @@
         ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
         ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
       }
+    },
+    "encuestas-contexto": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        ".validate": "$id.matches(/^[a-z0-9]{8,16}$/) && (!newData.exists() || (newData.hasChildren(['c', 'p', 'a']) && newData.child('p').val().matches(/^(docentes|familias)$/)))"
+      }
+    },
+    "resp-contexto": {
+      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+      "$id": {
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        "$k": {
+          ".write": "auth != null && !data.exists() && root.child('encuestas-contexto').child($id).child('a').val() === true",
+          ".validate": "newData.hasChildren(['r', 't']) && newData.child('r').isString() && newData.child('r').val().matches(/^[0-5]{12,30}$/) && newData.child('t').isNumber()"
+        }
+      }
     }
   }
 }

@@ -1,0 +1,398 @@
+# Análisis del Contexto de la Escuela Inclusiva (formato oficial 2025-2026).
+# Cuestionario de 30 afirmaciones (escala 1 a 5) en 3 dimensiones y 6 categorías,
+# diagnóstico (4 preguntas abiertas) y tabla de prioridades y programa.
+# Cada criterio trae una sugerencia (s) para pasarla al plan: p prioridad, o objetivo, m meta,
+# a acciones, e evidencias, r recursos del sitio [enlace, nombre].
+# Las respuestas de la maestra se guardan en Firebase privado/contexto/<ciclo>.
+# Cuidado: entrecomillar textos con ": " o comas dentro de listas.
+
+escala:
+  - [1, "Nunca"]
+  - [2, "Casi nunca"]
+  - [3, "A veces"]
+  - [4, "Casi siempre"]
+  - [5, "Siempre"]
+
+# Semáforo por promedio (1 a 5). No viene en el formato oficial: es una guía para leer los resultados.
+semaforo:
+  - [4.0, "verde", "🟢", "Fortaleza"]
+  - [3.0, "amarillo", "🟡", "En proceso"]
+  - [0, "rojo", "🔴", "Barrera"]
+
+dimensiones:
+  - id: cultura
+    titulo: Cultura
+    emoji: "🤝"
+    texto: "Lo que la comunidad cree y valora: si la diversidad se ve como algo bueno y si todos se sienten bienvenidos."
+    categorias:
+      - id: centro
+        titulo: Contexto y cultura del centro
+        criterios:
+          - t: "La diversidad es considerada un recurso valioso para apoyar el aprendizaje."
+            s:
+              p: "Ver la diversidad del grupo como algo que ayuda a aprender"
+              o: "Que el colectivo use las diferencias de los alumnos como punto de partida al planear."
+              m: "En dos meses, cada docente incluye en su planeación una actividad que aprovecha los intereses o la lengua de sus alumnos."
+              a:
+                - "Taller corto en el Consejo Técnico con el glosario de inclusión y ejemplos del DUA."
+                - "Cada docente anota los gustos de su grupo y los usa en una clase."
+              e: "Planeaciones con la actividad marcada y fotos de los trabajos (sin caras)."
+              r: [["dua.html", "DUA"], ["glosario.html", "Glosario de inclusión"]]
+          - t: "Todos los niños y niñas que quieren ingresar como alumnos son aceptados, no importa su origen, su contexto, sus capacidades y sus logros."
+            s:
+              p: "Inscripción sin barreras para todos los alumnos"
+              o: "Revisar que el proceso de inscripción no deje fuera a nadie por discapacidad, origen o desempeño."
+              m: "Antes del siguiente periodo de inscripción, la escuela tiene una ruta de bienvenida escrita para alumnos que llegan con alguna condición."
+              a:
+                - "Revisar con dirección los requisitos que se piden al inscribir."
+                - "Preparar una entrevista amable con la familia para conocer al alumno desde el primer día."
+              e: "Ruta de bienvenida escrita y entrevistas hechas."
+              r: [["familias-derechos.html", "Derechos de su hijo"], ["familias-primeros-pasos.html", "Primeros pasos para familias"]]
+          - t: "Se promueve que los alumnos con discapacidad y aptitudes sobresalientes participen en la vida del centro educativo."
+            s:
+              p: "Participación de todos en actos, comisiones y eventos"
+              o: "Que los alumnos con discapacidad o aptitudes sobresalientes tengan un papel en las actividades de la escuela."
+              m: "En cada evento del ciclo participa al menos un alumno que antes quedaba fuera, con los apoyos que necesite."
+              a:
+                - "Revisar el calendario de eventos y planear desde antes cómo participará cada alumno."
+                - "Dar papeles que aprovechen lo que cada uno hace bien."
+              e: "Programa de cada evento con los papeles asignados y registro de participación."
+              r: [["docentes.html#sobresalientes", "Aptitudes sobresalientes"], ["docentes.html", "Ideas según la necesidad"]]
+          - t: "El equipo docente considera la equidad y la inclusión como eje para mejorar el logro educativo."
+            s:
+              p: "La inclusión como tema fijo del Consejo Técnico"
+              o: "Que el colectivo hable de equidad e inclusión cuando analiza resultados y toma decisiones."
+              m: "En cada sesión de Consejo Técnico se revisa al menos un caso o una barrera del análisis del contexto."
+              a:
+                - "Agendar diez minutos por sesión para revisar las barreras del diagnóstico."
+                - "Compartir lo que funcionó con algún alumno."
+              e: "Minutas del Consejo Técnico."
+              r: [["contexto.html", "Análisis del contexto"], ["glosario.html", "Glosario de inclusión"]]
+          - t: "Se crean lazos de convivencia, tolerancia, no violencia, respeto y paz en toda la comunidad escolar."
+            s:
+              p: "Convivencia respetuosa en toda la escuela"
+              o: "Reducir burlas y exclusión, sobre todo hacia los alumnos con alguna condición."
+              m: "En un trimestre, todos los grupos trabajan cuentos sociales o habilidades sociales al menos una vez al mes."
+              a:
+                - "Usar los cuentos sociales y la ficha de habilidades sociales en tutoría."
+                - "Aprender con el grupo señas básicas de LSM para saludar y convivir."
+              e: "Registro de sesiones y hojas trabajadas por los alumnos."
+              r: [["cuentos.html", "Cuentos sociales"], ["lsm.html", "Manos que hablan"], ["calma.html", "Rincón de calma"]]
+      - id: familias
+        titulo: Relación con las familias
+        criterios:
+          - t: "La escuela acoge, forma y acompaña a las familias con problemas de inclusión escolar y social."
+            s:
+              p: "Acompañar a las familias que más lo necesitan"
+              o: "Que las familias de alumnos con barreras tengan orientación y un canal para preguntar."
+              m: "Cada familia identificada recibe al menos una guía y una reunión de seguimiento por bimestre."
+              a:
+                - "Compartir las guías para familias y el buzón de dudas."
+                - "Agendar reuniones cortas de seguimiento."
+              e: "Registro de reuniones y mensajes del buzón atendidos."
+              r: [["familias.html", "Para familias"], ["buzon.html", "Buzón de dudas"]]
+          - t: "La escuela considera igualmente valiosas a todas las familias, independientemente de su origen, situación económica, cultural y social."
+            s:
+              p: "Trato igual para todas las familias"
+              o: "Que ninguna familia quede fuera por horario, dinero, lengua o escolaridad."
+              m: "Las reuniones del ciclo se avisan con tiempo, en lenguaje sencillo y con una opción para quien no puede ir."
+              a:
+                - "Avisos con pictogramas y por escrito, en lenguaje claro."
+                - "Ofrecer otro horario o un resumen para quien no pudo asistir."
+              e: "Avisos enviados y lista de asistencia por reunión."
+              r: [["avisos.html", "Avisos"], ["familias-hablar-con-la-escuela.html", "Hablar con la escuela"]]
+          - t: "Potencia la participación de las familias en el programa escolar de mejora continua."
+            s:
+              p: "Familias que opinan sobre la mejora de la escuela"
+              o: "Recoger la voz de las familias al hacer y revisar el programa de mejora."
+              m: "En el ciclo, al menos la mitad de las familias contesta la encuesta del contexto."
+              a:
+                - "Mandar el enlace de la encuesta anónima para familias."
+                - "Compartir los resultados en la reunión general."
+              e: "Respuestas de la encuesta y minuta de la reunión."
+              r: [["contexto.html", "Análisis del contexto"]]
+          - t: "Se comentan con los padres de familia las medidas educativas convenientes para el progreso de sus hijos."
+            s:
+              p: "Acordar con la familia los ajustes de cada alumno"
+              o: "Que la familia conozca y apoye los ajustes razonables que se usan en el salón."
+              m: "Cada alumno con ajustes tiene un acuerdo con su familia revisado cada bimestre."
+              a:
+                - "Entrevista con la familia al inicio y reporte mensual de avances."
+                - "Anotar los acuerdos en las observaciones del panel."
+              e: "Acuerdos firmados y reportes mensuales enviados."
+              r: [["familias-en-casa.html", "Apoyar en casa"], ["diario.html", "Diario de logros"]]
+          - t: "La escuela recoge sugerencias e información sobre el grado de satisfacción de las familias por el servicio educativo que reciben."
+            s:
+              p: "Preguntar a las familias cómo les va"
+              o: "Tener un canal fijo para sugerencias y medir la satisfacción una vez por semestre."
+              m: "El buzón está abierto todo el ciclo y se hace una encuesta por semestre."
+              a:
+                - "Difundir el buzón de dudas."
+                - "Encuesta anónima a familias y revisión de resultados en el Consejo Técnico."
+              e: "Mensajes atendidos y resultados de la encuesta."
+              r: [["buzon.html", "Buzón de dudas"]]
+  - id: politica
+    titulo: Política
+    emoji: "📋"
+    texto: "Lo que la escuela decide y escribe: si el programa de mejora toma en cuenta la inclusión y a todos los alumnos."
+    categorias:
+      - id: pemc
+        titulo: Programa Escolar de Mejora Continua
+        criterios:
+          - t: "Aborda la inclusión como tema prioritario."
+            s:
+              p: "La inclusión dentro del Programa Escolar de Mejora Continua"
+              o: "Que el programa tenga objetivos y acciones de inclusión con responsable y fecha."
+              m: "En la siguiente revisión del programa queda al menos un objetivo de inclusión."
+              a:
+                - "Llevar los resultados de este análisis a la sesión donde se revisa el programa."
+                - "Redactar el objetivo con metas medibles."
+              e: "Programa de mejora con el objetivo incluido."
+              r: [["contexto.html", "Análisis del contexto"]]
+          - t: "Contempla a los alumnos con discapacidad y aptitudes sobresalientes."
+            s:
+              p: "Alumnos con discapacidad y aptitudes sobresalientes en el programa"
+              o: "Que el programa nombre las necesidades de estos alumnos y cómo se van a atender."
+              m: "El programa tiene una acción para cada grupo de alumnos que necesita apoyo."
+              a:
+                - "Hacer con USAER la lista de alumnos que requieren apoyo (sin nombres en documentos públicos)."
+                - "Definir una acción para cada necesidad."
+              e: "Lista de necesidades y acciones del programa."
+              r: [["docentes.html", "Ideas según la necesidad"]]
+          - t: "Es realista porque se adecua a los recursos y necesidades de la escuela."
+            s:
+              p: "Un programa que sí se pueda cumplir"
+              o: "Ajustar las metas a los recursos reales de la escuela."
+              m: "Cada acción del programa tiene responsable, fecha y recursos disponibles."
+              a:
+                - "Revisar cada acción y quitar o ajustar las que no tienen recursos."
+                - "Usar materiales gratuitos e imprimibles."
+              e: "Programa revisado con responsables y fechas."
+              r: [["material.html", "Material gratuito"], ["apps.html", "Tecnología que incluye"]]
+          - t: "Es un documento consensuado con todos los integrantes de la comunidad educativa (directivos, docentes, personal de apoyo, alumnos, padres de familia)."
+            s:
+              p: "Construir el programa con toda la comunidad"
+              o: "Que docentes, familias y alumnos den su opinión antes de cerrar el programa."
+              m: "Se recogen opiniones de docentes y familias con la encuesta del contexto antes de la revisión."
+              a:
+                - "Mandar los enlaces de la encuesta a colegas y familias."
+                - "Preguntar a los alumnos qué les gustaría cambiar de su escuela."
+              e: "Resultados de las encuestas y minuta de la sesión."
+              r: [["contexto.html", "Análisis del contexto"]]
+          - t: "Fomenta valores de colaboración, trabajo en equipo, formación integral, tolerancia y convivencia."
+            s:
+              p: "Proyectos que unan a la comunidad"
+              o: "Tener al menos un proyecto donde participen alumnos, docentes y familias."
+              m: "En el ciclo se hace un proyecto comunitario con participación de todos los grupos."
+              a:
+                - "Elegir un proyecto como el huerto escolar (aprendizaje-servicio)."
+                - "Dar tareas a cada grupo según lo que puede aportar."
+              e: "Fotos del proyecto (sin caras) y bitácora."
+              r: [["docentes.html#sembrando-salud", "Sembrando salud"]]
+  - id: practica
+    titulo: Práctica
+    emoji: "🏫"
+    texto: "Lo que pasa en el salón: cómo se planea, cómo se enseña y cómo trabajan juntos los maestros y los especialistas."
+    categorias:
+      - id: curricular
+        titulo: La propuesta curricular
+        criterios:
+          - t: "Se diversifica según las necesidades educativas de los alumnos."
+            s:
+              p: "Planear con opciones para todos"
+              o: "Que cada planeación ofrezca más de una forma de aprender y de mostrar lo aprendido."
+              m: "En un bimestre, las planeaciones pasan la lista de cotejo DUA."
+              a:
+                - "Revisar cada planeación con la lista de cotejo DUA."
+                - "Agregar una opción de respuesta oral, con dibujo o con objetos."
+              e: "Planeaciones con la lista de cotejo llena."
+              r: [["material/lista-cotejo-dua.pdf", "Lista de cotejo DUA (PDF)"], ["dua.html", "DUA"]]
+          - t: "Es ajustada a las necesidades de los alumnos de forma sistemática."
+            s:
+              p: "Ajustes que se revisan seguido"
+              o: "Revisar los ajustes de cada alumno de forma periódica, no solo al inicio del ciclo."
+              m: "Los ajustes de cada alumno se revisan cada mes con base en su avance."
+              a:
+                - "Anotar en el panel los ajustes razonables y revisarlos con la evolución del alumno."
+                - "Cambiar un ajuste a la vez para saber qué funciona."
+              e: "Registro mensual de ajustes y gráfica de avance."
+              r: [["docentes.html", "Cinco pasos para empezar"]]
+          - t: "Es ajustada razonablemente para que responda a la problemática particular de los alumnos."
+            s:
+              p: "Ajustes razonables para cada alumno que lo necesita"
+              o: "Que cada alumno con barreras tenga ajustes escritos según su caso."
+              m: "Todos los alumnos que lo requieren tienen ajustes razonables anotados antes de terminar el bimestre."
+              a:
+                - "Usar las ideas por necesidad como punto de partida."
+                - "Acordar los ajustes con USAER y con la familia."
+              e: "Ajustes anotados por alumno."
+              r: [["docentes.html", "Ideas según la necesidad"], ["apps.html", "Tecnología que incluye"]]
+          - t: "Se considera una herramienta flexible y se aplican los principios del Diseño Universal para el Aprendizaje (DUA)."
+            s:
+              p: "Usar el DUA en las clases de todos los días"
+              o: "Que el colectivo conozca los tres principios del DUA y los use al planear."
+              m: "Cada docente aplica al menos una pauta de cada principio en sus clases del mes."
+              a:
+                - "Leer juntos la sección DUA del sitio."
+                - "Compartir en el Consejo Técnico un ejemplo por principio."
+              e: "Ejemplos compartidos y planeaciones."
+              r: [["dua.html", "DUA"], ["leer.html", "Leer para comprender"]]
+          - t: "Es diversificada y adaptada con apoyo del equipo de especialistas."
+            s:
+              p: "Planear junto con USAER o los especialistas"
+              o: "Que el equipo de apoyo participe en la planeación de los grupos con alumnos que lo requieren."
+              m: "Hay al menos una sesión de planeación conjunta por mes."
+              a:
+                - "Fijar con USAER un horario para planear juntos."
+                - "Llevar a la sesión las barreras de este análisis."
+              e: "Planeaciones firmadas por ambos y minutas."
+              r: [["dua.html", "DUA"]]
+      - id: aula
+        titulo: En el aula
+        criterios:
+          - t: "Se utiliza la observación como una forma de conocer a los alumnos y sus necesidades."
+            s:
+              p: "Observar para conocer a cada alumno"
+              o: "Registrar observaciones de forma constante para tomar decisiones."
+              m: "Cada alumno que requiere apoyo tiene al menos dos observaciones por mes."
+              a:
+                - "Usar el registro de observación y las observaciones del panel."
+                - "Fijarse en cuándo participa y cuándo se atora."
+              e: "Registros de observación."
+              r: [["docentes.html", "Cinco pasos para empezar"]]
+          - t: "Se crea un clima de tolerancia y respeto hacia las diferencias."
+            s:
+              p: "Un salón donde equivocarse está bien"
+              o: "Que los alumnos se sientan seguros para participar y pedir ayuda."
+              m: "En un trimestre, el grupo tiene acuerdos de convivencia y un rincón de calma."
+              a:
+                - "Hacer con el grupo acuerdos de convivencia con pictogramas."
+                - "Usar el rincón de calma y las respiraciones."
+              e: "Acuerdos a la vista y registro de uso del rincón."
+              r: [["calma.html", "Rincón de calma"], ["cuentos.html", "Cuentos sociales"]]
+          - t: "Se promueven las metodologías de aprendizaje activas."
+            s:
+              p: "Aprender haciendo"
+              o: "Usar proyectos, juegos y experimentos para que todos participen."
+              m: "Cada semana hay al menos una actividad práctica o de juego por grupo."
+              a:
+                - "Usar Aprende jugando y los juegos del sitio con el grupo."
+                - "Planear un proyecto por trimestre."
+              e: "Planeaciones y fotos de las actividades (sin caras)."
+              r: [["aprende.html", "Aprende jugando"], ["juegos.html", "Juegos"]]
+          - t: "Se utilizan diferentes formas de agrupamiento en función de la actividad y el aprendizaje."
+            s:
+              p: "Trabajar en parejas, equipos y grupo completo"
+              o: "Cambiar la forma de agrupar según lo que se quiere aprender."
+              m: "Cada semana se usan al menos dos formas de agrupamiento."
+              a:
+                - "Planear parejas de apoyo entre compañeros."
+                - "Poner reglas de turno para que todos participen."
+              e: "Planeaciones con el agrupamiento marcado."
+              r: [["leer.html", "Leer para comprender"]]
+          - t: "Se fomenta la participación de los padres para elaborar propuestas de intervención realistas y eficaces."
+            s:
+              p: "Las familias en el plan de cada alumno"
+              o: "Que la familia aporte lo que sabe de su hijo al plan de intervención."
+              m: "Cada plan de intervención incluye lo que dijo la familia."
+              a:
+                - "Entrevista con la familia antes de hacer el plan."
+                - "Dejar actividades para hacer en casa con su familia."
+              e: "Planes de intervención con la parte de la familia."
+              r: [["familias-en-casa.html", "Apoyar en casa"], ["actividades.html", "Actividades con mi familia"]]
+      - id: profesores
+        titulo: Los profesores
+        criterios:
+          - t: "Acogen, aprecian y tienen una cálida relación con todos y cada uno de sus alumnos."
+            s:
+              p: "Una relación cercana con cada alumno"
+              o: "Que cada alumno sienta que su maestra lo conoce y lo aprecia."
+              m: "Cada docente platica a solas con cada alumno al menos una vez por mes."
+              a:
+                - "Saludar por su nombre y preguntar por sus gustos."
+                - "Usar el elogio concreto e inmediato."
+              e: "Registro de pláticas y observaciones."
+              r: [["docentes.html#elogios", "Elogios y disciplina"]]
+          - t: "Realizan la evaluación diagnóstica en codocencia con algún especialista."
+            s:
+              p: "Diagnóstico hecho entre maestra y especialista"
+              o: "Hacer la evaluación diagnóstica junto con USAER o el especialista."
+              m: "Al iniciar el ciclo, cada grupo con alumnos que requieren apoyo tiene un diagnóstico hecho en codocencia."
+              a:
+                - "Acordar fechas con USAER para aplicar el diagnóstico."
+                - "Usar el diagnóstico para planear, no para calificar."
+              e: "Diagnósticos firmados por ambos."
+              r: [["docentes.html#eia", "Diagnóstico EIA sin barreras"]]
+          - t: "Determinan conjuntamente con los especialistas la forma de intervenir con los alumnos que presentan discapacidad o aptitudes sobresalientes."
+            s:
+              p: "Decidir juntos cómo apoyar a cada alumno"
+              o: "Que el plan de intervención se haga entre docente y especialista."
+              m: "Cada alumno con discapacidad o aptitudes sobresalientes tiene un plan hecho en conjunto."
+              a:
+                - "Reunión mensual entre docente y USAER para revisar planes."
+                - "Anotar los acuerdos en el panel."
+              e: "Planes de intervención y minutas."
+              r: [["docentes.html", "Ideas según la necesidad"]]
+          - t: "Utilizan la codocencia como herramienta para lograr la inclusión de los alumnos y mejorar su aprendizaje."
+            s:
+              p: "Dar clases en pareja con el especialista"
+              o: "Tener momentos de codocencia en el salón."
+              m: "Cada grupo con alumnos que requieren apoyo tiene al menos una clase en codocencia por semana."
+              a:
+                - "Planear juntos qué hace cada quien durante la clase."
+                - "Revisar al final qué funcionó."
+              e: "Planeaciones de codocencia y notas de cada sesión."
+              r: [["dua.html", "DUA"]]
+          - t: "Utilizan el Diseño Universal para el Aprendizaje (DUA) para brindar respuesta educativa a los alumnos."
+            s:
+              p: "El DUA como forma de trabajo de todos"
+              o: "Que todo el colectivo use el DUA al planear y evaluar."
+              m: "Al terminar el ciclo, todas las planeaciones aplican los tres principios del DUA."
+              a:
+                - "Revisar planeaciones con la lista de cotejo DUA."
+                - "Compartir recursos entre docentes."
+              e: "Planeaciones revisadas."
+              r: [["material/lista-cotejo-dua.pdf", "Lista de cotejo DUA (PDF)"], ["dua.html", "DUA"]]
+
+# Versión corta para familias: frases sencillas, cada una ligada a una categoría.
+familias:
+  - c: centro
+    t: "En esta escuela todos los niños son bienvenidos, sin importar cómo son o de dónde vienen."
+  - c: centro
+    t: "Mi hijo o hija participa en los eventos y actividades de la escuela."
+  - c: centro
+    t: "En la escuela se trata a todos con respeto y sin violencia."
+  - c: familias
+    t: "La escuela me orienta y me acompaña cuando lo necesito."
+  - c: familias
+    t: "Me siento tratado igual que las demás familias."
+  - c: familias
+    t: "La maestra me platica qué apoyos usa con mi hijo o hija y cómo puedo ayudar en casa."
+  - c: familias
+    t: "La escuela me pregunta mi opinión y toma en cuenta mis sugerencias."
+  - c: pemc
+    t: "Me han invitado a participar en los planes de mejora de la escuela."
+  - c: curricular
+    t: "Las tareas y actividades están pensadas para que mi hijo o hija pueda hacerlas."
+  - c: aula
+    t: "Mi hijo o hija se siente a gusto y seguro en su salón."
+  - c: aula
+    t: "Me piden mi opinión para decidir cómo apoyar a mi hijo o hija."
+  - c: profesores
+    t: "Mi hijo o hija siente que su maestra lo quiere y lo conoce."
+
+guia:
+  intro: "Un cuestionario para mirar a la escuela completa, no a un alumno: qué tan bienvenida es la diversidad, si los planes toman en cuenta a todos y qué pasa en los salones. Con eso se arma el diagnóstico y el plan del ciclo."
+  que_es: "Es el formato que usan educación especial y la escuela regular al iniciar el ciclo escolar. Sigue las tres dimensiones del Índice de Inclusión de Booth y Ainscow (cultura, política y práctica). Tiene 30 afirmaciones que se califican del 1 (nunca) al 5 (siempre), una hoja de diagnóstico y una tabla de prioridades."
+  pasos:
+    - ["👥", "Contéstenlo en colectivo", "Lo ideal es contestarlo con dirección, docentes y USAER en el Consejo Técnico. Cada quien puede contestar por su lado y luego comparar."]
+    - ["🎯", "Califiquen lo que pasa", "Pongan lo que sí ocurre en la escuela, no lo que dice el papel. Un 2 sincero ayuda más que un 5 por quedar bien."]
+    - ["📊", "Sumen por categoría", "Cada categoría va de 5 a 25 puntos. Las más bajas son las barreras que conviene atender primero."]
+    - ["🔍", "Escriban el diagnóstico", "Fortalezas, barreras, cómo es la relación entre educación especial y la escuela regular y qué se ha hecho para quitar barreras."]
+    - ["🗓️", "Armen el plan", "Pocas prioridades, bien hechas: objetivo, meta, acciones, responsable, tiempo y evidencias para cada una."]
+    - ["🔁", "Revísenlo a medio ciclo", "Marquen lo que ya se hizo y vuelvan a contestar el cuestionario al final para comparar."]
+  consejos:
+    - "Escojan dos o tres prioridades por ciclo. Un plan con veinte acciones casi nunca se cumple."
+    - "La meta debe poder medirse: cuántos, cuándo y cómo se va a saber."
+    - "Pregunten también a las familias. Ven cosas que desde dentro no se notan."
+    - "Las evidencias no llevan nombres ni fotos con caras de alumnos."

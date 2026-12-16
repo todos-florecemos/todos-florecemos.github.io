@@ -39,6 +39,7 @@ CUENTOS = cargar("cuentos.yaml").get("cuentos") or []
 DOCENTES = cargar("docentes.yaml")
 APPS = cargar("apps.yaml")
 LEER = cargar("leer.yaml")
+CONTEXTO = cargar("contexto.yaml")
 VIDA = cargar("vida-diaria.yaml").get("habilidades") or []
 COMUNICA_YAML = cargar("comunicacion.yaml")
 COMUNICA = COMUNICA_YAML.get("categorias") or []
@@ -103,8 +104,8 @@ HUBS = {
     ]),
     "docentes.html": ("👩‍🏫", "Para maestros", "cielo", [
         ("panel.html", "🔐", "Panel de la maestra", "Alumnos, avance, metas y alertas.", "lavanda"),
-        ("tema", "🧩", "Planear para todos", "DUA y las palabras de la inclusión.", "rosa", [
-            ("dua.html", "🧩", "DUA"), ("glosario.html", "🔎", "Glosario")]),
+        ("tema", "🧩", "Planear para todos", "DUA, el contexto de la escuela y las palabras de la inclusión.", "rosa", [
+            ("dua.html", "🧩", "DUA"), ("contexto.html", "🏫", "Análisis del contexto"), ("glosario.html", "🔎", "Glosario")]),
         ("tema", "📖", "Leer y escribir", "Comprensión lectora y lectoescritura.", "durazno", [
             ("leer.html", "🔍", "Leer para comprender"), ("leo.html", "🔤", "¡Leo y escribo!")]),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
@@ -118,7 +119,7 @@ PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cue
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
          "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
-         "apps.html": "docentes.html", "leer.html": "docentes.html"}
+         "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html"}
 # «¿Quién eres?»: a qué perfil le sirve cada entrada. Lo que no está aquí lo ven todos.
 PERFIL_DE = {"alumnos.html": "alumno", "familias.html": "familia", "docentes.html": "maestra",
              "material.html": "familia maestra", "buzon.html": "familia maestra"}
@@ -381,7 +382,7 @@ MOTIVOS = {"triste": "😢 Estoy triste", "molestan": "😠 Alguien me molesta o
            "casa": "🏠 Pasa algo en mi casa", "cuerpo": "🤒 Me siento mal del cuerpo", "hablar": "🗣️ Quiero hablar con mi maestra"}
 
 
-def datos_js(con_juegos=False, con_panel=False):
+def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
     """Datos que necesitan los scripts de juegos y del panel."""
     def j(x):
         return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
@@ -389,6 +390,8 @@ def datos_js(con_juegos=False, con_panel=False):
     partes = [f"window.TF_FIREBASE={j(fb if firebase_listo() else None)};"]
     contexto = [dict(x, id=slug(x["animal"])) for x in CONTEXTOS.get("contexto", [])]
     gustos = [dict(x, id=slug(x["animal"])) for x in CONTEXTOS.get("gustos", [])]
+    if con_contexto or con_panel:
+        partes.append(f"window.TF_CONTEXTO={j({k: CONTEXTO[k] for k in ('escala', 'semaforo', 'dimensiones', 'familias')})};")
     if con_juegos:
         partes.append(f"window.TF_JUEGOS={j(JUEGOS)};")
         partes.append(f"window.TF_GUSTOS={j(gustos)};")
@@ -1046,6 +1049,43 @@ def leer_pagina():
                   "Estrategias de comprensión lectora en tres niveles (literal, inferencial y crítico) con actividades inclusivas probadas en secundaria.")
 
 
+def contexto_pagina():
+    G = CONTEXTO["guia"]
+    dims = "".join(
+        f'<div class="seccion {c} ctx-dim-tarjeta"><span class="emoji" aria-hidden="true">{d["emoji"]}</span><strong>{esc(d["titulo"])}</strong>'
+        f'<small>{esc(d["texto"])}</small><small class="suave">{esc(" · ".join(x["titulo"] for x in d["categorias"]))}</small></div>'
+        for d, c in zip(CONTEXTO["dimensiones"], ("rosa", "cielo", "menta")))
+    pasos = "".join(f'<li><span aria-hidden="true">{p[0]}</span><div><strong>{esc(p[1])}</strong><br><small>{esc(p[2])}</small></div></li>' for p in G["pasos"])
+    consejos = "".join(f"<li>{esc(x)}</li>" for x in G["consejos"])
+    crit = "".join(
+        f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{d["emoji"]}</span> {esc(d["titulo"])}: {esc(c["titulo"])}</summary>'
+        f'<ol>{"".join(f"<li>{esc(x[chr(116)])}</li>" for x in c["criterios"])}</ol></details>'
+        for d in CONTEXTO["dimensiones"] for c in d["categorias"])
+    cuerpo = (cabeza("🏫", "Análisis del contexto", G["intro"], "rosa")
+              + f'<section class="tarjeta"><h2>¿Qué es?</h2><p>{esc(G["que_es"])}</p>'
+              '<p class="botones"><a class="boton" href="material/analisis-contexto-2025-2026.xlsx" download>⬇️ Formato original (Excel)</a>'
+              '<a class="boton sec" href="material/analisis-contexto.pdf" download>🖨️ Versión para imprimir (PDF)</a></p></section>'
+              + f'<h2>Las tres dimensiones</h2><div class="rejilla ctx-dims">{dims}</div>'
+              + f'<section class="tarjeta"><h2>Cómo llenarlo</h2><ol class="preguntas-app">{pasos}</ol></section>'
+              + f'<section class="tarjeta lavanda"><h2>💡 Consejos</h2><ul>{consejos}</ul></section>'
+              + f'<h2>Las 30 afirmaciones</h2><p class="suave">Ábrelas para leerlas antes de contestar.</p><div class="necesidades">{crit}</div>'
+              + '<h2 id="contestar">📝 Contéstalo aquí</h2>'
+              '<p>Puedes contestarlo en este celular o computadora. Te da el semáforo de tu escuela, las barreras más fuertes e ideas para el plan, con enlaces a lo que ya hay en este sitio. '
+              '<strong>Se guarda solo en este aparato</strong>: nadie más lo ve. Al terminar, usa «Imprimir todo» para guardarlo en PDF.</p>'
+              '<div id="contexto-app" class="ctx"><p class="suave">Cargando…</p></div>'
+              '<p class="tarjeta amarillo" data-perfil="maestra">🔐 La maestra del sitio lo tiene en su panel: ahí se guarda en su cuenta, compara ciclos, lleva el seguimiento del plan con fotos y manda encuestas anónimas a colegas y familias.</p>')
+    return pagina("contexto.html", "Análisis del contexto", cuerpo,
+                  "Análisis del Contexto de la Escuela Inclusiva: cuestionario de cultura, política y práctica, semáforo, diagnóstico y plan de prioridades.",
+                  scripts=datos_js(con_contexto=True) + f'<script src="contexto.js?v={v("contexto.js")}"></script>')
+
+
+def encuesta_pagina():
+    cuerpo = (cabeza("📋", "Encuesta sobre la escuela", "Su opinión ayuda a que la escuela sea para todos. Es anónima.", "lavanda")
+              + '<div id="encuesta-app" class="ctx"><p class="suave">Cargando…</p></div>')
+    return pagina("encuesta.html", "Encuesta sobre la escuela", cuerpo, "Encuesta anónima.", indexar=False,
+                  scripts=datos_js(con_contexto=True) + scripts_nube("contexto.js"))
+
+
 def vida_diaria():
     tarjetas = []
     for h in VIDA:
@@ -1234,7 +1274,7 @@ def actividades_pagina():
 def panel_pagina():
     cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
     return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
-                  scripts=datos_js(con_panel=True) + scripts_nube("panel.js"))
+                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "panel.js"))
 
 
 def pagina_md(nombre, archivo, reemplazos=None):
@@ -1319,13 +1359,13 @@ def main():
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
     (SALIDA / "maestra").mkdir()
-    for f in (CONTENIDO / "material").glob("*.pdf"):
+    for f in [*(CONTENIDO / "material").glob("*.pdf"), *(CONTENIDO / "material").glob("*.xlsx")]:
         shutil.copy(f, SALIDA / ("maestra" if f.name in privados else "material") / f.name)
     (SALIDA / ".nojekyll").write_text("")
     contacto = SITIO.get("contacto") or "la maestra, en persona o por el medio que usen para comunicarse"
     paginas = {
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
-        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
+        "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "contexto.html": contexto_pagina(), "encuesta.html": encuesta_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
@@ -1351,7 +1391,7 @@ def main():
     service_worker(paginas)
     manifiesto()
     hoy = date.today().isoformat()
-    publicas = [n for n in paginas if n not in ("panel.html", "guia.html")]
+    publicas = [n for n in paginas if n not in ("panel.html", "guia.html", "encuesta.html", "sin-internet.html")]
     urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>" for n in publicas)
     (SALIDA / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')

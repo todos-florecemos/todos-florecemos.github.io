@@ -55,7 +55,7 @@ de secundaria* (investigación-acción, modelo de Kemmis, tres ciclos).
 | Proyecto comunitario (huerto, ApS) | Maestros → «Sembrando salud», juegos `ordena:huerto`, `ordena:semilla`, `trivia:plantas` |
 | Elogio concreto e inmediato | Retroalimentación de los juegos, estrellas, jardín e insignias |
 | Mismo tema, reto distinto por nivel | Aprende jugando (`aprende.html`): preescolar, primaria y secundaria en cada actividad; cuentos para elegir con preguntas por nivel de lectura |
-| Diagnóstico para planear, no para calificar | Maestros → «Diagnóstico EIA sin barreras», metas y evolución en el panel |
+| Diagnóstico para planear, no para calificar | Maestros → «Diagnóstico EIA sin barreras», metas y evolución en el panel, análisis del contexto de la escuela (`contexto.html` y panel `#contexto`) con plan y seguimiento |
 
 ## Antes de agregar algo nuevo
 
