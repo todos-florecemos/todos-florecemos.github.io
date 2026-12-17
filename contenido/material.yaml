@@ -3,6 +3,12 @@
 # tipo: ficha | cuadernillo | guia | juego-imprimible | lista
 # materia: texto libre (Lenguaje, Matemáticas, Ciencias, Emociones, Vida diaria, DUA...)
 materiales:
+  - titulo: "Guía de estudio USICAMM: primaria y educación especial"
+    descripcion: "98 páginas con los 20 temas del examen de admisión docente: ideas clave con su artículo o página, esquemas, trampas del examen, recuadro de educación especial y 8 preguntas por tema con sus respuestas. También se puede estudiar en línea en «Prepárate para USICAMM»."
+    nivel: maestros
+    materia: USICAMM
+    tipo: guia
+    archivo: guia-usicamm.pdf
   - titulo: "Tecnología que incluye: apps y plataformas digitales para la educación inclusiva"
     descripcion: "Libro de la maestra Pamela (80 páginas). Qué es la inclusión, lo que dice la ley, cómo elegir una app, lo que ya trae el celular y un capítulo por necesidad con apps revisadas y sus fuentes."
     nivel: todos

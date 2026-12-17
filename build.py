@@ -1057,8 +1057,10 @@ def usicamm_pagina():
     EX = U["examenes"]
     tiles = "".join(f'<li><span aria-hidden="true">{e}</span><div><strong>{esc(t)}</strong><br><small>{esc(x)}</small></div></li>' for e, t, x in U["examen"])
     guias = " · ".join(f'<a href="{esc(x["guia"])}" target="_blank" rel="noopener">Guía oficial de {esc(x["nombre"].lower())}</a>' for x in EX.values())
+    todos_r = U["reactivos"] + guia.reactivos()
+    de_lectura = guia.tema_de_lectura()
     cuenta = {}
-    for r in U["reactivos"]:
+    for r in todos_r:
         cuenta[r["l"]] = cuenta.get(r["l"], 0) + 1
     bloques = []
     for a, (ae, at, ax) in U["areas"].items():
@@ -1075,13 +1077,14 @@ def usicamm_pagina():
             ideas = "".join(f"<li>{esc(i)}</li>" for i in l["ideas"])
             enlace = (f'<a class="boton sec chico" href="{esc(l["enlace"])}" target="_blank" rel="noopener">📄 Documento oficial</a>' if l.get("enlace")
                       else f'<span class="suave">📄 Búscalo en la bibliografía oficial de tu examen.</span>')
+            tema = (f'<a class="boton chico" href="{de_lectura[l["id"]]}">📘 Estudiar el tema</a>' if l["id"] in de_lectura else "")
             practicar = (f'<button type="button" class="boton chico" data-practicar="{l["id"]}">✍️ Practicar ({cuenta[l["id"]]})</button>' if l["id"] in cuenta else "")
             tarjetas.append(
                 f'<details class="tarjeta necesidad us-lectura" id="l-{l["id"]}" data-id="{l["id"]}" data-ex="{" ".join(marcas)}">'
                 f'<summary><span aria-hidden="true">{l["emoji"]}</span> {esc(l["titulo"])} <span class="us-hecha" hidden>✅</span></summary>'
                 f'<p class="etiquetas">{pastillas}</p>{nota}<h3>Ideas clave</h3><ul>{ideas}</ul>'
                 f'<p class="app-ojo">👀 <strong>Ojo:</strong> {esc(l["ojo"])}</p>'
-                f'<p class="botones">{enlace}{practicar}</p>'
+                f'<p class="botones">{tema}{enlace}{practicar}</p>'
                 f'<p class="us-marcar"><label><input type="checkbox" data-estudie="{l["id"]}"> Ya la estudié</label></p>'
                 f'<div class="us-miguia" data-miguia="{l["id"]}" data-privado></div></details>')
         bloques.append(f'<h3 class="titulo-nivel" id="area-{a}"><span aria-hidden="true">{ae}</span> Área {a}. {esc(at)}</h3>'
@@ -1095,8 +1098,12 @@ def usicamm_pagina():
                     "c": bool(l.get("complementaria") or l.get("complementaria_primaria")),
                     "w": 3 if l["id"] == "plan" else 2 if l["id"] in ("lge", "lgdnna", "fase2", "fase3", "fase4", "fase5", "fase6", "herramientas", "lsr3") else 1}
                    for l in U["lecturas"]],
-             "r": U["reactivos"]}
+             "r": todos_r}
     cuerpo = (cabeza("🎓", "Prepárate para USICAMM", U["intro"], "durazno")
+              + '<section class="tarjeta us-guia-aviso"><h2>📘 Guía de estudio completa</h2>'
+              f'<p>{len(guia.TEMAS)} temas con ideas clave, esquemas, trampas del examen, un recuadro para educación especial y preguntas con su explicación. '
+              'Se estudia aquí mismo o se descarga en PDF.</p><p class="botones"><a class="boton" href="usicamm-guia.html">Abrir la guía</a>'
+              '<a class="boton sec" href="material/guia-usicamm.pdf" download>📄 PDF</a></p></section>'
               + f'<section class="tarjeta"><h2>¿Cómo es el examen?</h2><ul class="preguntas-app us-examen">{tiles}</ul>'
               f'<p class="suave">{esc(U["nota_examen"])}</p><p class="suave">{guias}</p></section>'
               + '<h2 id="mi-plan">🗓️ Mi plan de estudio</h2><div id="us-plan" class="tarjeta lavanda"><p class="suave">Cargando…</p></div>'
@@ -1422,6 +1429,7 @@ def main():
     if (ESTATICOS / "arasaac").exists():
         shutil.copytree(ESTATICOS / "arasaac", SALIDA / "arasaac")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
+    shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
     (SALIDA / "maestra").mkdir()
@@ -1439,6 +1447,7 @@ def main():
             "lugar": DOCENTE["lugar"], "contacto": contacto}),
     }
     paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)
+    paginas.update(guia.paginas())  # Guía de estudio USICAMM (guia.py)
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
@@ -1469,6 +1478,8 @@ def main():
 
 import aprender  # noqa: E402  (Aprende jugando: páginas en aprender.py)
 aprender.registrar(__import__(__name__))
+import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
+guia.registrar(__import__(__name__))
 
 if __name__ == "__main__":
     main()

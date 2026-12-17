@@ -1,0 +1,133 @@
+\tema{13}{Barreras para aprender y participar}{Qué son, de qué tipo y cómo se identifican en la escuela (BAP)}{bap}{%
+  \foreach \r/\c in {2.9/grisM,2.2/white,1.5/naranja}{\draw[\c,line width=3pt] (0,0) circle (\r);}
+  \persona[1.6]{(0,-0.55)}{white}
+  \node[text=white,font=\titular\fontsize{12}{12}\selectfont] at (0,3.6) {COMUNIDAD · FAMILIA · ESCUELA · AULA};}{%
+  \ficha{2. Intervención docente (enfoque inclusivo)}{Complementaria. Se relaciona con el eje de inclusión del Plan 2022}{Central: «Todas y todos» y la LGE, arts. 61 a 65}{SEP (2023). Estrategias para identificar las BAP. Insumo del CTE, segunda sesión ordinaria}}
+\label{t13}
+
+\begin{pocas}
+Las barreras \textbf{no están en el alumno}: aparecen en la relación entre el alumno y su contexto. La ley define la educación inclusiva como el conjunto de acciones para \textbf{identificar, prevenir, reducir y eliminar} esas barreras (LGE, art. 61). La SEP propone revisarlas en tres dimensiones de la escuela (culturas, políticas y prácticas) y las agrupa en cuatro tipos: \textbf{estructurales, normativas, didácticas y actitudinales}.
+\end{pocas}
+
+\section{Lo que dice la ley}
+\begin{multicols}{2}
+\begin{norma}
+«La educación inclusiva se refiere al conjunto de acciones orientadas a identificar, prevenir, reducir y eliminar las barreras que limitan el acceso, permanencia, participación y aprendizaje de todas las y los educandos» (LGE, art. 61).
+\end{norma}
+\columnbreak
+\punto{62}{Educación inclusiva en todo el sistema}{Con énfasis en quienes están excluidos o en riesgo; incluye ajustes razonables y apoyos.}
+\punto{64}{Formación docente}{Todo el personal debe poder identificar y eliminar barreras y dar los apoyos necesarios (fracc. V).}
+\end{multicols}
+
+\section{Dónde se buscan}
+\begin{multicols}{2}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \foreach \r/\c/\t in {3/gris/COMUNIDAD,2.25/beige/FAMILIA,1.5/grisM/ESCUELA,0.8/naranja/AULA}{
+    \fill[\c] (0,0) circle (\r);
+    \node[font=\titular\fontsize{12}{12}\selectfont,text=carbon] at (0,\r-0.33) {\t};}
+  \persona[0.45]{(0,-0.6)}{white}
+\end{tikzpicture}
+\end{center}
+\columnbreak
+El primer lugar es el aula: cómo se enseña, cómo se evalúa, cómo se agrupa y cómo se tratan los compañeros. Luego la escuela (organización y reglamentos), la familia y la comunidad.
+
+\textbf{Índice de Inclusión.} El insumo de la SEP propone revisar la escuela con el \emph{Index} de Booth y Ainscow (2000) en tres dimensiones:
+\punto{A}{Culturas}{Valores compartidos y sentido de comunidad.}
+\punto{B}{Políticas}{Organización y normas de la escuela.}
+\punto{C}{Prácticas}{Lo que pasa en el aula y en las actividades.}
+\end{multicols}
+
+\section{Los cuatro tipos de barreras}
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\t/\d/\c in {
+    0/ESTRUCTURALES/{Niveles de aprendizaje estandarizados. Negar atención por falta de recursos. Creer que solo instituciones externas atienden discapacidad o aptitudes sobresalientes.}/naranja,
+    4.25/NORMATIVAS/{Evaluaciones no diversificadas. Organización que favorece la exclusión. Gestión poco incluyente. Reglamentos que no consideran la diversidad.}/carbon,
+    8.5/DIDÁCTICAS/{Metodologías no diversificadas. Enseñanza rígida. Poca vinculación con especialistas y familias. Mobiliario que impide el trabajo colaborativo.}/naranjaO,
+    12.75/ACTITUDINALES/{Segregación. Prejuicios y estereotipos. Sobreprotección. Exclusión por rendimiento.}/grisM}{
+    \fill[\c] (\x,0) rectangle ++(3.95,5.6);
+    \node[anchor=north west,text=white,font=\titular\fontsize{17}{17}\selectfont] at (\x+0.2,5.45) {\t};
+    \node[anchor=north west,text=white,text width=3.55cm,font=\footnotesize,align=left] at (\x+0.2,4.75) {\d};
+  }
+\end{tikzpicture}
+\end{center}
+{\footnotesize Ejemplos tomados de la tabla del insumo «Estrategias para identificar las BAP» (SEP, 2023, p. 1).}
+
+\section{Cómo se identifican en la escuela: tres pasos}
+\begin{center}
+\begin{tikzpicture}
+  \foreach \a/\n/\t/\d in {90/1/DIAGNÓSTICO/{Culturas, políticas y prácticas; con familias y alumnos},330/2/RUTA DE TRABAJO/{Plan de acción con prioridades, responsables y plazos},210/3/REVISIÓN/{Logros, desafíos y pendientes; nuevo diagnóstico cada ciclo}}{
+    \fill[naranja] (\a:2.3) circle (1.05);
+    \node[text=white,font=\titular\fontsize{32}{32}\selectfont] at (\a:2.3) {\n};
+  }
+  \draw[-{Stealth[length=3mm]},carbon,line width=1.3pt] (62:2.6) arc[start angle=62,end angle=-2,radius=2.6];
+  \draw[-{Stealth[length=3mm]},carbon,line width=1.3pt] (302:2.6) arc[start angle=302,end angle=238,radius=2.6];
+  \draw[-{Stealth[length=3mm]},carbon,line width=1.3pt] (182:2.6) arc[start angle=182,end angle=118,radius=2.6];
+  \node[anchor=west,text width=5cm,font=\small,align=left] at (2.2,3.0) {{\titular\fontsize{15}{15}\selectfont DIAGNÓSTICO}\\Revisar culturas, políticas y prácticas e incluir a familias y alumnos.};
+  \node[anchor=west,text width=5cm,font=\small,align=left] at (3.6,-1.4) {{\titular\fontsize{15}{15}\selectfont RUTA DE TRABAJO}\\Plan de acción: prioridades, orden, responsables y plazos.};
+  \node[anchor=east,text width=5cm,font=\small,align=right] at (-3.6,-1.4) {{\titular\fontsize{15}{15}\selectfont REVISIÓN DE AVANCES}\\Logros, desafíos y pendientes. Un diagnóstico nuevo cada ciclo.};
+\end{tikzpicture}
+\end{center}
+El insumo pide que el docente se pregunte, entre otras cosas, si presenta la información de varias formas, si deja que los alumnos muestren lo aprendido de varias maneras y si propicia la autoevaluación. Son los tres principios del Diseño Universal para el Aprendizaje: implicación, representación, y acción y expresión. Aclara también que no se trata de sumar carga administrativa (p. 6).
+
+\section{De la barrera al apoyo}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L L >{\titular\fontsize{14}{14}\selectfont\color{naranja}}p{2.6cm}@{}}
+\toprule
+Barrera & Qué se puede hacer & \normalfont\bfseries\color{carbon}Tipo \\
+\midrule
+Mismo texto largo y sin imágenes para todo el grupo & Versión con imágenes, audio o lectura en pareja & DIDÁCTICA \\
+Examen escrito único para todos & Permitir mostrar lo aprendido de forma oral, con dibujos u objetos & NORMATIVA \\
+No hay rampa ni material adaptado & Gestionar recursos y adaptar con lo que hay en la escuela & ESTRUCTURAL \\
+«Pobrecito, mejor que no participe» & Altas expectativas y roles reales en el equipo & ACTITUDINAL \\
+\bottomrule
+\end{tabularx}
+
+\begin{trampa}
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item \textbf{«El alumno tiene BAP»} está mal dicho: el alumno \emph{enfrenta} barreras en su contexto.
+  \item \textbf{Cuatro tipos, no tres.} El insumo de 2023 separa las normativas (evaluación, reglamentos, gestión) de las estructurales.
+  \item \textbf{Evaluación no diversificada} aparece en la tabla como barrera normativa, no didáctica.
+  \item \textbf{Sobreprotección} es barrera actitudinal, aunque parezca buena intención.
+  \item \textbf{No solo discapacidad.} También enfrentan barreras alumnos migrantes, indígenas, en pobreza o con aptitudes sobresalientes (LGE, art. 62, fracc. IV).
+\end{itemize}
+\end{trampa}
+
+\begin{especial}
+En USAER y CAM el trabajo empieza por identificar las barreras con el docente de grupo y la familia, y luego se acuerdan apoyos y ajustes razonables (LGE, arts. 64 y 65). La LGE pide además facilitar el braille y otros modos de comunicación aumentativa o alternativa, y garantizar la Lengua de Señas Mexicana con el español como segunda lengua (art. 65, fraccs. I y II). En el registro se describe el contexto; no se etiqueta al alumno.
+\end{especial}
+
+\needspace{16\baselineskip}\section{Así lo preguntan}
+\begin{multicols}{2}
+\preg{Una escuela niega la inscripción a un alumno porque «no hay personal para atenderlo». ¿Qué barrera es?}{Estructural}{Didáctica}{Actitudinal}
+\preg{Una maestra no deja que su alumno con baja visión salga al patio «para que no se lastime». ¿Qué barrera es?}{Didáctica}{Normativa}{Actitudinal}
+\preg{Un maestro usa la misma actividad para todos y no ofrece otras formas de trabajar. ¿Qué barrera es?}{Didáctica}{Actitudinal}{Estructural}
+\preg{El reglamento pide que todos entreguen la misma prueba escrita, sin excepción. ¿Qué barrera es?}{Actitudinal}{Normativa}{Estructural}
+\columnbreak
+\preg{¿Cuál es la forma correcta de decirlo?}{El alumno tiene barreras}{El alumno enfrenta barreras en su contexto}{El alumno es una barrera para el grupo}
+\preg{Las tres dimensiones del Índice de Inclusión son:}{culturas, políticas y prácticas}{aula, escuela y familia}{acceso, permanencia y egreso}
+\preg{Ordena los pasos: 1) Revisión de avances 2) Diagnóstico 3) Ruta de trabajo}{2, 3, 1}{3, 2, 1}{2, 1, 3}
+\preg{Según la LGE, la educación inclusiva busca, frente a las barreras:}{evaluarlas y canalizarlas}{identificarlas, prevenirlas, reducirlas y eliminarlas}{registrarlas en el expediente del alumno}
+\end{multicols}
+
+\begin{respuestas}
+{\titular\fontsize{17}{17}\selectfont\color{naranjaO}RESPUESTAS Y POR QUÉ}\par\smallskip
+\begin{multicols}{2}
+\respuesta{1. a}{Negar atención por falta de recursos es estructural (insumo SEP, p. 1).}
+\respuesta{2. c}{La sobreprotección es actitudinal.}
+\respuesta{3. a}{Metodologías no diversificadas: didáctica.}
+\respuesta{4. b}{Evaluaciones no diversificadas y reglamentos rígidos: normativa.}
+\respuesta{5. b}{La barrera está en la interacción con el contexto.}
+\respuesta{6. a}{Booth y Ainscow: culturas, políticas y prácticas.}
+\respuesta{7. a}{Diagnóstico, ruta de trabajo y revisión de avances.}
+\respuesta{8. b}{Es la definición del art. 61 de la LGE.}
+\end{multicols}
+\end{respuestas}
+
+\begin{profundiza}
+\textbf{Lecturas oficiales:} SEP (2023), insumo del CTE sobre BAP; LGE, arts. 61 a 66.\\
+\textbf{Guía de Miss Ilse} (Primaria 2026-2027): BAP, pp. 287-296; «Todas y todos», pp. 298-313.\\
+\textbf{Relacionado:} eje de inclusión del Plan 2022, pp. 105-108.
+\end{profundiza}
+
