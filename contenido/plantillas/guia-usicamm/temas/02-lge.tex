@@ -1,0 +1,116 @@
+\tema{02}{Ley General de Educación}{Derecho a la educación, Nueva Escuela Mexicana, fines, criterios y participación de las familias}{lge}{%
+  \foreach \y/\c in {-1.6/naranja,-0.9/white,-0.2/grisM,0.5/naranja,1.2/white}{\fill[\c] (-2,\y) rectangle (2,\y+0.55);}
+  \node[text=white,font=\titular\fontsize{24}{24}\selectfont] at (0,2.4) {LGE};}{%
+  \ficha{1. Aspectos normativos}{Lectura 7: artículos 5 al 9, 11 al 16 y 128 al 130}{Lectura 5: artículos 5 al 9, 11 al 16 y 128}{Ley General de Educación. Últimas reformas DOF 07-06-2024}}
+\label{t02}
+
+\begin{pocas}
+La LGE desarrolla el artículo 3.º de la Constitución. Los artículos que pide el examen cubren tres bloques: \textbf{el derecho a la educación} y cómo debe ser (arts. 5 a 9), \textbf{la Nueva Escuela Mexicana} con sus fines y criterios (arts. 11 a 16), y \textbf{los derechos y obligaciones de madres, padres y tutores} (arts. 128 a 130).
+\end{pocas}
+
+\section{Bloque 1: el derecho (arts. 5 a 9)}
+\begin{multicols}{2}
+\punto{5}{Qué es}{Un medio para adquirir y ampliar conocimientos y capacidades. Abre un proceso permanente centrado en el aprendizaje del educando.}
+\punto{6}{Obligatoriedad}{Preescolar, primaria, secundaria y media superior son obligatorias. Madres, padres y tutores deben hacer que asistan y participar en su proceso educativo.}
+\punto{7}{Cómo es}{Rectoría del Estado. Además de obligatoria será universal, inclusiva, pública, gratuita y laica.}
+\columnbreak
+\punto{8}{Equidad y excelencia}{Prioridad a quienes están en grupos y regiones con más rezago, dispersos o vulnerables.}
+\punto{9}{Acciones}{Becas con perspectiva de género para quien tiene condiciones socioeconómicas difíciles, acceso gratuito a eventos culturales y otros apoyos.}
+\end{multicols}
+
+\begin{norma}
+Inclusiva (art. 7, fracc. II): eliminará toda forma de discriminación y exclusión y las condiciones estructurales que se vuelven barreras al aprendizaje y la participación; atenderá capacidades, circunstancias, necesidades, estilos y ritmos; adoptará medidas de accesibilidad y ajustes razonables; y establecerá la educación especial en todos los tipos y niveles, a partir de la decisión y previa valoración de educandos, familias y docentes.
+\end{norma}
+
+\section{Bloque 2: la Nueva Escuela Mexicana (arts. 11 a 16)}
+\begin{center}
+\begin{tikzpicture}
+  \fill[naranja] (0,0) rectangle (17,1.5);
+  \node[anchor=west,text=white,font=\titular\fontsize{20}{20}\selectfont] at (0.3,0.95) {ART. 11 · NUEVA ESCUELA MEXICANA};
+  \node[anchor=west,text=white,font=\small,text width=16.4cm] at (0.3,0.4) {Busca equidad, excelencia y mejora continua. Pone al centro el máximo logro de aprendizaje de niñas, niños, adolescentes y jóvenes.};
+  \foreach \i/\t/\c in {0/{Desarrollo humano integral del educando},1/{Reorientar el Sistema Educativo Nacional},2/{Incidir en la cultura educativa con corresponsabilidad},3/{Impulsar transformaciones sociales en la escuela y la comunidad}}{
+    \fill[gris] (\i*4.3,-2.1) rectangle ++(4.1,1.9);
+    \node[anchor=north west,font=\titular\fontsize{26}{26}\selectfont,text=naranja] at (\i*4.3+0.15,-0.25) {0\the\numexpr\i+1\relax};
+    \node[anchor=north west,text width=3.7cm,font=\footnotesize,align=left] at (\i*4.3+0.15,-1.1) {\t};}
+\end{tikzpicture}
+\end{center}
+{\footnotesize Los cuatro objetivos de la NEM según el art. 11.}
+
+\begin{multicols}{2}
+\punto{12}{Desarrollo humano integral}{Pensamiento crítico, trabajo en equipo y aprendizaje colaborativo; diálogo entre humanidades, artes, ciencia y tecnología; honestidad; combatir la discriminación y la violencia.}
+\punto{13}{Una educación basada en}{Identidad y sentido de pertenencia desde la interculturalidad; responsabilidad ciudadana; participación en la transformación de la sociedad; respeto y cuidado del medio ambiente.}
+\columnbreak
+\punto{14}{Acuerdo Educativo Nacional}{Concebir la escuela como \emph{centro de aprendizaje comunitario}; reconocer a los educandos como sujetos de la educación y prioridad del sistema; revalorizar a las maestras y los maestros.}
+\punto{15}{Fines}{Desarrollo integral y permanente, respeto irrestricto a la dignidad, enfoque de derechos humanos e igualdad sustantiva, amor a la patria, entre otros.}
+\end{multicols}
+
+\subsection{Criterios de la educación (art. 16)}
+Se basa en el progreso científico y lucha contra la ignorancia, los prejuicios, los estereotipos, la discriminación y la violencia, sobre todo contra la niñez, las mujeres y las personas con discapacidad. Será:
+\begin{center}
+\begin{tikzpicture}
+  \foreach \i/\t in {0/DEMOCRÁTICA,1/NACIONAL,2/HUMANISTA,3/EQUITATIVA,4/INCLUSIVA,5/INTERCULTURAL,6/INTEGRAL,7/DE EXCELENCIA}{
+    \pgfmathsetmacro{\x}{mod(\i,4)*4.3}\pgfmathsetmacro{\y}{-floor(\i/4)*1.05}
+    \fill[\ifodd\i carbon\else naranja\fi] (\x,\y) rectangle ++(4.05,0.85);
+    \node[text=white,font=\titular\fontsize{16}{16}\selectfont] at (\x+2.02,\y+0.43) {\t};}
+\end{tikzpicture}
+\end{center}
+{\footnotesize Compara con la Constitución: la LGE agrega «humanista» y la Constitución habla de «convivencia humana».}
+
+\section{Bloque 3: las familias (arts. 128 a 130)}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.3cm} L@{}}
+\toprule
+\titular\fontsize{16}{16}\selectfont\color{naranja}DERECHOS (128) & \titular\fontsize{16}{16}\selectfont\color{naranja}OBLIGACIONES (129) \\
+\midrule
+\small Inscripción en escuelas públicas; participar con la escuela en cualquier problema; colaborar \textbf{al menos una vez al mes}; formar parte de asociaciones y consejos; conocer el nombre del personal, los criterios y resultados de evaluación y los planes y programas. &
+\small Hacer que reciban la educación obligatoria; participar en su proceso educativo revisando progreso, desempeño y conducta; colaborar con las actividades de la escuela; informar a las autoridades cambios en la conducta y actitud de sus hijas e hijos. \\
+\bottomrule
+\end{tabularx}
+
+\punto{130}{Asociaciones de madres y padres}{Representan los intereses comunes ante la escuela, colaboran en la integración de la comunidad y en el mejoramiento de los planteles, informan irregularidades y propician la colaboración para salvaguardar la integridad de la comunidad educativa.}
+
+\begin{trampa}
+\begin{itemize}[nosep,leftmargin=1.2em]
+  \item \textbf{Centro de aprendizaje comunitario} es una acción del Acuerdo Educativo Nacional (art. 14), no un criterio del art. 16.
+  \item \textbf{Una vez al mes.} Es un \emph{derecho} de las familias colaborar al menos una vez al mes (art. 128, fracc. III).
+  \item \textbf{Revisar progreso y conducta} es \emph{obligación} (art. 129, fracc. II).
+  \item \textbf{Objetivos de la NEM.} Son cuatro (art. 11); «reorientar el sistema» es uno de ellos.
+\end{itemize}
+\end{trampa}
+
+\begin{especial}
+La educación especial no es un lugar al que se manda al alumno: la LGE la define como un servicio disponible en todos los tipos y niveles, que se da a partir de la decisión y la valoración conjunta de educandos, familias y docentes (art. 7, fracc. II, inciso d). Para especial la guía pide hasta el art. 128.
+\end{especial}
+
+\needspace{16\baselineskip}\section{Así lo preguntan}
+\begin{multicols}{2}
+\preg{Son objetivos de la Nueva Escuela Mexicana según el art. 11, EXCEPTO:}{Reorientar el Sistema Educativo Nacional}{Desarrollo humano integral del educando}{Aumentar el número de escuelas particulares}
+\preg{La educación especial se proporciona:}{solo en Centros de Atención Múltiple}{a partir de la decisión y previa valoración de educandos, familias y docentes}{por orden de la supervisión}
+\preg{«Concebir a la escuela como un centro de aprendizaje comunitario» pertenece a:}{el Acuerdo Educativo Nacional (art. 14)}{los criterios (art. 16)}{las obligaciones de las familias}
+\preg{Colaborar con la escuela al menos una vez al mes es, para las familias:}{una obligación}{un derecho}{una sanción}
+\columnbreak
+\preg{Revisar el progreso, desempeño y conducta de sus hijos es:}{una obligación de las familias}{una función de la asociación}{un derecho optativo}
+\preg{¿Qué criterio aparece en el art. 16 de la LGE pero no con ese nombre en el art. 3.º constitucional?}{Inclusiva}{Humanista}{De excelencia}
+\preg{Según el art. 8, las medidas de equidad se dirigen primero a:}{escuelas con mejores resultados}{grupos y regiones con mayor rezago o en vulnerabilidad}{escuelas de organización completa}
+\preg{¿Cuál es objeto de las asociaciones de madres y padres?}{Evaluar a los docentes}{Representar los intereses comunes ante la escuela}{Diseñar el programa analítico}
+\end{multicols}
+
+\begin{respuestas}
+{\titular\fontsize{17}{17}\selectfont\color{naranjaO}RESPUESTAS Y POR QUÉ}\par\smallskip
+\begin{multicols}{2}
+\respuesta{1. c}{Los cuatro objetivos están en el art. 11; ese no es uno.}
+\respuesta{2. b}{Art. 7, fracc. II, inciso d).}
+\respuesta{3. a}{Es la fracc. I del art. 14.}
+\respuesta{4. b}{Art. 128, fracc. III.}
+\respuesta{5. a}{Art. 129, fracc. II.}
+\respuesta{6. b}{La Constitución habla de «mejor convivencia humana».}
+\respuesta{7. b}{Art. 8: prioridad a grupos y regiones con mayor rezago.}
+\respuesta{8. b}{Art. 130, fracc. I.}
+\end{multicols}
+\end{respuestas}
+
+\begin{profundiza}
+\textbf{Lectura oficial:} LGE, arts. 5 a 9, 11 a 16 y 128 a 130.\\
+\textbf{Guía de Miss Ilse} (Primaria 2026-2027): Ley General de Educación, pp. 86-99.\\
+\textbf{Relacionado:} arts. 61 a 66 (educación inclusiva, tema 13) y 74 (cultura de paz, tema 04).
+\end{profundiza}

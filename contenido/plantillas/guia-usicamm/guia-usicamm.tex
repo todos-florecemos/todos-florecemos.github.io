@@ -1,0 +1,349 @@
+% Guía de estudio USICAMM · Todos Florecemos (contenido propio)
+% Compilar con XeLaTeX dos veces. En Overleaf: Menu > Compiler > XeLaTeX.
+% Necesita la carpeta fuentes/ (Bebas Neue y Noto Sans, licencia OFL).
+% Las fotos son opcionales: si existe fotos/<nombre>.jpg se usa; si no, sale una ilustración.
+\documentclass[10pt,a4paper,oneside]{book}
+\usepackage{fontspec}
+\usepackage[spanish,es-noquoting,es-nodecimaldot]{babel}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2cm,right=2cm,headsep=0.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{enumitem}
+\usepackage{tabularx,array,booktabs}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{needspace}
+\urlstyle{same}
+
+% ---------- Fuentes ----------
+\setmainfont{NotoSans}[Path=fuentes/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\titular{BebasNeue-Regular}[Path=fuentes/,Extension=.ttf,HyphenChar=None]
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\columnsep}{0.8cm}
+
+% ---------- Colores ----------
+\definecolor{naranja}{HTML}{F28C28}
+\definecolor{naranjaO}{HTML}{C9661A}
+\definecolor{carbon}{HTML}{2B2B2B}
+\definecolor{beige}{HTML}{EDE6DA}
+\definecolor{gris}{HTML}{F1F1F1}
+\definecolor{grisM}{HTML}{9A9A9A}
+\color{carbon}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% ---------- Encabezado y pie ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\begin{tikzpicture}[remember picture,overlay]
+  \fill[naranja] (current page.north west) rectangle ([xshift=2cm,yshift=-0.35cm]current page.north west);
+  \node[anchor=west,font=\titular\fontsize{13}{13}\selectfont,text=grisM] at ([xshift=2cm,yshift=-1.25cm]current page.north west) {GUÍA USICAMM \textcolor{naranja}{/} \leftmark};
+\end{tikzpicture}}
+\fancyfoot[R]{\begin{tikzpicture}[remember picture,overlay]
+  \fill[naranja] ([xshift=-1.6cm]current page.south east) rectangle ([yshift=1.3cm]current page.south east);
+  \node[font=\titular\fontsize{16}{16}\selectfont,text=white] at ([xshift=-0.8cm,yshift=0.65cm]current page.south east) {\thepage};
+\end{tikzpicture}}
+\fancypagestyle{plain}{\fancyhf{}}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+
+% ---------- Títulos ----------
+\titleformat{\section}{\needspace{9\baselineskip}\titular\fontsize{26}{28}\selectfont\color{naranja}}{}{0pt}{}[\vspace{-0.3em}{\color{carbon}\rule{1.2cm}{2.2pt}}]
+\titlespacing*{\section}{0pt}{1.1em}{0.7em}
+\titleformat{\subsection}{\needspace{6\baselineskip}\titular\fontsize{18}{20}\selectfont\color{carbon}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
+\setcounter{secnumdepth}{0}
+
+% ---------- Piezas de diseño ----------
+% Foto o ilustración: \foto{ancho}{alto}{nombre}{dibujo de reserva}
+\newcommand{\foto}[4]{%
+  \IfFileExists{fotos/#3.jpg}{%
+    \sbox0{\includegraphics{fotos/#3.jpg}}%
+    \pgfmathsetmacro{\razonimg}{\wd0/\ht0}\pgfmathsetmacro{\razoncaja}{(#1)/(#2)}%
+    \begin{tikzpicture}\clip (0,0) rectangle (#1,#2);
+      \pgfmathparse{\razonimg>\razoncaja}%
+      \ifnum\pgfmathresult=1 \node[inner sep=0] at ($(0,0)!0.5!(#1,#2)$) {\includegraphics[height=#2]{fotos/#3.jpg}};
+      \else \node[inner sep=0] at ($(0,0)!0.5!(#1,#2)$) {\includegraphics[width=#1]{fotos/#3.jpg}};\fi
+    \end{tikzpicture}}{%
+    \begin{tikzpicture}\clip (0,0) rectangle (#1,#2);
+      \fill[carbon] (0,0) rectangle (#1,#2);
+      \foreach \i in {0,...,14} { \fill[white,opacity=0.06] ($(\i*0.9,0)$) -- ++(0.35,0) -- ++(2.2,#2) -- ++(-0.35,0) -- cycle; }
+      \begin{scope}[shift={($(0,0)!0.5!(#1,#2)$)}] #4 \end{scope}
+    \end{tikzpicture}}}
+
+% Persona (icono)
+\newcommand{\persona}[3][1]{% escala, posición, color
+  \begin{scope}[shift={#2},scale=#1]
+    \fill[#3] (0,0.62) circle (0.17);
+    \fill[#3,rounded corners=5pt] (-0.3,0) -- (-0.3,0.33) .. controls (-0.3,0.42) and (-0.2,0.44) .. (0,0.44) .. controls (0.2,0.44) and (0.3,0.42) .. (0.3,0.33) -- (0.3,0) -- cycle;
+  \end{scope}}
+
+% Escuela (icono)
+\newcommand{\escuela}[2][1]{%
+  \begin{scope}[shift={#2},scale=#1]
+    \fill[naranja] (-1,0) rectangle (1,1); \fill[naranja] (-1.15,1) -- (0,1.6) -- (1.15,1) -- cycle;
+    \fill[white] (-0.18,0) rectangle (0.18,0.5);
+    \foreach \x in {-0.7,0.45} \fill[white] (\x,0.55) rectangle ++(0.25,0.25);
+    \draw[white,line width=1.2pt] (0,1.6) -- (0,1.95); \fill[white] (0,1.95) -- (0.3,1.85) -- (0,1.75) -- cycle;
+  \end{scope}}
+
+% Número grande + texto
+\newsavebox{\cajanum}\newlength{\anchonum}
+\newcommand{\punto}[3]{%
+  \par\noindent\sbox{\cajanum}{\titular\fontsize{38}{34}\selectfont\color{naranja}#1}%
+  \setlength{\anchonum}{\wd\cajanum}\addtolength{\anchonum}{0.25cm}\ifdim\anchonum<1.05cm\setlength{\anchonum}{1.05cm}\fi
+  \begin{minipage}[t]{\anchonum}\vspace{-0.15em}\usebox{\cajanum}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\anchonum-0.05cm\relax}{\titular\fontsize{15}{16}\selectfont #2}\par\vspace{0.1em}{\small #3}\end{minipage}\par\vspace{0.7em}}
+
+% Cifra grande
+\newcommand{\cifra}[2]{\begin{minipage}[t]{\linewidth}{\titular\fontsize{46}{44}\selectfont\color{naranja}#1}\par\vspace{-0.2em}{\small #2}\end{minipage}}
+
+% Anillo de porcentaje
+\newcommand{\anillo}[2]{\begin{tikzpicture}
+  \draw[gris,line width=5pt] (0,0) circle (0.75);
+  \draw[naranja,line width=5pt] (90:0.75) arc[start angle=90,end angle={90-3.6*#1},radius=0.75];
+  \node[font=\titular\fontsize{20}{20}\selectfont] at (0,0) {#2};
+\end{tikzpicture}}
+
+% Cajas
+\newtcolorbox{pocas}{enhanced,colback=beige,colframe=beige,arc=0pt,boxrule=0pt,left=6mm,right=5mm,top=4mm,bottom=4mm,
+  overlay={\node[anchor=north west,font=\titular\fontsize{60}{60}\selectfont,text=naranja] at ([xshift=-1mm,yshift=8mm]frame.north west) {“};}}
+\newtcolorbox{norma}[1][]{enhanced,colback=white,colframe=naranja,boxrule=0pt,leftrule=3pt,arc=0pt,left=4mm,right=2mm,top=1.5mm,bottom=1.5mm,fontupper=\small\itshape,#1}
+\newtcolorbox{trampa}{enhanced,breakable,colback=carbon,colframe=carbon,arc=0pt,boxrule=0pt,coltext=white,left=5mm,right=5mm,top=3mm,bottom=3mm,
+  title={TRAMPAS DEL EXAMEN},fonttitle=\titular\fontsize{17}{17}\selectfont,coltitle=carbon,colbacktitle=naranja,attach boxed title to top left={yshift=-2mm,xshift=4mm},boxed title style={arc=0pt,boxrule=0pt}}
+\newtcolorbox{especial}{enhanced,breakable,colback=beige,colframe=beige,arc=0pt,boxrule=0pt,left=5mm,right=5mm,top=3mm,bottom=3mm,
+  title={SI PRESENTAS EDUCACIÓN ESPECIAL},fonttitle=\titular\fontsize{17}{17}\selectfont,coltitle=white,colbacktitle=carbon,attach boxed title to top left={yshift=-2mm,xshift=4mm},boxed title style={arc=0pt,boxrule=0pt}}
+\newtcolorbox{profundiza}{enhanced,colback=white,colframe=naranja,boxrule=1pt,arc=0pt,left=5mm,right=5mm,top=3mm,bottom=3mm,fontupper=\small,
+  title={PARA PROFUNDIZAR},fonttitle=\titular\fontsize{17}{17}\selectfont,coltitle=white,colbacktitle=naranja,attach boxed title to top left={yshift=-2mm,xshift=4mm},boxed title style={arc=0pt,boxrule=0pt}}
+\newtcolorbox{respuestas}{enhanced,colback=gris,colframe=gris,arc=0pt,boxrule=0pt,left=5mm,right=5mm,top=3mm,bottom=3mm,fontupper=\small}
+
+% Preguntas
+\newcounter{preg}[chapter]
+\newcommand{\preg}[4]{\stepcounter{preg}%
+  \par\noindent\begin{minipage}[t]{0.85cm}\vspace{-0.1em}\tikz\node[circle,fill=naranja,text=white,font=\titular\fontsize{14}{14}\selectfont,minimum size=0.62cm,inner sep=0]{\thepreg};\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.9cm\relax}#1\par\vspace{0.15em}
+  \begin{enumerate}[label=\alph*),nosep,leftmargin=1.6em]\item #2 \item #3 \item #4\end{enumerate}\end{minipage}\par\vspace{0.8em}}
+\newcommand{\resp}[2]{\textbf{\textcolor{naranjaO}{\thepreg#1}} #2\par}
+\newcommand{\respuesta}[2]{\textbf{\textcolor{naranjaO}{#1}}\enspace #2\par\vspace{0.2em}}
+
+% Portada de tema: \tema{num}{título}{subtítulo}{foto}{dibujo}{ficha}
+\newcommand{\tema}[6]{%
+  \cleardoublepage\chapter{#2}\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[naranja] (current page.north west) rectangle ([xshift=8cm]current page.south west);
+    \node[anchor=north west,text=white,font=\titular\fontsize{24}{24}\selectfont] at ([xshift=1.6cm,yshift=-2.4cm]current page.north west) {TEMA};
+    \node[anchor=north west,text=white,font=\titular\fontsize{130}{120}\selectfont] at ([xshift=1.4cm,yshift=-3.2cm]current page.north west) {#1};
+    \node[anchor=north west,text=white,text width=5.4cm,font=\titular\fontsize{34}{34}\selectfont,align=left] at ([xshift=1.6cm,yshift=-8.6cm]current page.north west) {#2};
+    \node[anchor=north west,text=white,text width=5.2cm,font=\small,align=left] at ([xshift=1.6cm,yshift=-16.5cm]current page.north west) {#3};
+    \node[anchor=north west,inner sep=0] at ([xshift=8.8cm,yshift=-2cm]current page.north west) {\foto{11.4cm}{9cm}{#4}{#5}};
+    \node[anchor=north west,text width=11cm,inner sep=0,align=left] at ([xshift=8.8cm,yshift=-11.8cm]current page.north west) {#6};
+  \end{tikzpicture}\newpage}
+
+\newcommand{\ficha}[4]{%
+  {\titular\fontsize{20}{20}\selectfont\color{naranja}QUÉ PIDE LA GUÍA OFICIAL}\par\vspace{0.4em}
+  \renewcommand{\arraystretch}{1.35}\small
+  \begin{tabularx}{11cm}{@{}>{\bfseries}p{2.6cm}L@{}}
+  \toprule
+  Área & #1\\
+  Primaria & #2\\
+  Ed. especial & #3\\
+  Documento & #4\\
+  \bottomrule
+  \end{tabularx}}
+
+
+% Separador de área
+\newcommand{\area}[3]{\cleardoublepage\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[carbon] (current page.north west) rectangle (current page.south east);
+    \fill[naranja] ([yshift=-6cm]current page.north west) rectangle ([xshift=2.2cm,yshift=-16cm]current page.north west);
+    \foreach \i in {0,...,9} \fill[white,opacity=0.05] ([xshift=\i*2.3cm+6cm]current page.south west) -- ++(0.7,0) -- ++(4,29.7) -- ++(-0.7,0) -- cycle;
+    \node[anchor=north west,text=naranja,font=\titular\fontsize{30}{30}\selectfont] at ([xshift=3.2cm,yshift=-6cm]current page.north west) {ÁREA};
+    \node[anchor=north west,text=white,font=\titular\fontsize{150}{140}\selectfont] at ([xshift=3cm,yshift=-7.2cm]current page.north west) {0#1};
+    \node[anchor=north west,text=white,text width=14cm,font=\titular\fontsize{46}{46}\selectfont,align=left] at ([xshift=3.2cm,yshift=-13.2cm]current page.north west) {\MakeUppercase{#2}};
+    \node[anchor=north west,text=white,text width=12cm,font=\normalsize,align=left] at ([xshift=3.2cm,yshift=-15.6cm]current page.north west) {#3};
+  \end{tikzpicture}\addcontentsline{toc}{part}{Área #1: #2}\newpage}
+\renewcommand{\chaptername}{Tema}
+\titleformat{\chapter}[display]{}{}{0pt}{\vspace*{-2cm}\Huge\color{white}}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+
+\begin{document}
+\frontmatter
+% =====================================================================
+% PORTADA
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[gris] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,inner sep=0] at ([xshift=4.5cm,yshift=-2.2cm]current page.north west) {\foto{14.5cm}{16cm}{portada}{%
+    \escuela[2.2]{(0,-1.6)}
+    \persona[1.6]{(-3.4,-1.6)}{white} \persona[1.3]{(-2.3,-1.6)}{naranja} \persona[1.6]{(3.3,-1.6)}{white} \persona[1.2]{(2.3,-1.6)}{grisM}
+    \draw[white,line width=1pt] (-5,-1.6) -- (5,-1.6);}};
+  \fill[naranja] ([xshift=1.5cm,yshift=-12.5cm]current page.north west) rectangle ([xshift=13.5cm,yshift=-20.3cm]current page.north west);
+  \node[anchor=north west,text=white,font=\titular\fontsize{58}{54}\selectfont,align=left] at ([xshift=2.2cm,yshift=-13.1cm]current page.north west) {GUÍA DE ESTUDIO\\USICAMM};
+  \node[anchor=north west,text=white,font=\large,align=left,text width=10.5cm] at ([xshift=2.25cm,yshift=-18.1cm]current page.north west) {Admisión docente en educación básica\\\small Primaria y educación especial · Edición completa: 20 temas};
+  \fill[carbon] ([xshift=1.5cm,yshift=-20.3cm]current page.north west) rectangle ([xshift=3.2cm,yshift=-20.6cm]current page.north west);
+  \node[anchor=south west,font=\titular\fontsize{22}{22}\selectfont,text=carbon] at ([xshift=1.5cm,yshift=2cm]current page.south west) {TODOS FLORECEMOS};
+  \node[anchor=south west,text width=11cm,font=\footnotesize,text=carbon,align=left] at ([xshift=1.5cm,yshift=1.1cm]current page.south west) {Material gratuito hecho con documentos oficiales públicos. No es material oficial de la USICAMM ni de la SEP.};
+  \node[anchor=south east,font=\titular\fontsize{22}{22}\selectfont,text=naranja] at ([xshift=-1.5cm,yshift=2cm]current page.south east) {2026-2027};
+\end{tikzpicture}
+\newpage
+
+% =====================================================================
+% INTRODUCCIÓN Y CONTENIDO (página naranja)
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[naranja] (current page.north west) rectangle (current page.south east);
+  \draw[white,opacity=0.35,line width=0.8pt] ([xshift=-3cm,yshift=5cm]current page.south east) circle (2.2);
+  \node[anchor=south west,inner sep=0] at ([xshift=2cm,yshift=3.3cm]current page.south west) {\foto{17cm}{8.5cm}{intro}{%
+    \foreach \x/\h/\c in {-3/2.6/naranja,-2.2/3.2/white,-1.4/2.2/grisM,-0.6/2.9/naranja}{\fill[\c] (\x,-2.6) rectangle ++(0.7,\h);}
+    \fill[white] (0.6,-2.6) rectangle (4,-2.3); \fill[naranja] (0.8,-2.3) rectangle (3.8,-2.0); \fill[grisM] (1,-2.0) rectangle (3.6,-1.7);
+    \draw[white,line width=4pt] (1.2,-1.2) -- (3.3,1.8); \fill[naranja] (3.3,1.8) -- (3.55,2.2) -- (3.15,1.95) -- cycle;
+    \node[text=white,font=\titular\fontsize{26}{26}\selectfont,align=left] at (-1.7,1.9) {ESTUDIA UN TEMA\\POR SESIÓN};}};
+  \node[anchor=north west,text=white,font=\titular\fontsize{44}{44}\selectfont] at ([xshift=2cm,yshift=-2.5cm]current page.north west) {INTRODUCCIÓN};
+  \node[anchor=north west,text=white,text width=17cm,font=\normalsize,align=justify] at ([xshift=2cm,yshift=-4.6cm]current page.north west) {%
+  Esta guía explica, con palabras sencillas, lo que dicen los documentos oficiales que la USICAMM pide leer para el examen de admisión. Cada idea lleva su fuente: artículo de la ley o del acuerdo, o página del libro de la SEP. Así puedes ir al original cuando quieras comprobar algo.\par\smallskip
+  Cada tema tiene cinco partes: qué pide la guía oficial, la idea central, esquemas y tablas, trampas del examen y preguntas de práctica con su explicación. Al final de cada tema hay un recuadro «Para profundizar» con las páginas que corresponden en la guía comercial de Miss Ilse, por si la tienes y quieres compararla.\par\smallskip
+  Estudia un tema por sesión. Lee la idea central, repasa los esquemas, contesta las preguntas en tu libreta sin ver las respuestas y al final revisa las que fallaste.};
+  \node[anchor=south west,text=white,text width=17cm,font=\footnotesize,align=left] at ([xshift=2cm,yshift=2cm]current page.south west) {Lo que dice el examen sale de las guías oficiales de admisión 2025-2026. Cada año la USICAMM publica una guía nueva con la convocatoria: revisa que las lecturas y las páginas sigan siendo las mismas.};
+\end{tikzpicture}
+\newpage
+
+% CONTENIDO
+\thispagestyle{empty}
+\vspace*{-1.5cm}
+{\titular\fontsize{48}{48}\selectfont CONTE\textcolor{naranja}{NIDO}}\par\vspace{0.6em}
+\noindent{\titular\fontsize{20}{20}\selectfont 00\quad CÓMO ES EL EXAMEN}\dotfill{\small\pageref{examen}}\par\vspace{0.4em}
+\noindent\colorbox{naranja}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{\color{white}\titular\fontsize{20}{20}\selectfont ÁREA 1\quad ASPECTOS NORMATIVOS}}\par\vspace{0.2em}
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}01}\quad{\large Artículos 3.º y 4.º constitucionales}\dotfill{\small\pageref{t01}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}02}\quad{\large Ley General de Educación}\dotfill{\small\pageref{t02}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}03}\quad{\large Derechos de niñas, niños y adolescentes}\dotfill{\small\pageref{t03}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}04}\quad{\large Protocolo contra el acoso escolar}\dotfill{\small\pageref{t04}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}05}\quad{\large Alimentación saludable en la escuela}\dotfill{\small\pageref{t05}}\par
+\vspace{0.5em}
+\noindent\colorbox{carbon}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{\color{white}\titular\fontsize{20}{20}\selectfont ÁREA 2\quad INTERVENCIÓN DOCENTE}}\par\vspace{0.2em}
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}06}\quad{\large Herramientas de la mente}\dotfill{\small\pageref{t06}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}07}\quad{\large La teoría sociocultural en el aula}\dotfill{\small\pageref{t07}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}08}\quad{\large Piaget y Vigotsky según Meece}\dotfill{\small\pageref{t08}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}09}\quad{\large La familia y el aprendizaje}\dotfill{\small\pageref{t09}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}10}\quad{\large Plan de Estudio 2022}\dotfill{\small\pageref{t10}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}11}\quad{\large Programas sintéticos}\dotfill{\small\pageref{t11}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}12}\quad{\large Un libro sin recetas}\dotfill{\small\pageref{t12}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}13}\quad{\large Barreras para el aprendizaje (BAP)}\dotfill{\small\pageref{t13}}\par
+\vspace{0.5em}
+\noindent\colorbox{grisM}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{\color{white}\titular\fontsize{20}{20}\selectfont ÁREA 3\quad ESCUELA Y COMUNIDAD}}\par\vspace{0.2em}
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}14}\quad{\large Consejo Técnico Escolar}\dotfill{\small\pageref{t14}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}15}\quad{\large El proceso de mejora continua}\dotfill{\small\pageref{t15}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}16}\quad{\large Construyendo equidad}\dotfill{\small\pageref{t16}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}17}\quad{\large Entornos escolares seguros}\dotfill{\small\pageref{t17}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}18}\quad{\large Resolución de conflictos}\dotfill{\small\pageref{t18}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}19}\quad{\large Cultura de paz en la escuela}\dotfill{\small\pageref{t19}}\par
+\noindent{\titular\fontsize{22}{22}\selectfont\color{naranja}20}\quad{\large Todas y todos contra el acoso}\dotfill{\small\pageref{t20}}\par
+\vspace{0.5em}
+\noindent{\titular\fontsize{20}{20}\selectfont FUENTES}\dotfill{\small\pageref{fuentes}}\par
+\newpage
+
+\mainmatter
+% =====================================================================
+\chapter*{Cómo es el examen}\markboth{CÓMO ES EL EXAMEN}{}\label{examen}
+\vspace*{-1.2cm}
+{\titular\fontsize{40}{40}\selectfont CÓMO ES EL \textcolor{naranja}{EXAMEN}}\par
+\vspace{0.6em}
+\begin{minipage}[t]{0.24\linewidth}\cifra{90}{preguntas de opción múltiple}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\cifra{3}{opciones por pregunta, una sola correcta}\end{minipage}\hfill
+\begin{minipage}[t]{0.24\linewidth}\cifra{3}{áreas, iguales en primaria y en especial}\end{minipage}\hfill
+\begin{minipage}[t]{0.2\linewidth}\centering\anillo{30}{30}\par\vspace{0.2em}{\small de 100 puntos de la valoración}\end{minipage}
+
+\vspace{1em}
+\begin{multicols}{2}
+\punto{1}{Formas de preguntar}{Hay preguntas directas, de completar, de ordenar y de relacionar columnas. En las de ordenar y relacionar, descarta primero las opciones que empiezan mal.}
+\punto{2}{Cómo se aplica}{En línea, con folio y contraseña, y con la cámara encendida todo el tiempo. Revisa tu equipo y tu conexión antes del día.}
+\columnbreak
+\punto{3}{Qué más cuenta}{El examen vale 30 de 100 puntos. El resto sale de otros elementos multifactoriales, como el promedio, la experiencia y la formación. Consulta la convocatoria de tu entidad.}
+\punto{4}{Qué estudiar}{Cada examen trae una lista de lecturas con páginas exactas. Esta guía indica, en cada tema, qué lectura es y qué páginas pide.}
+\end{multicols}
+
+\section{Las tres áreas}
+\begin{center}
+\begin{tikzpicture}
+  \foreach \x/\n/\t/\d/\c in {0/1/ASPECTOS NORMATIVOS/{Constitución, leyes y acuerdos que rigen la escuela}/naranja,6/2/INTERVENCIÓN DOCENTE/{Cómo aprenden y cómo se enseña con el Plan 2022}/carbon,12/3/ESCUELA Y COMUNIDAD/Trabajo colegiado y vínculo con las familias/grisM}{
+    \fill[\c] (\x,0) rectangle ++(5.4,3.2);
+    \node[anchor=north west,text=white,font=\titular\fontsize{40}{40}\selectfont] at (\x+0.3,3.1) {0\n};
+    \node[anchor=north west,text=white,font=\titular\fontsize{16}{16}\selectfont,text width=4.8cm] at (\x+0.3,1.9) {\t};
+    \node[anchor=north west,text=white,font=\footnotesize,text width=4.8cm,align=left] at (\x+0.3,1.3) {\d};
+  }
+\end{tikzpicture}
+\end{center}
+Las áreas se dividen en subáreas (1.1 y 1.2, 2.1 y 2.2, 3.1 y 3.2). Esta guía sigue el mismo orden: temas 01 a 05 del área 1, 06 a 13 del área 2 y 14 a 20 del área 3. Cada tema dice si la lectura es de primaria, de educación especial o de las dos.
+
+% =====================================================================
+
+\area{1}{Aspectos normativos}{Constitución, leyes y acuerdos que dan marco a la escuela: el derecho a la educación, los derechos de la niñez, el acoso escolar y la alimentación.}
+\input{temas/01-cpeum}
+\input{temas/02-lge}
+\input{temas/03-lgdnna}
+\input{temas/04-acoso}
+\input{temas/05-alimentos}
+\area{2}{Intervención docente}{Cómo aprenden niñas y niños (Vigotsky, Piaget, la familia), el Plan de Estudio 2022, los programas sintéticos, el Libro sin recetas y las barreras para el aprendizaje.}
+\input{temas/06-herramientas}
+\input{temas/07-chaves}
+\input{temas/08-meece}
+\input{temas/09-naturaleza}
+\input{temas/10-plan}
+\input{temas/11-sinteticos}
+\input{temas/12-sinrecetas}
+\input{temas/13-bap}
+\area{3}{Escuela y comunidad}{Trabajo colegiado en el Consejo Técnico, mejora continua, equidad de género, entornos seguros, resolución de conflictos y cultura de paz.}
+\input{temas/14-cte}
+\input{temas/15-mejora}
+\input{temas/16-paoli}
+\input{temas/17-entornos}
+\input{temas/18-conflictos}
+\input{temas/19-paz}
+\input{temas/20-todos}
+% =====================================================================
+\chapter*{Fuentes}\markboth{FUENTES}{}\label{fuentes}
+\vspace*{-1.2cm}
+{\titular\fontsize{40}{40}\selectfont FUEN\textcolor{naranja}{TES}}\par\vspace{0.5em}
+\small
+\begin{enumerate}[label={\textcolor{naranja}{\titular\fontsize{15}{15}\selectfont\arabic*}},leftmargin=1.8em,itemsep=0.15em]
+\item SEP. Acuerdo número 14/12/23 por el que se emiten los Lineamientos para el protocolo de erradicación del acoso escolar en educación básica. \emph{Diario Oficial de la Federación}, 7 de diciembre de 2023. \url{https://guias.usicamm.gob.mx/documentos/ADEB/primaria/1.pdf}
+\item SEP (2024). \emph{Plan de Estudio para la Educación Preescolar, Primaria y Secundaria 2022}. \url{https://educacionbasica.sep.gob.mx/wp-content/uploads/2024/06/Plan-de-Estudio-ISBN-ELECTRONICO.pdf}
+\item SEP (2024). \emph{Programa de Estudio para la Educación Primaria: Programa Sintético de la Fase 3}. \url{https://guias.usicamm.gob.mx/documentos/ADEB/primaria/14.pdf}
+\item SEP (2023). \emph{Estrategias para identificar las Barreras para el Aprendizaje y la Participación (BAP)}. Consejo Técnico Escolar, segunda sesión ordinaria, ciclo 2023-2024. \url{https://educacionbasica.sep.gob.mx/wp-content/uploads/2023/10/2324_S2_E_INSUMO_SEGUNDA_SESION_17_OCTUBRE_2023_17_25.pdf}
+\item Cámara de Diputados. \emph{Ley General de Educación}, últimas reformas DOF 07-06-2024, arts. 29, 61 a 66, 74 y 113. \url{https://guias.usicamm.gob.mx/documentos/ADEB/primaria/7.pdf}
+\item Cámara de Diputados. \emph{Ley General de los Derechos de Niñas, Niños y Adolescentes}, art. 59. \url{https://guias.usicamm.gob.mx/documentos/ADEB/primaria/6.pdf}
+\item SEP (2023). \emph{Un libro sin recetas, para la maestra y el maestro. Fase 3}. Comisión Nacional de Libros de Texto Gratuitos.
+\item Booth, T. y Ainscow, M. (2000). \emph{Índice de inclusión. Desarrollando el aprendizaje y la participación en las escuelas}. Citado en la fuente 4.
+\item Cámara de Diputados. \emph{Constitución Política de los Estados Unidos Mexicanos}, artículos 3.º y 4.º. \url{https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf}
+\item SEP. Acuerdo por el que se emiten los Lineamientos generales para la venta y distribución de alimentos en las escuelas. \emph{Diario Oficial de la Federación}, 30 de septiembre de 2024.
+\item Bodrova, E. y Leong, D. J. (2004). \emph{Herramientas de la mente. El aprendizaje en la infancia desde la perspectiva de Vygotsky}. SEP/Pearson.
+\item Chaves Salas, A. L. (2001). Implicaciones educativas de la teoría sociocultural de Vigotsky. \emph{Revista Educación}, 25(2), 59-65. Universidad de Costa Rica.
+\item Meece, J. (2000). \emph{Desarrollo del niño y del adolescente. Compendio para educadores}. SEP/McGraw-Hill.
+\item Schneider, B., Keesler, V. y Morlock, L. La influencia de la familia en el aprendizaje. En Dumont, H., Istance, D. y Benavides, F. (coords.), \emph{La naturaleza del aprendizaje}. OCDE.
+\item SEP (2024). \emph{Programas sintéticos de las Fases 2 a 6}. Dirección General de Desarrollo Curricular.
+\item SEP (2023). \emph{Un libro sin recetas, para la maestra y el maestro. Fases 4 y 5}. Comisión Nacional de Libros de Texto Gratuitos.
+\item SEP. Acuerdo número 05/04/24 por el que se emiten los Lineamientos para la integración, operación y funcionamiento de los Consejos Técnicos Escolares. \emph{Diario Oficial de la Federación}, 8 de abril de 2024.
+\item SEP (2024). \emph{El proceso de mejora continua en la escuela}. Dirección General de Gestión Escolar y Enfoque Territorial.
+\item Paoli Bolio, J. A. \emph{Construyendo equidad. Una propuesta para la convivencia escolar}. SEP-Unesco, Colección Ciudadanía.
+\item SEP (2020). \emph{Entornos escolares seguros}. Orientaciones para la seguridad escolar.
+\item SEP (2022). \emph{Resolución de conflictos en los centros escolares}.
+\item SEP (2022). \emph{Promover la cultura de paz en y desde nuestras escuelas. Fichero de actividades}, 3.ª ed.
+\item SEP. \emph{Todas y todos contra el acoso escolar. Guía para docentes}.
+\item Milicic, N. y Arón, A. M. (2017). \emph{Clima social escolar}. Citado en la fuente anterior.
+\item USICAMM. Guías para la admisión en educación básica 2025-2026: primaria y educación especial. \url{https://usicamm.sep.gob.mx}
+\item Miss Ilse (2026). \emph{Guía de estudio Primaria 2026-2027}. Guía comercial; se cita por páginas como referencia de estudio. Su contenido no se reproduce aquí.
+\end{enumerate}
+
+\IfFileExists{fotos/creditos.tex}{\vspace{1em}{\titular\fontsize{20}{20}\selectfont CRÉDITOS DE LAS FOTOS}\par\footnotesize\input{fotos/creditos.tex}}{}
+
+\vfill
+{\footnotesize Tipografías: Bebas Neue (Dharma Type) y Noto Sans (Google), licencia SIL Open Font License. Ilustraciones y esquemas hechos para esta guía.}
+\end{document}
