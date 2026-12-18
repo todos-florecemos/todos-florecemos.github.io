@@ -14,7 +14,7 @@ docente:
   titulo: Licenciada en Inclusión Educativa
   lugar: Guadalupe, Zacatecas
   # Cuando llegue la foto: guardarla en estaticos/ y poner aquí el nombre del archivo.
-  foto: ""
+  foto: pamela.jpg
   saludo: >-
     ¡Hola! Soy la maestra Pamela. Aquí vas a encontrar juegos,
     actividades y material para aprender a tu manera.
@@ -36,14 +36,38 @@ perfil:
   # Formación: titulo, lugar (escuela o institución) y anio. Deja lugar o anio vacíos si aún no los tienes.
   formacion:
     - titulo: Licenciatura en Inclusión Educativa
-      lugar: ""
-      anio: ""
+      lugar: Benemérita y Bicentenaria Escuela Normal «Manuel Ávila Camacho», Zacatecas
+      anio: "2022 – 2026"
   # Cédula profesional: solo el número, si la maestra quiere mostrarlo.
   cedula: ""
-  # Experiencia: puesto, lugar (sin nombre de escuela si prefiere) y periodo.
-  experiencia: []
+  # Experiencia: puesto, periodo y texto (sin nombres de escuelas donde hubo alumnos).
+  experiencia:
+    - puesto: Docente en formación (prácticas profesionales)
+      texto: "Secundaria pública en Zacatecas: Español y talleres de Lengua de Señas Mexicana y braille, con planeaciones DUA."
+      periodo: "Enero 2025 – junio 2026"
+    - puesto: Instructora de talleres de verano
+      texto: "Grupos de 7 a 15 años: artes, música y natación, con actividades de psicomotricidad."
+      periodo: "Junio 2023 – agosto 2025"
+    - puesto: Docente de apoyo y regularización
+      texto: "Asesoría a niñas y niños de primaria en lectoescritura, matemáticas y ciencias, con material adaptado y comunicación constante con las familias."
+      periodo: "Agosto 2022 – diciembre 2024"
   # Cursos, diplomados y constancias que quiera mostrar en público.
-  cursos: []
+  cursos:
+    - titulo: "Diplomado: Inteligencia Artificial y Digitalización en la Educación Normal"
+      lugar: Centro de Actualización Docente
+      anio: "2025"
+    - titulo: "Diplomado: Uso de la IA en Procesos de Enseñanza, Inclusión e Investigación"
+      lugar: Centro de Actualización Docente
+      anio: "2025"
+    - titulo: "Curso: Programa de Trabajo Aula, Escuela y Comunidad"
+      lugar: SEP
+      anio: "2025"
+    - titulo: "Curso: Natación, elemento clave para el educador físico"
+      lugar: Asociación de Instructores de Natación
+      anio: "2025"
+    - titulo: "Taller: Liderazgo Educativo, visión prospectiva del docente del siglo XXI"
+      lugar: Instituto de Liderazgo Educativo
+      anio: "2024"
   areas:
     - emoji: "🧩"
       titulo: Diseño Universal para el Aprendizaje
@@ -56,7 +80,10 @@ perfil:
       texto: Apps revisadas y funciones que ya trae el celular para leer, escuchar y comunicarse.
     - emoji: "🤟"
       titulo: Comunicación
-      texto: Lengua de Señas Mexicana básica, pictogramas y tableros de comunicación.
+      texto: Lengua de Señas Mexicana (nivel intermedio-avanzado, usada en el aula), braille, pictogramas y tableros de comunicación.
+    - emoji: "✏️"
+      titulo: Español, matemáticas y ciencias
+      texto: Más de 600 horas frente a grupo en primaria y secundaria, con aprendizaje basado en proyectos y evaluación con rúbricas y portafolios.
     - emoji: "🤝"
       titulo: Trabajo con familias
       texto: Guías sencillas, acuerdos y seguimiento en casa para que el apoyo no se quede en la escuela.

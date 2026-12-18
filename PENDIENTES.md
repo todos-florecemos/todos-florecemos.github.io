@@ -43,7 +43,7 @@ Si algo falla, manda a Claude el número del paso y una captura.
 - Foto: guardarla en `estaticos/` y poner el nombre en `docente.foto` de `contenido/sitio.yaml`.
 - Revisar el saludo y la presentación en `contenido/sitio.yaml`.
 - Correo de contacto para el aviso de privacidad: `contacto` en `contenido/sitio.yaml`.
-- Perfil profesional (página «Conóceme»): en `perfil:` de `contenido/sitio.yaml` faltan escuela y año de la licenciatura, cédula (si quiere mostrarla), experiencia, cursos y constancias, y correo, teléfono u horario de contacto. Basta con mandárselos a Claude.
+- Perfil profesional (página «Conóceme»): ya tiene formación, experiencia y cursos del CV. Foto puesta (la del CV). El correo no se publica (decisión del usuario). Falta saber si ya tiene título y cédula.
 
 ## 3. Fotos de Zacatecas (opcional)
 
