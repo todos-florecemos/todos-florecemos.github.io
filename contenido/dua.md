@@ -70,6 +70,8 @@ El DUA habla de **barreras para el aprendizaje**. Una barrera es algo del entorn
 4. **Evalúa la meta, no el formato.** Si la meta era entender el ciclo del agua, un dibujo bien explicado vale lo mismo que un texto.
 5. **Observa y ajusta.** Anota qué opciones usaron más y cuáles nadie tocó.
 
+¿Te falta tiempo? En [Planeación rápida](planear.html) eliges nivel y tema, y sale una sesión con inicio, desarrollo y cierre, juegos de este sitio, fichas para imprimir y opciones para los tres principios.
+
 ### Ejemplos por nivel
 
 <div class="ejemplos" markdown="1">

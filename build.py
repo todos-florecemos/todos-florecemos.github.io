@@ -104,15 +104,16 @@ HUBS = {
         ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas y lo que ya trae su celular.", "menta"),
     ]),
     "docentes.html": ("👩‍🏫", "Para maestros", "cielo", [
+        ("planear.html", "⚡", "Planeación rápida", "Elige tema y nivel: sale una sesión con juegos, fichas y DUA.", "amarillo"),
         ("panel.html", "🔐", "Panel de la maestra", "Alumnos, avance, metas y alertas.", "lavanda"),
         ("tema", "🧩", "Planear para todos", "DUA, el contexto de la escuela y las palabras de la inclusión.", "rosa", [
             ("dua.html", "🧩", "DUA"), ("contexto.html", "🏫", "Análisis del contexto"), ("glosario.html", "🔎", "Glosario")]),
         ("tema", "📖", "Leer y escribir", "Comprensión lectora y lectoescritura.", "durazno", [
             ("leer.html", "🔍", "Leer para comprender"), ("leo.html", "🔤", "¡Leo y escribo!")]),
         ("material.html", "📚", "Material", "Fichas, listas y formatos.", "menta"),
-        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "amarillo"),
         ("usicamm.html", "🎓", "Prepárate para USICAMM", "Plan de estudio, lecturas y simulador del examen de admisión.", "durazno"),
     ], [
+        ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas por necesidad y cómo elegirlas.", "amarillo"),
         ("lsm.html", "🤟", "Manos que hablan", "Manual de LSM con videos y actividades.", "cielo"),
         ("silencio.html", "🤫", "Guardar silencio", "Lluvi escucha el ruido del salón.", "lavanda"),
     ]),
@@ -1270,6 +1271,8 @@ def material():
             f'<a class="boton" href="material/{esc(m["archivo"])}" download>⬇️ Descargar PDF</a></article>')
     vacio = '<p class="tarjeta material-vacio">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
     cuerpo = (cabeza("📚", "Material", "Fichas, cuadernillos y formatos para descargar e imprimir.", "menta")
+              + '<p class="tarjeta amarillo pl-aviso-material" data-perfil="maestra">⚡ <strong>¿Vas a planear una clase?</strong> '
+              'En <a href="planear.html">Planeación rápida</a> eliges nivel y tema, y te sugiere qué fichas de aquí usar, con juegos y opciones DUA.</p>'
               + filtros("nivel", [(k, NIVELES[k]) for k in niveles])
               + f'<div class="lista-material" data-filtrable="nivel">{"".join(tarjetas)}</div>{vacio}')
     return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.",
@@ -1448,6 +1451,7 @@ def main():
     }
     paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)
     paginas.update(guia.paginas())  # Guía de estudio USICAMM (guia.py)
+    paginas.update(planear.paginas())  # Planeación rápida (planear.py)
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
@@ -1480,6 +1484,8 @@ import aprender  # noqa: E402  (Aprende jugando: páginas en aprender.py)
 aprender.registrar(__import__(__name__))
 import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
 guia.registrar(__import__(__name__))
+import planear  # noqa: E402  (Planeación rápida: páginas en planear.py)
+planear.registrar(__import__(__name__))
 
 if __name__ == "__main__":
     main()
