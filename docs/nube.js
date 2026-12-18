@@ -225,6 +225,16 @@ window.TFNube = (function () {
     fotoEvidencia: function (id, dataURL) { return db.set("privado-archivos/" + id, { d: dataURL }); },
     verFotoEvidencia: function (id) { return db.get("privado-archivos/" + id).then(function (x) { return x && x.d; }); },
     borrarFotoEvidencia: function (id) { return db.remove("privado-archivos/" + id); },
+    // Portafolio profesional: privado/portafolio/<id> (solo la maestra) y archivo en privado-archivos/f-<id> = { d: dataURL }.
+    portafolio: function () { return db.get("privado/portafolio").then(function (x) { return x || {}; }); },
+    guardarEvidencia: function (id, meta, dataURL) {
+      var p = dataURL ? db.set("privado-archivos/f-" + id, { d: dataURL }) : Promise.resolve();
+      return p.then(function () { return db.set("privado/portafolio/" + id, meta); });
+    },
+    archivoEvidencia: function (id) { return db.get("privado-archivos/f-" + id).then(function (x) { return x && x.d; }); },
+    borrarEvidencia: function (id) { return Promise.all([db.remove("privado-archivos/f-" + id), db.remove("privado/portafolio/" + id)]); },
+    // Semáforo de seguimiento: alumnos/<C>/sem = { v: verde|amarillo|rojo, x: motivo, t } e historial en alumnos/<C>/semh/<push>.
+    ponSemaforo: function (c, s) { return db.set("alumnos/" + c + "/sem", s).then(function () { return db.push("alumnos/" + c + "/semh", s); }); },
     // Examen USICAMM: lista en privado/usicamm/guias/<id>, avance en privado/usicamm/avance/<id>,
     // contenido de la guía (JSON en texto) en privado-archivos/g-<id>. Solo la maestra y el administrador.
     examenGuias: function () { return db.get("privado/usicamm/guias").then(function (x) { return x || {}; }); },

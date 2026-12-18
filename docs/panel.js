@@ -130,7 +130,7 @@
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var nc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto).length : 0;
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#portafolio", "🗂️ Mi portafolio"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -196,6 +196,7 @@
           el("span", { class: "yo-emoji", "aria-hidden": "true", texto: p.e || a.e || "🌱" }),
           alertasDe(c).some(function (x) { return !x.v; }) ? el("span", { class: "alerta-punto", title: "Pidió ayuda", texto: "🔴" }) : null,
           el("strong", { texto: nombreDe(c) }),
+          a.sem && SEM[a.sem.v] ? el("small", { class: "sem-lista sem-" + a.sem.v, texto: SEM[a.sem.v].e + " " + SEM[a.sem.v].t }) : null,
           el("small", { texto: (nombreDe(c) !== c ? c + " · " : "") + (NIVELES[a.nivel] || "") + (a.grupo ? " · " + a.grupo : "") }),
           animalitos(a),
           el("small", { class: "suave", texto: r.n ? r.n + " actividades" + (r.pct != null ? " · " + r.pct + " % aciertos" : "") + " · última " + fecha(r.ultimo) : "Sin actividades todavía" }),
@@ -363,6 +364,7 @@
       el("a", { class: "boton sec", href: "#editar/" + c, texto: "✏️ Editar" }),
       el("button", { type: "button", class: "boton sec", onclick: function () { tarjetaAcceso(c, p.e || a.e); } }, ["🖨️ Tarjeta con su código"]),
       el("a", { class: "boton sec", href: "#reporte/" + c, texto: "📄 Reporte para la familia" }),
+      el("a", { class: "boton sec", href: "#expediente/" + c, texto: "📋 Expediente" }),
       dosToques(el("button", { type: "button", class: "boton sec peligro" }, ["🗑️ Borrar alumno"]), "Toca otra vez para borrar todo", function () {
         N.panel.borrar(c).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); });
       })
@@ -373,6 +375,7 @@
       als.slice(0, 5).forEach(function (x) { caja.appendChild(filaAlerta(c, x, function () { vistaAlumno(c); })); });
       raiz.appendChild(caja);
     }
+    raiz.appendChild(tarjetaSemaforo(c, a, regs));
     var ctxBox = el("div", { class: "tarjeta" }, [el("h2", { texto: "🐾 Contexto" })]);
     (a.ctx || []).forEach(function (id) { var x = animal("contexto", id); if (x) ctxBox.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto])); });
     if (!(a.ctx || []).length) ctxBox.appendChild(el("p", { class: "suave", texto: "Sin contexto asignado." }));
@@ -1099,7 +1102,7 @@
         };
         lector.readAsDataURL(f);
       } }, ["Guardar"]), estado]));
-    var pr = datos.privado || {}, ids = Object.keys(pr).filter(function (k) { return k !== "contexto" && k !== "usicamm"; }).sort(function (a, b) { return pr[b].t - pr[a].t; });
+    var pr = datos.privado || {}, ids = Object.keys(pr).filter(function (k) { return k !== "contexto" && k !== "usicamm" && k !== "portafolio"; }).sort(function (a, b) { return pr[b].t - pr[a].t; });
     var mios = el("div", { class: "tarjeta" }, [el("h2", { texto: "Mis PDF privados (" + ids.length + ")" })]);
     if (!ids.length) mios.appendChild(el("p", { class: "suave", texto: "Todavía no guardas ninguno." }));
     ids.forEach(function (id) {
@@ -1112,6 +1115,188 @@
         })])]));
     });
     raiz.appendChild(mios);
+  }
+
+  /* ---------- semáforo de seguimiento ---------- */
+  // Lo elige la maestra; el panel le sugiere uno con los datos del alumno. Solo lo ve ella.
+  var SEM = {
+    verde: { e: "🟢", t: "Avanza bien", d: "Sigue con el plan." },
+    amarillo: { e: "🟡", t: "Necesita apoyo", d: "Revisa ajustes y habla con la familia." },
+    rojo: { e: "🔴", t: "Requiere atención", d: "Dale seguimiento esta semana." }
+  };
+  function semaforoSugerido(c, a, regs) {
+    var motivos = [], nivel = 0, ahora = Date.now(), DIA = 86400000;
+    function sube(n, m) { motivos.push(m); if (n > nivel) nivel = n; }
+    var pend = alertasDe(c).filter(function (x) { return !x.v; }).length;
+    if (pend) sube(2, pend === 1 ? "Pidió ayuda y falta atenderlo." : "Pidió ayuda " + pend + " veces y falta atenderlo.");
+    if (regs.length) {
+      var dias = Math.floor((ahora - regs[0].t) / DIA);
+      if (dias >= 21) sube(2, "Lleva " + dias + " días sin actividades.");
+      else if (dias >= 8) sube(1, "Lleva " + dias + " días sin actividades.");
+      var mes = regs.filter(function (r) { return r.t >= ahora - 30 * DIA; }), rm = resumen(mes);
+      if (mes.length >= 3 && rm.pct != null) {
+        if (rm.pct < 50) sube(2, "En el último mes acertó el " + rm.pct + " %.");
+        else if (rm.pct < 70) sube(1, "En el último mes acertó el " + rm.pct + " %.");
+      }
+    } else if (a.creado && ahora - a.creado > 14 * DIA) sube(1, "No ha hecho actividades desde que le diste de alta.");
+    var vencidas = lista(a.metas).filter(function (m) { return estadoMeta(m, regs).vencida; }).length;
+    if (vencidas) sube(1, vencidas === 1 ? "Tiene una meta vencida." : "Tiene " + vencidas + " metas vencidas.");
+    var dif = lista(a.obs).filter(function (o) { return o.k === "dificultad" && o.t >= ahora - 30 * DIA; }).length;
+    if (dif >= 2) sube(1, "Anotaste " + dif + " dificultades este mes.");
+    if (!regs.length && !motivos.length) return { v: "", motivos: ["Todavía no hay datos para sugerir un color."] };
+    if (!motivos.length) motivos.push("Hace actividades seguido y no hay alertas pendientes.");
+    return { v: ["verde", "amarillo", "rojo"][nivel], motivos: motivos };
+  }
+  function tarjetaSemaforo(c, a, regs) {
+    var actual = a.sem && SEM[a.sem.v] ? a.sem : null, sug = semaforoSugerido(c, a, regs);
+    var box = el("div", { class: "tarjeta sem-caja" + (actual ? " sem-" + actual.v : "") }, [el("h2", { texto: "🚦 Semáforo de seguimiento" })]);
+    if (actual) box.appendChild(el("p", { class: "sem-actual" }, [el("span", { class: "sem-grande", "aria-hidden": "true", texto: SEM[actual.v].e }),
+      el("span", {}, [el("strong", { texto: SEM[actual.v].t }), el("small", { class: "suave", texto: " · desde " + fecha(actual.t) }), actual.x ? el("span", { class: "sem-motivo", texto: actual.x }) : null])]));
+    else box.appendChild(el("p", { class: "suave", texto: "Todavía no le pones color. Te sirve para saber a quién darle seguimiento primero. El alumno y su familia no lo ven." }));
+    box.appendChild(el("div", { class: "sem-sugerido" }, [el("strong", { texto: "Con sus datos sugiero: " + (sug.v ? SEM[sug.v].e + " " + SEM[sug.v].t : "nada todavía") }),
+      el("ul", {}, sug.motivos.map(function (m) { return el("li", { texto: m }); }))]));
+    var elegido = actual ? actual.v : sug.v || "";
+    var botones = el("div", { class: "sem-botones", role: "radiogroup", "aria-label": "Color del semáforo" });
+    Object.keys(SEM).forEach(function (k) {
+      botones.appendChild(el("button", { type: "button", role: "radio", class: "sem-b sem-" + k, "aria-checked": String(k === elegido), onclick: function () {
+        elegido = k; botones.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-checked", "false"); }); this.setAttribute("aria-checked", "true");
+      } }, [SEM[k].e + " " + SEM[k].t]));
+    });
+    var motivo = el("input", { type: "text", maxlength: "200", placeholder: "Por qué (opcional). Ej. Ya entrega sus tareas con la agenda visual.", "aria-label": "Motivo del color" });
+    box.appendChild(el("details", { class: "sem-cambiar" }, [el("summary", { texto: actual ? "Cambiar el color" : "Ponerle color" }), botones, motivo,
+      el("button", { type: "button", class: "boton chico", onclick: function () {
+        if (!elegido) { msg("Elige un color.", true); return; }
+        var s = { v: elegido, t: Date.now() }; if (motivo.value.trim()) s.x = motivo.value.trim();
+        N.panel.ponSemaforo(c, s).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); msg("Semáforo guardado."); })
+          .catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
+      } }, ["Guardar color"])]));
+    var hist = lista(a.semh).sort(function (x, y) { return y.t - x.t; }).slice(1, 6);
+    if (hist.length) box.appendChild(el("p", { class: "suave sem-hist", texto: "Antes: " + hist.map(function (h) { return (SEM[h.v] || {}).e + " " + fecha(h.t); }).join(" · ") }));
+    return box;
+  }
+
+  /* ---------- portafolio profesional ---------- */
+  var storePortafolio = {
+    lista: function () { return N.panel.portafolio(); },
+    guardar: function (id, meta, d) { return N.panel.guardarEvidencia(id, meta, d).then(function () { datos.privado = datos.privado || {}; (datos.privado.portafolio = datos.privado.portafolio || {})[id] = meta; }); },
+    borrar: function (id) { return N.panel.borrarEvidencia(id).then(function () { if (datos.privado && datos.privado.portafolio) delete datos.privado.portafolio[id]; }); },
+    archivo: function (id) { return N.panel.archivoEvidencia(id); }
+  };
+  function vistaPortafolio() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#portafolio"));
+    raiz.appendChild(el("h1", { texto: "🗂️ Mi portafolio" }));
+    var caja = el("div", { class: "portafolio" }); raiz.appendChild(caja);
+    if (!window.TFPortafolio) { caja.appendChild(el("p", { texto: "No se pudo cargar el portafolio. Recarga la página." })); return; }
+    window.TFPortafolio.montar(caja, storePortafolio, window.TF_DOCENTE_DATOS || { nombre: window.TF_DOCENTE || "" });
+  }
+
+  /* ---------- expediente del alumno (hoja imprimible, solo para la maestra) ---------- */
+  var SECCIONES_EXP = [["ctx", "Contexto, gustos y nota"], ["ajustes", "Ajustes razonables"], ["sem", "Semáforo de seguimiento"], ["metas", "Metas"],
+    ["lectura", "Plan de lectura"], ["obs", "Observaciones"], ["act", "Resumen de actividades"], ["alertas", "Veces que pidió ayuda"]];
+  function vistaExpediente(c) {
+    var a = datos.alumnos[c];
+    if (!a) { location.hash = "#alumnos"; return; }
+    raiz.innerHTML = ""; raiz.appendChild(barra(""));
+    raiz.appendChild(el("p", {}, [el("a", { href: "#alumno/" + c, texto: "← Volver al alumno" })]));
+    raiz.appendChild(el("h1", { texto: "📋 Expediente de " + nombreDe(c) }));
+    raiz.appendChild(el("p", { texto: "Junta en una hoja lo que tienes de este alumno: contexto, ajustes razonables, semáforo, metas, plan de lectura y observaciones. Sirve para el expediente físico, para la junta con USAER o para entregarlo al siguiente ciclo." }));
+    raiz.appendChild(el("p", { class: "aviso-sensible", texto: "🔒 Esta hoja tiene datos personales sensibles. Imprímela o guárdala en PDF solo para el expediente, y no la mandes por WhatsApp ni la subas a grupos." }));
+    var nom = el("input", { type: "text", maxlength: "80", value: nombres()[c] || "", placeholder: "Si lo dejas vacío, sale su código" });
+    var ciclo = el("input", { type: "text", maxlength: "20", placeholder: "Ej. 2026-2027" });
+    var nota = el("textarea", { rows: "3", maxlength: "1500", placeholder: "Ej. Acuerdos de la última junta o sugerencias para el siguiente ciclo." });
+    var cajas = el("div", { class: "porta-usos" }, SECCIONES_EXP.map(function (s) {
+      return el("label", { class: "check" }, [el("input", { type: "checkbox", value: s[0], checked: true }), " " + s[1]]);
+    }));
+    raiz.appendChild(el("div", { class: "tarjeta formulario" }, [
+      el("label", { texto: "Nombre que aparece en la hoja" }), nom,
+      el("small", { class: "suave", texto: "El nombre no se sube a internet: solo se imprime." }),
+      el("label", { texto: "Ciclo escolar (opcional)" }), ciclo,
+      el("label", { texto: "Notas para esta hoja (no se guardan)" }), nota,
+      el("fieldset", {}, [el("legend", { texto: "Qué incluir" }), cajas]),
+      el("div", { class: "botones" }, [el("button", { type: "button", class: "boton", onclick: function () {
+        var inc = {}; marcados(cajas).forEach(function (k) { inc[k] = true; });
+        abrirExpediente(c, { nombre: nom.value.trim(), ciclo: ciclo.value.trim(), nota: nota.value.trim(), inc: inc });
+      } }, ["🖨️ Ver e imprimir"])])
+    ]));
+  }
+  function hojaExpediente(c, o) {
+    var a = datos.alumnos[c] || {}, p = datos.perfiles[c] || {}, regs = registros(c), r = resumen(regs), inc = o.inc || {}, h = [];
+    var nombre = o.nombre || "Código " + c, ahora = Date.now();
+    h.push('<header><div class="logo">🌷 Todos Florecemos</div><div class="conf">CONFIDENCIAL</div><h1>Expediente de seguimiento</h1></header>');
+    h.push('<table class="datos"><tr><td rowspan="3" class="emoji">' + esc(p.e || a.e || "🌱") + "</td><th>Alumno</th><td>" + esc(nombre) + "</td><th>Código</th><td>" + c + "</td></tr>" +
+      "<tr><th>Nivel</th><td>" + esc(NIVELES[a.nivel] || "–") + "</td><th>Grupo</th><td>" + esc(a.grupo || "–") + "</td></tr>" +
+      "<tr><th>Alta en el sitio</th><td>" + (a.creado ? esc(fecha(a.creado)) : "–") + "</td><th>Elaborado</th><td>" + esc(fecha(ahora)) + (o.ciclo ? " · ciclo " + esc(o.ciclo) : "") + "</td></tr></table>");
+    if (inc.ctx) {
+      var ctx = (a.ctx || []).map(function (id) { var x = animal("contexto", id); return x ? "<li>" + esc(x.emoji + " " + x.texto) + "</li>" : ""; }).join("");
+      var gus = (a.gus || []).map(function (id) { var x = animal("gustos", id); return x ? esc(x.emoji + " " + x.texto) : ""; }).filter(Boolean).join(" · ");
+      h.push("<h2>Contexto</h2>" + (ctx ? "<ul>" + ctx + "</ul>" : '<p class="vacio">Sin contexto anotado.</p>') +
+        "<p><b>Gustos:</b> " + (gus || "sin anotar") + "</p>" + (a.nota ? "<p><b>Nota:</b> " + esc(a.nota) + "</p>" : ""));
+    }
+    if (inc.ajustes) {
+      var aj = p.ajustes || {}, enSitio = [aj.corta ? "actividades más cortas" : "", aj.voz ? "lectura en voz alta automática" : ""].filter(Boolean).join(", ");
+      h.push("<h2>Ajustes razonables</h2>" + (a.ajr ? '<p class="pre">' + esc(a.ajr) + "</p>" : '<p class="vacio">Sin ajustes anotados.</p>') +
+        "<p><b>En las actividades del sitio:</b> " + (enSitio || "ninguno") + "</p>");
+      var funcionaron = lista(a.obs).filter(function (x) { return x.k === "ajuste"; }).sort(function (x, y) { return x.t - y.t; });
+      if (funcionaron.length) h.push("<p><b>Ajustes que funcionaron:</b></p><ul>" + funcionaron.map(function (x) { return "<li>" + esc(fecha(x.t)) + ": " + esc(x.x) + "</li>"; }).join("") + "</ul>");
+    }
+    if (inc.sem) {
+      var s = a.sem && SEM[a.sem.v] ? a.sem : null, sug = semaforoSugerido(c, a, regs);
+      h.push("<h2>Semáforo de seguimiento</h2>" + (s ? '<p class="sem ' + s.v + '">' + SEM[s.v].e + " <b>" + esc(SEM[s.v].t) + "</b> desde el " + esc(fecha(s.t)) + (s.x ? ". " + esc(s.x) : "") + "</p>" : '<p class="vacio">Sin color asignado.</p>') +
+        "<p><b>Lo que muestran sus datos:</b> " + esc(sug.motivos.join(" ")) + "</p>");
+      var sh = lista(a.semh).sort(function (x, y) { return x.t - y.t; });
+      if (sh.length > 1) h.push("<table><tr><th>Fecha</th><th>Color</th><th>Motivo</th></tr>" + sh.map(function (x) { return "<tr><td>" + esc(fecha(x.t)) + "</td><td>" + ((SEM[x.v] || {}).e || "") + " " + esc((SEM[x.v] || {}).t || "") + "</td><td>" + esc(x.x || "") + "</td></tr>"; }).join("") + "</table>");
+    }
+    if (inc.metas) {
+      var metas = lista(a.metas).sort(function (x, y) { return x.t - y.t; });
+      h.push("<h2>Metas</h2>" + (metas.length ? "<table><tr><th>Meta</th><th>Cómo se mide</th><th>Avance</th><th>Estado</th><th>Fechas</th></tr>" + metas.map(function (m) {
+        var e = estadoMeta(m, regs);
+        return "<tr><td>" + esc(m.x) + "</td><td>" + esc(TIPOS_META[m.k] || m.k) + "</td><td>" + (m.k === "manual" ? "–" : e.av.v + " de " + e.av.n) + "</td><td>" +
+          (e.av.ok ? "✅ Lograda" : e.vencida ? "⏰ Vencida" : "🎯 En proceso") + "</td><td>Desde " + esc(fecha(m.t)) + (m.f ? "<br>Límite " + esc(fecha(m.f)) : "") + "</td></tr>";
+      }).join("") + "</table>" : '<p class="vacio">Sin metas.</p>'));
+    }
+    if (inc.lectura) {
+      var L = a.lectura || {}, nv = function (id) { var x = LEER.niveles.find(function (n) { return n.id === id; }); return x ? x.emoji + " " + x.titulo : id; };
+      var lh = lista(L.h).sort(function (x, y) { return x.t - y.t; });
+      h.push("<h2>Plan de lectura</h2>" + (L.n ? "<p>Escalón actual: <b>" + esc(nv(L.n)) + "</b>.</p>" : '<p class="vacio">Sin escalón de lectura.</p>') +
+        (lh.length ? "<table><tr><th>Fecha</th><th>Escalón</th><th>Lectura en voz alta</th><th>Nota</th></tr>" + lh.map(function (x) {
+          var suma = (x.r || []).reduce(function (t, v) { return t + v; }, 0), n = (x.r || []).filter(Boolean).length;
+          return "<tr><td>" + esc(fecha(x.t)) + "</td><td>" + esc(nv(x.n)) + "</td><td>" + (n ? suma + " de " + n * 3 : "–") + "</td><td>" + esc(x.x || "") + "</td></tr>";
+        }).join("") + "</table>" : ""));
+    }
+    if (inc.obs) {
+      var obs = lista(a.obs).sort(function (x, y) { return x.t - y.t; });
+      h.push("<h2>Observaciones</h2>" + (obs.length ? "<table><tr><th>Fecha</th><th>Tipo</th><th>Observación</th></tr>" + obs.map(function (x) {
+        return "<tr><td>" + esc(fecha(x.t)) + "</td><td>" + esc((TIPOS_OBS[x.k || ""] || "").replace(/^\S+\s/, "")) + "</td><td>" + esc(x.x) + "</td></tr>";
+      }).join("") + "</table>" : '<p class="vacio">Sin observaciones.</p>'));
+    }
+    if (inc.act) {
+      var mes = resumen(regs.filter(function (x) { return x.t >= ahora - 30 * 86400000; })), porTipo = {};
+      regs.forEach(function (x) { var k = (x.a || "").split(":")[0]; porTipo[k] = (porTipo[k] || 0) + 1; });
+      h.push("<h2>Resumen de actividades</h2>" + (regs.length ? "<p>En total: <b>" + r.n + "</b> actividades" + (r.pct != null ? ", " + r.pct + " % de aciertos" : "") + ", " + r.est + " estrellas en promedio. Última: " + esc(fecha(r.ultimo)) +
+        ".<br>Últimos 30 días: <b>" + mes.n + "</b> actividades" + (mes.pct != null ? ", " + mes.pct + " % de aciertos" : "") + ".</p><p><b>Qué practica:</b> " +
+        Object.keys(porTipo).sort(function (x, y) { return porTipo[y] - porTipo[x]; }).map(function (k) { return esc(TIPOS[k] || k) + " (" + porTipo[k] + ")"; }).join(", ") + "</p>" : '<p class="vacio">Todavía no hay actividades con su código.</p>'));
+    }
+    if (inc.alertas) {
+      var als = alertasDe(c).slice().reverse();
+      if (als.length) h.push("<h2>Veces que pidió ayuda</h2><ul>" + als.map(function (x) { return "<li>" + esc(fechaHora(x.t)) + ": " + esc(MOTIVOS[x.m] || x.m) + (x.v ? " (atendida el " + esc(fecha(x.v)) + ")" : " (pendiente)") + "</li>"; }).join("") + "</ul>");
+    }
+    if (o.nota) h.push('<h2>Notas</h2><p class="pre">' + esc(o.nota) + "</p>");
+    h.push('<div class="firmas"><div>' + esc(window.TF_DOCENTE || "Maestra") + "<br><small>Docente de inclusión</small></div><div>Docente de grupo</div><div>Vo. Bo.</div></div>");
+    return '<article class="hoja">' + h.join("") + "</article>";
+  }
+  function abrirExpediente(c, o) {
+    var v = window.open("", "_blank");
+    if (!v) { msg("Permite las ventanas emergentes para ver el expediente.", true); return; }
+    var css = "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#2f2840;max-width:780px;margin:0 auto;padding:18px;font-size:13px}" +
+      "header{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:3px solid #e8dcff;padding-bottom:6px}.logo{font-weight:800;color:#8f66e0}.conf{font-weight:800;font-size:11px;letter-spacing:2px;border:2px solid #c0392b;color:#c0392b;border-radius:6px;padding:2px 8px}" +
+      "h1{grid-column:1/3;font-size:22px;margin:6px 0 0}h2{font-size:15px;margin:16px 0 6px;color:#6b48b8;border-bottom:1px solid #e8dcff;padding-bottom:2px;page-break-after:avoid}" +
+      "table{border-collapse:collapse;width:100%;margin:4px 0}th,td{border:1px solid #ddd3ee;padding:4px 6px;text-align:left;vertical-align:top}th{background:#f6f0ff;font-weight:700}" +
+      ".datos{margin-top:10px}.datos .emoji{font-size:40px;text-align:center;width:60px}.pre{white-space:pre-wrap}.vacio{color:#8a809c;font-style:italic}" +
+      ".sem{padding:6px 10px;border-radius:10px}.sem.verde{background:#d9f5e3}.sem.amarillo{background:#fff3bf}.sem.rojo{background:#ffd9d9}ul{margin:4px 0;padding-left:20px}" +
+      ".firmas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;text-align:center}.firmas div{border-top:1px solid #555;padding-top:4px}tr{page-break-inside:avoid}@media print{body{padding:0}}";
+    v.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><title>Expediente " + c + "</title><style>" + css + "</style></head><body>" + hojaExpediente(c, o) +
+      "<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>");
+    v.document.close();
   }
 
   /* ---------- buzón ---------- */
@@ -1294,6 +1479,8 @@
     else if (h === "#material") vistaMaterial();
     else if (h === "#buzon") vistaBuzon();
     else if (h === "#mimaterial") vistaMiMaterial();
+    else if (h === "#portafolio") vistaPortafolio();
+    else if ((m = h.match(/^#expediente\/([A-Z0-9]{6})/))) vistaExpediente(m[1]);
     else if (h === "#contexto") vistaContexto();
     else if (h === "#examen" || h.indexOf("#examen/") === 0) vistaExamen(h.slice(8));
     else if (h === "#proyectar") vistaProyectar();

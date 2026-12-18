@@ -412,6 +412,7 @@ def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
         for u in LSM["unidades"]:
             act[f"lsm:{u['n']}"] = {"t": f"Señas {u['n']}: {u['titulo']}", "n": "todos", "k": "lsm", "u": f"lsm-{u['n']}.html"}
         partes.append(f"window.TF_DOCENTE={j(DOCENTE.get('nombre', ''))};")
+        partes.append(f"window.TF_DOCENTE_DATOS={j({'nombre': DOCENTE.get('nombre', ''), 'titulo': DOCENTE.get('titulo', ''), 'lugar': DOCENTE.get('lugar', '')})};")
         partes.append("window.TF_LEER=" + j({
             "niveles": [{k: n[k] for k in ("id", "emoji", "titulo", "lema", "preguntas")} for n in LEER["niveles"]],
             "actividades": [{"n": x["nivel"], "e": x["emoji"], "t": x["titulo"], "q": x["que"], "aj": x["ajuste"], "j": x.get("juego", "")} for x in LEER["actividades"]],
@@ -748,16 +749,62 @@ def alumnos():
 
 
 def acerca():
+    """Perfil profesional de la maestra (perfil: en sitio.yaml). Lo que falta sale como «pronto»."""
+    P = SITIO.get("perfil") or {}
+    pronto = '<p class="pronto-dato">🌱 Pronto lo agrego aquí.</p>'
+
+    def lista_formacion(xs, a, b, c):
+        filas = []
+        for x in xs or []:
+            extra = " · ".join(esc(str(x.get(k))) for k in (b, c) if x.get(k))
+            filas.append(f'<li><strong>{esc(x.get(a, ""))}</strong>{"<br><span class=suave>" + extra + "</span>" if extra else ""}</li>')
+        return f'<ul class="perfil-lista">{"".join(filas)}</ul>' if filas else pronto
+
+    contacto = P.get("contacto") or {}
+    datos_c = []
+    if contacto.get("correo"):
+        datos_c.append(f'<li>✉️ <a href="mailto:{esc(contacto["correo"])}">{esc(contacto["correo"])}</a></li>')
+    if contacto.get("telefono"):
+        datos_c.append(f'<li>📞 {esc(contacto["telefono"])}</li>')
+    if contacto.get("horario"):
+        datos_c.append(f'<li>🕑 {esc(contacto["horario"])}</li>')
+    areas = "".join(f'<div class="perfil-area"><span aria-hidden="true">{a["emoji"]}</span><h3>{esc(a["titulo"])}</h3><p>{esc(a["texto"])}</p></div>'
+                    for a in P.get("areas") or [])
+    trabajos = "".join(f'<li><a href="{esc(t["enlace"])}"><strong>{esc(t["titulo"])}</strong></a><br>{esc(t["texto"])}</li>'
+                       for t in P.get("trabajos") or [])
+    cedula = f'<p class="dato">Cédula profesional: {esc(P["cedula"])}</p>' if P.get("cedula") else ""
+    frase = f'<p class="perfil-frase">«{esc(P["frase"].strip("«»"))}»</p>' if P.get("frase") else ""
     cuerpo = f"""
-<section class="tarjeta acerca" style="margin-top:2rem">
+<section class="tarjeta acerca perfil-cabeza" style="margin-top:2rem">
   {foto()}
   <div>
     <h1>{esc(DOCENTE['nombre'])}</h1>
     <p class="dato">{esc(DOCENTE['titulo'])} · {esc(DOCENTE['lugar'])}</p>
+    {frase}
     {md(DOCENTE['presentacion'])}
   </div>
+</section>
+<section class="tarjeta perfil-bloque"><h2>🎯 Especialidad</h2><p>{esc(P.get("especialidad", ""))}</p></section>
+<div class="perfil-dos">
+  <section class="tarjeta perfil-bloque"><h2>🎓 Formación</h2>{lista_formacion(P.get("formacion"), "titulo", "lugar", "anio")}{cedula}</section>
+  <section class="tarjeta perfil-bloque"><h2>🏫 Experiencia</h2>{lista_formacion(P.get("experiencia"), "puesto", "lugar", "periodo")}</section>
+</div>
+<section class="perfil-bloque"><h2>🧰 Lo que trabajo</h2><div class="perfil-areas">{areas}</div></section>
+<section class="tarjeta perfil-bloque"><h2>📚 Publicaciones y proyectos</h2><ul class="perfil-lista">{trabajos}</ul></section>
+<section class="tarjeta perfil-bloque"><h2>📜 Cursos y constancias</h2>{lista_formacion(P.get("cursos"), "titulo", "lugar", "anio")}</section>
+<section class="tarjeta perfil-bloque perfil-contacto"><h2>💬 Contacto</h2>
+  {f'<ul class="perfil-lista">{"".join(datos_c)}</ul>' if datos_c else pronto}
+  <p>Si tienes una duda sobre tu hija o tu hijo, también puedes escribirme en el buzón. Solo yo leo los mensajes.</p>
+  <p class="botones"><a class="boton" href="buzon.html">📬 Buzón de dudas</a></p>
 </section>"""
-    return pagina("acerca.html", "Conóceme", cuerpo, f"{DOCENTE['nombre']}, {DOCENTE['titulo']} en {DOCENTE['lugar']}.")
+    persona = {"@context": "https://schema.org", "@type": "Person", "name": DOCENTE["nombre"], "jobTitle": DOCENTE["titulo"],
+               "address": {"@type": "PostalAddress", "addressLocality": DOCENTE["lugar"].split(",")[0].strip(), "addressRegion": "Zacatecas", "addressCountry": "MX"},
+               "knowsAbout": [a["titulo"] for a in P.get("areas") or []], "url": f"{SITIO['url']}/acerca.html"}
+    if DOCENTE.get("foto"):
+        persona["image"] = f"{SITIO['url']}/{DOCENTE['foto']}"
+    cuerpo += '<script type="application/ld+json">' + json.dumps(persona, ensure_ascii=False).replace("</", "<\\/") + '</script>'
+    return pagina("acerca.html", "Perfil de la maestra", cuerpo,
+                  f"{DOCENTE['nombre']}, {DOCENTE['titulo'].lower()} en {DOCENTE['lugar']}: formación, especialidad, proyectos y contacto.")
 
 
 def filtros(nombre, opciones):
@@ -1350,7 +1397,7 @@ def actividades_pagina():
 def panel_pagina():
     cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
     return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
-                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "panel.js"))
+                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "portafolio.js", "panel.js"))
 
 
 def pagina_md(nombre, archivo, reemplazos=None):

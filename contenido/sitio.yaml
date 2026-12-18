@@ -26,6 +26,59 @@ docente:
     para que las familias sepan cómo apoyar en casa y para compartir con otros maestros
     lo que funciona en el aula.
 
+# Perfil profesional (página acerca.html, «Conóceme»). Lo vacío sale como «Pronto lo agrego aquí».
+# Para llenar un dato, escríbelo entre las comillas. Las listas llevan un guion por renglón.
+perfil:
+  frase: "Cada quien a su ritmo, todos juntos."
+  especialidad: >-
+    Inclusión educativa en preescolar, primaria y secundaria: ajustes razonables, Diseño Universal
+    para el Aprendizaje y apoyo a alumnos con discapacidad o con barreras para aprender y participar.
+  # Formación: titulo, lugar (escuela o institución) y anio. Deja lugar o anio vacíos si aún no los tienes.
+  formacion:
+    - titulo: Licenciatura en Inclusión Educativa
+      lugar: ""
+      anio: ""
+  # Cédula profesional: solo el número, si la maestra quiere mostrarlo.
+  cedula: ""
+  # Experiencia: puesto, lugar (sin nombre de escuela si prefiere) y periodo.
+  experiencia: []
+  # Cursos, diplomados y constancias que quiera mostrar en público.
+  cursos: []
+  areas:
+    - emoji: "🧩"
+      titulo: Diseño Universal para el Aprendizaje
+      texto: Planear una sola clase con varias formas de aprender, de participar y de demostrar lo aprendido.
+    - emoji: "📖"
+      titulo: Comprensión lectora
+      texto: "Lectura por escalones: literal, inferencial y crítica, con temas que les interesan a los alumnos."
+    - emoji: "📱"
+      titulo: Tecnología que incluye
+      texto: Apps revisadas y funciones que ya trae el celular para leer, escuchar y comunicarse.
+    - emoji: "🤟"
+      titulo: Comunicación
+      texto: Lengua de Señas Mexicana básica, pictogramas y tableros de comunicación.
+    - emoji: "🤝"
+      titulo: Trabajo con familias
+      texto: Guías sencillas, acuerdos y seguimiento en casa para que el apoyo no se quede en la escuela.
+    - emoji: "🌱"
+      titulo: Proyectos con la comunidad
+      texto: Aprendizaje en el servicio, como el huerto escolar «Sembrando salud».
+  # Publicaciones y proyectos: titulo, texto y enlace (una página del sitio o un PDF de Material).
+  trabajos:
+    - titulo: "Libro: Tecnología que incluye"
+      texto: Guía para elegir apps y usar la accesibilidad del celular con alumnos que lo necesitan.
+      enlace: material/tecnologia-que-incluye.pdf
+    - titulo: "Tesis: las TICCAD como estrategia inclusiva para la comprensión lectora"
+      texto: Investigación-acción con un grupo de segundo de secundaria. Sus hallazgos guían la sección «Leer para comprender».
+      enlace: leer.html
+    - titulo: "Proyecto: Sembrando salud"
+      texto: Huerto escolar con alumnos, familias y maestros, diseñado para un Centro de Atención Múltiple.
+      enlace: docentes.html#sembrando-salud
+  contacto:
+    correo: ""
+    telefono: ""
+    horario: ""
+
 # Correo para dudas o para pedir que se borren datos (aviso de privacidad). Vacío = "con la maestra".
 contacto: ""
 
