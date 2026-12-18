@@ -48,11 +48,13 @@ def registrar(b):
     if not any(t[0] == "caja.html" for t in principales):
         principales.insert(1, ("caja.html", "🧰", "Caja de herramientas",
                                "Ajustes para copiar, formatos en Word, guías por condición, fechas y rúbricas DUA.", "menta"))
-        # Para no pasar de 6 tarjetas grandes, «Tecnología que incluye» baja a «Ver más».
-        for t in list(principales):
-            if t[0] == "apps.html" and len(principales) > 6:
-                principales.remove(t)
-                mas.insert(0, t)
+        # Para no pasar de 6 tarjetas grandes baja a «Ver más» «Tecnología que incluye» y, si hace falta,
+        # «Material» (que también está en el menú de arriba).
+        for h in ("apps.html", "material.html"):
+            for t in list(principales):
+                if t[0] == h and len(principales) > 6:
+                    principales.remove(t)
+                    mas.insert(0, t)
     b.PADRE["caja.html"] = "docentes.html"
     b.NOMBRE_PAGINA["caja.html"] = "Caja de herramientas"
     for s in SECCIONES:
