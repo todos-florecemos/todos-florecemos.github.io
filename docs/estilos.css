@@ -1215,3 +1215,53 @@ html.contraste .ctx-escala button[aria-checked="true"] { background: #000; color
 .examen .ex-glosario dt { font-weight: 700; margin-top: .8rem; }
 .examen .ex-glosario dd { margin: .2rem 0 0; line-height: 1.6; }
 .examen input[type=search] { font: inherit; padding: .5rem; border-radius: 10px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); width: 100%; max-width: 26rem; }
+
+/* Planeación rápida (planear.html) */
+.pl-num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--amarillo);border:2px solid var(--amarillo-f);font-size:.85em;font-weight:800;margin-right:.3rem}
+.pl-form h2{font-size:1.1rem;margin:1.1rem 0 .3rem}
+.pl-form h2:first-child{margin-top:0}
+.pl-temas{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:.6rem 0}
+.pl-tema{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;padding:.7rem .8rem;border-radius:16px;border:2px solid var(--borde);background:var(--tarjeta);color:var(--texto);font:inherit;cursor:pointer;min-height:48px}
+.pl-tema .emoji{font-size:1.6rem;line-height:1}
+.pl-tema small{color:var(--suave);font-size:.78rem}
+.pl-tema[aria-pressed="true"]{background:var(--amarillo);border-color:var(--amarillo-f);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.pl-tema:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.pl-necesidades{margin:1rem 0}
+.pl-necesidades summary{cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
+.pl-nec-lista{display:grid;gap:.4rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pl-nec{display:flex;align-items:center;gap:.4rem;padding:.45rem .6rem;border:2px solid var(--borde);border-radius:12px;background:var(--tarjeta);cursor:pointer}
+.pl-nec input{width:1.2rem;height:1.2rem}
+.pl-falta{text-align:center;font-weight:700;min-height:1.2em}
+.pl-aviso{text-align:center;min-height:1.2em;font-weight:700}
+.pl-hoja{scroll-margin-top:1rem}
+.pl-hoja:focus{outline:none}
+.pl-hoja.editando{outline:3px dashed var(--amarillo-f);outline-offset:4px}
+.pl-cab h2{margin:0 0 .3rem}
+.pl-datos{display:flex;gap:1.5rem;flex-wrap:wrap;color:var(--suave);margin:.3rem 0 0}
+.pl-proposito{font-size:1.05rem;background:var(--fondo);border-radius:14px;padding:.6rem .8rem}
+.pl-momentos{display:grid;gap:.7rem}
+@media(min-width:820px){.pl-momentos{grid-template-columns:1fr 1.6fr 1fr}}
+.pl-bloque{margin:.8rem 0}
+.pl-momentos .pl-bloque{margin:0;padding:.7rem .9rem;border-radius:16px}
+.pl-bloque h3{display:flex;align-items:center;gap:.3rem;margin:0 0 .4rem;font-size:1.1rem}
+.pl-min{margin-left:auto;font-size:.8rem;background:var(--tarjeta);border-radius:999px;padding:.1rem .55rem;border:1px solid var(--borde)}
+.pl-bloque ol,.pl-bloque ul{padding-left:1.2rem;margin:.3rem 0}
+.pl-bloque li{margin:.25rem 0}
+.pl-otra{margin-top:.3rem}
+.pl-evidencia{border-left:5px solid var(--menta-f);padding:.4rem .7rem;background:var(--menta);border-radius:0 12px 12px 0}
+.pl-rec-rejilla{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pl-rec-rejilla h4,.pl-dua h4,.pl-ajuste h4{margin:.3rem 0;font-size:.98rem}
+.pl-recursos{list-style:none;padding:0!important}
+.pl-recursos a{display:inline-block;padding:.2rem 0;font-weight:700}
+.pl-dua{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pl-dua-c{border-radius:14px;padding:.5rem .8rem}
+.pl-ajuste{border:2px solid var(--borde);border-radius:14px;padding:.4rem .8rem;margin:.4rem 0}
+.pl-pie{text-align:right;font-size:.8rem;margin-top:1rem}
+@media print{
+  body.imprime-plan main > *:not(#pl-resultado){display:none!important}
+  body.imprime-plan .pl-hoja{box-shadow:none;border:0;padding:0;outline:0}
+  body.imprime-plan .pl-hoja a{color:#000;text-decoration:none}
+  body.imprime-plan .pl-momentos{grid-template-columns:1fr}
+  body.imprime-plan .pl-bloque,body.imprime-plan .pl-ajuste,body.imprime-plan .pl-dua-c{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body.imprime-plan{font-size:11pt}
+}
