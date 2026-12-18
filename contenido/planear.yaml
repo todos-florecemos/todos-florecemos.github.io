@@ -1,0 +1,807 @@
+# Planeación rápida (planear.html): el maestro elige nivel, tema, tiempo y necesidades del grupo,
+# y la página arma una sesión con inicio, desarrollo y cierre, juegos del sitio, fichas para imprimir y opciones DUA.
+# Cada tema: campo formativo (Plan de Estudio 2022), dua {motivar, presentar, expresar} y una entrada por nivel con:
+#   proposito, inicio [2 ideas], desarrollo [pasos], cierre [2 ideas], evidencia, juegos [tipo:id], casa (misión opcional),
+#   fichas [archivo de material.yaml], paginas [[enlace, texto]], sin_internet.
+# build.py revisa que existan los juegos, las fichas y las páginas. Cuidado con ": " dentro de listas: entrecomillar.
+
+intro: "Elige el nivel, el tema y cuánto dura tu clase. Te armo una sesión con inicio, desarrollo y cierre, juegos de este sitio para proyectar, fichas para imprimir y opciones para que todo el grupo participe. Puedes cambiar cualquier texto antes de imprimirla."
+
+campos:
+  lenguajes: ["🗣️", "Lenguajes"]
+  saberes: ["🔬", "Saberes y pensamiento científico"]
+  etica: ["🌎", "Ética, naturaleza y sociedades"]
+  humano: ["🤝", "De lo humano y lo comunitario"]
+
+# Se agregan a cualquier sesión.
+siempre:
+  - "Escribe en el pizarrón la agenda de la clase con dibujos sencillos y ve palomeando cada parte."
+  - "Da las instrucciones de una en una, dichas y escritas, y pide a un alumno que las repita con sus palabras."
+  - "Si un alumno se equivoca, pregúntale cómo llegó a su respuesta antes de corregir."
+
+sin_internet: "Si no hay señal, abre antes los juegos en tu celular (quedan guardados) o lleva la ficha impresa. Las actividades de inicio y cierre funcionan solo con pizarrón."
+
+temas:
+- id: emociones
+  emoji: "😊"
+  titulo: Emociones
+  campo: humano
+  dua:
+    motivar:
+      - "Deja que cada quien elija si comparte en voz alta, con un dibujo o solo señalando una carita."
+      - "Usa situaciones del recreo o de la casa que ellos mismos cuenten."
+    presentar:
+      - "Muestra cada emoción con cara, nombre escrito, seña y color."
+      - "Representa tú la emoción con el cuerpo antes de pedirlo a ellos."
+    expresar:
+      - "Aceptan respuestas con dibujo, mímica, pictograma o escritura."
+      - "Ten a la mano el termómetro de emociones para quien no quiere hablar."
+  niveles:
+    preescolar:
+      proposito: "Que reconozcan alegría, tristeza, enojo y miedo en su cara y en la de otros."
+      inicio:
+        - "Muestra cuatro caritas en el pizarrón. Haz una cara y pide que señalen cuál es."
+        - "Canten una canción conocida cambiando la cara en cada estrofa: feliz, triste, enojado."
+      desarrollo:
+        - "Jueguen el memorama de emociones en grupo, proyectado o en tu celular, pasando el turno."
+        - "Cuenta una situación corta (se me cayó el helado) y pregunta cómo se sentiría el personaje."
+        - "Cada niño dibuja una cara de cómo se siente hoy y la pega en la emoción que le toca."
+      cierre:
+        - "Respiren juntos como globo tres veces y cada quien dice o señala cómo se siente ahora."
+        - "Pregunta qué hacemos cuando un amigo está triste y anota dos ideas con dibujo."
+      evidencia: "Señala o nombra la emoción correcta en al menos tres caritas."
+      juegos: ["memorama:emociones", "trivia:como-me-siento"]
+      casa: "misiones:emociones"
+      fichas: ["ficha-respiraciones.pdf", "ficha-termometro-emociones.pdf"]
+      paginas: [["calma.html", "Rincón de calma"], ["cuerpo.html", "Mi cuerpo y mis emociones"]]
+    primaria:
+      proposito: "Que nombren lo que sienten, lo relacionen con lo que pasó y conozcan una forma de calmarse."
+      inicio:
+        - "Escribe EMOCIÓN al centro del pizarrón y arma una lluvia de palabras con lo que dicen."
+        - "Muestra el termómetro de emociones y pide que digan en qué número llegaron hoy."
+      desarrollo:
+        - "Jueguen la trivia ¿Cómo se siente? en parejas: uno lee y el otro responde."
+        - "En equipos, cada uno recibe una situación y la actúa sin palabras; el grupo adivina la emoción."
+        - "Completen en la libreta la frase «Me siento ___ cuando ___ y me ayuda ___»."
+      cierre:
+        - "Pon en orden con el grupo los pasos de «Cuando me enojo» y péguenlos en el salón."
+        - "Cada alumno escribe o dibuja una cosa que lo calma y la comparte con su compañero de al lado."
+      evidencia: "La frase completa en la libreta, con una emoción, una causa y una estrategia."
+      juegos: ["trivia:como-me-siento", "ordena:calma", "memorama:emociones"]
+      casa: "misiones:emociones"
+      fichas: ["ficha-termometro-emociones.pdf"]
+      paginas: [["calma.html", "Rincón de calma"], ["cuentos.html", "Cuentos sociales"]]
+    secundaria:
+      proposito: "Que distingan emoción, pensamiento y conducta, y armen un plan propio para momentos difíciles."
+      inicio:
+        - "Pregunta qué emoción sienten antes de un examen y anota las respuestas sin juzgar."
+        - "Proyecta tres memes de emociones y pide que digan qué sentimiento hay detrás de cada uno."
+      desarrollo:
+        - "Jueguen la trivia Entiendo lo que siento con el grupo dividido en dos equipos que se turnan."
+        - "Dibuja en el pizarrón tres columnas: pasó, pensé, hice. Analicen juntos un caso del salón."
+        - "Cada alumno llena su plan para calmarse con el semáforo: qué noto, qué hago, a quién busco."
+      cierre:
+        - "Voluntarios comparten una estrategia que sí les funciona. Hagan una lista del grupo."
+        - "Boleto de salida: una situación en la que podrían usar su plan esta semana."
+      evidencia: "El plan para calmarse lleno con al menos una estrategia en cada color."
+      juegos: ["trivia:emociones-mias", "sopa:emociones", "ordena:calma"]
+      fichas: ["ficha-plan-calma.pdf"]
+      paginas: [["calma.html", "Rincón de calma"]]
+
+- id: convivir
+  emoji: "🤝"
+  titulo: Convivir e incluir a todos
+  campo: humano
+  dua:
+    motivar:
+      - "Partan de algo que pasó en el salón o en el recreo, sin nombrar a nadie."
+      - "Den roles a todos: quien lee, quien anota, quien cuida el tiempo, quien representa."
+    presentar:
+      - "Usa historias con dibujos o cuentos sociales además de la explicación."
+      - "Enseña la seña de las palabras clave (respeto, ayuda, amigo) mientras las dices."
+    expresar:
+      - "Que muestren lo que aprendieron con una dramatización, un cartel o un dibujo."
+      - "Aceptan respuestas en LSM, con pictogramas o señalando."
+  niveles:
+    preescolar:
+      proposito: "Que practiquen pedir turno, compartir y pedir ayuda."
+      inicio:
+        - "Con un títere, muestra a un personaje que quiere jugar pero no sabe cómo pedirlo."
+        - "Juego de la pelota: solo habla quien la tiene. Cada quien dice su nombre y qué le gusta."
+      desarrollo:
+        - "Lean juntos un cuento social y pregunten qué hizo bien el personaje."
+        - "Practiquen por parejas: uno pide un juguete y el otro dice «sí, cuando termine»."
+        - "Jueguen ¿Seguro o peligroso? en grupo para hablar de cuidar a los demás."
+      cierre:
+        - "Cada niño muestra con mímica una forma de ayudar a un amigo."
+        - "Hagan un dibujo grupal de «nuestro salón amable» y cuélguenlo."
+      evidencia: "Pide turno con palabras o con seña durante la actividad en parejas."
+      juegos: ["clasifica:seguro", "memorama:emociones"]
+      fichas: []
+      paginas: [["cuentos.html", "Cuentos sociales"], ["lsm.html", "Manos que hablan"]]
+    primaria:
+      proposito: "Que practiquen cómo unirse a un juego, esperar turno, decir que no y pedir perdón."
+      inicio:
+        - "Pregunta: ¿qué haces cuando quieres jugar y no te invitan? Anota las respuestas."
+        - "Muestra la seña de «amigo» y «ayuda» en LSM y pide que la repitan."
+      desarrollo:
+        - "Reparte las tarjetas de cómo me llevo con los demás, una por equipo."
+        - "Cada equipo lee los pasos de su tarjeta y los actúa frente al grupo."
+        - "El grupo dice qué paso se le olvidó al personaje, si se le olvidó alguno."
+      cierre:
+        - "Jueguen ¿Es verdad? Lengua de señas para hablar de compañeros sordos."
+        - "Cada alumno escribe un compromiso para el recreo de mañana."
+      evidencia: "La dramatización sigue los pasos de la tarjeta."
+      juegos: ["vof:lsm-mitos", "clasifica:semaforo-primaria"]
+      fichas: ["ficha-habilidades-sociales.pdf"]
+      paginas: [["lsm.html", "Manos que hablan"], ["cuentos.html", "Cuentos sociales"]]
+    secundaria:
+      proposito: "Que reconozcan prejuicios sobre la discapacidad y propongan acciones de inclusión en la escuela."
+      inicio:
+        - "Escribe tres frases comunes (pobrecito, está enfermito, no puede) y pregunta qué tienen en común."
+        - "Proyecta la pregunta: ¿cómo sería un día en la escuela si no pudieras oír?"
+      desarrollo:
+        - "Jueguen ¿Es verdad? Todos somos diferentes en dos equipos."
+        - "Clasifiquen en grupo cómo se dice con respeto y comenten por qué cambian las palabras."
+        - "En equipos, cada uno busca una barrera de la escuela (física, de comunicación o de actitud) y propone cómo quitarla."
+      cierre:
+        - "Cada equipo presenta su propuesta en un minuto. El grupo elige una para hacerla de verdad."
+        - "Boleto de salida: una frase que dejarán de usar y por cuál la cambian."
+      evidencia: "La propuesta del equipo nombra una barrera concreta y una acción posible."
+      juegos: ["vof:mitos-inclusion", "clasifica:lsm-respeto", "trivia:lsm-convivir"]
+      fichas: []
+      paginas: [["glosario.html", "Glosario de inclusión"], ["lsm.html", "Manos que hablan"]]
+
+- id: leer
+  emoji: "📖"
+  titulo: Leer y comprender
+  campo: lenguajes
+  dua:
+    motivar:
+      - "Deja que elijan entre dos o tres textos sobre temas que les gustan."
+      - "Lean en voz alta por turnos solo quienes quieran; nadie es obligado a leer frente a todos."
+    presentar:
+      - "Lee tú el texto primero en voz alta mientras ellos siguen con el dedo."
+      - "Acompaña el texto con dibujos de las palabras difíciles en el pizarrón."
+    expresar:
+      - "Que respondan en voz alta, por escrito, con un dibujo o grabando un audio."
+      - "Para quien no escribe aún, preguntas de opción que contesta señalando."
+  niveles:
+    preescolar:
+      proposito: "Que escuchen un cuento y respondan qué pasó, quién estaba y dónde."
+      inicio:
+        - "Muestra la portada de un cuento y pregunta de qué creen que trata."
+        - "Juega a adivinar: describe un animal del cuento sin decir su nombre."
+      desarrollo:
+        - "Lee el cuento en voz alta con voces y gestos, deteniéndote a preguntar qué pasará."
+        - "Jueguen la trivia Leo y comprendo: el charco con todo el grupo; el botón 🔊 lee las preguntas."
+        - "Cada niño dibuja la parte que más le gustó."
+      cierre:
+        - "Con sus dibujos, ordenen en el pizarrón el principio, el medio y el final."
+        - "Pregunta qué hubiera hecho cada uno en lugar del personaje."
+      evidencia: "Responde una pregunta literal (quién, dónde, qué pasó) con palabras o señalando."
+      juegos: ["trivia:comprende-charco", "trivia:comprende-cumple-beto", "trivia:lectura-luna"]
+      casa: "misiones:cuento"
+      fichas: []
+      paginas: [["elige.html", "Cuentos para elegir"], ["cuentos.html", "Cuentos sociales"]]
+    primaria:
+      proposito: "Que respondan preguntas literales e inferenciales sobre un texto corto y den su opinión."
+      inicio:
+        - "Escribe el título del texto y pide que predigan de qué tratará. Anota las predicciones."
+        - "Explica los tres escalones con un ejemplo del día: lo que dice, lo que se adivina, lo que opino."
+      desarrollo:
+        - "Lean juntos el texto. Luego jueguen la trivia de comprensión: cada pregunta trae su escalón."
+        - "Por parejas, inventen una pregunta de cada escalón para otra pareja."
+        - "Revisen las predicciones del inicio: ¿cuáles se cumplieron?"
+      cierre:
+        - "Cada alumno escribe o dice una opinión sobre el texto y por qué."
+        - "Votación rápida con dedos: ¿cuál escalón les costó más? Úsalo para la próxima clase."
+      evidencia: "Contesta bien al menos una pregunta inferencial y da una opinión con una razón."
+      juegos: ["trivia:comprende-huerto", "trivia:comprende-perro-perdido", "trivia:comprende-robot", "trivia:lectura-mercado"]
+      casa: "misiones:cuento"
+      fichas: ["leo-cuentos.pdf"]
+      paginas: [["leer.html", "Leer para comprender"], ["elige.html", "Cuentos para elegir"]]
+    secundaria:
+      proposito: "Que distingan preguntas literales, inferenciales y críticas, y argumenten su postura sobre un texto."
+      inicio:
+        - "Lee en voz alta un titular de noticia y pregunta qué saben y qué no saben solo con eso."
+        - "Proyecta una canción que les guste y pregunta qué quiso decir el autor en una frase."
+      desarrollo:
+        - "Jueguen ¿Qué tipo de pregunta es? para practicar los tres niveles."
+        - "Lean la noticia del agua o el mensaje del grupo y contesten la trivia por equipos."
+        - "Cada equipo escribe una pregunta crítica y otro equipo la responde con argumentos."
+      cierre:
+        - "Pregunta abierta: ¿estás de acuerdo con el texto? Pueden responder por escrito, en audio o en un meme."
+        - "Cada alumno anota en qué escalón se siente fuerte y en cuál necesita practicar."
+      evidencia: "Responde una pregunta crítica con una postura y al menos un argumento del texto."
+      juegos: ["clasifica:niveles-lectura", "trivia:comprende-noticia-agua", "trivia:comprende-mensaje", "trivia:comprende-concierto"]
+      fichas: []
+      paginas: [["leer.html", "Leer para comprender"]]
+
+- id: escribir
+  emoji: "✍️"
+  titulo: Letras y escritura
+  campo: lenguajes
+  dua:
+    motivar:
+      - "Que escriban sobre algo suyo: su nombre, su mascota, su comida favorita."
+      - "Celebra cada avance de la escritura, aunque no esté completa."
+    presentar:
+      - "Muestra la letra grande, en relieve o en el aire, y di su sonido."
+      - "Usa imágenes que empiecen con el sonido que trabajan."
+    expresar:
+      - "Que escriban en la libreta, con letras móviles, en el celular o dictándote."
+      - "Para trazar, permite engrosadores de lápiz o el dedo en arena o en la pantalla."
+  niveles:
+    preescolar:
+      proposito: "Que reconozcan el sonido de las vocales y tracen su forma."
+      inicio:
+        - "Juego del eco: dices una palabra y ellos repiten solo el primer sonido."
+        - "Trazan una vocal en el aire con todo el brazo, luego en la espalda del compañero."
+      desarrollo:
+        - "Jueguen el memorama de las vocales en grupo."
+        - "Practiquen el trazo con el dedo en la pizarra para trazar, proyectada o en tu celular."
+        - "Trabajen las hojas de vocales del cuadernillo ¡Leo y escribo!"
+      cierre:
+        - "Cada niño dice una palabra que empiece con la vocal del día."
+        - "Búsqueda rápida en el salón de objetos que empiecen con esa vocal."
+      evidencia: "Identifica el sonido inicial y traza la vocal siguiendo la guía."
+      juegos: ["memorama:vocales"]
+      fichas: ["leo-vocales.pdf", "leo-trazos.pdf"]
+      paginas: [["leo.html", "¡Leo y escribo!"], ["trazar.html", "Pizarra para trazar"]]
+    primaria:
+      proposito: "Que formen sílabas y palabras con la consonante del día y escriban una oración."
+      inicio:
+        - "Escribe la consonante del día y pide palabras que la tengan. Subraya la sílaba."
+        - "Aplaudan las sílabas de sus nombres y cuenten cuántas tiene cada uno."
+      desarrollo:
+        - "Abre la lección de la letra en ¡Leo y escribo! y lean juntos sílabas y palabras."
+        - "Por parejas, formen palabras nuevas con tarjetas de sílabas en la libreta."
+        - "Cada alumno escribe una oración con una de esas palabras y la ilustra."
+      cierre:
+        - "Pon en orden los pasos para escribir una carta como repaso de la estructura de un texto."
+        - "Voluntarios leen su oración. El grupo cuenta cuántas palabras tiene."
+      evidencia: "Escribe una oración con al menos una palabra de la consonante del día."
+      juegos: ["ordena:carta", "trivia:sinonimos"]
+      fichas: ["leo-consonantes-1.pdf", "leo-consonantes-2.pdf", "leo-trabadas.pdf"]
+      paginas: [["leo.html", "¡Leo y escribo!"], ["trazar.html", "Pizarra para trazar"]]
+    secundaria:
+      proposito: "Que planeen, escriban y revisen un texto corto con un propósito claro (carta, nota o exposición)."
+      inicio:
+        - "Muestra dos mensajes de WhatsApp, uno claro y uno confuso, y pregunta qué los hace distintos."
+        - "Pregunta a quién le escribirían una carta hoy y por qué."
+      desarrollo:
+        - "Pon en orden los pasos para preparar una exposición o escribir una carta."
+        - "Cada alumno hace un borrador de un párrafo sobre un tema que elija."
+        - "Intercambien borradores y anoten una cosa que se entiende bien y una pregunta para el autor."
+      cierre:
+        - "Cada quien corrige una parte de su texto con la sugerencia que recibió."
+        - "Busquen sinónimos para la palabra que más repitieron."
+      evidencia: "El texto tiene propósito, destinatario y una corrección hecha a partir de la revisión."
+      juegos: ["ordena:exposicion", "ordena:carta", "trivia:sinonimos"]
+      fichas: []
+      paginas: [["trazar.html", "Pizarra para trazar"]]
+
+- id: numeros
+  emoji: "🔢"
+  titulo: Números y operaciones
+  campo: saberes
+  dua:
+    motivar:
+      - "Usa cosas que les gustan para contar: balones, estampas, dulces."
+      - "Plantea retos con varias formas de resolver; vale cualquier camino correcto."
+    presentar:
+      - "Muestra cada cantidad con objetos, con dibujo y con número escrito."
+      - "Usa bloques, regletas o fichas en el pizarrón antes de la operación."
+    expresar:
+      - "Que resuelvan con material, con dibujos o con la operación escrita."
+      - "Acepta que expliquen en voz alta su procedimiento en lugar de escribirlo."
+  niveles:
+    preescolar:
+      proposito: "Que cuenten colecciones hasta 10 y relacionen la cantidad con el número."
+      inicio:
+        - "Cuenten juntos con los dedos hasta 10, primero despacio y luego rápido."
+        - "Pon en la mesa varios objetos y pregunta dónde hay más y dónde hay menos."
+      desarrollo:
+        - "Jueguen Cuento hasta 10 en grupo; cada niño pasa a contar una ronda."
+        - "Con material concreto (taparroscas, piedritas), formen la cantidad que dices."
+        - "Trabajen la ficha cuento y trazo: cuentan, repasan el número y lo escriben."
+      cierre:
+        - "Baile de los números: das un número y aplauden o saltan esa cantidad."
+        - "Cada niño muestra con los dedos cuántos años tiene y cuántos hermanos."
+      evidencia: "Cuenta una colección y la relaciona con el número correcto."
+      juegos: ["cuenta:contar-10", "cuenta:contar-dedos", "cuenta:contar-5"]
+      casa: "misiones:baile"
+      fichas: ["ficha-cuento-y-trazo.pdf"]
+      paginas: [["mates.html", "Matemáticas con material"]]
+    primaria:
+      proposito: "Que resuelvan sumas, restas o multiplicaciones con material y expliquen cómo lo hicieron."
+      inicio:
+        - "Cálculo mental en el pizarrón: tres operaciones rápidas que contestan con los dedos."
+        - "Pregunta: si tengo 3 bolsas con 4 canicas, ¿cuántas tengo? Escucha distintos caminos."
+      desarrollo:
+        - "Resuelvan problemas con bloques o regletas en Matemáticas con material, proyectado."
+        - "Jueguen Sumas con balones o Tablas de multiplicar por equipos."
+        - "Trabajen una página del cuadernillo Mis números."
+      cierre:
+        - "Jueguen ¿Par o impar? como repaso rápido."
+        - "Un alumno explica su procedimiento en el pizarrón y otro lo hace de otra forma."
+      evidencia: "Resuelve un problema y explica su procedimiento con material, dibujo u operación."
+      juegos: ["trivia:futbol-sumas", "trivia:tablas", "clasifica:par-impar"]
+      fichas: ["cuadernillo-matematicas.pdf"]
+      paginas: [["mates.html", "Matemáticas con material"]]
+    secundaria:
+      proposito: "Que representen y comparen fracciones y porcentajes en situaciones de la vida diaria."
+      inicio:
+        - "Pregunta qué significa un 50 % de descuento y cuánto pagarían por algo de 200 pesos."
+        - "Dibuja una pizza partida en 8 y pregunta qué fracción queda si se comen 3."
+      desarrollo:
+        - "Usen las fichas algebraicas o regletas de Matemáticas con material para representar fracciones."
+        - "Jueguen Fracciones y porcentajes en dos equipos."
+        - "Cada equipo inventa un problema de descuento o reparto para otro equipo."
+      cierre:
+        - "Boleto de salida: ordena de menor a mayor 1/2, 3/4 y 25 %."
+        - "Discutan dónde vieron porcentajes esta semana (tiendas, celular, calificaciones)."
+      evidencia: "Resuelve un problema de porcentaje y lo explica con un dibujo o una operación."
+      juegos: ["trivia:fracciones", "trivia:videojuegos"]
+      fichas: []
+      paginas: [["mates.html", "Matemáticas con material"]]
+
+- id: dinero
+  emoji: "🪙"
+  titulo: El dinero y la tiendita
+  campo: saberes
+  dua:
+    motivar:
+      - "Que pongan precios a cosas que de verdad compran: dulces, papitas, útiles."
+      - "Juego de roles: unos venden, otros compran, y luego cambian."
+    presentar:
+      - "Usa monedas y billetes de juguete o dibujados en el pizarrón."
+      - "Muestra el precio con número, con monedas dibujadas y dicho en voz alta."
+    expresar:
+      - "Que paguen con monedas, que dibujen las monedas o que escriban la cuenta."
+      - "Acepta el cálculo con los dedos o con calculadora para quien la necesita."
+  niveles:
+    preescolar:
+      proposito: "Que reconozcan monedas y paguen cantidades pequeñas."
+      inicio:
+        - "Muestra monedas de 1, 2, 5 y 10 pesos y pregunta cuál es cuál."
+        - "Pregunta qué compran en la tienda y cuánto cuesta."
+      desarrollo:
+        - "Monten una tiendita en el salón con precios de 1 a 5 pesos."
+        - "Cada niño compra algo pagando con monedas de juguete."
+        - "Usen la tiendita de Matemáticas con material en tu celular para revisar las cuentas."
+      cierre:
+        - "Cada niño cuenta qué compró y con qué moneda pagó."
+        - "Ordenen las monedas de menor a mayor valor."
+      evidencia: "Paga un producto con la moneda correcta."
+      juegos: ["cuenta:contar-10"]
+      fichas: []
+      paginas: [["mates.html", "Matemáticas con material"]]
+    primaria:
+      proposito: "Que sumen precios, paguen y calculen el cambio."
+      inicio:
+        - "Escribe tres precios y pregunta cuánto cuesta comprar los tres."
+        - "Pregunta: si pago con 20 pesos algo de 13, ¿cuánto me regresan?"
+      desarrollo:
+        - "Jueguen Uso el dinero en equipos."
+        - "Hagan la tiendita con lista de precios; uno cobra y da cambio, otro revisa."
+        - "Cada equipo escribe su ticket con lo que compró y el cambio."
+      cierre:
+        - "Pregunta qué harían si les dan mal el cambio."
+        - "Cada alumno resuelve un problema de cambio en su libreta."
+      evidencia: "Calcula bien el cambio en una compra."
+      juegos: ["trivia:monedas"]
+      casa: "misiones:tiendita"
+      fichas: []
+      paginas: [["mates.html", "Matemáticas con material"]]
+    secundaria:
+      proposito: "Que hagan un presupuesto, comparen precios y decidan cómo ahorrar."
+      inicio:
+        - "Pregunta cuánto gastan a la semana en la escuela y en qué."
+        - "Muestra dos precios del mismo producto en distinto tamaño y pregunta cuál conviene."
+      desarrollo:
+        - "Jueguen La tiendita (trivia de secundaria) en equipos."
+        - "Cada alumno arma un presupuesto semanal con ingreso, gastos y ahorro."
+        - "Comparen en parejas: ¿qué gasto podrían recortar?"
+      cierre:
+        - "Cada quien escribe una meta de ahorro y cuántas semanas le tomaría."
+        - "Discutan si conviene comprar a meses sin intereses."
+      evidencia: "El presupuesto cuadra y propone una meta de ahorro realista."
+      juegos: ["trivia:dinero"]
+      casa: "misiones:presupuesto"
+      fichas: []
+      paginas: [["mates.html", "Matemáticas con material"]]
+
+- id: medir
+  emoji: "📏"
+  titulo: Formas, medidas y tiempo
+  campo: saberes
+  dua:
+    motivar:
+      - "Que midan cosas del salón o de su cuerpo, no solo ejercicios del libro."
+      - "Juego de estimar: quien más se acerque gana un aplauso."
+    presentar:
+      - "Usa objetos reales, regla, báscula y un reloj grande de cartón."
+      - "Dibuja y nombra cada figura o unidad en el pizarrón con colores."
+    expresar:
+      - "Que registren con dibujo, tabla o en voz alta."
+      - "Para el reloj, que lo muevan con las manos o lo dibujen."
+  niveles:
+    preescolar:
+      proposito: "Que reconozcan formas y comparen grande, mediano y pequeño."
+      inicio:
+        - "Busquen en el salón cosas redondas, cuadradas y triangulares."
+        - "Ordena tres objetos del más chico al más grande con ayuda del grupo."
+      desarrollo:
+        - "Jueguen Formas y tamaños y Grande y pequeño en grupo."
+        - "Cazadores de formas: cada niño dibuja una cosa del salón con la forma que le toca."
+        - "Pregunta qué hacen de día y qué de noche y jueguen ¿De día o de noche?"
+      cierre:
+        - "Formen figuras con su cuerpo entre varios niños."
+        - "Cada niño nombra una forma que vio hoy."
+      evidencia: "Nombra o señala tres formas y ordena objetos por tamaño."
+      juegos: ["trivia:formas", "trivia:tamanos", "clasifica:dia-noche"]
+      casa: "misiones:formas"
+      fichas: []
+      paginas: [["tiempo.html", "Reloj y calendario"], ["trazar.html", "Pizarra para trazar"]]
+    primaria:
+      proposito: "Que midan longitudes y pesos con unidades y lean la hora en el reloj."
+      inicio:
+        - "Pregunta cuántas cuartas mide el pizarrón. Midan y comparen resultados."
+        - "Pregunta qué hora es y cómo lo saben."
+      desarrollo:
+        - "Jueguen Medir y pesar por parejas."
+        - "Midan con regla tres objetos y anoten en una tabla."
+        - "Practiquen la hora en el reloj arrastrable de Reloj y calendario, proyectado."
+      cierre:
+        - "Cada alumno escribe a qué hora hace tres cosas de su día."
+        - "Comparen: ¿por qué con cuartas salió distinto y con la regla no?"
+      evidencia: "La tabla con tres medidas y la hora escrita de tres actividades."
+      juegos: ["trivia:medidas", "trivia:fracciones-pizza"]
+      casa: "misiones:medir-casa"
+      fichas: ["ficha-agenda-del-dia.pdf"]
+      paginas: [["tiempo.html", "Reloj y calendario"]]
+    secundaria:
+      proposito: "Que calculen perímetros y áreas de espacios reales y conviertan unidades."
+      inicio:
+        - "Pregunta cuántos metros de listón se necesitan para rodear el salón."
+        - "Muestra un plano sencillo del salón y pregunta qué medidas faltan."
+      desarrollo:
+        - "En equipos, midan el salón, la puerta y una ventana con cinta métrica."
+        - "Calculen perímetro y área de cada uno y conviertan de centímetros a metros."
+        - "Cada equipo dibuja el plano a escala en una hoja."
+      cierre:
+        - "Pregunta cuánta pintura se necesitaría para una pared si un litro cubre 10 m²."
+        - "Boleto de salida: una situación de su casa donde se usa el área."
+      evidencia: "El plano con medidas, perímetro y área bien calculados."
+      juegos: ["trivia:fracciones", "trivia:videojuegos"]
+      fichas: []
+      paginas: [["mates.html", "Matemáticas con material"], ["tiempo.html", "Reloj y calendario"]]
+
+- id: seres-vivos
+  emoji: "🌱"
+  titulo: Plantas y animales
+  campo: saberes
+  dua:
+    motivar:
+      - "Lleven una planta, una semilla o un insecto (en frasco) para observar."
+      - "Pregunta por sus mascotas y los animales que ven en su casa o en el campo."
+    presentar:
+      - "Que toquen, huelan y observen con lupa, además de ver la imagen."
+      - "Usa esquemas con dibujo y palabra para las partes y los ciclos."
+    expresar:
+      - "Que registren con dibujo, foto, tabla o explicación oral."
+      - "Acepta que señalen las partes en una lámina en lugar de escribirlas."
+  niveles:
+    preescolar:
+      proposito: "Que distingan lo vivo de lo no vivo y sepan qué necesita una planta."
+      inicio:
+        - "Muestra una piedra y una planta. Pregunta cuál está viva y cómo lo saben."
+        - "Imiten animales de la granja y el grupo adivina cuál es."
+      desarrollo:
+        - "Jueguen ¿Tiene vida o no? en grupo."
+        - "Pongan en orden los pasos para hacer un huerto."
+        - "Siembren un frijol en un vaso con algodón y pónganle nombre."
+      cierre:
+        - "Cada niño dice qué necesita su frijol para crecer."
+        - "Jueguen el memorama de animales de la granja."
+      evidencia: "Clasifica cosas vivas y no vivas y nombra una necesidad de las plantas."
+      juegos: ["clasifica:vivo", "ordena:huerto", "memorama:granja", "vof:animales-chicos"]
+      casa: "misiones:jardin"
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+    primaria:
+      proposito: "Que conozcan las partes de la planta, su ciclo de vida y clasifiquen animales."
+      inicio:
+        - "Dibuja una planta sin raíz y pregunta qué le falta y para qué sirve."
+        - "Pregunta qué animal tiene plumas, cuál tiene escamas y cuál pelo."
+      desarrollo:
+        - "Jueguen Las plantas y Planto una semilla por equipos."
+        - "Clasifiquen animales en mamífero, ave o pez y anoten un ejemplo de su región."
+        - "Observen una planta real y dibujen sus partes con nombre."
+      cierre:
+        - "Pon en orden el ciclo de la mariposa con el grupo."
+        - "Cada alumno explica a su compañero una parte de la planta."
+      evidencia: "El dibujo de la planta con al menos cuatro partes nombradas."
+      juegos: ["trivia:plantas", "ordena:semilla", "clasifica:animales-grupos", "ordena:mariposa"]
+      casa: "misiones:jardin"
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+    secundaria:
+      proposito: "Que diseñen un experimento sencillo con plantas y registren resultados."
+      inicio:
+        - "Pregunta: ¿una planta crece igual a la luz que en la oscuridad? Anota sus hipótesis."
+        - "Muestra el huerto de la escuela (o una foto) y pregunta qué se podría investigar ahí."
+      desarrollo:
+        - "Pongan en orden los pasos para hacer un experimento."
+        - "En equipos, planeen un experimento con dos plantas: qué cambian, qué miden y cada cuándo."
+        - "Hagan la tabla de registro en la libreta para dos semanas."
+      cierre:
+        - "Cada equipo presenta su hipótesis en una frase."
+        - "Lean juntos el huerto de la escuela (trivia de comprensión) como cierre."
+      evidencia: "El plan del experimento con hipótesis, variable y tabla de registro."
+      juegos: ["ordena:experimento", "trivia:comprende-huerto", "memorama:laboratorio"]
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+
+- id: cuerpo
+  emoji: "🧍"
+  titulo: Mi cuerpo y la salud
+  campo: saberes
+  dua:
+    motivar:
+      - "Parte de lo que hacen todos los días: comer, lavarse, dormir, jugar."
+      - "Que muevan el cuerpo durante la clase, no solo al final."
+    presentar:
+      - "Señala las partes en tu propio cuerpo mientras las nombras y muestras su seña."
+      - "Usa la figura interactiva del cuerpo y pictogramas de los pasos de higiene."
+    expresar:
+      - "Que señalen, actúen, dibujen o escriban."
+      - "Para la rutina de higiene, que la ordenen con tarjetas en lugar de escribirla."
+  niveles:
+    preescolar:
+      proposito: "Que nombren partes del cuerpo y sigan los pasos para lavarse las manos."
+      inicio:
+        - "Canten una canción de las partes del cuerpo tocándose cada una."
+        - "Pregunta para qué sirven los ojos, las orejas y las manos."
+      desarrollo:
+        - "Toquen el cuerpo en Mi cuerpo y mis emociones, proyectado, y repitan nombre y seña."
+        - "Pongan en orden los pasos para lavarse las manos y los dientes."
+        - "Practiquen el lavado de manos de verdad, paso a paso."
+      cierre:
+        - "Simón dice con partes del cuerpo."
+        - "Cada niño muestra un paso del lavado de manos con mímica."
+      evidencia: "Nombra o señala cinco partes del cuerpo y sigue el orden del lavado."
+      juegos: ["ordena:manos", "ordena:dientes", "vof:mi-casa"]
+      casa: "misiones:lavar-manos"
+      fichas: []
+      paginas: [["cuerpo.html", "Mi cuerpo y mis emociones"], ["vida-diaria.html", "Vida diaria"]]
+    primaria:
+      proposito: "Que relacionen los sentidos con sus órganos y elijan alimentos para crecer sano."
+      inicio:
+        - "Pon un objeto en una bolsa. Un voluntario lo toca sin ver y adivina qué es."
+        - "Pregunta qué desayunaron hoy y anótalo en el pizarrón."
+      desarrollo:
+        - "Jueguen ¿Con qué sentido? y Para crecer sano por equipos."
+        - "Clasifiquen el desayuno del pizarrón en frutas y verduras, cereales y proteínas."
+        - "Cada alumno dibuja un plato del bien comer con lo que hay en su casa."
+      cierre:
+        - "Sopa de letras de Mi cuerpo como repaso."
+        - "Cada quien propone un cambio pequeño en su lonche."
+      evidencia: "El plato dibujado tiene alimentos de los tres grupos."
+      juegos: ["clasifica:sentidos", "clasifica:sano", "clasifica:frutas-verduras", "sopa:cuerpo"]
+      casa: "misiones:chef"
+      fichas: []
+      paginas: [["cuerpo.html", "Mi cuerpo y mis emociones"]]
+    secundaria:
+      proposito: "Que expliquen cómo funcionan algunos sistemas del cuerpo y distingan mitos de datos sobre salud."
+      inicio:
+        - "Pregunta qué pasa en el cuerpo cuando corren y anota sus ideas."
+        - "Lee tres frases (el agua fría da gripa, hay que dormir 8 horas…) y que voten si son verdad."
+      desarrollo:
+        - "Exploren los órganos en la figura del cuerpo para secundaria, proyectada."
+        - "Jueguen El cuerpo humano y ¿Es verdad? Salud en dos equipos."
+        - "En equipos, cada uno explica un sistema con un esquema en una hoja."
+      cierre:
+        - "Revisen las frases del inicio: ¿cuáles eran mito?"
+        - "Boleto de salida: un hábito que sí cambiarían y por qué."
+      evidencia: "El esquema del equipo explica la función de un sistema con al menos tres órganos."
+      juegos: ["trivia:cuerpo-humano", "vof:cuerpo-sano", "clasifica:sano"]
+      fichas: []
+      paginas: [["cuerpo.html", "Mi cuerpo y mis emociones"]]
+
+- id: planeta
+  emoji: "🌎"
+  titulo: Cuidar el planeta
+  campo: etica
+  dua:
+    motivar:
+      - "Revisen la basura del salón o de la escuela: qué hay y a dónde va."
+      - "Que propongan acciones reales que puedan hacer ellos mismos."
+    presentar:
+      - "Usa objetos reales (botellas, cáscaras, papel) para clasificar."
+      - "Muestra el ciclo del agua con un dibujo grande y flechas de colores."
+    expresar:
+      - "Que muestren lo aprendido con un cartel, una campaña, un video corto o un dibujo."
+      - "Aceptan explicar oralmente o con señas en lugar de escribir."
+  niveles:
+    preescolar:
+      proposito: "Que separen la basura y cuiden el agua en acciones sencillas."
+      inicio:
+        - "Muestra una bolsa con basura limpia (cáscara, papel, botella) y pregunta qué es cada cosa."
+        - "Pregunta para qué usamos el agua en la casa."
+      desarrollo:
+        - "Jueguen ¿Frío o caliente? y platiquen del clima y el sol."
+        - "Separen la basura de la bolsa en dos botes: lo que se pudre y lo que no."
+        - "Pongan en orden los pasos para lavarse las manos cerrando la llave."
+      cierre:
+        - "Cada niño dice una forma de cuidar el agua."
+        - "Hagan juntos un letrero con dibujos para los botes del salón."
+      evidencia: "Separa correctamente tres objetos de basura."
+      juegos: ["clasifica:frio-caliente", "ordena:manos"]
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+    primaria:
+      proposito: "Que clasifiquen residuos y propongan acciones para reducir la basura."
+      inicio:
+        - "Pregunta cuánta basura creen que hace el salón en una semana."
+        - "Muestra una botella de plástico y pregunta cuánto tarda en desaparecer."
+      desarrollo:
+        - "Jueguen ¿A qué bote va? por equipos."
+        - "Jueguen Cuidemos el planeta y anoten las respuestas que más les sorprendieron."
+        - "Cada equipo diseña un cartel con una acción para la escuela."
+      cierre:
+        - "Peguen los carteles en la escuela y elijan una acción para toda la semana."
+        - "Cada alumno escribe un compromiso para su casa."
+      evidencia: "El cartel propone una acción concreta y explica por qué ayuda."
+      juegos: ["clasifica:basura", "trivia:cuidado-planeta"]
+      casa: "misiones:reciclaje"
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+    secundaria:
+      proposito: "Que expliquen el ciclo del agua y las fuentes de energía, y analicen el problema del agua en Zacatecas."
+      inicio:
+        - "Pregunta si en su casa han tenido días sin agua y por qué creen que pasa."
+        - "Muestra el recibo de luz de una casa (sin datos) y pregunta de dónde viene esa energía."
+      desarrollo:
+        - "Pongan en orden el ciclo del agua y clasifiquen energías renovables y no renovables."
+        - "Lean la noticia del agua y contesten la trivia en equipos."
+        - "Cada equipo propone una acción para ahorrar agua o energía en la escuela, con datos."
+      cierre:
+        - "Presenten las propuestas en un minuto y voten por una."
+        - "Boleto de salida: un dato nuevo que aprendieron y a quién se lo contarían."
+      evidencia: "La propuesta usa al menos un dato del texto o del juego."
+      juegos: ["ordena:ciclo-agua", "clasifica:energia", "trivia:comprende-noticia-agua"]
+      fichas: []
+      paginas: [["ciencia.html", "Pequeños científicos"]]
+
+- id: cuidarme
+  emoji: "🛡️"
+  titulo: Me cuido y pido ayuda
+  campo: humano
+  dua:
+    motivar:
+      - "Usa situaciones cercanas: la calle de la escuela, el recreo, el celular."
+      - "Cuida que nadie tenga que contar algo personal frente al grupo."
+    presentar:
+      - "Usa el semáforo (verde, amarillo, rojo) con dibujos y palabras."
+      - "Representa las situaciones con títeres o dramatizaciones."
+    expresar:
+      - "Que respondan con tarjetas de colores, señalando, actuando o por escrito."
+      - "Ofrece una caja de dudas anónimas para quien no quiera preguntar en voz alta."
+  niveles:
+    preescolar:
+      proposito: "Que distingan situaciones seguras y peligrosas y sepan a quién pedir ayuda."
+      inicio:
+        - "Muestra el semáforo y pregunta qué significa cada color en la calle."
+        - "Pregunta quiénes son los adultos que los cuidan en la escuela."
+      desarrollo:
+        - "Jueguen ¿Seguro o peligroso? y Semáforo: ¿estoy seguro? en grupo."
+        - "Pongan en orden los pasos para cruzar la calle."
+        - "Practiquen con un títere cómo decir «no» y buscar a un adulto."
+      cierre:
+        - "Cada niño dice o señala a quién le pediría ayuda."
+        - "Jueguen Me cuido con el grupo."
+      evidencia: "Clasifica tres situaciones con el color correcto del semáforo."
+      juegos: ["clasifica:seguro", "clasifica:semaforo-chicos", "ordena:cruzar", "trivia:seguridad"]
+      fichas: []
+      paginas: [["cuentos.html", "Cuentos sociales"]]
+    primaria:
+      proposito: "Que reconozcan señales de riesgo y sepan cómo pedir ayuda."
+      inicio:
+        - "Pregunta qué harían si un desconocido les ofrece un dulce a la salida."
+        - "Dibuja el semáforo y pide ejemplos de cada color."
+      desarrollo:
+        - "Jueguen Semáforo del riesgo por equipos."
+        - "Cada equipo recibe una situación y la representa con un final seguro."
+        - "Hagan juntos la lista de adultos de confianza en la escuela y en casa."
+      cierre:
+        - "Pon en orden con el grupo los pasos de «Resuelvo un problema»."
+        - "Cada alumno escribe o dibuja a sus tres adultos de confianza."
+      evidencia: "Identifica la señal de riesgo y la acción segura en una situación."
+      juegos: ["clasifica:semaforo-primaria", "trivia:seguridad"]
+      fichas: []
+      paginas: [["cuentos.html", "Cuentos sociales"]]
+    secundaria:
+      proposito: "Que tomen decisiones seguras en internet y en situaciones de riesgo, y sepan a dónde acudir."
+      inicio:
+        - "Pregunta cuántas apps usan y si saben quién ve lo que publican."
+        - "Lee un mensaje sospechoso inventado (ganaste un celular) y pregunta qué harían."
+      desarrollo:
+        - "Jueguen Me cuido en internet y Semáforo del riesgo: decisiones."
+        - "Lean El mensaje del grupo y contesten la trivia en parejas."
+        - "En equipos, hagan una guía de cinco reglas para cuidarse en redes."
+      cierre:
+        - "Cada equipo comparte su regla más importante."
+        - "Boleto de salida: a quién acudirían si algo les pasa en internet."
+      evidencia: "La guía del equipo tiene reglas claras y una persona o lugar a quién acudir."
+      juegos: ["trivia:digital", "clasifica:semaforo-secundaria", "trivia:comprende-mensaje"]
+      fichas: []
+      paginas: [["apps.html", "Tecnología que incluye"]]
+
+- id: zacatecas
+  emoji: "⛰️"
+  titulo: Zacatecas y México
+  campo: etica
+  dua:
+    motivar:
+      - "Pregunta por las fiestas, comidas y lugares que conocen de su comunidad."
+      - "Invita a un familiar a platicar cómo era el lugar antes."
+    presentar:
+      - "Usa fotos, mapas, objetos y música regional además del texto."
+      - "Ubica cada lugar en un mapa grande en el pizarrón."
+    expresar:
+      - "Que muestren lo aprendido con dibujo, maqueta, entrevista grabada o exposición."
+      - "Acepta respuestas orales o con señas."
+  niveles:
+    preescolar:
+      proposito: "Que reconozcan lugares, comidas y fiestas de su comunidad."
+      inicio:
+        - "Pregunta qué fiesta les gusta más del pueblo o de la ciudad."
+        - "Pon música de tamborazo y pregunten dónde la han escuchado."
+      desarrollo:
+        - "Jueguen el memorama de Zacatecas en tu celular, pasando turno."
+        - "Jueguen el memorama de Cosas de México en grupo."
+        - "Cada niño dibuja su lugar favorito de su comunidad."
+      cierre:
+        - "Cada niño muestra su dibujo y dice qué es."
+        - "Bailen juntos una canción regional."
+      evidencia: "Nombra un lugar, una comida o una fiesta de su comunidad."
+      juegos: ["memorama:mexico"]
+      fichas: []
+      paginas: [["zacatecas.html", "Memorama de Zacatecas"], ["musica.html", "Rincón de música"]]
+    primaria:
+      proposito: "Que ubiquen lugares de Zacatecas y México y conozcan algunas tradiciones."
+      inicio:
+        - "Muestra el mapa de México y pide que encuentren Zacatecas."
+        - "Pregunta qué lugares de Zacatecas conocen y anótalos."
+      desarrollo:
+        - "Jueguen el memorama y el rompecabezas de Zacatecas, proyectados."
+        - "Jueguen ¿Es verdad? México en equipos."
+        - "Cada equipo prepara una ficha con dibujo de un lugar o tradición."
+      cierre:
+        - "Armen en el pizarrón un mapa con las fichas de los equipos."
+        - "Cada alumno escribe una pregunta para entrevistar a un familiar."
+      evidencia: "La ficha del equipo describe un lugar o tradición con dibujo y dos datos."
+      juegos: ["vof:mexico-primaria", "memorama:mexico"]
+      casa: "misiones:entrevista"
+      fichas: []
+      paginas: [["zacatecas.html", "Memorama de Zacatecas"]]
+    secundaria:
+      proposito: "Que relacionen la historia de Zacatecas con la de México y valoren su patrimonio."
+      inicio:
+        - "Pregunta qué pasó en la Toma de Zacatecas y qué saben de ella."
+        - "Muestra una foto de la Bufa o la catedral y pregunta por qué es patrimonio."
+      desarrollo:
+        - "Jueguen Conozco Zacatecas e Historia de México en dos equipos."
+        - "Hagan la sopa de letras de Zacatecas como repaso de vocabulario."
+        - "En equipos, hagan una línea del tiempo con cinco hechos de Zacatecas."
+      cierre:
+        - "Presenten las líneas del tiempo y comparen qué hecho eligió cada equipo."
+        - "Boleto de salida: un lugar de Zacatecas que llevarían a un visitante y por qué."
+      evidencia: "La línea del tiempo tiene cinco hechos en orden con su fecha."
+      juegos: ["trivia:zacatecas", "trivia:historia-mx", "sopa:zacatecas"]
+      casa: "misiones:noticia"
+      fichas: []
+      paginas: [["zacatecas.html", "Memorama de Zacatecas"]]
