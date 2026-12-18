@@ -43,7 +43,7 @@ Si algo falla, manda a Claude el número del paso y una captura.
 - Foto: guardarla en `estaticos/` y poner el nombre en `docente.foto` de `contenido/sitio.yaml`.
 - Revisar el saludo y la presentación en `contenido/sitio.yaml`.
 - Correo de contacto para el aviso de privacidad: `contacto` en `contenido/sitio.yaml`.
-- Perfil profesional (página «Conóceme»): ya tiene formación, experiencia y cursos del CV. Falta decidir si se ponen la foto del CV y el correo, y si ya tiene cédula.
+- Perfil profesional (página «Conóceme»): ya tiene formación, experiencia y cursos del CV. Foto puesta (la del CV). El correo no se publica (decisión del usuario). Falta saber si ya tiene título y cédula.
 
 ## 3. Fotos de Zacatecas (opcional)
 
