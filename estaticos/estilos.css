@@ -1320,3 +1320,4 @@ html.contraste .ctx-escala button[aria-checked="true"] { background: #000; color
 .sem-hist { margin: .6rem 0 0; }
 .sem-lista { display: block; font-weight: 700; }
 .aviso-sensible { background: #fff3bf; border-radius: 14px; padding: .6rem .9rem; font-weight: 700; }
+.foto-credito { font-size: .8rem; margin: .4rem 0 0; }

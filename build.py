@@ -785,6 +785,7 @@ def acerca():
     <p class="dato">{esc(DOCENTE['titulo'])} · {esc(DOCENTE['lugar'])}</p>
     {frase}
     {md(DOCENTE['presentacion'])}
+    {f'<p class="suave foto-credito">Foto: {esc(DOCENTE["foto_credito"])}</p>' if DOCENTE.get("foto") and DOCENTE.get("foto_credito") else ""}
   </div>
 </section>
 <section class="tarjeta perfil-bloque"><h2>🎯 Especialidad</h2><p>{esc(P.get("especialidad", ""))}</p></section>
