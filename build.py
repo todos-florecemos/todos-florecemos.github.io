@@ -1442,6 +1442,7 @@ def main():
         "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "contexto.html": contexto_pagina(), "usicamm.html": usicamm_pagina(), "encuesta.html": encuesta_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
         "guia.html": pagina_md("guia.md", "guia.html"),
+        **apoyo.paginas(),  # Caja de herramientas para maestros (apoyo.py)
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
             "fecha": fecha_larga(date.today()), "docente": DOCENTE["nombre"], "titulo": DOCENTE["titulo"].lower(),
             "lugar": DOCENTE["lugar"], "contacto": contacto}),
@@ -1478,6 +1479,8 @@ def main():
 
 import aprender  # noqa: E402  (Aprende jugando: páginas en aprender.py)
 aprender.registrar(__import__(__name__))
+import apoyo  # noqa: E402  (Caja de herramientas para maestros: páginas en apoyo.py)
+apoyo.registrar(__import__(__name__))
 import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
 guia.registrar(__import__(__name__))
 

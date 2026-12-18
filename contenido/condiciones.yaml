@@ -1,0 +1,160 @@
+# Guías rápidas por condición (condiciones.html y guias-condiciones.pdf).
+# Cada guía cabe en una hoja impresa: no alargar las listas más de 6 puntos.
+intro: "Una hoja por condición con lo que conviene saber y lo que puedes hacer mañana en el salón. Ningún alumno es igual a otro con el mismo diagnóstico: úsalas como punto de partida y pregunta siempre a la familia y al propio alumno qué le funciona."
+aviso: "Estas guías no sirven para diagnosticar. Si notas señales, platícalo con la familia, con USAER o con el personal de salud que corresponda."
+condiciones:
+  - id: tea
+    emoji: "🧩"
+    titulo: "Trastorno del espectro autista (TEA)"
+    color: lavanda
+    que: "Es una condición del neurodesarrollo. Las personas autistas tienen diferencias en la comunicación y la interacción social, y patrones de conducta, intereses o actividades restringidos y repetitivos. También es común que perciban los sonidos, las luces o las texturas con más o menos intensidad. La OMS calcula que 1 de cada 100 niños en el mundo es autista. Cada persona vive el autismo de forma distinta: hay quien habla mucho y quien no usa lenguaje oral."
+    senales:
+      - "Le cuesta iniciar o seguir una conversación, o entiende las frases al pie de la letra."
+      - "Se altera con los cambios de rutina o con ruidos que a otros no les molestan."
+      - "Tiene intereses muy intensos sobre un tema y sabe mucho de él."
+      - "Repite movimientos (aletear, mecerse) o frases, sobre todo cuando está nervioso o contento."
+      - "Prefiere jugar solo o no sabe cómo unirse al juego de otros."
+    aula:
+      - "Usa una agenda visual del día y avisa los cambios antes de que sucedan."
+      - "Da instrucciones cortas, concretas y con apoyo visual. Evita el sarcasmo y las frases con doble sentido."
+      - "Usa sus intereses como puerta de entrada para enseñar contenidos nuevos."
+      - "Ten un rincón tranquilo y acuerden una señal para que pueda ir cuando lo necesite."
+      - "Enseña de forma explícita las reglas sociales (esperar turno, saludar) con historias sociales."
+      - "Permite audífonos o tapones si el ruido lo rebasa."
+    evaluar:
+      - "Avisa con tiempo la fecha y el formato del examen."
+      - "Usa preguntas directas y concretas, con opciones y apoyo visual."
+      - "Permite que lo haga en un espacio con menos ruido."
+    evitar:
+      - "Obligarlo a mirar a los ojos para demostrar que pone atención."
+      - "Castigar las crisis: una crisis no es un berrinche. Primero baja estímulos y acompaña; después se platica."
+      - "Hablar de él delante de él como si no entendiera."
+    mito: "«Los niños autistas no sienten cariño ni empatía.»"
+    realidad: "Sienten y quieren, aunque lo expresen de otra forma. Muchas veces la dificultad está en leer las señales sociales de los demás."
+    fuentes:
+      - [ "OMS. Autismo (nota descriptiva)", "https://www.who.int/es/news-room/fact-sheets/detail/autism-spectrum-disorders" ]
+      - [ "CAST. Pautas del Diseño Universal para el Aprendizaje 3.0", "https://udlguidelines.cast.org/" ]
+  - id: tdah
+    emoji: "⚡"
+    titulo: "Trastorno por déficit de atención e hiperactividad (TDAH)"
+    color: amarillo
+    que: "Es uno de los trastornos del neurodesarrollo más frecuentes en la niñez. Quien lo tiene puede tener dificultad para mantener la atención, para controlar los impulsos, o mucha actividad física, en un grado mayor que otros niños de su edad. Hay tres presentaciones: con predominio de la falta de atención, con predominio de la hiperactividad e impulsividad, y combinada. No es falta de voluntad ni resultado de una mala crianza."
+    senales:
+      - "Se distrae con facilidad y deja las tareas a medias."
+      - "Pierde sus útiles o se le olvida lo que tenía que hacer."
+      - "Se levanta seguido, se mueve en la silla o habla mucho."
+      - "Contesta antes de que termines la pregunta o le cuesta esperar su turno."
+      - "Puede concentrarse por mucho tiempo en lo que le apasiona."
+    aula:
+      - "Siéntalo cerca de ti y lejos de puertas y ventanas."
+      - "Parte las tareas largas en pasos cortos con una lista para palomear."
+      - "Da pausas activas o encargos que le permitan moverse (repartir hojas, borrar el pizarrón)."
+      - "Usa un temporizador visible y señales acordadas para regresar a la tarea sin regañarlo frente al grupo."
+      - "Elogia de inmediato y de forma concreta cuando cumple lo esperado."
+      - "Revisa su avance a mitad de la actividad."
+    evaluar:
+      - "Divide el examen en partes cortas o en dos momentos."
+      - "Dale más tiempo y un lugar con menos distracciones."
+      - "Resalta las palabras clave de cada instrucción."
+    evitar:
+      - "Quitarle el recreo como castigo: es justo el momento que necesita para moverse."
+      - "Etiquetarlo frente al grupo como «el inquieto» o «el flojo»."
+      - "Dar varias instrucciones juntas y solo de forma oral."
+    mito: "«Si puede jugar videojuegos por horas, entonces no tiene TDAH.»"
+    realidad: "El TDAH no es incapacidad para poner atención, sino dificultad para regularla. Lo que da recompensas rápidas lo atrapa; lo que es largo y poco atractivo le cuesta mucho más."
+    fuentes:
+      - [ "CDC. ¿Qué es el TDAH?", "https://www.cdc.gov/adhd/es/articles/que-es-el-trastorno-por-deficit-de-atencion-e-hiperactividad-tdah.html" ]
+      - [ "CDC. El TDAH en el salón de clases", "https://www.cdc.gov/adhd/es/treatment/el-tdah-en-el-salon-de-clases-como-ayudar-a-los-ninos-a-tener-exito-en-la-escuela.html" ]
+  - id: di
+    emoji: "🌱"
+    titulo: "Discapacidad intelectual"
+    color: menta
+    que: "Según la Asociación Americana de Discapacidades Intelectuales y del Desarrollo (AAIDD), se caracteriza por limitaciones significativas tanto en el funcionamiento intelectual (razonar, aprender, resolver problemas) como en la conducta adaptativa, que son las habilidades conceptuales, sociales y prácticas de la vida diaria. Se origina antes de los 22 años. Con los apoyos adecuados, el funcionamiento de la persona mejora: los apoyos importan tanto como el diagnóstico."
+    senales:
+      - "Aprende más despacio que sus compañeros y necesita más repeticiones."
+      - "Le cuesta lo abstracto (números grandes, conceptos sin ejemplo) y entiende mejor con lo concreto."
+      - "Necesita ayuda para organizarse o para seguir instrucciones de varios pasos."
+      - "Puede tener un vocabulario más corto o dificultad para expresar ideas complejas."
+      - "Disfruta y aprende mucho con la práctica, el juego y la imitación."
+    aula:
+      - "Empieza con material concreto, después con imágenes y al final con símbolos."
+      - "Da una instrucción a la vez y comprueba que entendió pidiéndole que te muestre."
+      - "Usa textos de lectura fácil y apoyos visuales."
+      - "Repite y practica en contextos distintos: lo que aprende en el salón, úsalo en la tiendita o en el patio."
+      - "Trabaja el mismo tema que el grupo con un objetivo a su medida, no una actividad aparte."
+      - "Enseña habilidades de la vida diaria junto con lo académico."
+    evaluar:
+      - "Evalúa con base en sus metas y compara su avance contra él mismo."
+      - "Lee las preguntas en voz alta y usa opciones con imágenes."
+      - "Observa lo que hace en actividades reales, no solo en el examen escrito."
+    evitar:
+      - "Ponerle siempre trabajos de colorear mientras el grupo avanza."
+      - "Hablarle como a un niño más pequeño de lo que es."
+      - "Decidir de antemano que «no va a poder»."
+    mito: "«Si tiene discapacidad intelectual, no va a aprender a leer.»"
+    realidad: "Muchas personas con discapacidad intelectual leen y escriben. Pueden tardar más y necesitar otro método, pero las expectativas altas y los apoyos marcan la diferencia."
+    fuentes:
+      - [ "AAIDD. Definición de discapacidad intelectual (en inglés)", "https://www.aaidd.org/intellectual-disability/definition" ]
+      - [ "Ley General para la Inclusión de las Personas con Discapacidad", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPD.pdf" ]
+  - id: auditiva
+    emoji: "👂"
+    titulo: "Discapacidad auditiva"
+    color: cielo
+    que: "Es la pérdida parcial o total de la audición. Puede ser leve, moderada, grave o profunda. Las personas con hipoacusia oyen con dificultad y a veces usan aparato auditivo o implante coclear; muchas personas sordas se comunican en lengua de señas. En México la Lengua de Señas Mexicana (LSM) es una lengua nacional, reconocida en la Ley General para la Inclusión de las Personas con Discapacidad, y para muchos niños sordos es su primera lengua. Aprender a leer en español es aprender una segunda lengua."
+    senales:
+      - "No responde cuando le hablan de espaldas o desde lejos."
+      - "Se fija mucho en tu cara y en lo que hacen los demás para saber qué hacer."
+      - "Pide que repitas o contesta algo distinto a lo que preguntaste."
+      - "Habla muy fuerte, muy bajo o con una pronunciación poco clara."
+      - "Se cansa al final del día: leer labios y estar atento a todo agota."
+    aula:
+      - "Siéntalo cerca, con vista a tu cara y a sus compañeros."
+      - "Háblale de frente, con luz en la cara y sin taparte la boca. No hables mientras escribes en el pizarrón."
+      - "Escribe en el pizarrón las instrucciones, las tareas y el vocabulario nuevo."
+      - "Usa imágenes, esquemas y videos con subtítulos."
+      - "Aprende y enseña al grupo señas básicas de LSM; si hay intérprete, háblale al alumno, no al intérprete."
+      - "Usa señales visuales para llamar su atención (encender la luz, tocar suavemente su hombro)."
+    evaluar:
+      - "Da las instrucciones por escrito y con ejemplos."
+      - "Permite respuestas en LSM o con dibujos cuando se evalúa el contenido y no la escritura."
+      - "Evita los dictados como única forma de evaluar."
+    evitar:
+      - "Gritar o exagerar los movimientos de la boca."
+      - "Decir «luego te explico» y dejarlo sin la información."
+      - "Prohibirle las señas para que «aprenda a hablar»."
+    mito: "«Todas las personas sordas leen los labios.»"
+    realidad: "La lectura labial ayuda, pero solo se alcanza a ver una parte de los sonidos. No sustituye a la lengua de señas ni al apoyo visual."
+    fuentes:
+      - [ "OMS. Sordera y pérdida de la audición", "https://www.who.int/es/news-room/fact-sheets/detail/deafness-and-hearing-loss" ]
+      - [ "Ley General para la Inclusión de las Personas con Discapacidad (art. 14)", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPD.pdf" ]
+  - id: visual
+    emoji: "👁️"
+    titulo: "Discapacidad visual"
+    color: rosa
+    que: "Incluye la baja visión, cuando la persona ve con dificultad aun con lentes, y la ceguera. Quien tiene baja visión puede necesitar letra grande, buen contraste o lupa. Quien no ve aprende a través del tacto y el oído, y puede leer y escribir en braille. La OMS calcula que al menos 2,200 millones de personas en el mundo tienen alguna deficiencia visual, y que muchos de esos casos se pueden prevenir o atender."
+    senales:
+      - "Se acerca mucho al cuaderno o entrecierra los ojos para ver el pizarrón."
+      - "Se tropieza con objetos o le cuesta moverse en lugares nuevos."
+      - "Se salta renglones al leer o pierde el lugar en la hoja."
+      - "Le molesta mucho la luz o se queja de dolor de cabeza."
+      - "Usa el tacto y el oído para orientarse."
+    aula:
+      - "Descríbele en voz alta lo que escribes, muestras o señalas. Evita decir «esto» o «allá»."
+      - "Dale el material en letra grande, con buen contraste, o en braille si lo usa."
+      - "Mantén el salón ordenado y avísale si cambias muebles de lugar."
+      - "Usa material concreto y en relieve: maquetas, figuras, mapas con texturas."
+      - "Permite lupa, el celular con zoom o lector de pantalla, y grabadora."
+      - "Llámalo por su nombre para que sepa que le hablas a él."
+    evaluar:
+      - "Dale más tiempo y el examen en el formato que lee (letra grande, braille o en voz alta)."
+      - "Permite respuestas orales o con el teclado."
+      - "Evita preguntas que dependan de ver una imagen sin descripción."
+    evitar:
+      - "Tomarlo del brazo y jalarlo: ofrécele tu brazo para que él te tome."
+      - "Hacer las cosas por él porque es más rápido."
+      - "Dejarlo fuera de educación física o de las artes en lugar de adaptar la actividad."
+    mito: "«Las personas ciegas desarrollan un sexto sentido.»"
+    realidad: "No tienen sentidos extra. Aprenden a usar con más atención el oído, el tacto y la memoria, y eso se entrena."
+    fuentes:
+      - [ "OMS. Ceguera y discapacidad visual", "https://www.who.int/es/news-room/fact-sheets/detail/blindness-and-visual-impairment" ]
+      - [ "CAST. Pautas del Diseño Universal para el Aprendizaje 3.0", "https://udlguidelines.cast.org/" ]
