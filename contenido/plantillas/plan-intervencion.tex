@@ -1,4 +1,27 @@
-\input{/tmp/pre-maestra.tex}
+% Plan de intervención. Todos Florecemos (todos-florecemos.github.io). Formato libre para docentes.
+% Compilar con XeLaTeX (en Overleaf: Menú > Compilador > XeLaTeX). La versión en Word está en contenido/material/.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.4cm,top=1.2cm,bottom=1.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[spanish,mexico]{babel}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{fancyhdr}
+\definecolor{rosa}{HTML}{FFD9E4}\definecolor{cielo}{HTML}{D8EEFF}\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{lavanda}{HTML}{E8DCFF}\definecolor{limon}{HTML}{FFF3BF}\definecolor{amarillo}{HTML}{FFF3BF}
+\definecolor{tinta}{HTML}{3A3150}\definecolor{suave}{HTML}{6D6585}\definecolor{fuerte}{HTML}{6440B0}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\color{suave}Todos Florecemos $\cdot$ todos-florecemos.github.io $\cdot$ Formato libre para docentes}
+\newcommand{\titulo}[1]{\par\vspace{3.5mm}{\large\bfseries\color{fuerte}#1}\par\vspace{1mm}}
+\newcommand{\linea}[1]{\rule[-1pt]{#1}{0.4pt}}
+\newcommand{\renglon}{\par\vspace{6mm}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\casilla}{\raisebox{-1pt}{\color{suave}\framebox[3.2mm]{\rule{0pt}{2.6mm}}}\hspace{1.2mm}}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=3mm,boxrule=0pt,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=4pt,after skip=4pt]\small #2\end{tcolorbox}}
 \begin{document}
 {\huge\bfseries Plan de intervención}\\[1pt]
 {\color{suave}Formato para la maestra · Para revisarlo con la familia y, si hay, con USAER}

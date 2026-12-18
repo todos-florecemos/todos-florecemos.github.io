@@ -1,0 +1,92 @@
+% Calendario de fechas inclusivas. Todos Florecemos (todos-florecemos.github.io). Material abierto para docentes.
+% Generado por herramientas/apoyo/hacer_tex.py desde contenido/*.yaml. Compilar con XeLaTeX (en Overleaf: Menú > Compilador > XeLaTeX).
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1.3cm,bottom=1.6cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage[spanish,mexico]{babel}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\definecolor{rosa}{HTML}{FFD9E4}\definecolor{rosaf}{HTML}{C2416C}
+\definecolor{cielo}{HTML}{D8EEFF}\definecolor{cielof}{HTML}{2A6A9C}
+\definecolor{menta}{HTML}{D2F4E4}\definecolor{mentaf}{HTML}{1F7352}
+\definecolor{lavanda}{HTML}{E8DCFF}\definecolor{lavandaf}{HTML}{6440B0}
+\definecolor{durazno}{HTML}{FFE4D1}\definecolor{duraznof}{HTML}{B3541F}
+\definecolor{amarillo}{HTML}{FFF3BF}\definecolor{amarillof}{HTML}{8A6900}
+\definecolor{tinta}{HTML}{3A3150}\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.2em}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{suave}Calendario de fechas inclusivas}
+\fancyfoot[R]{\footnotesize\color{suave}Todos Florecemos $\cdot$ todos-florecemos.github.io $\cdot$ \thepage}
+\newcommand{\casilla}{\raisebox{-1pt}{\color{suave}\framebox[3.2mm]{\rule{0pt}{2.6mm}}}\hspace{1.5mm}}
+\newcommand{\op}{\hangindent=4.9mm\hangafter=1\casilla}
+\newcommand{\etiqueta}[1]{{\scriptsize\color{suave}#1}}
+\newcommand{\banda}[3]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm,before skip=6pt,after skip=4pt]
+{\large\bfseries\color{#2}#3}\end{tcolorbox}}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=3mm,boxrule=0pt,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,before skip=4pt,after skip=4pt]#2\end{tcolorbox}}
+
+\begin{document}
+{\LARGE\bfseries Calendario de fechas inclusivas}\\[2pt]
+{\color{suave}Una actividad para cada fecha del ciclo escolar}\par\vspace{2mm}
+
+\caja{lavanda}{Fechas internacionales y nacionales que sirven de pretexto para hablar de diversidad, derechos y discapacidad con el grupo. Cada una trae una actividad corta que cabe en una clase. No hace falta celebrar todas: escoge las que se relacionen con tu grupo y con lo que estén viendo.}
+\caja{amarillo}{\small Cuida que la actividad no exponga a ningún alumno. Si en tu grupo hay alguien con la condición del día, pregúntale antes a él y a su familia si quiere participar y cómo.}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.9cm}}
+\rowcolor{lavanda}\textbf{Fecha} & \textbf{Qué se conmemora} & \textbf{Actividad para el salón}\\
+\endhead
+\multicolumn{3}{l}{\cellcolor{menta}\bfseries Agosto}\\
+\small\textbf{9 de agosto} & \small\textbf{Día Internacional de los Pueblos Indígenas}\newline{\scriptsize\color{suave}ONU} & \small Investiguen qué lenguas indígenas se hablan en su estado. Cada alumno aprende a decir «hola» y «gracias» en una de ellas, con ayuda de familias o de un audio. En secundaria pueden hacer un mapa del país con las lenguas que encontraron.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{cielo}\bfseries Septiembre}\\
+\small\textbf{8 de septiembre} & \small\textbf{Día Internacional de la Alfabetización}\newline{\scriptsize\color{suave}UNESCO} & \small Lean un mismo cuento en tres formatos: impreso, en audio y en lectura fácil con imágenes. Al final platiquen cuál prefirió cada quien y por qué. Sirve para mostrar que hay muchas formas de «leer».\\[3pt]
+\small\textbf{21 de septiembre} & \small\textbf{Día Internacional de la Paz}\newline{\scriptsize\color{suave}ONU} & \small Hagan un árbol de la paz: cada alumno escribe o dibuja en una hoja de papel una acción para tratar bien a un compañero distinto a él. Revisen el árbol cada mes.\\[3pt]
+\small\textbf{23 de septiembre} & \small\textbf{Día Internacional de las Lenguas de Señas}\newline{\scriptsize\color{suave}ONU} & \small Aprendan juntos el abecedario manual y que cada alumno deletree su nombre en Lengua de Señas Mexicana. En primaria y secundaria pueden aprender una canción corta con señas.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{rosa}\bfseries Octubre}\\
+\small\textbf{6 de octubre} & \small\textbf{Día Mundial de la Parálisis Cerebral}\newline{\scriptsize\color{suave}Alianza Mundial de la Parálisis Cerebral} & \small Prueben actividades cotidianas con un reto (abrir un frasco con una mano, escribir con el lápiz grueso) y platiquen qué apoyos o inventos ayudarían. Termina enfocando la plática en los apoyos, no en la dificultad.\\[3pt]
+\small\textbf{10 de octubre} & \small\textbf{Día Mundial de la Salud Mental}\newline{\scriptsize\color{suave}OMS} & \small Hagan un termómetro de emociones del grupo y practiquen una respiración para calmarse. Cada alumno anota a qué adulto de confianza puede acudir cuando se sienta mal.\\[3pt]
+\small\textbf{Segundo jueves de octubre} & \small\textbf{Día Mundial de la Visión}\newline{\scriptsize\color{suave}OMS y Agencia Internacional para la Prevención de la Ceguera} & \small Organicen una campaña de cuidado de los ojos: descanso de pantallas, luz al leer, lentes. Pidan a las familias revisar la vista de sus hijos si notan que se acercan mucho al cuaderno.\\[3pt]
+\small\textbf{15 de octubre} & \small\textbf{Día Internacional del Bastón Blanco}\newline{\scriptsize\color{suave}Unión Mundial de Ciegos} & \small Expliquen para qué sirve el bastón blanco y cómo ofrecer ayuda a una persona ciega (preguntar primero, ofrecer el brazo). En parejas, uno guía con palabras a su compañero con los ojos tapados por un camino seguro del salón.\\[3pt]
+\small\textbf{Todo octubre} & \small\textbf{Mes de concientización sobre el TDAH}\newline{\scriptsize\color{suave}Asociaciones de TDAH de varios países} & \small Platiquen sobre cómo aprende mejor cada quien: moviéndose, escuchando, viendo, en silencio. Hagan un cartel del grupo con estrategias para concentrarse que todos puedan usar.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{durazno}\bfseries Noviembre}\\
+\small\textbf{Primer jueves de noviembre} & \small\textbf{Día Internacional contra la Violencia y el Acoso en la Escuela, incluido el Ciberacoso}\newline{\scriptsize\color{suave}UNESCO} & \small Lean una situación de burla hacia un compañero con discapacidad y respondan: ¿qué siente?, ¿qué puede hacer quien mira?, ¿a quién se le avisa? Escriban entre todos tres acuerdos del grupo.\\[3pt]
+\small\textbf{16 de noviembre} & \small\textbf{Día Internacional para la Tolerancia}\newline{\scriptsize\color{suave}UNESCO} & \small Juego de «Encuentra a alguien que...»: cada alumno busca compañeros que tengan algo en común con él y algo distinto. Al final, platiquen qué descubrieron de alguien que no conocían bien.\\[3pt]
+\small\textbf{20 de noviembre} & \small\textbf{Día Mundial de la Infancia}\newline{\scriptsize\color{suave}ONU y UNICEF} & \small Lean en lectura fácil algunos derechos de la Convención sobre los Derechos del Niño, entre ellos el derecho a la educación de niñas y niños con discapacidad (art. 23). Cada equipo hace un dibujo de un derecho.\\[3pt]
+\small\textbf{28 de noviembre} & \small\textbf{Día Nacional de las Personas Sordas}\newline{\scriptsize\color{suave}México} & \small Tengan una clase de 20 minutos sin voz: todo se comunica con gestos, dibujos, señas y escritura. Después platiquen qué fue difícil y qué ayudó. Cierren aprendiendo cinco señas útiles para el salón.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{amarillo}\bfseries Diciembre}\\
+\small\textbf{3 de diciembre} & \small\textbf{Día Internacional de las Personas con Discapacidad}\newline{\scriptsize\color{suave}ONU} & \small Recorran la escuela buscando barreras (escalones sin rampa, letreros pequeños, baños sin espacio) y propongan soluciones posibles. En secundaria, escriban una carta a la dirección con lo que encontraron.\\[3pt]
+\small\textbf{10 de diciembre} & \small\textbf{Día de los Derechos Humanos}\newline{\scriptsize\color{suave}ONU} & \small Relacionen los derechos humanos con situaciones de la escuela: ¿todos pueden entrar a todos los espacios?, ¿todos entienden los avisos? Elijan un cambio que puedan hacer como grupo.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{lavanda}\bfseries Enero}\\
+\small\textbf{4 de enero} & \small\textbf{Día Mundial del Braille}\newline{\scriptsize\color{suave}ONU} & \small Hagan su nombre en braille con plastilina, botones o puntos de pegamento sobre cartón. Toquen el trabajo de un compañero con los ojos cerrados e intenten leerlo.\\[3pt]
+\small\textbf{24 de enero} & \small\textbf{Día Internacional de la Educación}\newline{\scriptsize\color{suave}ONU} & \small Cada alumno completa la frase «Aprendo mejor cuando...». Junten las respuestas en un mural para que la maestra y el grupo conozcan cómo aprende cada uno.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{menta}\bfseries Febrero}\\
+\small\textbf{11 de febrero} & \small\textbf{Día Internacional de la Mujer y la Niña en la Ciencia}\newline{\scriptsize\color{suave}ONU} & \small Presenten a mujeres científicas, incluidas científicas con discapacidad, y hagan un experimento sencillo en equipos donde todos tengan un rol. Platiquen qué le gustaría investigar a cada quien.\\[3pt]
+\small\textbf{21 de febrero} & \small\textbf{Día Internacional de la Lengua Materna}\newline{\scriptsize\color{suave}UNESCO} & \small Cada alumno pregunta en casa qué lenguas hablan o hablaban sus abuelos y comparte una palabra. Incluyan la Lengua de Señas Mexicana como lengua de muchas personas sordas.\\[3pt]
+\small\textbf{Último día de febrero} & \small\textbf{Día de las Enfermedades Raras}\newline{\scriptsize\color{suave}EURORDIS y organizaciones de pacientes} & \small Expliquen qué es una enfermedad poco frecuente y por qué a veces tarda años en diagnosticarse. Hagan tarjetas de buenos deseos o un cartel sobre la paciencia y el respeto.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{cielo}\bfseries Marzo}\\
+\small\textbf{1 de marzo} & \small\textbf{Día de la Cero Discriminación}\newline{\scriptsize\color{suave}ONUSIDA} & \small Revisen frases que se dicen en la escuela («corres como niña», «pareces cieguito») y piensen por qué lastiman. Reescríbanlas juntos y péguenlas en el salón.\\[3pt]
+\small\textbf{3 de marzo} & \small\textbf{Día Mundial de la Audición}\newline{\scriptsize\color{suave}OMS} & \small Midan el ruido del salón en distintos momentos con un medidor del celular o con «Guardar silencio» del sitio, y acuerden reglas para cuidar los oídos de todos.\\[3pt]
+\small\textbf{21 de marzo} & \small\textbf{Día Mundial del Síndrome de Down}\newline{\scriptsize\color{suave}ONU} & \small Vengan con calcetines distintos, como se hace en muchos países, para celebrar que todos somos diferentes. Lean un cuento con un personaje con síndrome de Down y platiquen qué tiene en común con ellos.\\[3pt]
+\small\textbf{26 de marzo} & \small\textbf{Día Púrpura de la Epilepsia}\newline{\scriptsize\color{suave}Iniciativa internacional} & \small Expliquen con calma qué es una crisis convulsiva y qué hacer: no meter nada en la boca, quitar objetos cercanos, avisar a un adulto y cuidar el tiempo. Vístanse de morado si quieren.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{rosa}\bfseries Abril}\\
+\small\textbf{2 de abril} & \small\textbf{Día Mundial de Concienciación sobre el Autismo}\newline{\scriptsize\color{suave}ONU} & \small Hagan una «clase con los sentidos»: prueben cómo se siente trabajar con mucho ruido y luego en calma. Platiquen qué ayuda a cada quien a sentirse tranquilo y armen un rincón de calma para todos.\\[3pt]
+\small\textbf{30 de abril} & \small\textbf{Día de la Niña y el Niño}\newline{\scriptsize\color{suave}México} & \small Organicen juegos donde todos puedan participar: con reglas adaptadas, en equipos mixtos y con distintas formas de ganar. Pidan a los alumnos que propongan cómo adaptar un juego para que nadie quede fuera.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{durazno}\bfseries Mayo}\\
+\small\textbf{Tercer jueves de mayo} & \small\textbf{Día Mundial de Concienciación sobre la Accesibilidad}\newline{\scriptsize\color{suave}Iniciativa internacional (GAAD)} & \small En secundaria, prueben el lector de pantalla y los subtítulos del celular y evalúen si una página o app de la escuela se puede usar sin ver o sin oír. En primaria, revisen si los carteles del salón se leen desde lejos.\\[3pt]
+\multicolumn{3}{l}{\cellcolor{amarillo}\bfseries Junio}\\
+\small\textbf{10 de junio} & \small\textbf{Día Nacional de la Lengua de Señas Mexicana}\newline{\scriptsize\color{suave}México} & \small Presenten al grupo o a la escuela algo aprendido en LSM: un saludo, una canción o el himno de su escuela con señas. Inviten a las familias.\\[3pt]
+\small\textbf{13 de junio} & \small\textbf{Día Internacional de Sensibilización sobre el Albinismo}\newline{\scriptsize\color{suave}ONU} & \small Platiquen qué es el albinismo y cómo afecta la vista y la piel. Revisen juntos cómo cuidar a todos del sol en el recreo y por qué la letra grande ayuda a algunos compañeros.\\[3pt]
+\small\textbf{27 de junio} & \small\textbf{Día Internacional de la Sordoceguera}\newline{\scriptsize\color{suave}Organizaciones de personas sordociegas} & \small Cuenten la historia de Helen Keller, que nació un 27 de junio. En parejas, uno escribe letras con el dedo en la palma de la mano del otro, que tiene los ojos cerrados, y él adivina la palabra.\\[3pt]
+\end{longtable}
+{\small\color{suave}Las fechas marcadas como «primer jueves», «último día», etc. cambian cada año. La versión en línea calcula el día exacto: todos-florecemos.github.io/fechas.html}
+\end{document}

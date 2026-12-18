@@ -1,0 +1,102 @@
+# Rúbricas DUA para adaptar una evaluación (rubricas.html y rubricas-dua.pdf).
+intro: "Una evaluación accesible mide lo que el alumno aprendió y no qué tan rápido lee o qué tan bonita es su letra. Aquí hay una rúbrica para revisar tu propio examen o proyecto con los tres principios del Diseño Universal para el Aprendizaje, los pasos para adaptarlo sin bajar la meta y rúbricas modelo que aceptan distintos productos."
+pasos:
+  - ["🎯", "Separa la meta del formato", "Escribe en una línea qué aprendizaje quieres ver. Todo lo demás (escribir, leer, exponer, el tiempo) es el camino y casi siempre se puede cambiar."]
+  - ["🔍", "Busca las barreras", "Revisa tu evaluación con la rúbrica de abajo. Cada casilla de la primera columna es una barrera que deja fuera a alguien."]
+  - ["🧰", "Ofrece opciones para todos", "Antes de hacer un examen especial, piensa qué opciones puedes dar a todo el grupo: elegir el producto, tener la rúbrica desde el inicio, usar material de apoyo."]
+  - ["🪜", "Agrega los ajustes individuales", "Para quien lo necesite, suma ajustes concretos: más tiempo, lectura en voz alta, respuesta oral o en señas. Anótalos en su plan."]
+  - ["📏", "Califica con los mismos criterios", "Usa la misma rúbrica para todos los productos. Un video, una maqueta y un texto se califican por las ideas que muestran."]
+  - ["💬", "Devuelve una retroalimentación útil", "Dile qué hizo bien y cuál es el siguiente paso, con un ejemplo. Una calificación sola no le dice cómo mejorar."]
+revisa:
+  titulo: "Revisa tu evaluación con lentes DUA"
+  niveles: ["Hay una barrera", "Va en camino", "Accesible para todos"]
+  principios:
+    - nombre: "Interés y motivación (el porqué)"
+      color: rosa
+      criterios:
+        - n: "Propósito"
+          d: ["El alumno no sabe qué se evalúa ni para qué.", "El propósito se dice en voz alta al inicio.", "El propósito está escrito, se explica con un ejemplo y el alumno puede decirlo con sus palabras."]
+        - n: "Relevancia"
+          d: ["Las preguntas no se relacionan con su vida ni con lo que hicieron en clase.", "Algunas preguntas usan ejemplos cercanos.", "La tarea parte de una situación real o le deja elegir un tema de su interés."]
+        - n: "Clima"
+          d: ["Se evalúa con prisa, con amenazas o comparando con otros.", "Hay tiempo suficiente, pero el error se castiga.", "Hay tiempo suficiente y se puede pedir ayuda o volver a intentar sin castigo."]
+    - nombre: "Formas de presentar la información (el qué)"
+      color: cielo
+      criterios:
+        - n: "Instrucciones"
+          d: ["Las instrucciones son largas, solo escritas y con varias acciones juntas.", "Las instrucciones son cortas, pero solo están en un formato.", "Cada instrucción tiene una acción, se da oral y escrita y trae un ejemplo resuelto."]
+        - n: "Formato"
+          d: ["Letra pequeña, hoja saturada, imágenes borrosas.", "Letra legible y espacios claros, sin otra opción de formato.", "Letra clara y grande, buen contraste, y existe versión en audio, lectura fácil o braille para quien la necesita."]
+        - n: "Vocabulario"
+          d: ["Usa palabras que no se vieron en clase o frases con doble sentido.", "Usa el vocabulario de la clase, sin apoyos.", "Usa el vocabulario de la clase con glosario, imágenes o pictogramas de apoyo."]
+    - nombre: "Formas de mostrar lo aprendido (el cómo)"
+      color: menta
+      criterios:
+        - n: "Respuesta"
+          d: ["Solo se puede responder por escrito.", "Se acepta otra forma de responder solo para alumnos con diagnóstico.", "Todos pueden elegir entre varias formas: escrito, oral, dibujo, maqueta, video o LSM."]
+        - n: "Apoyos"
+          d: ["No se permite ningún material de apoyo.", "Se permite material de apoyo a algunos alumnos.", "Se definen los apoyos permitidos para todos (tablas, regletas, calculadora, dictado) según la meta."]
+        - n: "Criterios"
+          d: ["El alumno conoce los criterios hasta que recibe la calificación.", "Los criterios se entregan el día de la evaluación.", "Los criterios se comparten antes, con ejemplos, y el alumno se autoevalúa con ellos."]
+  uso: "Si alguna fila quedó en la primera columna, empieza por ahí. No hace falta que todas lleguen a la última: cada paso a la derecha incluye a más alumnos."
+modelos:
+  niveles: ["Empieza", "Avanza", "Lo logra", "Va más allá"]
+  rubricas:
+    - id: explicar
+      emoji: "🗣️"
+      titulo: "Explicar un tema con el producto que elija"
+      para: "Primaria y secundaria. El alumno elige: texto, exposición, cartel, maqueta, video, audio o LSM."
+      criterios:
+        - n: "Idea principal"
+          d: ["Menciona el tema, pero no dice de qué trata.", "Dice de qué trata el tema con una idea general.", "Explica la idea principal con sus palabras.", "Explica la idea principal y la relaciona con otro tema o con su vida."]
+        - n: "Ejemplos y datos"
+          d: ["No incluye ejemplos.", "Incluye un ejemplo, pero no lo conecta con la idea.", "Incluye ejemplos o datos que apoyan la idea principal.", "Elige ejemplos propios y explica por qué apoyan la idea."]
+        - n: "Vocabulario del tema"
+          d: ["Usa solo palabras de todos los días.", "Usa algunas palabras del tema, a veces con otro significado.", "Usa las palabras del tema con su significado correcto.", "Usa las palabras del tema y las explica para que otros entiendan."]
+        - n: "Orden"
+          d: ["Las ideas aparecen sueltas, sin orden.", "Tiene inicio o cierre, pero las ideas del medio están mezcladas.", "Tiene inicio, desarrollo y cierre.", "El orden ayuda a entender: va de lo sencillo a lo complejo o de la causa al efecto."]
+      nota: "Califica igual un video, una maqueta o un texto. No cuentes la ortografía, la letra ni la voz si no son parte de la meta."
+    - id: leer
+      emoji: "📖"
+      titulo: "Comprensión de un texto"
+      para: "Primaria y secundaria. El texto se puede leer solo, escuchar en audio o leer con un compañero."
+      criterios:
+        - n: "Lo que dice el texto (literal)"
+          d: ["Recuerda un dato aislado del texto.", "Responde quién y qué con ayuda de preguntas.", "Cuenta lo que pasó en orden con sus palabras.", "Distingue lo importante de los detalles y lo resume."]
+        - n: "Lo que no dice (inferencial)"
+          d: ["Responde con algo que no se relaciona con el texto.", "Hace una suposición sin pistas del texto.", "Explica por qué pasa algo usando pistas del texto.", "Predice lo que podría pasar y lo justifica con pistas."]
+        - n: "Lo que opina (crítico)"
+          d: ["Dice si le gustó o no, sin razones.", "Da una opinión con una razón personal.", "Da su opinión y la apoya con una parte del texto.", "Compara el texto con otro o con su vida y explica en qué está de acuerdo o no."]
+      nota: "Si el alumno escucha el texto en lugar de leerlo, se sigue evaluando la comprensión. La fluidez lectora se evalúa aparte."
+    - id: problema
+      emoji: "🧮"
+      titulo: "Resolver un problema de matemáticas"
+      para: "Primaria. Puede resolver con material concreto, dibujos o con la operación escrita."
+      criterios:
+        - n: "Entender el problema"
+          d: ["Repite los números sin decir qué se pregunta.", "Dice qué se pregunta con ayuda.", "Dice con sus palabras qué se pregunta y qué datos sirven.", "Identifica datos que sobran o que faltan."]
+        - n: "Estrategia"
+          d: ["Junta los números sin relación con el problema.", "Elige una estrategia que sirve en parte.", "Usa una estrategia que resuelve el problema (material, dibujo u operación).", "Resuelve de dos maneras o explica por qué eligió esa."]
+        - n: "Resultado"
+          d: ["Da un resultado sin comprobar.", "Llega a un resultado con un error de cálculo.", "Llega al resultado correcto.", "Llega al resultado correcto y comprueba si tiene sentido."]
+        - n: "Explicación"
+          d: ["No explica cómo lo hizo.", "Muestra lo que hizo sin explicarlo.", "Explica los pasos que siguió.", "Explica sus pasos y responde preguntas de sus compañeros."]
+      nota: "Usar regletas, dedos, dibujos o calculadora no baja el nivel. Lo que se evalúa es el razonamiento."
+    - id: equipo
+      emoji: "🤝"
+      titulo: "Trabajo en equipo"
+      para: "Todos los niveles. Cada integrante tiene un rol que puede cumplir."
+      criterios:
+        - n: "Su parte"
+          d: ["No realiza la parte que le tocó.", "Realiza su parte con recordatorios.", "Realiza su parte a tiempo.", "Realiza su parte y ayuda a otro a terminar la suya."]
+        - n: "Escuchar"
+          d: ["Interrumpe o ignora las ideas de otros.", "Escucha cuando se le pide.", "Escucha y responde a las ideas de los demás.", "Pide la opinión de quien no ha participado."]
+        - n: "Acuerdos"
+          d: ["Se retira cuando no se hace lo que propone.", "Acepta los acuerdos, aunque no participa en ellos.", "Propone y acepta acuerdos.", "Ayuda a resolver desacuerdos del equipo."]
+      nota: "Comunicarse con señas, tablero o por medio de un compañero cuenta igual que hablar."
+puntual:
+  titulo: "Rúbrica de un punto para preescolar y primeros grados"
+  texto: "Solo describe lo que se espera. A un lado anotas lo que ya hace muy bien y al otro lo que sigue. Se puede llenar con caritas o con el niño señalando."
+  ejemplo:
+    meta: "Cuenta objetos hasta el 10"
+    criterios: ["Dice los números en orden del 1 al 10.", "Toca un objeto por cada número.", "Dice cuántos hay al terminar."]

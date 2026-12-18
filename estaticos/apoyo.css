@@ -1,0 +1,71 @@
+/* Caja de herramientas (caja, ajustes, formatos, condiciones, fechas, rubricas). Usa las variables de estilos.css. */
+.ap-abierto { margin-top: 1.5rem; text-align: center; }
+.aj-buscar input[type=search] { width: 100%; font: inherit; padding: .7rem .9rem; border: 2px solid var(--borde); border-radius: 14px;
+  background: var(--tarjeta); color: var(--texto); margin: .4rem 0 .2rem; }
+.aj-barrera { scroll-margin-top: 5rem; }
+.aj-barrera h2 { margin-top: 0; }
+.aj-lista { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .6rem; }
+.aj { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 16px; padding: .7rem .9rem; }
+.aj-t { margin: 0 0 .45rem; font-weight: 600; }
+.aj-pie { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; }
+.aj-tags .pastilla { font-size: .74rem; margin: 0 .25rem .25rem 0; }
+.aj-botones { display: flex; gap: .35rem; flex-wrap: wrap; }
+.aj-botones [aria-pressed="true"] { background: var(--menta); border-color: var(--menta-f, var(--borde)); }
+.aj-mi-lista { position: sticky; bottom: .8rem; z-index: 20; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+  justify-content: space-between; background: var(--tarjeta); border: 3px solid var(--lavanda-f, var(--borde)); border-radius: 18px;
+  padding: .6rem .9rem; box-shadow: 0 6px 18px rgba(0,0,0,.12); margin: 1rem 0; }
+.aj-mi-lista .botones { margin: 0; }
+@media (max-width: 820px) { .aj-mi-lista { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+.ap-formatos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ap-formato h2 { margin-top: 0; font-size: 1.15rem; }
+.co-guia > summary { font-size: 1.05rem; }
+.co-que { margin: .8rem 0; }
+.co-que h3 { margin-top: 0; }
+.co-dos { display: grid; gap: 0 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.co-hacer li::marker { content: "✅ "; }
+.co-mito { border-left: 6px solid var(--borde); padding: .3rem .9rem; margin: .8rem 0; background: var(--fondo); border-radius: 0 12px 12px 0; }
+.co-mito p { margin: .3rem 0; }
+.co-fuentes { font-size: .9rem; }
+.fe-mes h2 { margin-bottom: .4rem; }
+.fe-lista { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+.fe { display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; background: var(--tarjeta); border: 2px solid var(--borde);
+  border-radius: 16px; padding: .8rem .9rem; }
+.fe h3 { margin: 0; font-size: 1.05rem; }
+.fe p { margin: .3rem 0; }
+.fe-dia strong { display: block; font-size: 1rem; }
+.fe-dia small { display: block; color: var(--suave, inherit); font-size: .78rem; margin-top: .2rem; }
+.fe-hoy { border-color: var(--amarillo-f, #c99a00); box-shadow: 0 0 0 3px var(--amarillo); }
+.fe .boton { margin-left: .3rem; }
+@media (max-width: 560px) { .fe { grid-template-columns: 1fr; gap: .2rem; } }
+.fe-proximas ul { margin: .3rem 0 0; }
+.ru-tabla { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; min-width: 640px; }
+.ru-tabla th, .ru-tabla td { border: 1px solid var(--borde); padding: .5rem .6rem; vertical-align: top; text-align: left; background: var(--tarjeta); }
+.ru-tabla thead th { background: var(--fondo); }
+.ru-tabla tbody th[scope=row] { width: 8.5rem; }
+.ru-principio th { background: var(--lavanda) !important; font-size: .95rem; }
+.ru-principio.rosa th { background: var(--rosa) !important; }
+.ru-principio.cielo th { background: var(--cielo) !important; }
+.ru-principio.menta th { background: var(--menta) !important; }
+.ru-op { display: flex; gap: .45rem; cursor: pointer; align-items: flex-start; }
+.ru-op input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex: none; }
+.ru-revisa td:has(input:checked) { background: var(--amarillo); }
+.ru-revisa td:nth-child(4):has(input:checked) { background: var(--menta); }
+.ru-punto td { height: 3rem; }
+.ru-punto td:nth-child(2) { font-weight: 600; }
+html.contraste .ru-revisa td:has(input:checked) { outline: 3px solid currentColor; }
+/* En el celular cada fila de la rúbrica se vuelve una tarjeta con sus niveles uno debajo de otro. */
+@media (max-width: 700px) {
+  .ru-tabla:not(.ru-punto) { min-width: 0; }
+  .ru-tabla:not(.ru-punto) thead { display: none; }
+  .ru-tabla:not(.ru-punto), .ru-tabla:not(.ru-punto) tbody, .ru-tabla:not(.ru-punto) tr,
+  .ru-tabla:not(.ru-punto) th, .ru-tabla:not(.ru-punto) td { display: block; width: auto !important; }
+  .ru-tabla:not(.ru-punto) tr { margin-bottom: .7rem; }
+  .ru-tabla:not(.ru-punto) tbody th[scope=row] { background: var(--fondo); border-radius: 12px 12px 0 0; }
+  .ru-tabla:not(.ru-punto) td { border-top: 0; }
+  .ru-tabla:not(.ru-punto) td[data-nivel]::before { content: attr(data-nivel); display: block; font-size: .75rem; font-weight: 700;
+    color: var(--suave); text-transform: uppercase; letter-spacing: .03em; margin-bottom: .2rem; }
+  .ru-principio th { border-radius: 12px; }
+  .ru-punto { min-width: 0; font-size: .82rem; }
+}
+.aj-mi-lista .boton.chico { min-height: 34px; }
+.fe-proximas h2 { margin-top: 0; }

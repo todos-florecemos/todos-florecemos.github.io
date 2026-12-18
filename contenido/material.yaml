@@ -3,6 +3,30 @@
 # tipo: ficha | cuadernillo | guia | juego-imprimible | lista
 # materia: texto libre (Lenguaje, Matemáticas, Ciencias, Emociones, Vida diaria, DUA...)
 materiales:
+  - titulo: Banco de ajustes razonables por tipo de barrera
+    descripcion: "Más de 60 ajustes agrupados por la barrera que quitan (físicas, de comunicación, al explicar, al trabajar, al evaluar, actitudinales, organizativas y emocionales), con casillas para marcar los que vas a probar. En línea se pueden copiar uno por uno en la Caja de herramientas."
+    nivel: maestros
+    materia: Inclusión
+    tipo: guia
+    archivo: banco-ajustes.pdf
+  - titulo: Guías rápidas por condición
+    descripcion: "Una hoja para cada condición (TEA, TDAH, discapacidad intelectual, auditiva y visual): qué es, qué puedes notar, qué hacer en el aula y al evaluar, qué evitar y dónde saber más."
+    nivel: maestros
+    materia: Inclusión
+    tipo: guia
+    archivo: guias-condiciones.pdf
+  - titulo: Calendario de fechas inclusivas
+    descripcion: "Las fechas del ciclo escolar que sirven para hablar de diversidad y discapacidad con el grupo, cada una con una actividad para el salón."
+    nivel: maestros
+    materia: Inclusión
+    tipo: guia
+    archivo: calendario-inclusivo.pdf
+  - titulo: Rúbricas DUA para adaptar una evaluación
+    descripcion: "Una rúbrica para revisar si tu examen o proyecto es accesible, seis pasos para adaptarlo sin bajar la meta y rúbricas modelo que aceptan distintos productos."
+    nivel: maestros
+    materia: DUA
+    tipo: lista
+    archivo: rubricas-dua.pdf
   - titulo: "Guía de estudio USICAMM: primaria y educación especial"
     descripcion: "98 páginas con los 20 temas del examen de admisión docente: ideas clave con su artículo o página, esquemas, trampas del examen, recuadro de educación especial y 8 preguntas por tema con sus respuestas. También se puede estudiar en línea en «Prepárate para USICAMM»."
     nivel: maestros
@@ -154,23 +178,20 @@ materiales:
     tipo: ficha
     archivo: rutina-tareas.pdf
   - titulo: Entrevista inicial con la familia
-    descripcion: Para conocer al alumno al inicio del ciclo. Datos, gustos, salud, vida en casa, lo que espera la familia y acuerdos. Al final trae un recuadro para elegir su animalito en el panel.
+    descripcion: "Para conocer al alumno al inicio del ciclo: datos, gustos, salud, vida en casa, lo que espera la familia y acuerdos. También en Word editable en la Caja de herramientas."
     nivel: maestros
     materia: Seguimiento
     tipo: formato
-    privado: true
     archivo: entrevista-familia.pdf
   - titulo: Registro de observación y de ajustes razonables
-    descripcion: "Dos hojas horizontales: una para anotar lo que observas en clase y otra para llevar qué ajustes pruebas y si funcionaron."
+    descripcion: "Dos hojas horizontales: una para anotar lo que observas en clase y otra para llevar qué ajustes pruebas y si funcionaron. También en Word editable en la Caja de herramientas."
     nivel: maestros
     materia: Seguimiento
     tipo: formato
-    privado: true
     archivo: registro-observacion.pdf
   - titulo: Plan de intervención
-    descripcion: "Fortalezas, barreras, ajustes, metas, quién hace qué y seguimiento. Para revisarlo con la familia y con USAER."
+    descripcion: "Fortalezas, barreras, ajustes, metas, quién hace qué y seguimiento. Para revisarlo con la familia y con USAER. También en Word editable en la Caja de herramientas."
     nivel: maestros
     materia: Seguimiento
     tipo: formato
-    privado: true
     archivo: plan-intervencion.pdf

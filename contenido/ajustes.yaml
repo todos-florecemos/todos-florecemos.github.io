@@ -1,0 +1,195 @@
+# Banco de ajustes razonables por tipo de barrera (ajustes.html y banco-ajustes.pdf).
+# p = a quién le suele servir: tea, tdah, di, auditiva, visual, motriz, aprendizaje, todos.
+# El texto de cada ajuste (t) se copia tal cual: escríbelo como frase lista para un plan.
+intro: "Un ajuste razonable es un cambio en el salón, en la forma de enseñar o en la forma de evaluar para que una alumna o un alumno pueda aprender y participar como los demás. La meta de aprendizaje se queda igual; lo que cambia es el camino. Aquí están agrupados por la barrera que quitan. Copia los que te sirvan, pruébalos un par de semanas y anota si funcionaron."
+ley: "La Convención sobre los Derechos de las Personas con Discapacidad (art. 2 y 24) y la Ley General de Educación (art. 61 a 68) piden que la escuela haga estos ajustes. No hace falta un diagnóstico para empezar: basta con ver la barrera."
+etiquetas:
+  todos: "Para todo el grupo"
+  tea: "TEA"
+  tdah: "TDAH"
+  di: "Discapacidad intelectual"
+  auditiva: "Discapacidad auditiva"
+  visual: "Discapacidad visual"
+  motriz: "Discapacidad motriz"
+  aprendizaje: "Dificultades para leer, escribir o calcular"
+barreras:
+  - id: fisicas
+    emoji: "🚪"
+    titulo: "Físicas y de acceso"
+    color: durazno
+    cuando: "El salón, los muebles o los materiales le impiden llegar, moverse, ver, oír o manipular."
+    ejemplo: "Un alumno en silla de ruedas no alcanza el estante de los libros; una alumna con baja visión no distingue lo que está escrito con marcador amarillo."
+    ajustes:
+      - t: "Ubicar su lugar cerca del pizarrón y de la maestra, lejos de puertas y ventanas que distraen o deslumbran."
+        p: [visual, auditiva, tdah]
+      - t: "Dejar pasillos libres de mochilas y sillas para que pueda desplazarse solo y sin riesgo."
+        p: [visual, motriz]
+      - t: "Colocar los materiales de uso diario a una altura que pueda alcanzar sin ayuda."
+        p: [motriz]
+      - t: "Escribir en el pizarrón con marcador negro o azul oscuro, letra grande y sin amontonar."
+        p: [visual, todos]
+      - t: "Dar sus hojas impresas en letra grande (18 a 24 puntos), con buen contraste y sin fondos de colores."
+        p: [visual, aprendizaje]
+      - t: "Engrosar lápices y colores con hule espuma o cinta, y fijar la hoja a la mesa con cinta o una tabla con clip."
+        p: [motriz]
+      - t: "Señalar con texturas o cinta de color los escalones, los bordes de la mesa y la ubicación de su lugar."
+        p: [visual]
+      - t: "Reducir el ruido del salón con topes de hule en las patas de las sillas y una señal acordada para pedir silencio."
+        p: [auditiva, tea, tdah]
+  - id: comunicacion
+    emoji: "💬"
+    titulo: "De comunicación"
+    color: cielo
+    cuando: "No le llega la información o no tiene una forma clara de expresar lo que piensa y necesita."
+    ejemplo: "Un alumno sordo no entiende cuando la maestra explica de espaldas mientras escribe; una alumna que casi no habla no tiene cómo pedir ir al baño."
+    ajustes:
+      - t: "Hablarle de frente, con buena luz en la cara, sin taparse la boca y a un ritmo pausado."
+        p: [auditiva, todos]
+      - t: "Dar cada instrucción importante de forma oral y también escrita o con pictogramas en el pizarrón."
+        p: [auditiva, tea, di, tdah, todos]
+      - t: "Usar frases cortas y concretas, una idea por frase, y comprobar que entendió pidiéndole que muestre qué va a hacer."
+        p: [di, tea, aprendizaje]
+      - t: "Enseñar al grupo señas básicas de Lengua de Señas Mexicana (saludos, baño, ayuda, terminé) y usarlas a diario."
+        p: [auditiva, todos]
+      - t: "Tener a la mano un tablero de comunicación con pictogramas para pedir, elegir y decir cómo se siente."
+        p: [tea, di, motriz]
+      - t: "Describir en voz alta lo que se muestra en imágenes, videos o en el pizarrón."
+        p: [visual]
+      - t: "Aceptar respuestas con señas, dibujos, señalando o con un compañero que lo apoye, además de la respuesta oral."
+        p: [auditiva, tea, motriz, di]
+      - t: "Poner subtítulos a los videos y repetir en voz alta lo que dicen los compañeros que están lejos."
+        p: [auditiva]
+  - id: explicar
+    emoji: "📖"
+    titulo: "Al explicar un tema"
+    color: lavanda
+    cuando: "La forma de presentar el tema le deja fuera: todo es oral, todo es texto o va demasiado rápido."
+    ejemplo: "La clase es una explicación larga sin imágenes y una alumna con discapacidad intelectual se pierde a los tres minutos."
+    ajustes:
+      - t: "Presentar el tema con material concreto o una imagen antes de pasar a la explicación abstracta."
+        p: [di, aprendizaje, todos]
+      - t: "Anticipar el vocabulario nuevo con dibujos y ejemplos antes de la lectura o la explicación."
+        p: [di, auditiva, aprendizaje, todos]
+      - t: "Dividir la explicación en bloques de 5 a 10 minutos con una pregunta o una actividad corta entre cada uno."
+        p: [tdah, di, todos]
+      - t: "Dejar en el pizarrón un esquema con los pasos o las ideas principales mientras dura la clase."
+        p: [tdah, tea, di, aprendizaje]
+      - t: "Leer en voz alta los textos de la clase o permitir que los escuche en audio."
+        p: [aprendizaje, visual]
+      - t: "Ofrecer el mismo texto en versión de lectura fácil: frases cortas, palabras de uso común e imágenes de apoyo."
+        p: [di, aprendizaje, auditiva]
+      - t: "Relacionar el tema con sus intereses (animales, futbol, música) para abrir la clase o poner ejemplos."
+        p: [tea, tdah, todos]
+      - t: "Dar al inicio un objetivo claro de la clase, dicho y escrito: «Hoy vamos a aprender a...»."
+        p: [todos]
+  - id: trabajar
+    emoji: "✏️"
+    titulo: "Al hacer las actividades"
+    color: menta
+    cuando: "La tarea es demasiado larga, demasiado abstracta o solo se puede resolver de una manera."
+    ejemplo: "Una hoja con 30 operaciones iguales; un alumno con TDAH hace cinco y deja el resto."
+    ajustes:
+      - t: "Reducir la cantidad de ejercicios sin cambiar el aprendizaje que se practica (10 en lugar de 30)."
+        p: [tdah, di, motriz, aprendizaje]
+      - t: "Partir las tareas largas en pasos numerados y entregarle un paso a la vez o con una lista para palomear."
+        p: [tdah, tea, di]
+      - t: "Permitir material de apoyo: tabla de multiplicar, abecedario, regletas, calculadora o fichas de palabras."
+        p: [aprendizaje, di]
+      - t: "Dar un ejemplo resuelto antes de pedirle que resuelva solo."
+        p: [di, aprendizaje, todos]
+      - t: "Dejarle elegir cómo presentar su trabajo: escrito, dibujo, maqueta, audio, video o exposición."
+        p: [todos]
+      - t: "Asignar un compañero tutor que le recuerde las instrucciones y trabaje junto a él en parejas."
+        p: [di, tdah, auditiva, visual]
+      - t: "Permitir el uso de dictado por voz, teclado o celular para escribir textos largos."
+        p: [motriz, aprendizaje, visual]
+      - t: "Revisar su avance a mitad de la actividad con una retroalimentación breve para que no se atore."
+        p: [tdah, di, todos]
+  - id: evaluar
+    emoji: "📝"
+    titulo: "Al evaluar"
+    color: amarillo
+    cuando: "El examen mide la forma (leer rápido, escribir mucho) en lugar de lo que sabe."
+    ejemplo: "Un alumno con dislexia sabe las respuestas de ciencias, pero reprueba porque no termina de leer el examen."
+    ajustes:
+      - t: "Darle más tiempo para terminar exámenes y trabajos (por ejemplo, la mitad más del tiempo del grupo)."
+        p: [aprendizaje, motriz, visual, tdah]
+      - t: "Leerle en voz alta las preguntas del examen sin explicar las respuestas."
+        p: [aprendizaje, visual, di]
+      - t: "Permitir que responda de forma oral, con señas o señalando, en lugar de escribir."
+        p: [motriz, auditiva, aprendizaje]
+      - t: "Hacer el examen en partes cortas, en dos momentos o en un lugar con menos ruido."
+        p: [tdah, tea]
+      - t: "Usar preguntas con apoyo visual y con opciones para elegir en lugar de solo preguntas abiertas."
+        p: [di, tea, auditiva]
+      - t: "No descontar puntos por ortografía o letra cuando lo que se evalúa es otro aprendizaje."
+        p: [aprendizaje, motriz]
+      - t: "Evaluar con su plan de ajustes y sus metas, y comparar su avance con lo que él mismo hacía antes."
+        p: [di, todos]
+      - t: "Compartir la rúbrica antes de la tarea y revisarla juntos con un ejemplo."
+        p: [todos]
+  - id: actitudes
+    emoji: "🤝"
+    titulo: "Actitudinales"
+    color: rosa
+    cuando: "Las ideas de adultos o compañeros (lástima, burla, bajas expectativas) le cierran puertas."
+    ejemplo: "Nadie lo escoge para su equipo, o los adultos le hacen todo «para que no sufra»."
+    ajustes:
+      - t: "Hablar con el grupo sobre las diferencias con naturalidad, con su permiso y el de su familia, sin exponerlo."
+        p: [todos]
+      - t: "Formar los equipos con un criterio de la maestra y darle un rol claro y valioso dentro del equipo."
+        p: [todos]
+      - t: "Mantener la misma meta de aprendizaje que al grupo y ajustar los apoyos, no la expectativa."
+        p: [di, todos]
+      - t: "Reconocer en público su esfuerzo y sus logros concretos, igual que a cualquier compañero."
+        p: [todos]
+      - t: "Dejar que haga solo lo que ya puede hacer, aunque tarde más, en lugar de hacerlo por él."
+        p: [motriz, visual, di]
+      - t: "Intervenir de inmediato ante burlas o apodos, y trabajar el respeto con todo el grupo después."
+        p: [todos]
+      - t: "Usar un lenguaje que nombre primero a la persona: «alumno con discapacidad», no «el discapacitado»."
+        p: [todos]
+  - id: organizacion
+    emoji: "🗓️"
+    titulo: "Organizativas"
+    color: lavanda
+    cuando: "Los horarios, las rutinas, los cambios o la falta de coordinación entre adultos le complican el día."
+    ejemplo: "Cambian la clase de educación física sin avisar y un alumno con autismo pasa el resto de la mañana alterado."
+    ajustes:
+      - t: "Tener una agenda visual del día en el pizarrón y repasarla al inicio de la jornada."
+        p: [tea, tdah, di, todos]
+      - t: "Avisar con anticipación los cambios de rutina, de salón o de maestro, y explicarlos con una imagen o historia social."
+        p: [tea]
+      - t: "Usar un temporizador visible para marcar cuánto dura cada actividad y cuándo termina."
+        p: [tea, tdah]
+      - t: "Dar pausas activas breves cada 20 o 30 minutos, o encargos que le permitan moverse."
+        p: [tdah, todos]
+      - t: "Tener un rincón tranquilo al que pueda ir a calmarse con una señal acordada."
+        p: [tea, tdah]
+      - t: "Acordar con la familia una libreta o un mensaje semanal para avisar avances y tareas."
+        p: [todos]
+      - t: "Coordinar con USAER, el CAM o el terapeuta los objetivos del trimestre para trabajarlos en la misma dirección."
+        p: [todos]
+      - t: "Planear con tiempo las salidas, festivales y simulacros para que pueda participar con los apoyos que necesita."
+        p: [motriz, visual, tea, todos]
+  - id: regulacion
+    emoji: "🍃"
+    titulo: "En la convivencia y las emociones"
+    color: menta
+    cuando: "Le cuesta esperar, manejar la frustración o entender las reglas sociales y eso lo saca de la actividad."
+    ejemplo: "Una alumna se frustra al equivocarse, rompe la hoja y ya no quiere trabajar."
+    ajustes:
+      - t: "Escribir pocas reglas del salón, en positivo y con dibujos, y repasarlas antes de las actividades nuevas."
+        p: [tea, tdah, di, todos]
+      - t: "Enseñar una estrategia para calmarse (respirar, contar, apretar una pelota) en un momento tranquilo y practicarla."
+        p: [tea, tdah, todos]
+      - t: "Usar un termómetro de emociones para que diga cómo se siente antes de que la emoción crezca."
+        p: [tea, tdah, di]
+      - t: "Elogiar la conducta esperada en cuanto aparece, de forma concreta: «Esperaste tu turno, gracias»."
+        p: [tdah, todos]
+      - t: "Anticipar las situaciones difíciles (filas, recreo, ruido) y acordar con él qué hará en cada una."
+        p: [tea, tdah]
+      - t: "Usar cuentos o historias sociales para explicar qué se espera en una situación nueva."
+        p: [tea, di]
+      - t: "Después de un mal momento, hablar en calma y en privado sobre qué pasó y qué puede hacer la próxima vez."
+        p: [todos]
