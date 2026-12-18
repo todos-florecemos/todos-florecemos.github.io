@@ -760,6 +760,9 @@ def acerca():
             filas.append(f'<li><strong>{esc(x.get(a, ""))}</strong>{"<br><span class=suave>" + extra + "</span>" if extra else ""}</li>')
         return f'<ul class="perfil-lista">{"".join(filas)}</ul>' if filas else pronto
 
+    exp = "".join(f'<li><strong>{esc(x.get("puesto", ""))}</strong>{"<br><span class=suave>" + esc(x["periodo"]) + "</span>" if x.get("periodo") else ""}'
+                  f'{"<br>" + esc(x["texto"]) if x.get("texto") else ""}</li>' for x in P.get("experiencia") or [])
+    experiencia = f'<ul class="perfil-lista">{exp}</ul>' if exp else pronto
     contacto = P.get("contacto") or {}
     datos_c = []
     if contacto.get("correo"):
@@ -787,7 +790,7 @@ def acerca():
 <section class="tarjeta perfil-bloque"><h2>🎯 Especialidad</h2><p>{esc(P.get("especialidad", ""))}</p></section>
 <div class="perfil-dos">
   <section class="tarjeta perfil-bloque"><h2>🎓 Formación</h2>{lista_formacion(P.get("formacion"), "titulo", "lugar", "anio")}{cedula}</section>
-  <section class="tarjeta perfil-bloque"><h2>🏫 Experiencia</h2>{lista_formacion(P.get("experiencia"), "puesto", "lugar", "periodo")}</section>
+  <section class="tarjeta perfil-bloque"><h2>🏫 Experiencia</h2>{experiencia}</section>
 </div>
 <section class="perfil-bloque"><h2>🧰 Lo que trabajo</h2><div class="perfil-areas">{areas}</div></section>
 <section class="tarjeta perfil-bloque"><h2>📚 Publicaciones y proyectos</h2><ul class="perfil-lista">{trabajos}</ul></section>
