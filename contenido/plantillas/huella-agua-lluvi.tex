@@ -1,0 +1,111 @@
+% Mi huella de agua con Lluvi: ficha de secundaria (2 hojas). Compilar con xelatex.
+% Necesita la carpeta lluvi/ (dibujos de Lluvi en PDF) junto a este archivo.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1.5cm,top=1cm,bottom=1.3cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\usepackage[spanish,mexico]{babel}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{twemojis}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{lluvi/}}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} Mi huella de agua $\cdot$ Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+% Lluvi habla: dibujo + globo
+\newcommand{\lluvidice}[2]{\begin{tcolorbox}[colback=cielo,colframe=cielof,arc=4mm,boxrule=1pt,left=3mm,right=3mm,top=2mm,bottom=2mm]
+\begin{tabular}{@{}m{2.1cm}m{0.78\linewidth}@{}}\includegraphics[width=2cm]{lluvi-#1}&\large #2\end{tabular}\end{tcolorbox}}
+\newcommand{\titulo}[1]{{\huge\bfseries #1}\par\smallskip}
+% Gota para colorear
+\newcommand{\gotita}{\tikz[baseline=-1mm]{\draw[cielof,line width=1pt] (0,0.34) .. controls (0.05,0.2) and (0.2,0.05) .. (0.2,-0.08) arc (0:-180:0.2) .. controls (-0.2,0.05) and (-0.05,0.2) .. (0,0.34);}}
+\begin{document}
+\titulo{Mi huella de agua}
+{\color{suave}Para secundaria. Investigación en casa con Lluvi}\par
+\datos
+{\renewcommand{\large}{\normalsize}\lluvidice{alerta}{¿Cuánta agua usas en un día? Casi nadie lo sabe. En esta ficha vas a medirlo tú, con una cubeta y un cronómetro, y después vas a decidir qué cambiar.}}
+
+\caja{cielo}{\small\textbf{\normalsize Lo que hay que saber}\par\smallskip
+El agua da vueltas sin parar: se evapora del mar, de los ríos y de las plantas, forma nubes, cae como lluvia o granizo y una parte se filtra en la tierra. Esa agua guardada bajo el suelo se llama \textbf{agua subterránea} y se saca con pozos.\par\smallskip
+Casi toda el agua del planeta (cerca del 97\,\%) es salada. El agua dulce que podemos usar es poca y no está repartida igual: Zacatecas tiene un clima semiseco, llueve poco y gran parte del agua de las casas sale de pozos. Si sacamos agua más rápido de lo que la lluvia la repone, los pozos se tienen que hacer cada vez más hondos.\par\smallskip
+La \textbf{huella de agua} es la cantidad de agua que usa una persona. En esta ficha solo medirás el agua que usas directamente en casa.}
+
+\textbf{\large Primer paso: mide el chorro}\par
+Con permiso y ayuda de un adulto, pon una cubeta o una jarra con litros marcados bajo la regadera (o bajo la llave que más uses). Ábrela como siempre durante \textbf{30 segundos} y mide cuántos litros juntaste. Después usa esa agua para el baño o las plantas.
+
+\renewcommand{\arraystretch}{1.3}
+\begin{center}\vspace{-2mm}
+\begin{tabular}{|p{6cm}|p{3.4cm}|p{4.6cm}|}
+\hline
+\rowcolor{cielo}\textbf{Llave} & \textbf{Litros en 30 s} & \textbf{Litros por minuto ($\times 2$)}\\ \hline
+Regadera & & \\ \hline
+Llave del lavabo & & \\ \hline
+Llave de la cocina & & \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{\large Segundo paso: anota un día normal}\par
+Toma el tiempo de cada actividad y multiplica por los litros por minuto de esa llave. Si algo no usa llave (el baño, la lavadora), pregunta en casa cuántos litros gasta o cuenta las cubetas.
+\begin{center}
+\begin{tabular}{|p{5.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}p{2.9cm}|}
+\hline
+\rowcolor{cielo}\textbf{Actividad} & \textbf{Minutos o veces} & \textbf{Litros por minuto o por vez} & \textbf{Litros en el día}\\ \hline
+Bañarme & & & \\ \hline
+Lavarme los dientes & & & \\ \hline
+Lavarme las manos & & & \\ \hline
+Jalarle al baño & & & \\ \hline
+Mi parte de lavar trastes & & & \\ \hline
+Otra: \rule{3cm}{0.4pt} & & & \\ \hline
+\multicolumn{3}{|r|}{\textbf{Total de un día}} & \\ \hline
+\end{tabular}
+\end{center}
+\renewcommand{\arraystretch}{1}
+\newpage
+
+\textbf{\large Tercer paso: haz cuentas}
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item Si todos los días fueran como el que mediste, ¿cuántos litros usarías en una semana?\par\hfill Respuesta: \rule{4cm}{0.4pt}
+\item ¿Y en un año (365 días)?\par\hfill Respuesta: \rule{4cm}{0.4pt}
+\item En tu casa viven \rule{1.2cm}{0.4pt} personas. Si cada una usara lo mismo que tú, ¿cuántos litros usaría tu casa en un día?\par\hfill Respuesta: \rule{4cm}{0.4pt}
+\item Un tinaco común es de 1{,}100 litros. ¿Cuántos días le alcanza a tu familia con un tinaco lleno, según tu cálculo?\par\hfill Respuesta: \rule{4cm}{0.4pt}
+\item ¿Qué actividad usó más agua? ¿Por qué crees que pasa eso?\par\rule{\linewidth}{0.4pt}\par\vspace{3mm}\rule{\linewidth}{0.4pt}
+\end{enumerate}
+
+\textbf{\large Cuarto paso: piensa}
+\begin{enumerate}\setcounter{enumi}{5}\setlength{\itemsep}{4pt}
+\item Tu medición tiene errores: el cronómetro, la cubeta, que un día no es igual a otro. Escribe dos cosas que harías para que tu resultado sea más confiable.\par\rule{\linewidth}{0.4pt}\par\vspace{3mm}\rule{\linewidth}{0.4pt}
+\item Compara tu total con el de dos compañeros. ¿Por qué pueden salir números tan distintos si todos vivimos en la misma ciudad?\par\rule{\linewidth}{0.4pt}\par\vspace{3mm}\rule{\linewidth}{0.4pt}
+\item Si en tu colonia cortan el agua tres días, ¿qué actividades dejarías al final? ¿Cuáles no puedes dejar?\par\rule{\linewidth}{0.4pt}\par\vspace{3mm}\rule{\linewidth}{0.4pt}
+\end{enumerate}
+
+\begin{tcolorbox}[colback=menta,colframe=mentaf,arc=4mm,boxrule=1pt,title={\large Mi plan de una semana},colbacktitle=menta,coltitle=tinta]
+\large Voy a cambiar esto: \rule{11cm}{0.4pt}\par\medskip
+Creo que voy a ahorrar \rule{2.5cm}{0.4pt} litros al día, o sea \rule{2.5cm}{0.4pt} litros a la semana.\par\medskip
+Al final de la semana lo logré: \quad $\square$ sí \quad $\square$ a medias \quad $\square$ no. \; ¿Qué aprendí? \rule{4.5cm}{0.4pt}
+\end{tcolorbox}
+{\color{suave}\includegraphics[height=1cm]{lluvi-feliz}\; Las flores de Zacatecas te lo agradecen. Y yo también.}
+\end{document}
