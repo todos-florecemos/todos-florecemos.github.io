@@ -5,6 +5,8 @@
 # Cada banco es una actividad. Su id completo es "<tipo>:<id>" (por ejemplo "memorama:granja").
 
 memorama:
+  - {id: lluvi-agua, titulo: Lluvi y el agua, nivel: preescolar, lluvi: true,
+     pares: [["💧", Gota], ["☁️", Nube], ["🌧️", Lluvia], ["🌊", Mar], ["🧊", Hielo], ["🌈", Arcoíris], ["☔", Paraguas], ["🚰", Llave]]}
   - {id: granja, titulo: Animales de la granja, nivel: preescolar, gusto: catarina,
      pares: [["🐶", Perro], ["🐱", Gato], ["🐮", Vaca], ["🐔", Gallina], ["🐴", Caballo], ["🐷", Cerdo], ["🐑", Borrego], ["🦆", Pato]]}
   - {id: frutas, titulo: Frutas, nivel: preescolar,
@@ -53,6 +55,32 @@ memorama:
      pares: [["🛏️", Cama], ["🪑", Silla], ["🚪", Puerta], ["🪟", Ventana], ["🛁", Tina], ["🧹", Escoba], ["📺", Tele], ["🍳", Sartén]]}
 
 trivia:
+  - id: lluvi-flor
+    titulo: ¿Qué necesita la flor?
+    nivel: preescolar
+    lluvi: true
+    emoji: "🌷"
+    preguntas:
+      - {p: "¿Qué le da Lluvi a la flor?", o: ["💧", "🍕", "🧸"], r: 0}
+      - {p: "¿Qué más necesita la flor para crecer?", o: ["☀️", "📱", "🍬"], r: 0}
+      - {p: "¿En dónde se siembra la flor?", o: ["🪴", "🚗", "🛁"], r: 0}
+      - {p: "¿Cómo se siente Lluvi cuando ayuda?", o: ["😀", "😠", "😴"], r: 0}
+      - {p: "¿De dónde cae Lluvi?", o: ["☁️", "🌳", "🏠"], r: 0}
+      - {p: "¿Qué usamos cuando llueve?", o: ["☔", "🕶️", "🧤"], r: 0}
+  - id: viaje-lluvi
+    titulo: El viaje de Lluvi
+    nivel: primaria
+    lluvi: true
+    emoji: "🌧️"
+    lectura: "Lluvi vivía en el mar con millones de gotitas. Una mañana el sol calentó mucho el agua y Lluvi se sintió ligera, tan ligera que subió al cielo convertida en vapor. Allá arriba hacía frío, así que Lluvi se juntó con otras gotitas y formaron una nube gorda y gris. Cuando la nube ya no pudo cargar tanta agua, Lluvi cayó como lluvia sobre un cerro de Zacatecas. Bajó por un arroyo, se metió en la tierra y llegó hasta las raíces de una flor que tenía mucha sed. La flor se enderezó y Lluvi pensó: «Este viaje valió la pena»."
+    preguntas:
+      - {nv: literal, p: "¿Dónde vivía Lluvi al principio?", o: ["En el mar", "En una nube", "En un pozo"], r: 0}
+      - {nv: literal, p: "¿Qué hizo que Lluvi subiera al cielo?", o: ["El calor del sol", "El viento", "Un pájaro"], r: 0}
+      - {nv: literal, p: "¿Por qué Lluvi cayó como lluvia?", o: ["La nube ya no podía cargar tanta agua", "Lluvi quería ver el cerro", "El sol la empujó"], r: 0}
+      - {nv: inferencial, p: "¿Cómo estaba la flor antes de que llegara Lluvi?", o: ["Seca y con sed", "Mojada", "Dormida"], r: 0, x: "El texto dice que tenía mucha sed y que después se enderezó."}
+      - {nv: inferencial, p: "¿Por qué en el cielo Lluvi volvió a ser gotita?", o: ["Porque allá arriba hacía frío", "Porque estaba sola", "Porque se lo pidió el sol"], r: 0, x: "Con el frío, el vapor se vuelve gotitas otra vez y así se forman las nubes."}
+      - {nv: critico, p: "¿Por qué crees que Lluvi dijo que el viaje valió la pena?", o: ["Porque ayudó a la flor", "Porque conoció el cielo", "Porque viajó muy lejos"]}
+      - {nv: critico, p: "Si fueras una gotita, ¿a dónde te gustaría llegar?", o: ["A una flor", "A un río", "Al vaso de alguien con sed"]}
   - id: sonidos
     titulo: ¿Quién hace ese ruido?
     nivel: preescolar
@@ -527,6 +555,7 @@ trivia:
       - {nv: critico, p: "¿Qué opinas de lo que hizo Carla?", o: ["Hizo bien", "Debió hablar en privado con quien la mandó", "Debió avisar a un adulto"], x: "Todas pueden servir. ¿Cuál harías tú y por qué?"}
       - {nv: critico, p: "Mandar un sticker de risa, ¿es participar en la burla?", o: ["Sí", "No", "Depende"], x: "Piensa en cómo lo vio Mateo."}
 sopa:
+  - {id: lluvi-agua, titulo: Palabras de Lluvi, nivel: primaria, lluvi: true, palabras: [LLUVIA, NUBE, GOTA, RIO, VAPOR, HIELO, MAR]}
   - {id: animales, titulo: Animales, nivel: primaria, gusto: catarina, palabras: [GATO, PERRO, VACA, PATO, OSO, LEON, RANA]}
   - {id: frutas, titulo: Frutas, nivel: primaria, palabras: [PERA, UVA, MANGO, FRESA, PIÑA, KIWI, LIMON]}
   - {id: deportes, titulo: Deportes, nivel: primaria, gusto: perro, palabras: [GOL, BALON, RED, CANCHA, EQUIPO, PORRA]}
@@ -541,6 +570,36 @@ sopa:
   - {id: valores, titulo: Valores, nivel: secundaria, palabras: [RESPETO, AMISTAD, HONESTO, AYUDA, PAZ, EMPATIA]}
 
 clasifica:
+  - id: lluvi-cuida
+    titulo: ¿Cuida el agua o la desperdicia?
+    nivel: primaria
+    lluvi: true
+    emoji: "🚰"
+    grupos: [["💚", Cuida el agua], ["💔", Desperdicia agua]]
+    items:
+      - ["🪥", "Cierro la llave mientras me cepillo", 0, "Si la llave sigue abierta, el agua se va directo al caño."]
+      - ["🚿", "Me baño en cinco minutos", 0, "Menos tiempo en la regadera es menos agua."]
+      - ["🧽", "Lavo los trastes con la llave abierta todo el rato", 1, "Es mejor enjabonar todo con la llave cerrada y luego enjuagar."]
+      - ["🪣", "Junto en una cubeta el agua fría de la regadera", 0, "Esa agua sirve para el baño o para las plantas."]
+      - ["🚗", "Lavo el coche con la manguera abierta", 1, "Con cubeta y trapo se gasta mucho menos."]
+      - ["🔧", "Le aviso a un adulto si una llave gotea", 0, "Una fuga pequeña tira agua todo el día."]
+      - ["🎈", "Juego con globos de agua toda la tarde", 1, "Hay juegos igual de divertidos que no gastan agua."]
+      - ["🌧️", "Guardo agua de lluvia para regar", 0, "Así el agua de la llave alcanza para tomar y cocinar."]
+  - id: lluvi-estados
+    titulo: "Lluvi cambia: sólido, líquido o gas"
+    nivel: secundaria
+    lluvi: true
+    emoji: "🧊"
+    grupos: [["🧊", Sólido], ["💧", Líquido], ["💨", Gas]]
+    items:
+      - ["🌨️", "Granizo", 0, "Son bolitas de hielo que se forman dentro de nubes muy frías."]
+      - ["❄️", "Escarcha en el pasto", 0, "Es hielo: el vapor del aire se congela sobre el pasto frío."]
+      - ["🏞️", "Agua de un río", 1, "Corre y toma la forma de su cauce, como todo líquido."]
+      - ["🌫️", "Niebla", 1, "Parece humo, pero son gotitas muy pequeñas de agua líquida."]
+      - ["🌿", "Rocío en las hojas", 1, "En la madrugada el vapor se enfría y se vuelve gotitas."]
+      - ["♨️", "Vapor que sale del agua hirviendo, justo arriba de la olla", 2, "Ese vapor no se ve. La nubecita blanca de más arriba ya son gotitas."]
+      - ["🌬️", "La humedad del aire", 2, "El aire siempre lleva algo de vapor de agua, un gas invisible."]
+      - ["🧊", "Un cubito de hielo", 0, "Tiene forma propia aunque lo cambies de vaso."]
   - id: niveles-lectura
     titulo: ¿Qué tipo de pregunta es?
     nivel: secundaria
@@ -676,6 +735,8 @@ clasifica:
     grupos: [["✅", Mejor así], ["🚫", Mejor evitar]]
     items: [["🧏", Persona sorda, 0, "Es la forma correcta."], ["🙊", Sordomudo, 1, "Las personas sordas no son mudas."], ["🤟", Lengua de Señas Mexicana, 0, "Es una lengua completa."], ["✋", Lenguaje de señas, 1, "Es una lengua, no un lenguaje."], ["🧑‍🏫", Intérprete de LSM, 0, "Es una profesión."], ["📝", Traductor de señas, 1, "Se dice intérprete."], ["👂", Oyente, 0, "Para quien escucha."], ["❌", Persona normal, 1, "Ser sordo no es ser «anormal»."]]
 ordena:
+  - {id: lluvi-viaje, titulo: El viaje de Lluvi, nivel: preescolar, lluvi: true,
+     pasos: [["🌊", Lluvi está en el mar], ["☀️", El sol la calienta], ["☁️", Sube y forma una nube], ["🌧️", Cae como lluvia], ["🌷", Riega una flor]]}
   - {id: huerto, titulo: Hacemos un huerto, nivel: preescolar, gusto: catarina,
      pasos: [["🧤", Limpiamos el lugar], ["🪨", Preparamos la tierra], ["🌰", Sembramos las semillas], ["💧", Regamos], ["🥕", Cosechamos]]}
   - {id: manos, titulo: Me lavo las manos, nivel: preescolar,
@@ -715,6 +776,32 @@ cuenta:
   - {id: contar-dedos, titulo: Cuento con mis dedos, nivel: preescolar, gusto: mono, max: 10, emojis: ["✋", "🎵", "🥁", "🎈"]}
 
 misiones:
+  - id: detectives-agua
+    titulo: Detectives del agua
+    emoji: "🕵️"
+    nivel: todos
+    lluvi: true
+    resumen: Con Lluvi, busquen en casa por dónde se escapa el agua.
+    pictos: ["🏠", "🥛", "🚽", "💡", "📝"]
+    pasos:
+      - Recorran juntos la cocina, el baño, el lavadero y el patio.
+      - "Si una llave gotea, pongan un vaso debajo diez minutos y vean cuánta agua junta."
+      - "Pongan unas gotas de colorante en el tanque del baño y esperen un rato sin jalarle: si el color llega a la taza, hay fuga."
+      - Elijan juntos una forma de ahorrar agua esta semana.
+      - Escríbanla en un papel y péguenlo cerca de la llave.
+  - id: riega-planta
+    titulo: Riega una planta con Lluvi
+    emoji: "🪴"
+    nivel: preescolar
+    lluvi: true
+    resumen: Cuiden juntos una planta de la casa.
+    pictos: ["🪴", "👆", "🥛", "☀️", "📅"]
+    pasos:
+      - Busquen una planta de la casa o del patio.
+      - "Toquen la tierra con el dedo: ¿está seca o mojada?"
+      - Si está seca, riéguenla despacito con un vaso de agua.
+      - Pónganla donde le dé un poco de sol.
+      - Mañana revisen otra vez cómo está la tierra.
   - id: chef
     titulo: Chef en casa
     emoji: "👩‍🍳"
@@ -894,6 +981,31 @@ misiones:
 
 # Verdadero o falso: frases {f: frase, v: true|false, e: emoji opcional, x: explicación opcional}. Sin reloj.
 vof:
+  - id: lluvi-cuida
+    titulo: ¿Es verdad? Cuido el agua
+    nivel: primaria
+    lluvi: true
+    frases:
+      - {f: "Cerrar la llave mientras me cepillo los dientes ahorra agua.", v: true, e: "🪥"}
+      - {f: "Una llave que gotea no gasta agua.", v: false, e: "🚰", x: "Gota a gota se van muchos litros en un día. Avisa a un adulto para que la arreglen."}
+      - {f: "Bañarme más rápido ayuda a cuidar el agua.", v: true, e: "🚿"}
+      - {f: "El agua de lluvia se puede juntar para regar las plantas.", v: true, e: "🌧️"}
+      - {f: "Tirar basura al río no le hace daño a nadie.", v: false, e: "🗑️", x: "La basura ensucia el agua que usan personas, animales y plantas."}
+      - {f: "Es mejor regar en la mañana o en la tarde que al mediodía.", v: true, e: "🌱", x: "Al mediodía el sol evapora el agua antes de que la planta la aproveche."}
+      - {f: "Lavar el coche con cubeta gasta menos agua que con manguera.", v: true, e: "🚗"}
+  - id: lluvi-ciencia
+    titulo: ¿Es verdad? La ciencia de Lluvi
+    nivel: secundaria
+    lluvi: true
+    frases:
+      - {f: "Al nivel del mar, el agua hierve a 100 °C.", v: true, e: "🌡️"}
+      - {f: "En la ciudad de Zacatecas el agua hierve a menos de 100 °C.", v: true, e: "⛰️", x: "La ciudad está a unos 2,400 metros de altura. Ahí hay menos presión de aire y el agua hierve cerca de los 92 °C."}
+      - {f: "El hielo flota porque es menos denso que el agua líquida.", v: true, e: "🧊"}
+      - {f: "La mayor parte del agua del planeta es dulce.", v: false, e: "🌊", x: "Cerca del 97 % del agua del planeta es salada."}
+      - {f: "Cuando el agua de mar se evapora, la sal se queda abajo.", v: true, e: "🧂", x: "Así se saca la sal en las salinas."}
+      - {f: "Las nubes están hechas de vapor de agua.", v: false, e: "☁️", x: "Las nubes son gotitas de agua líquida o cristalitos de hielo. El vapor no se ve."}
+      - {f: "El agua de los pozos viene de la lluvia que se filtró en la tierra.", v: true, e: "🕳️"}
+      - {f: "Una molécula de agua tiene dos átomos de hidrógeno y uno de oxígeno.", v: true, e: "⚛️"}
   - id: animales-chicos
     titulo: ¿Es verdad? Animales
     nivel: preescolar
@@ -964,3 +1076,36 @@ vof:
       - {f: "Todas las personas sordas leen los labios.", v: false, e: "👄", x: "Leer labios es muy difícil: p, b y m se ven iguales. Algunas lo usan solo como apoyo."}
       - {f: "Para llamar a una persona sorda puedes tocarle suave el hombro.", v: true, e: "🙋"}
       - {f: "El 10 de junio es el Día Nacional de la Lengua de Señas Mexicana.", v: true, e: "📅"}
+
+# El camino de Lluvi (tipo camino): L = Lluvi, F = flor, R = piedra, A = árbol, G = gota por juntar, . = libre.
+# Preescolar mueve con cada flecha; primaria y secundaria arman el camino y luego «¡Vamos!». max = flechas máximas.
+# build.py revisa que cada mapa tenga solución.
+camino:
+  - id: lluvi-chico
+    titulo: Lleva a Lluvi a la flor
+    nivel: preescolar
+    emoji: "🌷"
+    mapas:
+      - ["L..", "...", "..F"]
+      - ["L.R", ".R.", "..F"]
+      - ["LR..", ".R.F", "....", "...."]
+      - ["L...", "RRR.", "F...", "...."]
+  - id: lluvi-plan
+    titulo: Planea el camino de Lluvi
+    nivel: primaria
+    emoji: "🗺️"
+    mapas:
+      - ["L....", ".RRR.", ".....", ".RRR.", "....F"]
+      - ["L.R..", "..R.F", "..R..", ".....", "....."]
+      - ["L....", "RRRR.", "G....", ".RRRR", "....F"]
+      - ["..A..", "L.A.F", "..A..", ".....", "A.A.A"]
+      - ["F...A", "AAA.A", "G....", ".AAAA", "....L"]
+  - id: lluvi-reto
+    titulo: "Reto: pocas flechas"
+    nivel: secundaria
+    emoji: "🧠"
+    mapas:
+      - {m: ["L.....", ".RRRR.", ".R..R.", ".R.FR.", ".R..R.", "......"], max: 10}
+      - {m: ["G....G", ".AA.A.", "...L..", ".A.A..", "......", "F..A.G"], max: 21}
+      - {m: ["L.R...", "..R.G.", "G.R...", "..R.RR", "....RF", "RR...."], max: 20}
+      - {m: ["..G...", ".AAAA.", "LA..AF", ".A.GA.", ".AA.A.", "......"], max: 24}
