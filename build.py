@@ -198,8 +198,11 @@ def leer_md(nombre):
     return {}, texto
 
 
-def foto():
+def foto(completa=False):
     archivo = DOCENTE.get("foto") or "foto-provisional.svg"
+    if completa and DOCENTE.get("foto_completa"):
+        return (f'<img class="foto foto-completa" src="{esc(DOCENTE["foto_completa"])}" '
+                f'alt="Foto de la maestra {esc(DOCENTE["nombre"])}" width="720" height="959">')
     return f'<img class="foto" src="{esc(archivo)}" alt="Foto de la maestra {esc(DOCENTE["nombre"])}" width="200" height="200">'
 
 
@@ -779,7 +782,7 @@ def acerca():
     frase = f'<p class="perfil-frase">«{esc(P["frase"].strip("«»"))}»</p>' if P.get("frase") else ""
     cuerpo = f"""
 <section class="tarjeta acerca perfil-cabeza" style="margin-top:2rem">
-  {foto()}
+  {foto(completa=True)}
   <div>
     <h1>{esc(DOCENTE['nombre'])}</h1>
     <p class="dato">{esc(DOCENTE['titulo'])} · {esc(DOCENTE['lugar'])}</p>
