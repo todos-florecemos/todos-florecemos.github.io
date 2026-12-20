@@ -25,6 +25,7 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 - El código y el emoji del alumno.
 - Su nivel escolar (preescolar, primaria o secundaria).
 - Cada actividad que termina: cuál fue, dónde la hizo (en clase, con su familia o solo), cuántos aciertos tuvo y la fecha.
+- **Solo durante una clase en vivo que empieza la maestra:** en qué página del sitio está el alumno y si la tiene abierta. Sirve para que la maestra lleve a todo el grupo a la misma actividad. El alumno ve arriba la etiqueta «En clase» mientras dura, no se sabe nada de otras apps ni de lo que escribe, y al terminar la clase se borra.
 
 **Solo para la maestra**, en una sección privada de la base de datos:
 

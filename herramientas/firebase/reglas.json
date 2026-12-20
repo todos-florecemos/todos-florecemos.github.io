@@ -99,6 +99,21 @@
           ".validate": "newData.hasChildren(['r', 't']) && newData.child('r').isString() && newData.child('r').val().matches(/^[0-5]{12,30}$/) && newData.child('t').isNumber()"
         }
       }
+    },
+    "clase-ir": {
+      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+      "$c": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        ".validate": "$c.matches(/^[A-Z0-9]{6}$/) && (!newData.exists() || (newData.child('on').isNumber() && newData.child('h').isNumber()))"
+      }
+    },
+    "clase-estado": {
+      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+      "$c": {
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1') || (auth != null && root.child('clase-ir').child($c).exists() && root.child('perfiles').child($c).exists())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['p', 't', 'v']) && newData.child('p').isString() && newData.child('p').val().length <= 200 && newData.child('t').isNumber() && newData.child('v').isBoolean() && (!newData.child('ti').exists() || (newData.child('ti').isString() && newData.child('ti').val().length <= 80)) && (!newData.child('f').exists() || newData.child('f').isBoolean()) && (!newData.child('x').exists() || newData.child('x').val() === 'cambia'))"
+      }
     }
   }
 }
