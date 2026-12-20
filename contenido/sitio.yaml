@@ -15,7 +15,7 @@ docente:
   lugar: Guadalupe, Zacatecas
   # Cuando llegue la foto: guardarla en estaticos/ y poner aquí el nombre del archivo.
   foto: pamela.jpg
-  # Foto entera (sin recortar) para Conóceme; el escudo del fondo va difuminado.
+  # Foto entera (sin recortar) para Conóceme, tal como la tomó el fotógrafo.
   foto_completa: pamela-completa.jpg
   foto_credito: Oscar Avalos
   saludo: >-
