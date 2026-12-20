@@ -27,6 +27,12 @@ materiales:
     materia: DUA
     tipo: lista
     archivo: rubricas-dua.pdf
+  - titulo: Registro de barreras para el aprendizaje y la participación
+    descripcion: "Cómo clasificar las BAP (culturales, políticas y prácticas) y dónde aparecen (aula, escuela, familia y comunidad), con un registro para marcarlas y una hoja para planear quién hace qué. Basado en la propuesta de Pedro Covarrubias (2019)."
+    nivel: maestros
+    materia: Inclusión
+    tipo: lista
+    archivo: instrumento-bap.pdf
   - titulo: "Guía de estudio USICAMM: primaria y educación especial"
     descripcion: "98 páginas con los 20 temas del examen de admisión docente: ideas clave con su artículo o página, esquemas, trampas del examen, recuadro de educación especial y 8 preguntas por tema con sus respuestas. También se puede estudiar en línea en «Prepárate para USICAMM»."
     nivel: maestros
