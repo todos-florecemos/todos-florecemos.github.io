@@ -130,7 +130,7 @@
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var nc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto).length : 0;
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#portafolio", "🗂️ Mi portafolio"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#clase", "🧭 Control de clase"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#portafolio", "🗂️ Mi portafolio"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -1182,6 +1182,17 @@
     borrar: function (id) { return N.panel.borrarEvidencia(id).then(function () { if (datos.privado && datos.privado.portafolio) delete datos.privado.portafolio[id]; }); },
     archivo: function (id) { return N.panel.archivoEvidencia(id); }
   };
+  /* ---------- control de clase en vivo (estaticos/control.js) ---------- */
+  var pararVista = null;
+  function vistaClase() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#clase"));
+    raiz.appendChild(el("h1", { texto: "🧭 Control de clase" }));
+    raiz.appendChild(el("p", { texto: "Mira en vivo en qué página está cada alumno, quién se salió y mándalos a todos a la misma actividad." }));
+    var caja = el("div"); raiz.appendChild(caja);
+    if (!window.TFControl) { caja.appendChild(el("p", { texto: "No se pudo cargar el control de clase. Recarga la página." })); return; }
+    pararVista = window.TFControl.montar(caja, { N: N, datos: datos, ACT: ACT, msg: msg, dosToques: dosToques, nombres: nombres, nombreDe: nombreDe });
+  }
+
   function vistaPortafolio() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#portafolio"));
     raiz.appendChild(el("h1", { texto: "🗂️ Mi portafolio" }));
@@ -1467,6 +1478,7 @@
 
   function ruta() {
     var h = location.hash, m;
+    if (pararVista) { pararVista(); pararVista = null; }
     if ((m = h.match(/^#alumno\/([A-Z0-9]{6})/))) vistaAlumno(m[1]);
     else if ((m = h.match(/^#editar\/([A-Z0-9]{6})/))) vistaFormulario(m[1]);
     else if (h === "#nuevo") vistaFormulario(null);
@@ -1484,6 +1496,7 @@
     else if (h === "#contexto") vistaContexto();
     else if (h === "#examen" || h.indexOf("#examen/") === 0) vistaExamen(h.slice(8));
     else if (h === "#proyectar") vistaProyectar();
+    else if (h === "#clase") vistaClase();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();

@@ -211,6 +211,13 @@ def firebase_listo():
     return bool(fb.get("apiKey"))
 
 
+def clase_js():
+    """Clase en vivo (estaticos/clase.js) en todas las páginas: solo actúa si el alumno tiene código y la maestra empezó una clase."""
+    fb = SITIO.get("firebase") or {}
+    cfg = f'<script>window.TF_FB={json.dumps(fb, ensure_ascii=False)};</script>' if firebase_listo() else ""
+    return f'\n{cfg}<script src="clase.js?v={v("clase.js")}" data-nube="nube.js?v={v("nube.js")}" defer></script>'
+
+
 PANEL_ACC = """
 <button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>
 <div class="acc-panel" id="acc-panel" role="dialog" aria-label="Ajustes para ver y escuchar mejor" hidden>
@@ -377,7 +384,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>
 {PANEL_ACC}
 <script>window.TF_TW="{TW}";</script>
-<script src="sitio.js?v={v('sitio.js')}" defer></script>
+<script src="sitio.js?v={v('sitio.js')}" defer></script>{clase_js()}
 {scripts}
 </body>
 </html>
@@ -1404,7 +1411,7 @@ def actividades_pagina():
 def panel_pagina():
     cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
     return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
-                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "portafolio.js", "panel.js"))
+                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "portafolio.js", "control.js", "panel.js"))
 
 
 def pagina_md(nombre, archivo, reemplazos=None):

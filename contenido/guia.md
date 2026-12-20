@@ -63,6 +63,10 @@ Con «📲 Mandar por WhatsApp» se abre WhatsApp con un resumen corto ya escrit
 
 En el menú del panel, «📄 Reportes del mes» saca de una vez la hoja de cada alumno de un grupo, una por página.
 
+## Control de clase
+
+En **🧭 Control de clase** elige el grupo y cuánto dura, y toca **Empezar clase**. Los alumnos abren el sitio en su celular (con su código ya puesto) y en menos de 20 segundos aparecen: en qué página están, si se salieron (cambiaron de app o de pestaña, o apagaron la pantalla) o si perdieron la señal. Elige una página o un juego y toca **Mandar a todos**; con **Mantenerlos ahí**, regresan solos si se van a otra página. **Pedir atención** les llena la pantalla con «¡Mira a tu maestra!». Al final toca **Terminar clase** (si se te olvida, se apaga sola). El alumno ve la etiqueta «En clase» todo el tiempo.
+
 ## Plan de lectura
 
 En la ficha del alumno, en «📖 Plan de lectura», toca el escalón que está trabajando: literal (lo que dice el texto), inferencial (lo que da a entender) o crítico (lo que opina). Puedes anotar la lectura en voz alta de 1 a 3 en seis aspectos y una nota. El sitio sugiere la siguiente actividad de [Leer para comprender](leer.html) que todavía no hacen juntos, y te deja asignarle juegos de los tres escalones. Abajo queda el historial: dónde empezó y dónde va.

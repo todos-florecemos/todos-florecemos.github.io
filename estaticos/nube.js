@@ -6,9 +6,13 @@
    - perfiles/<CÓDIGO>: lo que el celular del alumno necesita (emoji, nivel, gustos, ajustes, tareas).
      Se lee con el código. Nunca lleva nombre ni animales de contexto.
    - alumnos/<CÓDIGO>: ficha privada (contexto, nota, observaciones). Solo la maestra.
-   - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; solo la maestra lee. */
+   - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; solo la maestra lee.
+   - clase-ir/<CÓDIGO>: clase en vivo (inicio, hasta, orden para ir a una página). La maestra escribe; se lee con el código.
+   - clase-estado/<CÓDIGO>: en qué página está el alumno y si la tiene abierta. Solo durante la clase; solo la maestra lee. */
 window.TFNube = (function () {
+  // ?local=1 queda prendido en esta pestaña (para probar el control de clase al cambiar de página).
   var local = /[?&]local=1/.test(location.search);
+  try { if (local) sessionStorage.setItem("tf-local", "1"); else local = sessionStorage.getItem("tf-local") === "1"; } catch (e) {}
   var configurado = local || !!(window.TF_FIREBASE && window.TF_FIREBASE.apiKey);
 
   /* ---------- Modo local (pruebas) ---------- */
@@ -72,6 +76,23 @@ window.TFNube = (function () {
   };
   var db = local ? backLocal : backFire;
 
+  // Escuchar cambios en vivo. Devuelve una función para dejar de escuchar.
+  function escuchar(ruta, fn) {
+    if (local) {
+      var antes = "\u0000";
+      var mira = function () { var v = lGet(ruta), j = JSON.stringify(v); if (j !== antes) { antes = j; fn(v); } };
+      var id = setInterval(mira, 1000); mira();
+      window.addEventListener("storage", mira);
+      return function () { clearInterval(id); window.removeEventListener("storage", mira); };
+    }
+    var parar = null, vivo = true;
+    conectar().then(function (B) {
+      if (!vivo) return;
+      parar = B.F.onValue(B.F.ref(B.db, ruta), function (x) { fn(x.val()); }, function () {});
+    }).catch(function () {});
+    return function () { vivo = false; if (parar) parar(); };
+  }
+
   function limpiaCodigo(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
 
   /* ---------- Alumno ---------- */
@@ -122,6 +143,12 @@ window.TFNube = (function () {
       if (!a || !configurado) return Promise.reject(new Error("sin alumno"));
       return conTiempo(db.push("alertas/" + a.c, { t: Date.now(), m: motivo }), 10000);
     }
+  };
+
+  /* ---------- Clase en vivo (lado del alumno) ---------- */
+  var clase = {
+    escuchar: function (c, fn) { return escuchar("clase-ir/" + c, fn); },
+    estado: function (c, d) { return conTiempo(db.set("clase-estado/" + c, d), 8000); }
   };
 
   var CLAVE_PEND = "tf-pendientes", subiendo = null;
@@ -250,6 +277,13 @@ window.TFNube = (function () {
     crearEncuesta: function (id, cfg) { return db.set("encuestas-contexto/" + id, cfg); },
     abrirEncuesta: function (id, a) { return db.set("encuestas-contexto/" + id + "/a", !!a); },
     borrarEncuesta: function (id) { return db.remove("resp-contexto/" + id).then(function () { return db.remove("encuestas-contexto/" + id); }); },
+    // Clase en vivo: clase-ir/<C> = { on: inicio, h: hasta, u?: página, ti?: título, k?: id de la orden, f?: mantener ahí, at?: id de «pon atención» }
+    // y clase-estado/<C> = { p: página, ti: título, v: ventana visible, f: ventana al frente, x?: "cambia", t }.
+    clases: function () { return db.get("clase-ir").then(function (x) { return x || {}; }); },
+    escucharClase: function (fn) { return escuchar("clase-estado", function (x) { fn(x || {}); }); },
+    iniciarClase: function (cs, cfg) { return Promise.all(cs.map(function (c) { return db.set("clase-ir/" + c, Object.assign({}, cfg)); })); },
+    ordenClase: function (cs, orden) { return Promise.all(cs.map(function (c) { return db.update("clase-ir/" + c, orden); })); },
+    terminarClase: function (cs) { return Promise.all(cs.map(function (c) { return Promise.all([db.remove("clase-ir/" + c), db.remove("clase-estado/" + c)]); })); },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
   };
@@ -304,5 +338,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, encuesta: encuesta, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, clase: clase, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, encuesta: encuesta, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();
