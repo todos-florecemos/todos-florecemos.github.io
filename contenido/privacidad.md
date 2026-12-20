@@ -12,7 +12,7 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 ## Lo más importante
 
 - **El sitio nunca guarda el nombre de los alumnos.** Cada alumno se identifica con un código de 6 letras y números y un emoji.
-- **Solo la maestra puede ver el avance de sus alumnos**, entrando con su cuenta de Google.
+- **Solo la maestra y la familia de cada alumno pueden ver su avance.** La maestra entra con su cuenta de Google; la familia, en «Control parental» con el código del alumno. Las notas y observaciones de la maestra solo las ve ella.
 - **Nada se vende ni se comparte** con otras personas o empresas.
 - **Se puede jugar sin código.** En ese caso nada sale del celular.
 
@@ -20,10 +20,13 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 
 **En el celular del alumno** (y en ningún otro lado): sus estrellas, su jardín, sus insignias, los ajustes de letra y colores y, si entró con uno, su código.
 
+**En el celular de la familia** (y en ningún otro lado): el nombre que escriban en «Control parental» y las respuestas del cuestionario «Tiempo juntos». El nombre que el alumno escribe en «Mi perfil» también se queda solo en su aparato.
+
 **En la base de datos del sitio**, solo si el alumno entró con su código:
 
 - El código y el emoji del alumno.
 - Su nivel escolar (preescolar, primaria o secundaria).
+- Si la maestra lo escribe, un mensaje corto para la familia. Lo lee quien tenga el código.
 - Cada actividad que termina: cuál fue, dónde la hizo (en clase, con su familia o solo), cuántos aciertos tuvo y la fecha.
 - **Solo durante una clase en vivo que empieza la maestra:** en qué página del sitio está el alumno y si la tiene abierta. Sirve para que la maestra lleve a todo el grupo a la misma actividad. El alumno ve arriba la etiqueta «En clase» mientras dura, no se sabe nada de otras apps ni de lo que escribe, y al terminar la clase se borra.
 

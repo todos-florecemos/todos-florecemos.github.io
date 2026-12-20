@@ -1,0 +1,84 @@
+/* Mi perfil, Control parental y Tiempo juntos (hogar.js). */
+.avatar { position: relative; flex: none; width: 4.4rem; height: 4.4rem; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--tarjeta); box-shadow: var(--sombra); }
+.avatar.grande { width: 7.5rem; height: 7.5rem; }
+.avatar-e { font-size: 2.4rem; line-height: 1; }
+.avatar.grande .avatar-e { font-size: 4rem; }
+.avatar-acc { position: absolute; top: -.35rem; right: -.35rem; font-size: 1.5rem; line-height: 1; }
+.avatar.grande .avatar-acc { font-size: 2.6rem; top: -.6rem; right: -.6rem; }
+.avatar img.tw { width: 1em; height: 1em; }
+
+.perfil-cab { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.perfil-cab .avatar { margin: .4rem auto; }
+.perfil-hola { flex: 1 1 260px; }
+.perfil-hola .lluvi-dice { margin: 0 0 .6rem; }
+.perfil-hola label, .form-familia label { display: block; font-weight: 800; margin: .5rem 0 .25rem; }
+.fila-input { display: flex; gap: .5rem; margin-bottom: .6rem; }
+.fila-input input { flex: 1; min-width: 0; }
+.perfil-hola input, .form-familia input { font: inherit; padding: .65rem .8rem; border-radius: 14px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); width: 100%; box-sizing: border-box; }
+.codigo-input { text-transform: uppercase; letter-spacing: .25em; font-weight: 800 !important; }
+.codigo-chico { letter-spacing: .15em; }
+
+.fondos { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
+.fondos button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--borde); cursor: pointer; }
+.fondos button[aria-checked="true"] { border-color: var(--texto); box-shadow: 0 0 0 3px var(--tarjeta) inset; }
+.accesorios { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .5rem; margin: .4rem 0; }
+.accesorios button { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .5rem .3rem; border-radius: 16px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; cursor: pointer; min-height: 84px; }
+.accesorios button[aria-checked="true"] { background: var(--menta); border-color: var(--menta-f); }
+.accesorios button:disabled { opacity: .6; cursor: default; }
+.accesorios .acc-e { font-size: 1.8rem; line-height: 1; }
+.accesorios small { font-size: .75rem; text-align: center; line-height: 1.2; }
+.logros-lista { list-style: none; padding: 0; margin: 0; }
+.logros-lista li { padding: .45rem 0; border-bottom: 1px dashed var(--borde); }
+.logros-lista li:last-child { border: 0; }
+
+/* Control parental */
+.chips-filtro.hijos { margin: .2rem 0 1rem; }
+.hijo-cab { display: flex; gap: 1rem; align-items: center; }
+.hijo-cab h2 { margin: 0; }
+.hijo-cab p { margin: .2rem 0 0; }
+.estado { text-align: left; }
+.estado h2 { margin-top: .2rem; }
+.estado-emoji { font-size: 2.6rem; margin: 0; line-height: 1; }
+.estado ul, .para-hijo ul { padding-left: 1.2rem; }
+.estado li, .para-hijo li { margin: .35rem 0; }
+.stats.cuatro { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 520px) { .stats.cuatro { grid-template-columns: repeat(2, 1fr); } }
+.semanas { display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; align-items: end; height: 150px; margin-top: .6rem; }
+.semana { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: .2rem; }
+.semana .barra { width: 70%; max-width: 34px; background: var(--menta-f); border-radius: 8px 8px 3px 3px; min-height: 4px; }
+.semana .barra-n { font-weight: 800; font-size: .85rem; }
+.semana small { font-size: .68rem; color: var(--suave); white-space: nowrap; }
+.mensaje-maestra { white-space: pre-line; font-size: 1.05em; }
+.tareas-familia, .ultimas { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.tareas-familia li, .ultimas li { display: flex; gap: .5rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px dashed var(--borde); }
+.tareas-familia li.hecha { color: var(--suave); }
+.u-est { flex: none; min-width: 3.4rem; font-size: .85rem; }
+.hogar-enlace { display: flex; gap: 1rem; align-items: flex-start; }
+.hogar-enlace .emoji { font-size: 2.4rem; line-height: 1; }
+.hogar-enlace h2 { margin-top: 0; }
+
+/* Tiempo juntos */
+.hogar-porque li { margin: .45rem 0; }
+.tj-avance { position: sticky; top: .5rem; z-index: 5; background: var(--amarillo); border-radius: 999px; padding: .35rem 1rem; width: fit-content; margin: .6rem auto; font-weight: 800; box-shadow: var(--sombra); }
+.tj-pregunta { padding: .6rem 0; border-bottom: 1px dashed var(--borde); }
+.tj-pregunta:last-child { border: 0; }
+.tj-pregunta p { margin: 0 0 .45rem; font-weight: 700; }
+.tj-opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.tj-o { min-height: 48px; border-radius: 14px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.tj-0[aria-checked="true"] { background: var(--durazno); border-color: var(--durazno-f); }
+.tj-1[aria-checked="true"] { background: var(--amarillo); border-color: var(--amarillo-f); }
+.tj-2[aria-checked="true"] { background: var(--menta); border-color: var(--menta-f); }
+.tj-o[aria-checked="true"]::before { content: "✓ "; }
+.tj-resultado { text-align: center; }
+.tj-pct { font-size: 2rem; font-weight: 800; margin: .2rem 0; }
+.tj-res-area summary { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-weight: 800; cursor: pointer; }
+.tj-etiqueta { font-weight: 700; font-size: .9em; }
+.tj-barra { height: 12px; border-radius: 99px; background: var(--tarjeta); border: 1px solid var(--borde); overflow: hidden; margin: .6rem 0; }
+.tj-barra span { display: block; height: 100%; background: var(--menta-f); }
+button.enlace { background: none; border: 0; padding: 0; color: var(--lavanda-f); text-decoration: underline; font: inherit; cursor: pointer; }
+
+@media print {
+  .tj-res-area { break-inside: avoid; }
+  .tj-res-area:not([open]) > *:not(summary) { display: block; }
+  .tj-avance { position: static; box-shadow: none; }
+}

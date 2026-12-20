@@ -21,6 +21,10 @@ Copia otra vez **todo** `herramientas/firebase/reglas.json` en **Realtime Databa
 
 Copia otra vez **todo** `herramientas/firebase/reglas.json` en **Realtime Database → Reglas** y publica. Agrega `clase-ir` y `clase-estado`. Sin esto el «🧭 Control de clase» del panel no abre.
 
+## 1a-ter. Reglas nuevas para «Control parental» (2026-12-20)
+
+Copia otra vez **todo** `herramientas/firebase/reglas.json` en **Realtime Database → Reglas** y publica. Ahora la familia puede leer el avance (`progreso/<código>`) si sabe el código del alumno. Sin esto, «Control parental» dice que no pudo traer el avance.
+
 ## 1b. Prueba de punta a punta en el celular (10 minutos)
 
 Ya se probó completa en modo demostración (`?local=1`). Falta hacerla con Firebase real, porque desde el servidor de Claude no se llega a Firebase. Usa dos aparatos: la computadora (maestra) y un celular (alumno).
