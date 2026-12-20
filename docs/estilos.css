@@ -108,8 +108,10 @@ h2 { font-size: 1.6rem; margin: 2.2rem 0 1rem; }
 
 .tarjeta { background: var(--tarjeta); border-radius: var(--radio); padding: 1.3rem; box-shadow: var(--sombra); }
 .acerca { display: grid; gap: 1.2rem; align-items: start; }
-@media (min-width: 700px) { .acerca { grid-template-columns: 220px 1fr; } }
-.acerca .foto { width: 200px; height: 200px; justify-self: center; }
+@media (min-width: 700px) { .acerca { grid-template-columns: 260px 1fr; } }
+.acerca .foto { width: 220px; height: auto; max-width: 100%; justify-self: center; border-radius: 22px; object-fit: contain; }
+.acerca .foto-completa { width: 260px; aspect-ratio: auto; }
+@media (max-width: 699px) { .acerca .foto-completa { width: min(300px, 100%); } }
 .acerca h1 { margin: 0; }
 .dato { color: var(--suave); font-weight: 700; margin: .2rem 0 1rem; }
 
