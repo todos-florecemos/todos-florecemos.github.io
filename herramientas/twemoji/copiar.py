@@ -14,7 +14,7 @@ DESTINO = RAIZ / "estaticos" / "twemoji"
 
 def texto_del_sitio():
     partes = []
-    for patron in ("contenido/*.yaml", "contenido/*.md", "estaticos/*.js", "build.py", "aprender.py"):
+    for patron in ("contenido/*.yaml", "contenido/*.md", "estaticos/*.js", "*.py"):
         for f in RAIZ.glob(patron):
             if f.name != "firebase.js":
                 partes.append(f.read_text(encoding="utf-8"))

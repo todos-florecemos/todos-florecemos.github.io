@@ -1468,7 +1468,7 @@ def app_pagina():
 def service_worker(paginas):
     """Guarda en el celular las páginas de alumnos para jugar sin internet (también la usa la app instalada)."""
     base = ["index.html", "app.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
-            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA
+            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA + hogar.PRECARGA
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
@@ -1514,6 +1514,7 @@ def main():
     paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)
     paginas.update(guia.paginas())  # Guía de estudio USICAMM (guia.py)
     paginas.update(planear.paginas())  # Planeación rápida (planear.py)
+    paginas.update(hogar.paginas())  # Mi perfil, control parental y tiempo juntos (hogar.py)
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
@@ -1550,6 +1551,8 @@ import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
 guia.registrar(__import__(__name__))
 import planear  # noqa: E402  (Planeación rápida: páginas en planear.py)
 planear.registrar(__import__(__name__))
+import hogar  # noqa: E402  (Mi perfil, control parental y tiempo juntos: páginas en hogar.py)
+hogar.registrar(__import__(__name__))
 
 if __name__ == "__main__":
     main()

@@ -6,7 +6,7 @@
    - perfiles/<CÓDIGO>: lo que el celular del alumno necesita (emoji, nivel, gustos, ajustes, tareas).
      Se lee con el código. Nunca lleva nombre ni animales de contexto.
    - alumnos/<CÓDIGO>: ficha privada (contexto, nota, observaciones). Solo la maestra.
-   - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; solo la maestra lee.
+   - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; la maestra lee todo y la familia lee con el código.
    - clase-ir/<CÓDIGO>: clase en vivo (inicio, hasta, orden para ir a una página). La maestra escribe; se lee con el código.
    - clase-estado/<CÓDIGO>: en qué página está el alumno y si la tiene abierta. Solo durante la clase; solo la maestra lee. */
 window.TFNube = (function () {
@@ -145,6 +145,21 @@ window.TFNube = (function () {
     }
   };
 
+  /* ---------- Control parental ---------- */
+  // La familia escribe el código que le dio la maestra y lee el perfil público y las actividades terminadas.
+  // progreso/<C> se puede leer con el código (como perfiles/<C>); no se puede listar a todos.
+  var familia = {
+    ver: function (codigo) {
+      var c = limpiaCodigo(codigo);
+      if (c.length !== 6) return Promise.reject(new Error("formato"));
+      if (!configurado) return Promise.reject(new Error("sin configuración"));
+      return conTiempo(db.get("perfiles/" + c), 12000).then(function (p) {
+        if (!p) throw new Error("no existe");
+        return conTiempo(db.get("progreso/" + c), 12000).then(function (r) { return { c: c, perfil: p, progreso: r || {} }; });
+      });
+    }
+  };
+
   /* ---------- Clase en vivo (lado del alumno) ---------- */
   var clase = {
     escuchar: function (c, fn) { return escuchar("clase-ir/" + c, fn); },
@@ -219,6 +234,8 @@ window.TFNube = (function () {
     },
     borrarRegistroLectura: function (c, k) { return db.remove("alumnos/" + c + "/lectura/h/" + k); },
     actividadLectura: function (c, i, hecha) { return db.set("alumnos/" + c + "/lectura/hechas/" + i, hecha ? Date.now() : null); },
+    // Mensaje de la maestra para la familia (sale en Control parental): perfiles/<C>/fam = { x, t }.
+    mensajeFamilia: function (c, x) { return db.set("perfiles/" + c + "/fam", x ? { x: String(x).slice(0, 500), t: Date.now() } : null); },
     marcarMeta: function (c, k, h) { return db.set("alumnos/" + c + "/metas/" + k + "/h", h || null); },
     // Juegos que crea la maestra: juegos/<id> = { tipo, titulo, nivel, emoji, lectura, preguntas, t }
     alertas: function () { return db.get("alertas").then(function (x) { return x || {}; }); },
@@ -338,5 +355,5 @@ window.TFNube = (function () {
     return s;
   }
 
-  return { local: local, configurado: configurado, clase: clase, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, encuesta: encuesta, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
+  return { local: local, configurado: configurado, clase: clase, familia: familia, juegos: juegos, material: materialPublico, galeria: galeria, buzon: buzon, encuesta: encuesta, alumno: alumno, docente: docente, panel: panel, nuevoCodigo: nuevoCodigo, limpiaCodigo: limpiaCodigo };
 })();

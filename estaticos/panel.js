@@ -376,6 +376,7 @@
       raiz.appendChild(caja);
     }
     raiz.appendChild(tarjetaSemaforo(c, a, regs));
+    raiz.appendChild(tarjetaMensajeFamilia(c, p));
     var ctxBox = el("div", { class: "tarjeta" }, [el("h2", { texto: "🐾 Contexto" })]);
     (a.ctx || []).forEach(function (id) { var x = animal("contexto", id); if (x) ctxBox.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto])); });
     if (!(a.ctx || []).length) ctxBox.appendChild(el("p", { class: "suave", texto: "Sin contexto asignado." }));
@@ -677,6 +678,7 @@
     if (o.comentario) { L.push(""); L.push("💬 " + o.comentario); }
     L.push("");
     L.push("Para practicar en casa: " + location.origin + location.pathname.replace(/panel\.html$/, "actividades.html") + " con el código " + c + ".");
+    L.push("Para ver su avance: " + location.origin + location.pathname.replace(/panel\.html$/, "control-parental.html") + " con el mismo código.");
     if (window.TF_DOCENTE) L.push("Maestra " + window.TF_DOCENTE);
     return L.join("\n");
   }
@@ -918,11 +920,33 @@
     raiz.appendChild(form);
   }
 
+  // Mensaje que la familia lee en «Control parental» (perfiles/<C>/fam). Lo ve quien tenga el código.
+  function tarjetaMensajeFamilia(c, p) {
+    var txt = el("textarea", { rows: "3", maxlength: "500", placeholder: "Ej. Esta semana practicó mucho las sílabas. En casa pueden leer juntos los letreros de la calle." });
+    txt.value = (p.fam && p.fam.x) || "";
+    var nota = el("small", { class: "suave", texto: p.fam && p.fam.t ? "Publicado el " + fecha(p.fam.t) : "Todavía no hay mensaje." });
+    function guarda(x) {
+      N.panel.mensajeFamilia(c, x).then(function () {
+        datos.perfiles[c] = datos.perfiles[c] || {};
+        datos.perfiles[c].fam = x ? { x: x, t: Date.now() } : null;
+        nota.textContent = x ? "Publicado el " + fecha(Date.now()) : "Mensaje quitado."; msg(x ? "Mensaje guardado." : "Mensaje quitado.");
+      }).catch(function () { msg("No se pudo guardar. Revisa tu internet.", true); });
+    }
+    return el("div", { class: "tarjeta", "data-privado": "" }, [
+      el("h2", { texto: "✉️ Mensaje para la familia" }),
+      el("p", { class: "suave", texto: "Sale en «Control parental» cuando la familia escribe el código. No pongas el nombre del alumno ni datos de su diagnóstico." }),
+      txt, nota,
+      el("div", { class: "botones" }, [
+        el("button", { type: "button", class: "boton chico", onclick: function () { guarda(txt.value.trim().slice(0, 500)); } }, ["Guardar mensaje"]),
+        el("button", { type: "button", class: "boton sec chico", onclick: function () { txt.value = ""; guarda(""); } }, ["Quitar"])])
+    ]);
+  }
+
   function tarjetaAcceso(c, e) {
     var v = window.open("", "_blank");
     if (!v) { msg("Permite las ventanas emergentes para imprimir la tarjeta.", true); return; }
     var url = (location.origin + location.pathname.replace(/panel\.html$/, "actividades.html")).replace(/^https?:\/\//, "");
-    var t = '<div class="t"><div>🌷 Todos Florecemos</div><div class="e">' + (e || "🌱") + '</div><div class="c">' + c + "</div><small>Entra a " + url + " y escribe tu código.</small></div>";
+    var t = '<div class="t"><div>🌷 Todos Florecemos</div><div class="e">' + (e || "🌱") + '</div><div class="c">' + c + "</div><small>Entra a " + url + " y escribe tu código.</small><br><small>Familia: vean su avance en " + url.replace(/actividades\.html$/, "control-parental.html") + "</small></div>";
     v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Tarjeta ' + c + '</title><style>body{font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;padding:12px}.t{width:8.5cm;height:5.4cm;border:2px dashed #b9a6e6;border-radius:16px;padding:12px;box-sizing:border-box;text-align:center;background:#fff4f7}.e{font-size:40px}.c{font-size:30px;font-weight:800;letter-spacing:4px;margin:4px 0}small{color:#555}</style>' + t + t + t + t + "<script>print()<\/script></html>");
     v.document.close();
   }

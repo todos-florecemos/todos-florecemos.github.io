@@ -19,6 +19,7 @@
     "progreso": {
       ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
       "$c": {
+        ".read": "auth != null && root.child('perfiles').child($c).exists()",
         ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
         "$r": {
           ".write": "auth != null && !data.exists() && root.child('perfiles').child($c).exists()",
