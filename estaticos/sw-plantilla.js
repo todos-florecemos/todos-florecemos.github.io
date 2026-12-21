@@ -14,7 +14,7 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;           // Firebase y otros sitios: directo a internet
-  if (/panel\.html$/.test(u.pathname) || /\.pdf$/.test(u.pathname)) return;  // el panel y los PDF siempre en línea
+  if (/panel\.html$/.test(u.pathname) || /\.(pdf|mp4)$/.test(u.pathname)) return;  // el panel, los PDF y los videos de señas siempre en línea
   if (r.mode === "navigate") {
     // Páginas: primero internet (para ver lo más nuevo); sin señal, la copia guardada.
     e.respondWith(fetch(r, { cache: "no-cache" }).then(function (res) {

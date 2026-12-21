@@ -66,6 +66,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - lsm.html (hub, deletreo, abecedario, juegos) y lsm-N.html (señas con «Ya la aprendí», frases en glosa, ¿Qué aprendí?, certificado imprimible). lsm.js guarda en localStorage `tf-lsm` {s, m, fin}; al terminar una unidad suma una flor en tf-progreso y llama TFNube.alumno.registrar({a: "lsm:N"}).
 - Seña del día en portada (sena_del_dia). La maestra puede asignar unidades (k "lsm" en TF_ACTIVIDADES; tarjetaSenas en juegos.js).
 - Juegos: vof lsm-mitos, trivia lsm-convivir, clasifica lsm-respeto.
+- Videos de la maestra (2026-12-21): `v: <nombre>` en una seña de lsm.yaml usa `estaticos/senas/<nombre>.mp4` + `.jpg` (portada del video) en lugar del enlace a ABC Señas; se ve dentro de la tarjeta con «🐢 Más lento» (sitio.js). Unidades 1 y 2 ya tienen 27. Convertir los .mov del celular: `ffmpeg -i X.mov -an -vf scale=360:640 -c:v libx264 -crf 27 -pix_fmt yuv420p -movflags +faststart <nombre>.mp4` y un cuadro a 0.3 s para el .jpg. El service worker no guarda los .mp4.
 - Para volver a sacar los QR: PyMuPDF + OpenCV, recortando arriba de cada etiqueta de seña (ver historial del commit).
 
 ## ¡Leo y escribo! (2026-12-09)

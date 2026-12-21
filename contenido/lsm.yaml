@@ -1,4 +1,4 @@
-intro: Manual de Lengua de Señas Mexicana de la maestra Pamela Gaytán Macías. Cada unidad trae las señas, el video del diccionario ABC Señas y frases para practicar.
+intro: Manual de Lengua de Señas Mexicana de la maestra Pamela Gaytán Macías. Cada unidad trae las señas con su video y frases para practicar.
 pasos:
 - - 📱
   - Abre el video
@@ -8,7 +8,7 @@ pasos:
   - Imita la seña frente a un espejo
 - - ✅
   - Marca «Ya la aprendí»
-aviso: 'Los videos son del diccionario ABC Señas (abcsenas.com), no de este sitio. La LSM cambia un poco de una región a otra: la mejor maestra siempre será la comunidad Sorda de tu ciudad.'
+aviso: 'Los videos de las unidades 1 y 2 los grabó la maestra Pamela. Los demás son del diccionario ABC Señas (abcsenas.com), no de este sitio. La LSM cambia un poco de una región a otra: la mejor maestra siempre será la comunidad Sorda de tu ciudad.'
 abecedario: https://abcsenas.com/senas/66-abecedario/
 numeros: https://abcsenas.com/categories/numeros-y-medidas
 deletreo:
@@ -54,33 +54,49 @@ unidades:
   sub: Las primeras señas de cualquier conversación.
   senas:
   - p: hola
+    v: hola
     u: https://abcsenas.com/senas/25-hola/
   - p: buenos días
+    v: buenos-dias
     u: https://abcsenas.com/senas/169-buenos-dias/
   - p: buenas tardes
+    v: buenas-tardes
     u: https://abcsenas.com/senas/179-buenas-tardes/
   - p: buenas noches
+    v: buenas-noches
     u: https://abcsenas.com/senas/182-buenas-noches/
   - p: ¿cómo estás?
+    v: como-estas
     u: https://abcsenas.com/senas/207-como-estas/
   - p: gracias
+    v: gracias
     u: https://abcsenas.com/senas/82-gracias/
   - p: por favor
+    v: por-favor
     u: https://abcsenas.com/senas/247-por-favor/
   - p: permiso
+    v: permiso
     u: https://abcsenas.com/senas/266-permiso/
   - p: adiós
+    v: adios
     u: https://abcsenas.com/senas/84-adios/
   - p: nos vemos
+    v: nos-vemos
     u: https://abcsenas.com/senas/206-nos-vemos/
   - p: ojalá
+    v: ojala
     u: https://abcsenas.com/senas/87-ojala/
   - p: bien
+    v: bien
   - p: mal
+    v: mal
   - p: contento
+    v: contento
   - p: más o menos
+    v: mas-o-menos
   - p: mucho gusto
   - p: perdón
+    v: perdon
   cats:
   - n: Comunicación
     u: https://abcsenas.com/categories/comunicacion
@@ -105,20 +121,26 @@ unidades:
   sub: Hablar de mí, de ti y de los demás.
   senas:
   - p: yo
+    v: yo
     u: https://abcsenas.com/senas/30-yo/
   - p: tú
+    v: tu
     u: https://abcsenas.com/senas/34-tu/
   - p: él
     u: https://abcsenas.com/senas/37-el/
   - p: ella
+    v: ella
     u: https://abcsenas.com/senas/38-ella/
   - p: nosotros
+    v: nosotros
     u: https://abcsenas.com/senas/41-nosotros/
   - p: ustedes
     u: https://abcsenas.com/senas/43-ustedes/
   - p: ellos
+    v: ellos
     u: https://abcsenas.com/senas/39-ellos/
   - p: ellas
+    v: ellas
     u: https://abcsenas.com/senas/42-ellas/
   - p: mío
     u: https://abcsenas.com/senas/47-mio/
@@ -129,13 +151,18 @@ unidades:
   - p: suyo
     u: https://abcsenas.com/senas/51-suyo/
   - p: adulto
+    v: adulto
     u: https://abcsenas.com/senas/91-adulto/
   - p: nombre
+    v: nombre
   - p: sordo
   - p: oyente
   - p: niño
+    v: nino
   - p: niña
+    v: nina
   - p: amigo
+    v: amigo
   cats:
   - n: Pronombres
     u: https://abcsenas.com/categories/pronombres
