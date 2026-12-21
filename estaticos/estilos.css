@@ -1349,3 +1349,10 @@ html.proyectando .clase-etiqueta{display:none}
 .clase-alumno.amarillo{border:3px solid var(--amarillo-f)}
 .clase-alumno .botones{margin-top:.3rem}
 html.contraste .clase-chip{background:#fff !important;color:#000 !important;border-color:#000 !important}
+
+/* Videos de señas grabados por la maestra */
+.senas:has(.con-video) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.sena-video { display: flex; flex-direction: column; gap: .4rem; align-items: stretch; }
+.sena-video video { width: 100%; height: auto; aspect-ratio: 9 / 16; max-height: 360px; object-fit: cover; border-radius: calc(var(--radio) - 4px); background: var(--lavanda); display: block; }
+.sena-dia-video { max-width: 220px; margin: .4rem 0 .8rem; }
+.sena-dia-video[hidden] { display: none; }
