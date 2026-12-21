@@ -27,13 +27,6 @@
         }
       }
     },
-    "juegos": {
-      ".read": true,
-      "$id": {
-        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-        ".validate": "$id.matches(/^m-[a-z0-9]{4,20}$/) && newData.hasChildren(['tipo', 'titulo', 'preguntas']) && newData.child('titulo').isString() && newData.child('titulo').val().length <= 60"
-      }
-    },
     "alertas": {
       ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
       "$c": {
@@ -42,6 +35,28 @@
           ".write": "auth != null && !data.exists() && root.child('perfiles').child($c).exists()",
           ".validate": "newData.hasChildren(['t', 'm']) && newData.child('t').isNumber() && newData.child('m').isString() && newData.child('m').val().length <= 20"
         }
+      }
+    },
+    "clase-ir": {
+      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+      "$c": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        ".validate": "$c.matches(/^[A-Z0-9]{6}$/) && (!newData.exists() || (newData.child('on').isNumber() && newData.child('h').isNumber()))"
+      }
+    },
+    "clase-estado": {
+      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+      "$c": {
+        ".write": "auth != null && ((auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1') || root.child('clase-ir').child($c).exists() && root.child('perfiles').child($c).exists())",
+        ".validate": "!newData.exists() || (newData.hasChildren(['p', 't', 'v']) && newData.child('p').isString() && newData.child('p').val().length <= 200 && newData.child('t').isNumber() && newData.child('v').isBoolean() && (!newData.child('ti').exists() || (newData.child('ti').isString() && newData.child('ti').val().length <= 80)) && (!newData.child('f').exists() || (newData.child('f').isBoolean())) && (!newData.child('x').exists() || (newData.child('x').val() === 'cambia')))"
+      }
+    },
+    "juegos": {
+      ".read": true,
+      "$id": {
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        ".validate": "$id.matches(/^m-[a-z0-9]{4,20}$/) && newData.hasChildren(['tipo', 'titulo', 'preguntas']) && newData.child('titulo').isString() && newData.child('titulo').val().length <= 60"
       }
     },
     "material": {
@@ -55,13 +70,6 @@
         ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
       }
     },
-    "buzon": {
-      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-      "$k": {
-        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1') || (auth != null && !data.exists())",
-        ".validate": "newData.hasChildren(['t','tema','m']) && newData.child('t').isNumber() && newData.child('tema').isString() && newData.child('tema').val().length <= 20 && newData.child('m').isString() && newData.child('m').val().length >= 3 && newData.child('m').val().length <= 800 && (!newData.child('c').exists() || (newData.child('c').isString() && newData.child('c').val().length <= 80))"
-      }
-    },
     "galeria": {
       ".read": true,
       ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')"
@@ -73,15 +81,11 @@
         ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().beginsWith('data:image/jpeg;base64,') && newData.child('d').val().length < 700000)"
       }
     },
-    "privado": {
+    "buzon": {
       ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-      ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')"
-    },
-    "privado-archivos": {
-      ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-      "$id": {
-        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-        ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
+      "$k": {
+        ".write": "auth != null && ((auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1') || !data.exists())",
+        ".validate": "newData.hasChildren(['t', 'tema', 'm']) && newData.child('t').isNumber() && newData.child('tema').isString() && newData.child('tema').val().length <= 20 && newData.child('m').isString() && newData.child('m').val().length >= 3 && newData.child('m').val().length <= 800 && (!newData.child('c').exists() || (newData.child('c').isString() && newData.child('c').val().length <= 80))"
       }
     },
     "encuestas-contexto": {
@@ -101,19 +105,15 @@
         }
       }
     },
-    "clase-ir": {
+    "privado": {
       ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-      "$c": {
-        ".read": true,
-        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-        ".validate": "$c.matches(/^[A-Z0-9]{6}$/) && (!newData.exists() || (newData.child('on').isNumber() && newData.child('h').isNumber()))"
-      }
+      ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')"
     },
-    "clase-estado": {
+    "privado-archivos": {
       ".read": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
-      "$c": {
-        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1') || (auth != null && root.child('clase-ir').child($c).exists() && root.child('perfiles').child($c).exists())",
-        ".validate": "!newData.exists() || (newData.hasChildren(['p', 't', 'v']) && newData.child('p').isString() && newData.child('p').val().length <= 200 && newData.child('t').isNumber() && newData.child('v').isBoolean() && (!newData.child('ti').exists() || (newData.child('ti').isString() && newData.child('ti').val().length <= 80)) && (!newData.child('f').exists() || newData.child('f').isBoolean()) && (!newData.child('x').exists() || newData.child('x').val() === 'cambia'))"
+      "$id": {
+        ".write": "auth != null && (auth.uid === 'cKbo06i8vFeYvzxUl22MKpvCML23' || auth.uid === '6afXXU3HY3PcgrvGfLRp5sxh3Rx1')",
+        ".validate": "!newData.exists() || (newData.child('d').isString() && newData.child('d').val().length < 3600000)"
       }
     }
   }
