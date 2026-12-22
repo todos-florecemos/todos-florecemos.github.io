@@ -1,8 +1,8 @@
-"""Aprende jugando: 8 actividades con versión para preescolar, primaria y secundaria.
+"""Aprende jugando: 9 actividades con versión para preescolar, primaria y secundaria.
 
 build.py llama a registrar(modulo) antes de generar y a paginas() dentro de main().
 Las páginas usan estaticos/aprende.js (nivel, voz, Lluvi, progreso) y estaticos/aprende.css.
-El contenido largo está en contenido/elige.yaml, ciencia.yaml, zacatecas.yaml y musica.yaml.
+El contenido largo está en contenido/elige.yaml, ciencia.yaml, zacatecas.yaml, musica.yaml y juegos-senas.yaml.
 """
 import json
 import shutil
@@ -18,6 +18,7 @@ ACTIVIDADES = [
     ("cuerpo.html", "🧍", "Mi cuerpo y mis emociones", "Toca el cuerpo y aprende su nombre y su seña.", "menta"),
     ("ciencia.html", "🔬", "Pequeños científicos", "Experimentos caseros paso a paso.", "cielo"),
     ("musica.html", "🎵", "Rincón de música", "Ritmos, canciones con señas y tu propio ritmo.", "rosa"),
+    ("juegos-senas.html", "🤟", "Juegos de señas", "Adivina la seña y memorama con los videos de la maestra.", "lavanda"),
 ]
 NIVELES_AP = [("preescolar", "🧸", "Preescolar"), ("primaria", "🎒", "Primaria"), ("secundaria", "🎧", "Secundaria")]
 CONTENIDO_AP = {"elige": "elige.yaml", "ciencia": "ciencia.yaml", "zacatecas": "zacatecas.yaml", "musica": "musica.yaml"}
@@ -35,6 +36,7 @@ def registrar(b):
     b.PADRE["aprende.html"] = "alumnos.html"
     for a in ACTIVIDADES:
         b.PADRE[a[0]] = "aprende.html"
+    b.PADRE["juegos-senas.html"] = "lsm.html"
     b.NOMBRE_PAGINA["aprende.html"] = "Aprende jugando"
 
 
@@ -82,10 +84,10 @@ def hub():
                   "en secundaria hay que argumentar, usar datos y crear algo propio.</p>"
                   "<ul><li>Si un alumno de secundaria necesita empezar con la versión de primaria, está bien: el nivel se cambia arriba y se guarda en el celular.</li>"
                   "<li>Todas tienen botón 🔊 para escuchar, se pueden repetir sin castigo y Lluvi avisa con calma cuando algo no salió.</li>"
-                  "<li>Funcionan sin internet una vez que se abrieron. Al terminar una ronda se suma una flor al jardín del alumno.</li>"
+                  "<li>Funcionan sin internet una vez que se abrieron, menos los juegos de señas, que necesitan los videos. Al terminar una ronda se suma una flor al jardín del alumno.</li>"
                   "<li>Se pueden proyectar en el salón para hacerlas en grupo.</li></ul>"))
-    return pag("aprende.html", "Aprende jugando", "🧪", "Ocho actividades para aprender con las manos, los ojos y los oídos. Elige tu nivel y empieza.",
-               "amarillo", cuerpo, "Actividades interactivas para preescolar, primaria y secundaria: cuentos para elegir, trazos, matemáticas con material, reloj, Zacatecas, cuerpo y emociones, ciencia y música.", None)
+    return pag("aprende.html", "Aprende jugando", "🧪", "Nueve actividades para aprender con las manos, los ojos y los oídos. Elige tu nivel y empieza.",
+               "amarillo", cuerpo, "Actividades interactivas para preescolar, primaria y secundaria: cuentos para elegir, trazos, matemáticas con material, reloj, Zacatecas, cuerpo y emociones, ciencia, música y señas.", None)
 
 
 def elige(datos):
@@ -225,6 +227,32 @@ def musica(datos):
                "rosa", cuerpo, "Rincón de música: eco de ritmos, secuenciador, xilófono, juegos de escucha y canciones con señas en LSM.", "musica.js", datos)
 
 
+def juegos_senas():
+    """Adivina la seña y memorama. Solo usa señas con video de la maestra (`v` en lsm.yaml)."""
+    d = B.cargar("juegos-senas.yaml")
+    con_video = {x["v"]: x["p"] for u in B.LSM["unidades"] for x in u["senas"] if x.get("v")}
+    usadas = set(d["senas"]) | {v for g in d["parecidas"] + d["chocan"] for v in g} | {v for f in d["frases"] for v in f["v"]}
+    if usadas - set(con_video):
+        raise SystemExit(f"juegos-senas.yaml: no hay video en lsm.yaml para {sorted(usadas - set(con_video))}")
+    datos = {"senas": [{"v": v, "p": p, **(d["senas"].get(v) or {})} for v, p in con_video.items()],
+             "parecidas": d["parecidas"], "chocan": d["chocan"], "frases": d["frases"]}
+    cuerpo = (selector_nivel() + """
+<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Juego">
+  <button type="button" role="tab" data-js="adivina" aria-pressed="true">🔍 Adivina la seña</button>
+  <button type="button" role="tab" data-js="memorama" aria-pressed="false">🃏 Memorama</button>
+</div>
+<section class="tarjeta" id="juego-senas"></section>
+<p class="suave centro">¿Quieres repasar antes? Mira las señas de <a href="lsm-1.html">saludos y cortesía</a> y de <a href="lsm-2.html">personas y pronombres</a>.</p>"""
+              + maestros("<ul><li>Adivina la seña: en preescolar se ve la seña y se elige entre tres dibujos. En primaria se elige la palabra entre señas que se parecen, "
+                         "y a veces al revés: se busca el video. En secundaria también hay pistas de cuándo se usa cada seña y frases de dos o tres señas seguidas.</li>"
+                         "<li>Memorama: en preescolar se juntan dos señas iguales; en primaria, la seña con su palabra; en secundaria, la seña con una pista de su uso. "
+                         "Las cartas no se voltean solas: se quedan abiertas hasta que el alumno toca otra.</li>"
+                         "<li>Después de cada acierto, pida que hagan la seña. En grupo, proyecte el video y que todos contesten con las manos antes de tocar la respuesta.</li>"
+                         "<li>Los videos no tienen sonido y necesitan internet. El botón «Más lento» ayuda a ver la forma de la mano.</li></ul>"))
+    return pag("juegos-senas.html", "Juegos de señas", "🤟", "Mira a la maestra Pamela, adivina qué dice y encuentra las parejas.",
+               "lavanda", cuerpo, "Juegos de Lengua de Señas Mexicana con video: adivina la seña y memorama para preescolar, primaria y secundaria.", "juegos-senas.js", datos)
+
+
 def paginas():
     contenido = {k: B.cargar(f) for k, f in CONTENIDO_AP.items()}
     # Señas de días y meses (unidad 5 del manual LSM) para el calendario.
@@ -245,4 +273,5 @@ def paginas():
         "aprende.html": hub(), "elige.html": elige(contenido["elige"]), "trazar.html": trazar(), "mates.html": mates(),
         "tiempo.html": tiempo(lsm), "zacatecas.html": zacatecas(contenido["zacatecas"]), "cuerpo.html": cuerpo_pag(),
         "ciencia.html": ciencia(contenido["ciencia"]), "musica.html": musica(contenido["musica"]),
+        "juegos-senas.html": juegos_senas(),
     }

@@ -1,0 +1,59 @@
+# «Juegos de señas» (juegos-senas.html): Adivina la seña y memorama con los videos de la maestra.
+# Las señas salen solas de lsm.yaml (las que tienen `v`). Aquí va lo que cada una necesita para jugar:
+#   e: emoji para preescolar (sin él, no sale en preescolar) · s: pista de secundaria (sin ella, no sale en esas preguntas)
+# Los emojis de `e` no se repiten entre señas. Si se borra un video, build.py avisa aquí.
+senas:
+  hola: {e: "👋", s: "Saludo que sirve a cualquier hora"}
+  buenos-dias: {e: "🌅", s: "Saludo para la mañana"}
+  buenas-tardes: {s: "Saludo para después de la hora de comer"}
+  buenas-noches: {e: "🌙", s: "Saludo para cuando ya oscureció"}
+  como-estas: {s: "Pregunta para saber cómo se siente alguien"}
+  gracias: {e: "💐", s: "Lo dices cuando alguien te ayudó"}
+  por-favor: {e: "🙏", s: "Lo agregas cuando pides algo"}
+  permiso: {s: "Lo pides cuando necesitas pasar"}
+  adios: {s: "Lo dices cuando ya te vas"}
+  nos-vemos: {s: "Despedida para alguien que verás otro día"}
+  ojala: {s: "Lo dices cuando deseas que algo pase"}
+  bien: {e: "👍", s: "Respondes esto si no tienes ningún problema"}
+  mal: {e: "👎", s: "Respondes esto si estás enfermo"}
+  contento: {e: "😄", s: "Así estás cuando te dan una buena noticia"}
+  mas-o-menos: {s: "Respondes esto si tu día va regular"}
+  perdon: {s: "Lo dices si lastimaste a alguien sin querer"}
+  yo: {s: "Pronombre de la persona que habla"}
+  tu: {s: "Pronombre de la persona con quien hablas"}
+  ella: {s: "Pronombre para una mujer de la que hablas"}
+  nosotros: {s: "Pronombre de un grupo donde estás tú"}
+  ellos: {s: "Pronombre para varios hombres"}
+  ellas: {s: "Pronombre para varias mujeres"}
+  adulto: {e: "🧑", s: "Persona que ya cumplió 18 años"}
+  nombre: {s: "Lo que dices de ti cuando te presentas"}
+  nino: {e: "👦", s: "Hombre que todavía va a la primaria"}
+  nina: {e: "👧", s: "Mujer que todavía va a la primaria"}
+  amigo: {e: "🤝", s: "Persona en quien confías y con quien juegas"}
+# Señas que se parecen en la mano o en el lugar. En primaria y secundaria salen juntas (ese es el reto); en preescolar, nunca.
+parecidas:
+  - [buenos-dias, buenas-tardes, buenas-noches]
+  - [nino, nina, ella, ellas, ellos]
+  - [tu, nosotros, ellos, ellas]
+  - [bien, mal, gracias, mas-o-menos]
+  - [hola, adios, adulto, nombre]
+  - [yo, perdon]
+  - [permiso, amigo]
+# Pistas que podrían quedarle a las dos señas: nunca salen en la misma pregunta de pistas ni en el mismo memorama.
+chocan:
+  - [hola, buenos-dias, buenas-tardes, buenas-noches]
+  - [adios, nos-vemos]
+  - [bien, contento]
+  - [por-favor, permiso]
+  - [ella, nina]
+  - [mal, mas-o-menos]
+# Frases de secundaria: señas en orden y lo que quieren decir.
+frases:
+  - {v: [hola, tu, como-estas], t: "Hola, ¿cómo estás?"}
+  - {v: [yo, bien, gracias], t: "Estoy bien, gracias."}
+  - {v: [yo, contento], t: "Estoy contento."}
+  - {v: [yo, mas-o-menos], t: "Estoy más o menos."}
+  - {v: [buenas-noches, nos-vemos], t: "Buenas noches, nos vemos."}
+  - {v: [gracias, adios], t: "Gracias, adiós."}
+  - {v: [permiso, por-favor], t: "Permiso, por favor."}
+  - {v: [buenos-dias, como-estas], t: "Buenos días, ¿cómo estás?"}

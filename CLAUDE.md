@@ -179,6 +179,11 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Mensaje de la maestra para la familia: panel, ficha del alumno → `perfiles/<C>/fam` {x, t} (`N.panel.mensajeFamilia`). Lo lee quien tenga el código: sin nombres ni diagnóstico.
 - tiempo-juntos.html (Familias): 16 frases Nunca/A veces/Seguido en 5 áreas, resultado por área con ideas, historial en `tf-tiempo-juntos` (solo local).
 
+## Juegos de señas (2026-12-22)
+- `juegos-senas.html` (9.ª actividad de «Aprende jugando», cuelga de lsm.html): «Adivina la seña» (`#adivina`) y memorama (`#memorama`) con los videos de la maestra. Página en `juegos_senas()` de aprender.py, lógica `estaticos/juegos-senas.js`, estilos `.js-*` en aprende.css.
+- Las señas salen solas de lsm.yaml (las que tienen `v`). `contenido/juegos-senas.yaml` pone emoji `e` (preescolar), pista `s` (secundaria), grupos de `parecidas` y `chocan`, y las frases. Una seña nueva sin entrada ahí solo sale en primaria y en las preguntas de palabra de secundaria. El build falla si se nombra un video que no existe.
+- Por nivel: preescolar elige entre 3 dibujos y junta señas iguales; primaria elige palabra o video entre parecidas y junta seña con palabra; secundaria suma pistas de uso y frases, y junta seña con pista. Los videos necesitan internet (el service worker no los guarda).
+
 ## Clasificar las barreras (BAP) (2026-12-20)
 - `barreras.html` en la Caja de herramientas (función `barreras()` en apoyo.py, contenido en `contenido/barreras.yaml`). Basado en Covarrubias Pizarro (2019): culturales (actitudinales, ideológicas), políticas y prácticas (accesibilidad, didácticas); contextos aula, escuela, familia y comunidad; transversal (2+ contextos) o específica.
 - Cada barrera lleva `en` (contextos donde se puede marcar) y cada subcategoría `aj` (secciones de ajustes.yaml; el build falla si no existen). Práctica «¿de qué tipo es?» con los casos de `practica:`. Registro solo en localStorage `tf-bap` (el nombre del alumno no se guarda); al imprimir sale el resumen.

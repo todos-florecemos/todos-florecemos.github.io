@@ -1,4 +1,4 @@
-/* Aprende jugando: lo que comparten las 8 actividades.
+/* Aprende jugando: lo que comparten las 9 actividades.
    Nivel (tf-nivel, el mismo de los juegos), voz, aviso con Lluvi, sonidos cortos y flores en el jardín (tf-progreso). */
 (function () {
   var html = document.documentElement;

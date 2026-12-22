@@ -10,7 +10,7 @@ window.TFControl = (function () {
     ["vida-diaria.html", "🏠 Vida diaria"], ["calma.html", "🍃 Rincón de calma"], ["aprende.html", "🧩 Aprende jugando"],
     ["elige.html", "🔀 Cuentos para elegir"], ["trazar.html", "✍️ Pizarra para trazar"], ["mates.html", "🧮 Matemáticas con material"],
     ["tiempo.html", "🕒 Reloj y calendario"], ["zacatecas.html", "⛰️ Memorama de Zacatecas"], ["cuerpo.html", "🧍 Mi cuerpo y mis emociones"],
-    ["ciencia.html", "🔬 Pequeños científicos"], ["musica.html", "🎵 Rincón de música"], ["galeria.html", "🖼️ Galería"], ["index.html", "🏠 Portada"]
+    ["ciencia.html", "🔬 Pequeños científicos"], ["musica.html", "🎵 Rincón de música"], ["juegos-senas.html", "🤟 Juegos de señas"], ["galeria.html", "🖼️ Galería"], ["index.html", "🏠 Portada"]
   ];
   var JUEGOS = { memorama: 1, trivia: 1, sopa: 1, clasifica: 1, ordena: 1, cuenta: 1, vof: 1 };
   var DURACION = [[45, "45 minutos"], [60, "1 hora"], [90, "1 hora y media"], [120, "2 horas"], [180, "3 horas"]];
