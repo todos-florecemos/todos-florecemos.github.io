@@ -10,7 +10,7 @@
 
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
   var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
-  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)", leo: "Leo y escribo (letra)" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", camino: "El camino de Lluvi", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)", leo: "Leo y escribo (letra)" };
   var MATERIAL = window.TF_MATERIAL || []; // [{k, t, n, u}] de material.yaml
   var TIPOS_OBS = { "": "📝 General", logro: "🌟 Logro", dificultad: "⚠️ Dificultad", familia: "🤝 Acuerdo con la familia", ajuste: "🧩 Ajuste que funcionó" };
   var MOTIVOS = window.TF_MOTIVOS || {};

@@ -447,7 +447,42 @@ def cabeza(emoji, titulo, texto, color="lavanda"):
 
 
 TIPO_JUEGO = {"memorama": ("🃏", "Memorama", "rosa"), "trivia": ("❓", "Trivia", "cielo"), "sopa": ("🔤", "Sopa de letras", "amarillo"),
-              "clasifica": ("🧺", "Clasifica", "menta"), "ordena": ("🔢", "Pon en orden", "lavanda"), "cuenta": ("🖐️", "Cuenta", "durazno"), "vof": ("⚖️", "Verdadero o falso", "cielo")}
+              "clasifica": ("🧺", "Clasifica", "menta"), "ordena": ("🔢", "Pon en orden", "lavanda"), "cuenta": ("🖐️", "Cuenta", "durazno"), "vof": ("⚖️", "Verdadero o falso", "cielo"),
+              "camino": ("🧭", "El camino de Lluvi", "menta")}
+
+
+def revisar_caminos():
+    """Cada mapa del camino de Lluvi debe tener una Lluvi, una flor y una solución (con el máximo de flechas, si lo tiene)."""
+    from collections import deque
+    for b in JUEGOS.get("camino", []):
+        for n, x in enumerate(b["mapas"], 1):
+            m, maxi = (x["m"], x.get("max")) if isinstance(x, dict) else (x, None)
+            donde = f"camino:{b['id']} mapa {n}"
+            if len({len(f) for f in m}) != 1 or set("".join(m)) - set("LFRAG."):
+                raise SystemExit(f"{donde}: filas de distinto largo o letras raras")
+            celdas = {(r, c): ch for r, f in enumerate(m) for c, ch in enumerate(f)}
+            if sum(ch == "L" for ch in celdas.values()) != 1 or sum(ch == "F" for ch in celdas.values()) != 1:
+                raise SystemExit(f"{donde}: necesita una L y una F")
+            gotas = [p for p, ch in celdas.items() if ch == "G"]
+            ini = next(p for p, ch in celdas.items() if ch == "L")
+            todo, cola, visto, largo = (1 << len(gotas)) - 1, deque([(ini, 0, 0)]), set(), None
+            while cola:
+                p, mk, d = cola.popleft()
+                if (p, mk) in visto:
+                    continue
+                visto.add((p, mk))
+                if celdas[p] == "F" and mk == todo:
+                    largo = d
+                    break
+                for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    q = (p[0] + dr, p[1] + dc)
+                    if celdas.get(q, "R") in "RA":
+                        continue
+                    cola.append((q, mk | (1 << gotas.index(q)) if q in gotas else mk, d + 1))
+            if largo is None:
+                raise SystemExit(f"{donde}: no tiene solución")
+            if maxi and largo > maxi:
+                raise SystemExit(f"{donde}: el camino más corto usa {largo} flechas y el máximo es {maxi}")
 
 
 def juego_del_dia():
@@ -1419,9 +1454,9 @@ def juegos_pagina():
 
 
 def actividades_pagina():
-    cuerpo = cabeza("⭐", "Mis actividades", "En clase, en casa con tu familia o tú solo. ¡Haz crecer tu jardín!", "amarillo")
+    cuerpo = cabeza("⭐", "Mis actividades", "En clase, en casa con tu familia o tú solo. ¡Haz crecer tu jardín! Si te atoras, toca a Lluvi: está en la esquina para ayudarte.", "amarillo")
     return pagina("actividades.html", "Actividades", cuerpo, "Actividades para la clase y para la casa, con estrellas e insignias.",
-                  scripts=datos_js(con_juegos=True) + scripts_nube("juegos.js"), pagina_id="actividades")
+                  scripts=datos_js(con_juegos=True) + scripts_nube("juegos.js", "lluvi-ayuda.js"), pagina_id="actividades")
 
 
 def panel_pagina():
@@ -1497,6 +1532,7 @@ def service_worker(paginas):
 
 
 def main():
+    revisar_caminos()
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()

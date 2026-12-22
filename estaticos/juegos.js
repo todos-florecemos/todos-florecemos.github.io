@@ -17,6 +17,7 @@
     ordena: { nombre: "Pon en orden", emoji: "🔢", color: "lavanda" },
     cuenta: { nombre: "Cuenta", emoji: "🖐️", color: "durazno" },
     vof: { nombre: "Verdadero o falso", emoji: "⚖️", color: "cielo" },
+    camino: { nombre: "El camino de Lluvi", emoji: "🧭", color: "menta" },
     misiones: { nombre: "Misión en familia", emoji: "🏡", color: "durazno" }
   };
   var NIVELES = [["todos", "Todos"], ["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"]];
@@ -83,6 +84,20 @@
     document.body.appendChild(cont);
     setTimeout(function () { cont.remove(); }, 2600);
   }
+
+  /* ---------- avisos para Lluvi, la ayudante (lluvi-ayuda.js) ---------- */
+  // Cada juego puede dejar en PISTA una función que da una ayuda y devuelve el texto que dice Lluvi.
+  var PISTA = null;
+  function avisaLluvi(e, extra) {
+    try { document.dispatchEvent(new CustomEvent("tf-juego", { detail: Object.assign({ e: e, tipo: actActual && actActual.tipo, id: actActual && actActual.id }, extra || {}) })); } catch (x) {}
+  }
+  window.TFJuego = {
+    pista: function () { return PISTA ? PISTA() : null; },
+    hayPista: function () { return !!PISTA; },
+    abierto: function () { return !!(zona && !zona.hidden); },
+    tipo: function () { return actActual && actActual.tipo; },
+    hablar: function (t) { hablar(t); }
+  };
 
   /* ---------- progreso guardado en el celular ---------- */
   var CLAVE = "tf-progreso";
@@ -161,7 +176,8 @@
       el("strong", { texto: act.b.titulo }),
       el("small", { texto: t.nombre + (act.b.nivel && act.b.nivel !== "todos" ? " · " + act.b.nivel : "") + (act.b.maestra ? " · de tu maestra" : "") }),
       el("span", { class: "act-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
-      g ? el("span", { class: "act-gusto", title: g.texto, texto: g.emoji }) : null
+      g ? el("span", { class: "act-gusto", title: g.texto, texto: g.emoji }) : null,
+      act.b.lluvi || act.tipo === "camino" ? el("img", { class: "act-lluvi", src: "mascota/lluvi-feliz.svg", alt: "Con Lluvi", title: "Con Lluvi", width: "34", height: "33" }) : null
     ]);
   }
 
@@ -195,17 +211,21 @@
     var cuerpo = el("div", { class: "juego-cuerpo" });
     zona.appendChild(cab); zona.appendChild(cuerpo);
     window.scrollTo(0, 0);
+    PISTA = null;
     JUEGOS[act.tipo](act.b, cuerpo, function (ok, tot) { terminar(cuerpo, ok, tot); });
+    avisaLluvi("abre", { titulo: act.b.titulo });
   }
   function cerrarJuego() {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     if (zona) zona.hidden = true;
+    PISTA = null; avisaLluvi("cierra");
     main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = false; });
     pintar();
   }
   function terminar(cuerpo, ok, tot) {
     var s = actActual.tipo === "misiones" ? 3 : estrellasDe(ok, tot);
     var nuevas = anotar(actActual.id, actActual.tipo, modoActual, ok, tot, s);
+    PISTA = null; avisaLluvi("fin", { s: s, ok: ok, tot: tot });
     sonido("gana"); confeti();
     var frases = ["¡Lo lograste!", "¡Muy bien hecho!", "¡Tu jardín creció!", "¡Excelente trabajo!"];
     cuerpo.innerHTML = "";
@@ -241,6 +261,7 @@
     n.className = "retro con-lluvi " + (bien ? "ok" : "mal"); n.textContent = "";
     n.appendChild(el("img", { class: "retro-lluvi", src: "mascota/lluvi-" + (bien ? "feliz" : "calma") + ".svg", alt: "", width: "44", height: "43" }));
     n.appendChild(el("span", { texto: texto }));
+    avisaLluvi(bien ? "bien" : "mal");
   }
   var ANIMO_BIEN = ["¡Muy bien!", "¡Correcto!", "¡Eso es!", "¡Súper!"];
   var ANIMO_MAL = ["¡Casi! Inténtalo otra vez.", "No pasa nada, sigue intentando.", "Ups, prueba otra opción."];
@@ -292,6 +313,14 @@
       rejilla.appendChild(btn);
     });
     cuerpo.appendChild(info); cuerpo.appendChild(rejilla);
+    PISTA = function () {
+      var libres = Array.prototype.filter.call(rejilla.children, function (b) { return !b.classList.contains("hecha"); });
+      if (!libres.length) return null;
+      var k = cartas[Array.prototype.indexOf.call(rejilla.children, libres[0])].par;
+      var dos = Array.prototype.filter.call(rejilla.children, function (b, j) { return cartas[j].par === k && !b.classList.contains("hecha"); });
+      dos.forEach(function (b) { b.classList.add("brilla"); setTimeout(function () { b.classList.remove("brilla"); }, 2500); });
+      return "Mira las dos cartas que brillan. ¡Son pareja!";
+    };
   };
 
   var NIVEL_LECTURA = { literal: ["🔍", "Lo que dice el texto"], inferencial: ["🕵️", "Lee entre líneas, como detective"], critico: ["💭", "Tu opinión: aquí no hay respuesta mala"] };
@@ -325,7 +354,7 @@
       var ops = el("div", { class: "opciones" });
       orden.forEach(function (k) {
         var corto = q.o[k].length <= 3 && /\p{Extended_Pictographic}/u.test(q.o[k]);
-        ops.appendChild(el("button", { type: "button", class: "opcion" + (corto ? " grande" : ""), onclick: function () {
+        ops.appendChild(el("button", { type: "button", "data-k": k, class: "opcion" + (corto ? " grande" : ""), onclick: function () {
           if (this.disabled) return;
           var opinion = q.r == null;   // pregunta de opinión: no hay respuesta mala
           if (opinion || k === q.r) {
@@ -342,6 +371,14 @@
         } }, [q.o[k]]));
       });
       cuerpo.appendChild(ops);
+      PISTA = function () {
+        if (q.r == null) return "Aquí no hay respuesta mala. Elige la que tú pienses y ya.";
+        var malas = Array.prototype.filter.call(ops.children, function (x) { return !x.disabled && +x.getAttribute("data-k") !== q.r; });
+        if (!malas.length) return ops.querySelector(".correcta") ? "¡Ya la encontraste! Toca «Siguiente»." : "Ya solo queda una opción. ¡Tócala!";
+        var m = malas[Math.floor(Math.random() * malas.length)];
+        m.disabled = true; m.classList.add("tachada");
+        return (malas.length === 1 ? "Taché la que no era. Ya solo queda una." : "Taché una que no es. Piensa entre las que quedan.") + (b.lectura ? " Si quieres, vuelve a leer el texto." : "");
+      };
       if (b.lectura) cuerpo.appendChild(el("details", { class: "releer" }, [el("summary", { texto: "📖 Volver a leer el texto" }), el("p", { texto: b.lectura }), botonVoz(b.lectura)]));
       if (ajustes().voz) hablar(texto);
     }
@@ -410,6 +447,13 @@
         if (Object.keys(halladas).length === palabras.length) setTimeout(function () { fin(palabras.length, palabras.length); }, 700);
       } else { sonido("mal"); aviso(cuerpo, azar(ANIMO_MAL), false); }
     }
+    PISTA = function () {
+      var falta = Object.keys(puestas).filter(function (p) { return !halladas[p]; })[0];
+      if (!falta) return null;
+      var s = puestas[falta], c = celdas[s.f][s.c];
+      c.classList.add("brilla"); setTimeout(function () { c.classList.remove("brilla"); }, 3000);
+      return "La palabra " + falta + " empieza en la letra que brilla. ¿Hacia dónde sigue?";
+    };
     var rendir = el("button", { type: "button", class: "boton sec", onclick: function () {
       Object.keys(puestas).forEach(function (p) { if (!halladas[p]) { var s = puestas[p]; for (var x = 0; x < p.length; x++) celdas[s.f + s.d[0] * x][s.c + s.d[1] * x].classList.add("pista"); } });
       setTimeout(function () { fin(Object.keys(halladas).length, palabras.length); }, 1800);
@@ -447,6 +491,14 @@
         } }, [el("span", { "aria-hidden": "true", texto: gr[0] }), gr[1]]));
       });
       cuerpo.appendChild(cestas);
+      PISTA = function () {
+        var malas = Array.prototype.filter.call(cestas.children, function (x, k) { return !x.disabled && k !== it[2]; });
+        if (!malas.length) return null;
+        if (malas.length === 1 && cestas.children.length - Array.prototype.filter.call(cestas.children, function (x) { return x.disabled; }).length <= 2 && b.grupos.length === 2)
+          return "Piensa en dónde lo has visto o para qué sirve. Si te equivocas no pasa nada, lo intentas otra vez.";
+        var m = malas[0]; m.disabled = true; m.classList.add("tachada");
+        return "Esa canasta no es. Elige entre las que quedan.";
+      };
       if (ajustes().voz) hablar(it[1]);
     }
     siguiente();
@@ -458,7 +510,7 @@
     var linea = el("ol", { class: "linea" });
     var monton = el("div", { class: "monton" });
     mezcla(pasos.map(function (p, k) { return k; })).forEach(function (k) {
-      monton.appendChild(el("button", { type: "button", class: "paso", onclick: function () {
+      monton.appendChild(el("button", { type: "button", class: "paso", "data-k": k, onclick: function () {
         if (k === puestos) {
           sonido("bien"); this.remove(); puestos++;
           linea.appendChild(el("li", {}, [el("span", { "aria-hidden": "true", texto: pasos[k][0] + " " }), pasos[k][1]]));
@@ -473,6 +525,12 @@
     cuerpo.appendChild(info);
     cuerpo.appendChild(el("div", { class: "fila" }, [el("h3", { texto: "Tu orden" }), botonVoz(function () { return "Pasos: " + Array.prototype.map.call(monton.querySelectorAll(".paso"), function (x) { return x.textContent; }).join(". "); })]));
     cuerpo.appendChild(linea); cuerpo.appendChild(monton);
+    PISTA = function () {
+      var sig = Array.prototype.find.call(monton.children, function (x) { return +x.getAttribute("data-k") === puestos; });
+      if (!sig) return null;
+      sig.classList.add("brilla"); setTimeout(function () { sig.classList.remove("brilla"); }, 3000);
+      return "Piensa qué pasa primero. El paso que sigue está brillando.";
+    };
   };
 
   JUEGOS.cuenta = function (b, cuerpo, fin) {
@@ -500,6 +558,16 @@
         } }, [String(o)]));
       });
       cuerpo.appendChild(ops);
+      PISTA = function () {
+        var cosas = caja.children, k = 0;
+        (function uno() {
+          if (k > 0) cosas[k - 1].classList.remove("brilla");
+          if (k >= cosas.length) return;
+          cosas[k].classList.add("brilla"); cosas[k].setAttribute("data-n", k + 1); hablar(String(k + 1)); k++;
+          setTimeout(uno, calma() ? 500 : 900);
+        })();
+        return "Contemos juntos. Pon tu dedo en cada uno.";
+      };
       if (ajustes().voz) hablar("¿Cuántos hay?");
     }
     ronda();
@@ -533,6 +601,7 @@
         } }, [el("span", { "aria-hidden": "true", texto: o[1] }), o[2]]));
       });
       cuerpo.appendChild(ops);
+      PISTA = function () { hablar(q.f); return "Te la leo despacio. Piensa: ¿eso pasa de verdad en la vida diaria?"; };
       if (ajustes().voz) hablar(q.f + ". ¿Verdadero o falso?");
     }
     siguiente();
@@ -561,6 +630,7 @@
       el("p", { class: "suave", texto: "Para hacer con un adulto de la casa. Marquen cada paso cuando lo terminen." }),
       lista, listo
     ]));
+    PISTA = function () { hablar(b.pasos.join(". ")); return "Te leo los pasos. Hagan uno a la vez y márquenlo cuando lo terminen. No hay prisa."; };
     function caras() {
       cuerpo.innerHTML = "";
       cuerpo.appendChild(el("div", { class: "tarjeta centro" }, [el("h2", { texto: "¿Cómo les fue?" }), botonVoz("¿Cómo les fue?"),
@@ -570,6 +640,179 @@
     }
   };
   JUEGOS.misiones.esMision = true;
+
+  /* El camino de Lluvi: Lluvi tiene que llegar a la flor esquivando piedras y árboles.
+     Preescolar: cada flecha mueve a Lluvi. Primaria y secundaria: primero se arma el camino y luego «¡Vamos!».
+     Mapa: L = Lluvi, F = flor, R = piedra, A = árbol, G = gota que hay que juntar, . = libre. */
+  var DIRS = { arriba: [-1, 0, "⬆️", "arriba"], abajo: [1, 0, "⬇️", "abajo"], izq: [0, -1, "⬅️", "a la izquierda"], der: [0, 1, "➡️", "a la derecha"] };
+  function caminoCorto(m, ini, metas) {
+    // Camino más corto juntando todas las gotas (búsqueda a lo ancho sobre posición + gotas juntadas).
+    var gotas = [], f = m.length, c = m[0].length;
+    for (var r = 0; r < f; r++) for (var k = 0; k < c; k++) if (m[r][k] === "G") gotas.push(r * c + k);
+    var todo = (1 << gotas.length) - 1, cola = [[ini[0], ini[1], ini[2] || 0, []]], visto = {};
+    while (cola.length) {
+      var x = cola.shift(), clave = x[0] + "," + x[1] + "," + x[2];
+      if (visto[clave]) continue; visto[clave] = 1;
+      if (m[x[0]][x[1]] === "F" && x[2] === todo) return x[3];
+      for (var d in DIRS) {
+        var nf = x[0] + DIRS[d][0], nc = x[1] + DIRS[d][1];
+        if (nf < 0 || nc < 0 || nf >= f || nc >= c || m[nf][nc] === "R" || m[nf][nc] === "A") continue;
+        if (m[nf][nc] === "F" && (x[2] | 0) !== todo) { /* se puede pasar por la flor, pero no cuenta todavía */ }
+        var g = gotas.indexOf(nf * c + nc), mk = g >= 0 ? x[2] | (1 << g) : x[2];
+        cola.push([nf, nc, mk, x[3].concat(d)]);
+      }
+    }
+    return null;
+  }
+  JUEGOS.camino = function (b, cuerpo, fin) {
+    var mapas = b.mapas.map(function (x) { return Array.isArray(x) ? { m: x } : x; });
+    if (ajustes().corta) mapas = mapas.slice(0, 3);
+    var directo = b.nivel === "preescolar", i = 0, ok = 0;
+    function mapa() {
+      cuerpo.innerHTML = "";
+      var M = mapas[i].m, max = mapas[i].max, F = M.length, C = M[0].length, ini, meta, gotas = 0, choques = 0;
+      for (var r = 0; r < F; r++) for (var k = 0; k < C; k++) {
+        if (M[r][k] === "L") ini = [r, k];
+        if (M[r][k] === "F") meta = [r, k];
+        if (M[r][k] === "G") gotas++;
+      }
+      var pos = ini.slice(), juntadas = {}, programa = [], corriendo = false;
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Camino " + (i + 1) + " de " + mapas.length }));
+      var instr = directo ? "Toca las flechas para llevar a Lluvi hasta la flor."
+        : "Arma el camino con las flechas y luego toca «¡Vamos!»." + (gotas ? " Junta todas las gotas antes de llegar a la flor." : "") + (max ? " Usa " + max + " flechas o menos." : "");
+      cuerpo.appendChild(el("div", { class: "fila centro" }, [el("h2", { class: "camino-instr", texto: instr }), botonVoz(function () { return instr + " " + describir(); })]));
+      var tablero = el("div", { class: "camino-tablero", role: "img" });
+      tablero.style.gridTemplateColumns = "repeat(" + C + ", 1fr)";
+      var celdas = [];
+      for (r = 0; r < F; r++) { celdas.push([]); for (k = 0; k < C; k++) {
+        var ch = M[r][k], cel = el("div", { class: "camino-celda" + (ch === "R" || ch === "A" ? " bloque" : "") });
+        var dibujo = { R: "🪨", A: "🌳", G: "💧", F: "🥀" }[ch];
+        if (dibujo) cel.appendChild(el("span", { class: "camino-cosa" + (ch === "F" ? " camino-flor" : ch === "G" ? " camino-gota" : ""), texto: dibujo }));
+        celdas[r].push(cel); tablero.appendChild(cel);
+      } }
+      var yo = el("img", { class: "camino-lluvi", src: "mascota/lluvi-feliz.svg", alt: "", width: "60", height: "58" });
+      function pintaLluvi(cara) {
+        yo.src = "mascota/lluvi-" + (cara || "feliz") + ".svg";
+        celdas[pos[0]][pos[1]].appendChild(yo);
+        tablero.setAttribute("aria-label", "Tablero. " + describir());
+      }
+      function describir() {
+        var t = "Lluvi está en la fila " + (pos[0] + 1) + ", columna " + (pos[1] + 1) + ". La flor está en la fila " + (meta[0] + 1) + ", columna " + (meta[1] + 1) + ".";
+        var p = [];
+        for (var a = 0; a < F; a++) for (var z = 0; z < C; z++) if (M[a][z] === "R" || M[a][z] === "A") p.push("fila " + (a + 1) + " columna " + (z + 1));
+        if (p.length) t += " Hay obstáculos en " + p.join(", ") + ".";
+        if (gotas) t += " Gotas por juntar: " + (gotas - Object.keys(juntadas).length) + ".";
+        return t;
+      }
+      cuerpo.appendChild(tablero);
+      var prog = el("ol", { class: "camino-programa", "aria-label": "Tu camino" });
+      var cuenta = el("p", { class: "suave camino-cuenta" });
+      function pintaPrograma() {
+        prog.innerHTML = "";
+        programa.forEach(function (d, n) { prog.appendChild(el("li", { "aria-label": "Paso " + (n + 1) + ": " + DIRS[d][3], texto: DIRS[d][2] })); });
+        cuenta.textContent = programa.length ? programa.length + (max ? " de " + max : "") + " flechas" : "Todavía no hay flechas.";
+        vamos.disabled = !programa.length || corriendo;
+      }
+      function paso(d) {
+        var nf = pos[0] + DIRS[d][0], nc = pos[1] + DIRS[d][1];
+        if (nf < 0 || nc < 0 || nf >= F || nc >= C) return "borde";
+        if (M[nf][nc] === "R" || M[nf][nc] === "A") return M[nf][nc];
+        pos = [nf, nc];
+        if (M[nf][nc] === "G" && !juntadas[nf + "," + nc]) { juntadas[nf + "," + nc] = 1; var gg = celdas[nf][nc].querySelector(".camino-gota"); if (gg) gg.classList.add("juntada"); sonido("bien"); }
+        pintaLluvi();
+        return "";
+      }
+      function llego() { return pos[0] === meta[0] && pos[1] === meta[1] && Object.keys(juntadas).length === gotas; }
+      function choque(que, n) {
+        choques++; sonido("mal"); pintaLluvi("aturdido");
+        yo.classList.add("sacude"); setTimeout(function () { yo.classList.remove("sacude"); }, 500);
+        var cosa = que === "R" ? "una piedra" : que === "A" ? "un árbol" : "la orilla";
+        aviso(cuerpo, (n ? "En la flecha " + n + " Lluvi chocó con " + cosa + ". " : "¡Uy! Ahí hay " + cosa + ". ") + "Prueba otro camino.", false);
+      }
+      function gano() {
+        var fl = celdas[meta[0]][meta[1]].querySelector(".camino-flor"); if (fl) fl.textContent = "🌸";
+        pintaLluvi("feliz"); if (!choques) ok++;
+        aviso(cuerpo, azar(ANIMO_BIEN) + " Lluvi regó la flor.", true);
+        cuerpo.appendChild(el("button", { type: "button", class: "boton siguiente", onclick: function () { i++; if (i < mapas.length) mapa(); else fin(ok, mapas.length); } }, [i + 1 < mapas.length ? "Siguiente camino →" : "Terminar 🌷"]));
+        cuerpo.querySelector(".siguiente").focus();
+        flechas.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+      }
+      function mueve(d) {
+        if (corriendo || llego()) return;
+        if (directo) {
+          var r2 = paso(d);
+          if (r2) choque(r2); else if (llego()) gano(); else if (pos[0] === meta[0] && pos[1] === meta[1]) aviso(cuerpo, "Te faltan gotas. Junta todas y regresa a la flor.", false);
+          return;
+        }
+        if (max && programa.length >= max) { aviso(cuerpo, "Ya usaste " + max + " flechas. Quita una con ⌫ o toca «¡Vamos!».", false); return; }
+        programa.push(d); pintaPrograma();
+      }
+      function correr() {
+        if (corriendo || !programa.length) return;
+        corriendo = true; pintaPrograma();
+        pos = ini.slice(); juntadas = {}; cuerpo.querySelectorAll(".juntada").forEach(function (x) { x.classList.remove("juntada"); }); pintaLluvi();
+        var n = 0;
+        (function sig() {
+          if (n >= programa.length) {
+            corriendo = false; pintaPrograma();
+            if (llego()) return gano();
+            choques++;
+            aviso(cuerpo, pos[0] === meta[0] && pos[1] === meta[1] ? "Llegaste a la flor, pero faltan gotas. Cambia el camino para juntarlas." : "Lluvi se quedó a medio camino. Agrega o cambia flechas.", false);
+            setTimeout(function () { if (!corriendo && !llego()) { pos = ini.slice(); pintaLluvi(); } }, 1300);
+            return;
+          }
+          var marca = prog.children[n]; if (marca) marca.classList.add("activa");
+          var r3 = paso(programa[n]); n++;
+          if (r3) { choque(r3, n); corriendo = false; pintaPrograma(); setTimeout(function () { if (!corriendo) { pos = ini.slice(); pintaLluvi(); prog.querySelectorAll(".activa").forEach(function (x) { x.classList.remove("activa"); }); } }, 1300); return; }
+          setTimeout(sig, calma() ? 200 : 450);
+        })();
+      }
+      var flechas = el("div", { class: "camino-flechas" });
+      [["arriba", "Arriba"], ["izq", "Izquierda"], ["der", "Derecha"], ["abajo", "Abajo"]].forEach(function (d) {
+        flechas.appendChild(el("button", { type: "button", class: "camino-flecha f-" + d[0], "aria-label": d[1], onclick: function () { mueve(d[0]); } }, [DIRS[d[0]][2]]));
+      });
+      cuerpo.appendChild(flechas);
+      var vamos = el("button", { type: "button", class: "boton", onclick: correr }, ["▶️ ¡Vamos!"]);
+      if (!directo) {
+        cuerpo.appendChild(el("h3", { texto: "Tu camino" }));
+        cuerpo.appendChild(prog); cuerpo.appendChild(cuenta);
+        cuerpo.appendChild(el("div", { class: "botones centro" }, [
+          el("button", { type: "button", class: "boton sec", onclick: function () { if (!corriendo) { programa.pop(); pintaPrograma(); } } }, ["⌫ Quitar"]),
+          el("button", { type: "button", class: "boton sec", onclick: function () { if (!corriendo) { programa = []; pintaPrograma(); pos = ini.slice(); pintaLluvi(); } } }, ["🧹 Borrar todo"]),
+          vamos
+        ]));
+        pintaPrograma();
+      }
+      pintaLluvi();
+      PISTA = function () {
+        if (llego()) return null;
+        var desde = pos.slice(), mk = 0, gl = [];
+        for (var a = 0; a < F; a++) for (var z = 0; z < C; z++) if (M[a][z] === "G") gl.push(a + "," + z);
+        if (!directo) {
+          // Se prueba el camino que lleva armado: si choca, se dice en qué flecha.
+          var p = ini.slice(), jun = {};
+          for (var n2 = 0; n2 < programa.length; n2++) {
+            var nf = p[0] + DIRS[programa[n2]][0], nc = p[1] + DIRS[programa[n2]][1];
+            if (nf < 0 || nc < 0 || nf >= F || nc >= C || M[nf][nc] === "R" || M[nf][nc] === "A") return "Revisa la flecha " + (n2 + 1) + ": ahí Lluvi choca. Quítala con ⌫ y prueba otra.";
+            p = [nf, nc]; if (M[nf][nc] === "G") jun[nf + "," + nc] = 1;
+          }
+          desde = p; gl.forEach(function (g, q) { if (jun[g]) mk |= 1 << q; });
+        } else gl.forEach(function (g, q) { if (juntadas[g]) mk |= 1 << q; });
+        var ruta = caminoCorto(M, [desde[0], desde[1], mk]);
+        if (!ruta || !ruta.length) return "Prueba quitar flechas y empezar otra vez.";
+        var bt = flechas.querySelector(".f-" + ruta[0]);
+        bt.classList.add("brilla"); setTimeout(function () { bt.classList.remove("brilla"); }, 2500);
+        return "Yo iría " + DIRS[ruta[0]][3] + ". La flecha que brilla te ayuda.";
+      };
+    }
+    function teclas(ev) {
+      if (!cuerpo.isConnected || (zona && zona.hidden)) return document.removeEventListener("keydown", teclas);
+      var d = { ArrowUp: "arriba", ArrowDown: "abajo", ArrowLeft: "izq", ArrowRight: "der" }[ev.key];
+      if (d && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { ev.preventDefault(); var b2 = cuerpo.querySelector(".f-" + d); if (b2 && !b2.disabled) b2.click(); }
+    }
+    document.addEventListener("keydown", teclas);
+    mapa();
+  };
 
   /* ---------- páginas ---------- */
   var filtroNivel = leerJSON("tf-nivel", "todos"), filtroTipo = "todos", pestana = "clase";
@@ -596,9 +839,9 @@
 
   function catalogoJuegos(cont) {
     cont.appendChild(chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; guardarJSON("tf-nivel", v); pintar(); }, "Nivel"));
-    var tipos = [["todos", "Todos los juegos"]].concat(Object.keys(TIPOS).filter(function (t) { return t !== "misiones"; }).map(function (t) { return [t, TIPOS[t].emoji + " " + TIPOS[t].nombre]; }));
+    var tipos = [["todos", "Todos los juegos"], ["lluvi", "💧 Con Lluvi"]].concat(Object.keys(TIPOS).filter(function (t) { return t !== "misiones"; }).map(function (t) { return [t, TIPOS[t].emoji + " " + TIPOS[t].nombre]; }));
     cont.appendChild(chips(tipos, filtroTipo, function (v) { filtroTipo = v; pintar(); }, "Tipo de juego"));
-    agrupada(cont, todas().filter(function (a) { return a.tipo !== "misiones" && (filtroTipo === "todos" || a.tipo === filtroTipo) && sirveNivel(a.b, filtroNivel); }), "solo");
+    agrupada(cont, todas().filter(function (a) { return a.tipo !== "misiones" && (filtroTipo === "todos" || a.tipo === filtroTipo || (filtroTipo === "lluvi" && (a.b.lluvi || a.tipo === "camino"))) && sirveNivel(a.b, filtroNivel); }), "solo");
   }
 
   function cajaAlumno(cont) {

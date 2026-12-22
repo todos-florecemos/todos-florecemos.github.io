@@ -13,7 +13,7 @@ P = {}
 NIVELES_PL = [("preescolar", "🧸", "Preescolar"), ("primaria", "🎒", "Primaria"), ("secundaria", "🎧", "Secundaria")]
 DURACIONES = [30, 45, 60, 90]
 TIPO_EMOJI = {"memorama": "🃏", "trivia": "❓", "sopa": "🔤", "clasifica": "🧺", "ordena": "🔢", "cuenta": "🖐️",
-              "misiones": "🏠", "vof": "⚖️"}
+              "misiones": "🏠", "vof": "⚖️", "camino": "🧭"}
 
 
 def registrar(b):
