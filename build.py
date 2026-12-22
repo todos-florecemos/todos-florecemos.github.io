@@ -636,6 +636,8 @@ def lsm_hub():
               '<p class="deletreo-palabra" aria-live="polite"></p><div class="letras deletreo-letras"></div>'
               '<button type="button" class="boton sec" id="otra-palabra">🔄 Otra palabra</button></section>'
               + '<h2>🎲 Juegos de señas</h2><div class="rejilla-act">'
+              '<a class="act amarillo" href="juegos-senas.html#adivina"><span class="act-emoji" aria-hidden="true">🔍</span><strong>Adivina la seña</strong><small>Con los videos de la maestra</small></a>'
+              '<a class="act lavanda" href="juegos-senas.html#memorama"><span class="act-emoji" aria-hidden="true">🃏</span><strong>Memorama de señas</strong><small>Con los videos de la maestra</small></a>'
               '<a class="act cielo" href="juegos.html#jugar/vof:lsm-mitos/solo"><span class="act-emoji" aria-hidden="true">⚖️</span><strong>¿Es verdad? Lengua de señas</strong><small>Verdadero o falso</small></a>'
               '<a class="act rosa" href="juegos.html#jugar/trivia:lsm-convivir/solo"><span class="act-emoji" aria-hidden="true">❓</span><strong>Convivir en señas</strong><small>Trivia</small></a>'
               '<a class="act menta" href="juegos.html#jugar/clasifica:lsm-respeto/solo"><span class="act-emoji" aria-hidden="true">🧺</span><strong>¿Cómo se dice con respeto?</strong><small>Clasifica</small></a></div>'

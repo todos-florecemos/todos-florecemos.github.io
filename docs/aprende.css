@@ -1,4 +1,4 @@
-/* Aprende jugando: estilos de las 8 actividades (se carga solo en esas páginas). Usa las variables de estilos.css. */
+/* Aprende jugando: estilos de las 9 actividades (se carga solo en esas páginas). Usa las variables de estilos.css. */
 
 /* Nivel */
 .ap-nivel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin: 1rem 0; padding: .9rem 1.1rem; }
@@ -245,3 +245,33 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
 @media print {
   .ap-nivel, .ap-pestanas, .ap-maestros { display: none; }
 }
+
+/* Juegos de señas (videos de la maestra) */
+.js-cuenta { margin: 0; }
+.js-video { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: calc(var(--radio) - 4px); cursor: pointer; }
+.js-play { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(43, 33, 80, .78); }
+.js-play::after { content: ""; position: absolute; left: 18px; top: 13px; border: 11px solid transparent; border-left: 17px solid #fff; border-right: 0; }
+.js-video.anda .js-play { display: none; }
+.js-pregunta { display: grid; gap: 1rem; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: center; max-width: 640px; margin: .6rem auto; }
+.js-grande video { max-height: 420px; }
+.js-dibujos .ap-op { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.js-e { font-size: 2.2rem; line-height: 1; }
+.js-puntos { display: flex; gap: .4rem; justify-content: center; margin: 0; }
+.js-puntos span { width: 12px; height: 12px; border-radius: 50%; background: var(--borde); }
+.js-puntos span.va { background: var(--lavanda-f); }
+.js-elige { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: .6rem 0; }
+.js-elige .sena-video { flex: 1 1 80px; max-width: 180px; }
+.js-elige .ap-op, .js-elige strong { text-align: center; padding-inline: .4rem; }
+.js-memo { grid-template-columns: repeat(4, 1fr); max-width: 620px; margin-inline: auto; }
+.js-memo .zac-carta { aspect-ratio: 2/3; }
+.js-carta-video { padding: 0; overflow: hidden; }
+.js-carta-video video { width: 100%; height: 100%; object-fit: cover; object-position: bottom; display: block; }
+.js-letrero { position: absolute; left: 0; right: 0; bottom: 0; background: var(--menta); color: var(--texto); font-weight: 800; font-size: .85rem; line-height: 1.2; padding: .25rem; text-align: center; }
+.js-retro-memo { min-height: 3.2rem; }
+@media (max-width: 600px) {
+  .js-memo { grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .js-pregunta { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: .7rem; }
+  .js-pregunta .ap-op { padding: .6rem .5rem; text-align: center; overflow-wrap: anywhere; }
+  .js-dibujos .ap-op { flex-direction: column; gap: .2rem; font-size: 1.1rem; }
+}
+.js-grande .sena-lento { justify-content: center; }
