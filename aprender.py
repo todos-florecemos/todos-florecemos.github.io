@@ -231,9 +231,10 @@ def paginas():
     lsm, senas = {}, {}
     for u in B.LSM["unidades"]:
         for x in u["senas"]:
-            if x.get("u"):
-                senas.setdefault(x["p"].strip("¿?").lower(), x["u"])
-                if u["n"] == 5:
+            if x.get("u") or x.get("v"):
+                # Primero el video de la maestra (senas/<v>.mp4); si no hay, el de ABC Señas.
+                senas.setdefault(x["p"].strip("¿?").lower(), f'senas/{x["v"]}.mp4' if x.get("v") else x["u"])
+                if u["n"] == 5 and x.get("u"):
                     lsm[x["p"]] = x["u"]
     contenido["musica"]["senas"] = senas
     # Fotos de Zacatecas (cuando las haya): contenido/zacatecas/ → docs/zacatecas/

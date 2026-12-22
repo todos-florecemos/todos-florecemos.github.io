@@ -108,8 +108,10 @@ h2 { font-size: 1.6rem; margin: 2.2rem 0 1rem; }
 
 .tarjeta { background: var(--tarjeta); border-radius: var(--radio); padding: 1.3rem; box-shadow: var(--sombra); }
 .acerca { display: grid; gap: 1.2rem; align-items: start; }
-@media (min-width: 700px) { .acerca { grid-template-columns: 220px 1fr; } }
-.acerca .foto { width: 200px; height: 200px; justify-self: center; }
+@media (min-width: 700px) { .acerca { grid-template-columns: 260px 1fr; } }
+.acerca .foto { width: 220px; height: auto; max-width: 100%; justify-self: center; border-radius: 22px; object-fit: contain; }
+.acerca .foto-completa { width: 260px; aspect-ratio: auto; }
+@media (max-width: 699px) { .acerca .foto-completa { width: min(300px, 100%); } }
 .acerca h1 { margin: 0; }
 .dato { color: var(--suave); font-weight: 700; margin: .2rem 0 1rem; }
 
@@ -1389,3 +1391,36 @@ html.contraste .camino-celda { background: #fff; border: 1px solid #000; }
 .camino-programa li { font-size: 1.5rem; background: var(--tarjeta); border-radius: 10px; padding: .1rem .25rem; }
 .camino-programa li.activa { box-shadow: 0 0 0 3px var(--menta-f); }
 .camino-cuenta { margin: 0 0 .4rem; }
+
+/* Clase en vivo: etiqueta y avisos en el celular del alumno (clase.js) y control en el panel (control.js) */
+.clase-etiqueta{position:fixed;top:.5rem;left:50%;transform:translateX(-50%);z-index:60;background:var(--menta);color:var(--texto);border:2px solid var(--menta-f);border-radius:999px;padding:.25rem .8rem;font-size:.8rem;font-weight:700;box-shadow:var(--sombra);max-width:94vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+html.proyectando .clase-etiqueta{display:none}
+.clase-aviso{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:70;background:var(--tarjeta);color:var(--texto);border:3px solid var(--lavanda-f);border-radius:var(--radio);box-shadow:var(--sombra);padding:1rem 1.4rem;text-align:center;max-width:90vw;font-weight:800;font-size:1.15rem}
+.clase-aviso p{margin:.3rem 0 0}
+.clase-aviso-emoji{font-size:2.4rem;display:block}
+.clase-aviso.grande{inset:0;transform:none;top:0;left:0;max-width:none;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:var(--amarillo);font-size:2rem}
+.clase-aviso.grande .clase-aviso-emoji{font-size:6rem;animation:clase-latir 1.2s ease-in-out infinite}
+@keyframes clase-latir{50%{transform:scale(1.15)}}
+.control-clase .formulario select,.control-clase .formulario input[type=text]{font:inherit;padding:.55rem .7rem;border:2px solid var(--borde);border-radius:12px;background:var(--tarjeta);color:var(--texto);width:100%;box-sizing:border-box;margin-top:.4rem}
+.control-clase .formulario label.casilla{display:flex;gap:.5rem;align-items:center;font-weight:600}
+.control-clase .formulario .boton{margin-top:.8rem}
+.clase-cabeza p{margin:.2rem 0}
+.clase-resumen{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
+.clase-chip{display:inline-block;border-radius:999px;padding:.2rem .7rem;font-size:.85rem;font-weight:700;border:2px solid transparent;background:var(--borde)}
+.clase-chip.rojo{background:#ffd6d6;border-color:#d14343;color:#7a1515}
+.clase-chip.amarillo{background:var(--amarillo);border-color:var(--amarillo-f);color:#5c4500}
+.clase-chip.verde{background:var(--menta);border-color:var(--menta-f);color:#14583c}
+.clase-chip.azul{background:var(--cielo);border-color:var(--cielo-f);color:#15466e}
+.clase-chip.gris{background:#eee;border-color:#999;color:#444}
+.clase-alumno{display:flex;flex-direction:column;gap:.25rem}
+.clase-alumno.rojo{border:3px solid #d14343}
+.clase-alumno.amarillo{border:3px solid var(--amarillo-f)}
+.clase-alumno .botones{margin-top:.3rem}
+html.contraste .clase-chip{background:#fff !important;color:#000 !important;border-color:#000 !important}
+
+/* Videos de señas grabados por la maestra */
+.senas:has(.con-video) { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.sena-video { display: flex; flex-direction: column; gap: .4rem; align-items: stretch; }
+.sena-video video { width: 100%; height: auto; aspect-ratio: 9 / 16; max-height: 360px; object-fit: cover; border-radius: calc(var(--radio) - 4px); background: var(--lavanda); display: block; }
+.sena-dia-video { max-width: 220px; margin: .4rem 0 .8rem; }
+.sena-dia-video[hidden] { display: none; }

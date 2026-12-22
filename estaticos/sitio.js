@@ -317,3 +317,20 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicio); else inicio();
 })();
+
+/* Videos de señas de la maestra: «🐢 Más lento» y uno a la vez. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".sena-lento");
+    if (!b) return;
+    var v = b.parentNode.querySelector("video"), lento = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", lento ? "true" : "false");
+    b.textContent = lento ? "🐇 Normal" : "🐢 Más lento";
+    v.playbackRate = lento ? 0.5 : 1; v.defaultPlaybackRate = v.playbackRate;
+    if (v.paused) v.play().catch(function () {});
+  });
+  document.addEventListener("play", function (e) {
+    if (e.target.tagName !== "VIDEO") return;
+    document.querySelectorAll(".sena-video video").forEach(function (o) { if (o !== e.target && !o.paused) o.pause(); });
+  }, true);
+})();

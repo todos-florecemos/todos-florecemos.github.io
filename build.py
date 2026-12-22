@@ -198,14 +198,24 @@ def leer_md(nombre):
     return {}, texto
 
 
-def foto():
+def foto(completa=False):
     archivo = DOCENTE.get("foto") or "foto-provisional.svg"
+    if completa and DOCENTE.get("foto_completa"):
+        return (f'<img class="foto foto-completa" src="{esc(DOCENTE["foto_completa"])}" '
+                f'alt="Foto de la maestra {esc(DOCENTE["nombre"])}" width="720" height="959">')
     return f'<img class="foto" src="{esc(archivo)}" alt="Foto de la maestra {esc(DOCENTE["nombre"])}" width="200" height="200">'
 
 
 def firebase_listo():
     fb = SITIO.get("firebase") or {}
     return bool(fb.get("apiKey"))
+
+
+def clase_js():
+    """Clase en vivo (estaticos/clase.js) en todas las páginas: solo actúa si el alumno tiene código y la maestra empezó una clase."""
+    fb = SITIO.get("firebase") or {}
+    cfg = f'<script>window.TF_FB={json.dumps(fb, ensure_ascii=False)};</script>' if firebase_listo() else ""
+    return f'\n{cfg}<script src="clase.js?v={v("clase.js")}" data-nube="nube.js?v={v("nube.js")}" defer></script>'
 
 
 PANEL_ACC = """
@@ -374,7 +384,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>
 {PANEL_ACC}
 <script>window.TF_TW="{TW}";</script>
-<script src="sitio.js?v={v('sitio.js')}" defer></script>
+<script src="sitio.js?v={v('sitio.js')}" defer></script>{clase_js()}
 {scripts}
 </body>
 </html>
@@ -604,16 +614,31 @@ def lsm_url(u, x):
     return x.get("u") or (u["cats"][0]["u"] if u["cats"] else "https://abcsenas.com/")
 
 
+def lsm_video(x):
+    """Video de la maestra Pamela (estaticos/senas/<v>.mp4), si lo hay."""
+    return f'senas/{x["v"]}.mp4' if x.get("v") else ""
+
+
+def video_sena(x, clase="sena-video"):
+    v = x["v"]
+    return (f'<div class="{clase}"><video src="senas/{v}.mp4" poster="senas/{v}.jpg" controls loop muted playsinline preload="none" width="360" height="640" '
+            f'aria-label="Video de la seña {esc(x["p"])}"></video>'
+            f'<button type="button" class="boton sec chico sena-lento" aria-pressed="false">🐢 Más lento</button></div>')
+
+
 def sena_del_dia():
-    todas = [[x["p"], lsm_url(u, x), u["n"], u["titulo"], bool(x.get("u"))] for u in LSM["unidades"] for x in u["senas"] if x.get("u")]
+    todas = [[x["p"], lsm_url(u, x), u["n"], u["titulo"], x.get("v", "")] for u in LSM["unidades"] for x in u["senas"] if x.get("u") or x.get("v")]
     todas.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())
     datos = json.dumps(todas, ensure_ascii=False).replace("</", "<\\/")
     return ('<section id="sena-dia" class="tarjeta lavanda sena-dia"><div class="sena-lluvi-caja" aria-hidden="true"><p class="sena-burbuja">¡Hola! Hoy aprendemos esta seña.</p><img class="sena-lluvi" src="mascota/lluvi-feliz.svg" alt="" width="120" height="116"></div><h2>🤟 Seña del día</h2>'
             '<p class="sena-palabra"><strong></strong></p><p class="suave"></p>'
+            '<div class="sena-video sena-dia-video" hidden><video controls loop muted playsinline preload="none" width="360" height="640"></video>'
+            '<button type="button" class="boton sec chico sena-lento" aria-pressed="false">🐢 Más lento</button></div>'
             '<div class="botones"><a class="boton" target="_blank" rel="noopener">▶️ Ver el video</a><a class="boton sec">Ir a la unidad</a></div></section>'
             "<script>(function(){var L=" + datos + ",d=Math.floor((Date.now()-216e5)/864e5),s=L[((d%L.length)+L.length)%L.length],c=document.getElementById('sena-dia');"
             "c.querySelector('strong').textContent='«'+s[0]+'»';c.querySelector('.suave').textContent='Unidad '+s[2]+' · '+s[3];"
-            "var a=c.querySelectorAll('a');a[0].href=s[1];a[1].href='lsm-'+s[2]+'.html';"
+            "var a=c.querySelectorAll('.botones a');a[0].href=s[1];a[1].href='lsm-'+s[2]+'.html';"
+            "if(s[4]){var cv=c.querySelector('.sena-dia-video'),vi=cv.querySelector('video');vi.src='senas/'+s[4]+'.mp4';vi.poster='senas/'+s[4]+'.jpg';vi.setAttribute('aria-label','Video de la seña '+s[0]);cv.hidden=false;a[0].hidden=true;}"
             "var h=new Date().getHours(),t=document.getElementById('lluvi-hola');"
             "c.querySelector('.sena-burbuja').textContent=(h>=5&&h<12?'¡Buenos días!':h>=12&&h<19?'¡Buenas tardes!':'¡Buenas noches!')+' Hoy aprendemos esta seña.';"
             "c.querySelector('.sena-lluvi').src='mascota/lluvi-'+(h>=5&&h<19?'feliz':'calma')+'.svg';"
@@ -659,9 +684,10 @@ def lsm_hub():
 def lsm_unidad(u):
     n = u["n"]
     senas = "".join(
-        f'<li class="sena"><strong>{esc(x["p"])}</strong>'
-        f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener" aria-label="{"Ver video de" if x.get("u") else "Buscar la seña"} {esc(x["p"])} (se abre en otra pestaña)">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>'
-        f'<label class="check"><input type="checkbox" data-lsm="{n}:{i}"> Ya la aprendí</label></li>'
+        f'<li class="sena{" con-video" if x.get("v") else ""}"><strong>{esc(x["p"])}</strong>'
+        + (video_sena(x) if x.get("v") else
+           f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener" aria-label="{"Ver video de" if x.get("u") else "Buscar la seña"} {esc(x["p"])} (se abre en otra pestaña)">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>')
+        + f'<label class="check"><input type="checkbox" data-lsm="{n}:{i}"> Ya la aprendí</label></li>'
         for i, x in enumerate(u["senas"]))
     cats = "".join(f'<a class="boton sec chico" href="{esc(c["u"])}" target="_blank" rel="noopener">📂 {esc(c["n"])}</a>' for c in u["cats"])
     frases = "".join(f'<li><span class="glosa">{esc(f["g"])}</span><small>«{esc(f["e"])}»</small></li>' for f in u["frases"])
@@ -814,7 +840,7 @@ def acerca():
     frase = f'<p class="perfil-frase">«{esc(P["frase"].strip("«»"))}»</p>' if P.get("frase") else ""
     cuerpo = f"""
 <section class="tarjeta acerca perfil-cabeza" style="margin-top:2rem">
-  {foto()}
+  {foto(completa=True)}
   <div>
     <h1>{esc(DOCENTE['nombre'])}</h1>
     <p class="dato">{esc(DOCENTE['titulo'])} · {esc(DOCENTE['lugar'])}</p>
@@ -1436,7 +1462,7 @@ def actividades_pagina():
 def panel_pagina():
     cuerpo = '<div id="panel" class="panel"><p class="suave">Cargando…</p></div>'
     return pagina("panel.html", "Panel de la maestra", cuerpo, "Panel privado.", indexar=False,
-                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "portafolio.js", "panel.js"))
+                  scripts=datos_js(con_panel=True) + scripts_nube("contexto.js", "examen.js", "portafolio.js", "control.js", "panel.js"))
 
 
 def pagina_md(nombre, archivo, reemplazos=None):
@@ -1493,7 +1519,7 @@ def app_pagina():
 def service_worker(paginas):
     """Guarda en el celular las páginas de alumnos para jugar sin internet (también la usa la app instalada)."""
     base = ["index.html", "app.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
-            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA
+            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA + hogar.PRECARGA
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
@@ -1520,6 +1546,7 @@ def main():
         shutil.copytree(ESTATICOS / "arasaac", SALIDA / "arasaac")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
+    shutil.copytree(ESTATICOS / "senas", SALIDA / "senas")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
     (SALIDA / "maestra").mkdir()
@@ -1540,6 +1567,7 @@ def main():
     paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)
     paginas.update(guia.paginas())  # Guía de estudio USICAMM (guia.py)
     paginas.update(planear.paginas())  # Planeación rápida (planear.py)
+    paginas.update(hogar.paginas())  # Mi perfil, control parental y tiempo juntos (hogar.py)
     for g in FAMILIAS.get("guias", []):
         paginas[f"familias-{g['id']}.html"] = guia_familia(g)
     for u in LSM["unidades"]:
@@ -1576,6 +1604,8 @@ import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
 guia.registrar(__import__(__name__))
 import planear  # noqa: E402  (Planeación rápida: páginas en planear.py)
 planear.registrar(__import__(__name__))
+import hogar  # noqa: E402  (Mi perfil, control parental y tiempo juntos: páginas en hogar.py)
+hogar.registrar(__import__(__name__))
 
 if __name__ == "__main__":
     main()
