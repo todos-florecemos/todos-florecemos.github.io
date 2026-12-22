@@ -127,6 +127,7 @@ unidades:
     v: tu
     u: https://abcsenas.com/senas/34-tu/
   - p: él
+    v: el
     u: https://abcsenas.com/senas/37-el/
   - p: ella
     v: ella
@@ -135,6 +136,7 @@ unidades:
     v: nosotros
     u: https://abcsenas.com/senas/41-nosotros/
   - p: ustedes
+    v: ustedes
     u: https://abcsenas.com/senas/43-ustedes/
   - p: ellos
     v: ellos
@@ -143,12 +145,16 @@ unidades:
     v: ellas
     u: https://abcsenas.com/senas/42-ellas/
   - p: mío
+    v: mio
     u: https://abcsenas.com/senas/47-mio/
   - p: tuyo
+    v: tuyo
     u: https://abcsenas.com/senas/49-tuyo/
   - p: su
+    v: su
     u: https://abcsenas.com/senas/50-su/
   - p: suyo
+    v: suyo
     u: https://abcsenas.com/senas/51-suyo/
   - p: adulto
     v: adulto
