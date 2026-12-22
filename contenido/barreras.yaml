@@ -1,0 +1,171 @@
+# Clasificación de las barreras para el aprendizaje y la participación (barreras.html e instrumento-bap.pdf).
+# Basado en Covarrubias Pizarro (2019). Las listas de barreras son las de sus tablas 8 y 9; los textos explicativos,
+# los ejemplos del juego y la tabla de equivalencias son propios.
+# en = contextos donde se puede marcar cada barrera en el instrumento (aula, escuela, familia, comunidad).
+# aj = secciones del banco de ajustes (ajustes.html#id) que ayudan a quitarla.
+intro: "Antes de elegir ajustes conviene saber qué barrera tienes enfrente, dónde aparece y quién la genera. Aquí está una forma ordenada de hacerlo, con un registro que puedes llenar en el celular o imprimir."
+fuente: "Covarrubias Pizarro, P. (2019). Barreras para el aprendizaje y la participación: una propuesta para su clasificación. En J. A. Trujillo Holguín, A. C. Ríos Castillo y J. L. García Leos (coords.), Desarrollo profesional docente: reflexiones de maestros en servicio en el escenario de la Nueva Escuela Mexicana (pp. 135-157). Chihuahua: Escuela Normal Superior Profr. José E. Medrano R."
+que_es: "El término viene del Índice de inclusión de Tony Booth y Mel Ainscow (2000). Lo propusieron para dejar de hablar de «necesidades educativas especiales», que ponía el problema en el alumno. Una barrera surge de la interacción entre la alumna o el alumno y su entorno: el edificio, la forma de enseñar, las reglas de la escuela, lo que piensan los adultos o la situación de la comunidad. En México la usan la Estrategia Nacional de Equidad e Inclusión (SEP, 2018) y las Normas de control escolar (DOF, 2018)."
+idea: "Si cambia el entorno, la barrera se hace más chica o desaparece. Y cuando quitas una barrera en el salón, casi siempre ayudas a más de un alumno."
+por_que: "Cada documento oficial y cada autor agrupa las barreras a su modo: actitudinales, pedagógicas, de organización, físicas, curriculares, metodológicas... Pedro Covarrubias las acomodó en las tres dimensiones del Índice de inclusión (culturas, políticas y prácticas) para que todos usemos los mismos nombres."
+
+dimensiones:
+  - id: culturales
+    emoji: "🧠"
+    nombre: "Culturales"
+    color: rosa
+    que: "Tienen que ver con ideas, creencias, actitudes y formas de tratar a las personas. Dependen de la gente y por eso son las más difíciles de cambiar."
+    sub:
+      - id: actitudinales
+        nombre: "Actitudinales"
+        que: "Una forma aprendida de reaccionar a favor o en contra de alguien. Se ve en cómo tratamos al alumno."
+        aj: [actitudes, regulacion]
+        items:
+          - {t: "Apatía", en: [aula, familia]}
+          - {t: "Rechazo", en: [aula, escuela, familia, comunidad]}
+          - {t: "Indiferencia", en: [aula, escuela, familia, comunidad]}
+          - {t: "Desinterés", en: [aula, escuela, familia]}
+          - {t: "Discriminación", en: [aula, escuela, familia, comunidad]}
+          - {t: "Exclusión", en: [aula, escuela, familia, comunidad]}
+          - {t: "Sobreprotección", en: [aula, escuela, familia, comunidad]}
+          - {t: "Acoso", en: [aula, escuela, familia, comunidad]}
+          - {t: "Falta de comunicación entre los adultos que lo atienden", en: [aula, escuela, familia, comunidad]}
+      - id: ideologicas
+        nombre: "Ideológicas"
+        que: "Ideas y creencias, de una persona o de un grupo, desde las que juzgamos lo que un alumno puede o no puede hacer."
+        aj: [actitudes]
+        items:
+          - {t: "Desconocimiento", en: [aula, escuela, familia, comunidad]}
+          - {t: "Ignorancia", en: [aula, escuela, familia, comunidad]}
+          - {t: "Etiquetar al alumno", en: [aula, escuela, familia, comunidad]}
+          - {t: "No reconocer lo que sí puede hacer", en: [aula, escuela, familia]}
+          - {t: "Bajas expectativas", en: [aula, escuela, familia, comunidad]}
+          - {t: "Ideas equivocadas sobre la diversidad", en: [aula, escuela, familia, comunidad]}
+          - {t: "Prejuicios", en: [aula, escuela, familia, comunidad]}
+          - {t: "Poco sentido o valor de la escuela", en: [aula, escuela, familia]}
+          - {t: "Estereotipos sobre la diversidad", en: [aula, escuela, familia, comunidad]}
+  - id: politicas
+    emoji: "📜"
+    nombre: "Políticas"
+    color: lavanda
+    que: "Tienen que ver con leyes, normas, la organización de la escuela y del sistema educativo, la gestión y la formación de los maestros. Suelen venir de directivos y autoridades, y aparecen sobre todo en la escuela y en la comunidad."
+    sub:
+      - id: politicas
+        nombre: "Políticas"
+        que: "Lo que la norma dice o deja de decir, y lo que la escuela o la autoridad hace o deja de hacer con ella."
+        aj: [organizacion]
+        items:
+          - {t: "Faltan normas que regulen la inclusión educativa", en: [escuela, comunidad]}
+          - {t: "No se cumplen las normas que ya existen", en: [escuela, comunidad]}
+          - {t: "Normas que se contradicen o no son claras", en: [escuela, comunidad]}
+          - {t: "Se crean centros aparte para atender a ciertos alumnos", en: [escuela, comunidad]}
+          - {t: "El proyecto de la escuela no tiene visión inclusiva", en: [escuela]}
+          - {t: "La escuela no tiene completo a su personal", en: [escuela]}
+          - {t: "Administración educativa rígida", en: [escuela, comunidad]}
+          - {t: "El liderazgo no se comparte", en: [escuela]}
+          - {t: "La organización y la gestión de la escuela no ayudan", en: [escuela]}
+          - {t: "Trabajo dividido entre la escuela regular y los especialistas", en: [escuela]}
+          - {t: "No hay formación ni actualización docente en inclusión", en: [escuela, comunidad]}
+          - {t: "Poco acompañamiento técnico y académico a los maestros", en: [escuela, comunidad]}
+          - {t: "Los recursos se reparten de forma desigual", en: [escuela, comunidad]}
+          - {t: "Faltan políticas compensatorias", en: [comunidad]}
+          - {t: "Se corta la atención al pasar de un nivel educativo a otro", en: [escuela, comunidad]}
+          - {t: "No hay suficientes becas de apoyo", en: [comunidad]}
+          - {t: "No hay vínculo con empresas para el empleo", en: [comunidad]}
+  - id: practicas
+    emoji: "🛠️"
+    nombre: "Prácticas"
+    color: menta
+    que: "Lo que se hace todos los días: el espacio, los materiales y la forma de enseñar y evaluar. Son las que el maestro puede cambiar más rápido."
+    sub:
+      - id: accesibilidad
+        nombre: "De accesibilidad"
+        que: "Lo físico: edificio, mobiliario, transporte, materiales y tecnología. Afectan más a la participación."
+        aj: [fisicas, comunicacion, organizacion]
+        items:
+          - {t: "Infraestructura inadecuada (mobiliario, rampas, baños, elevadores, señalamientos)", en: [aula, escuela, familia, comunidad]}
+          - {t: "Transporte o acceso a la escuela insuficiente", en: [escuela, familia, comunidad]}
+          - {t: "Faltan apoyos, recursos y materiales específicos para participar o aprender", en: [aula, escuela, familia]}
+          - {t: "Organización del espacio y del tiempo", en: [aula, escuela, familia, comunidad]}
+          - {t: "No hay recursos tecnológicos", en: [aula, escuela, familia, comunidad]}
+      - id: didacticas
+        nombre: "Didácticas"
+        que: "La enseñanza y la evaluación: método, currículo, actividades, organización del grupo y trabajo con familias y especialistas. Aparecen sobre todo en el salón y afectan más al aprendizaje."
+        aj: [explicar, trabajar, evaluar, regulacion]
+        items:
+          - {t: "Se enseña de una sola manera", en: [aula]}
+          - {t: "La enseñanza no es flexible", en: [aula]}
+          - {t: "El currículo no se diversifica", en: [aula]}
+          - {t: "No está claro qué, para qué, cómo y cuándo enseñar o evaluar", en: [aula]}
+          - {t: "No se promueve el trabajo colaborativo en el salón", en: [aula]}
+          - {t: "No hay trabajo colaborativo entre iguales (maestros y alumnos)", en: [aula]}
+          - {t: "No hay vínculo con especialistas o tutores", en: [aula]}
+          - {t: "No hay vínculo con las madres y los padres de familia", en: [aula]}
+          - {t: "Se separa al alumno en aulas especiales", en: [aula]}
+          - {t: "Se prefiere el trabajo individual o la adecuación curricular al trabajo colaborativo", en: [aula]}
+          - {t: "Evaluaciones rígidas", en: [aula]}
+
+contextos:
+  - {id: aula, emoji: "🏫", nombre: "Aula", texto: "El primer lugar donde se buscan. Ahí pasan la enseñanza, la evaluación, los equipos y la convivencia."}
+  - {id: escuela, emoji: "🏛️", nombre: "Escuela", texto: "La organización, el trabajo entre directivos, maestros, especialistas y familias, y los acuerdos del consejo técnico."}
+  - {id: familia, emoji: "🏡", nombre: "Familia", texto: "Es el primer lugar donde vive el alumno, pero el maestro llega ahí de forma indirecta, con acciones que salen de la escuela."}
+  - {id: comunidad, emoji: "🏘️", nombre: "Comunidad", texto: "El entorno social, económico y cultural. Está más lejos del salón y se trabaja con gestión y vínculos, pero también se puede cambiar."}
+
+alcance:
+  transversal: "Aparece en varios contextos o la generan varias personas. Hay que repartir quién hace qué y trabajar en varios frentes."
+  especifica: "Aparece en un solo contexto y depende de ciertas personas. El plan es más concreto y enfocado."
+
+preguntas:
+  - "¿De qué tipo es? (cultural, política o práctica)"
+  - "¿En qué contexto aparece? (aula, escuela, familia o comunidad)"
+  - "¿Quién la genera?"
+  - "¿Es transversal o específica?"
+
+como_detectar: "la observación en los distintos contextos, entrevistas, listas de cotejo, el diagnóstico o la evaluación que ya tengas, registros anecdóticos y el análisis de los trabajos del alumno."
+
+dos_lineas: "La escuela inclusiva trabaja en dos líneas a la vez: detectar las barreras para quitarlas o hacerlas más chicas, y ver qué ajustes, recursos y apoyos necesita cada alumno según una evaluación psicopedagógica que mire su contexto."
+
+# Cómo se acomodan otras clasificaciones en la propuesta (lectura orientativa nuestra).
+equivalencias:
+  - fuente: "Estrategia de equidad e inclusión (SEP, 2018)"
+    filas:
+      - ["Actitudinales", "Culturales: actitudinales"]
+      - ["Pedagógicas", "Prácticas: didácticas"]
+      - ["De organización", "Prácticas: accesibilidad (espacio, tiempo, materiales)"]
+  - fuente: "Programa Escuelas de Calidad (SEP, 2010)"
+    filas:
+      - ["Físicas", "Prácticas: accesibilidad"]
+      - ["Actitudinales o sociales", "Culturales: actitudinales"]
+      - ["Curriculares", "Prácticas: didácticas"]
+  - fuente: "Educación indígena (SEP, 2012)"
+    filas:
+      - ["Ideológicas", "Culturales: ideológicas"]
+      - ["Actitudinales", "Culturales: actitudinales"]
+      - ["Pedagógicas", "Prácticas: didácticas"]
+      - ["De organización", "Prácticas: accesibilidad"]
+  - fuente: "López (2011)"
+    filas:
+      - ["Políticas", "Políticas"]
+      - ["Culturales", "Culturales"]
+      - ["Didácticas", "Prácticas: didácticas"]
+  - fuente: "Puigdellívol (2009)"
+    filas:
+      - ["Actitudinales", "Culturales: actitudinales"]
+      - ["Metodológicas", "Prácticas: didácticas"]
+      - ["Organizativas", "Políticas (organización de la escuela)"]
+      - ["Sociales (prejuicios hacia las familias)", "Culturales: ideológicas"]
+
+# Practica: ¿de qué tipo es? r = id de la subcategoría.
+practica:
+  - {t: "La maestra dice que Mateo «no va a poder» con fracciones y le da hojas de primero.", r: ideologicas, e: "Son bajas expectativas: una idea sobre lo que el alumno puede hacer."}
+  - {t: "En el recreo, un grupo de niños no deja jugar a Sofía porque usa audífonos.", r: actitudinales, e: "Es rechazo: una forma de tratar a la alumna."}
+  - {t: "La mamá de Luis le hace la tarea para que no se frustre.", r: actitudinales, e: "Es sobreprotección, una barrera actitudinal en la familia."}
+  - {t: "El baño de la escuela tiene escalón y no cabe una silla de ruedas.", r: accesibilidad, e: "Es infraestructura: una barrera práctica de accesibilidad."}
+  - {t: "Todas las clases son dictado y copia del pizarrón.", r: didacticas, e: "Se enseña de una sola manera: barrera didáctica."}
+  - {t: "El examen solo se puede contestar por escrito y en 50 minutos.", r: didacticas, e: "Es una evaluación rígida."}
+  - {t: "La escuela no ha recibido ningún curso de inclusión en tres años.", r: politicas, e: "Falta formación docente, algo que toca a la autoridad."}
+  - {t: "La maestra de grupo y la de USAER nunca planean juntas: cada una trabaja «su parte».", r: politicas, e: "Es el trabajo dividido entre la escuela regular y los especialistas."}
+  - {t: "El proyecto escolar de mejora no menciona a los alumnos con discapacidad.", r: politicas, e: "El proyecto de la escuela no tiene visión inclusiva."}
+  - {t: "En la colonia no hay transporte y el alumno falta cuando llueve.", r: accesibilidad, e: "Es transporte o acceso insuficiente, en la comunidad."}
+  - {t: "Le dicen «el TDAH» en lugar de llamarlo por su nombre.", r: ideologicas, e: "Es etiquetar al alumno."}
+  - {t: "El salón cambia de lugar cada semana sin avisar.", r: accesibilidad, e: "Es la organización del espacio y del tiempo."}

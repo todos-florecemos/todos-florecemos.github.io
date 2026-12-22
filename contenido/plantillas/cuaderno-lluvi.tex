@@ -1,0 +1,235 @@
+% El cuaderno de Lluvi: 8 hojas para preescolar y primaria. Compilar con xelatex.
+% Necesita la carpeta lluvi/ (dibujos de Lluvi en PDF) junto a este archivo.
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1.6cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\usepackage[spanish,mexico]{babel}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{twemojis}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{lluvi/}}
+\definecolor{rosa}{HTML}{FFD9E4}
+\definecolor{rosaf}{HTML}{E0688F}
+\definecolor{menta}{HTML}{D2F4E4}
+\definecolor{mentaf}{HTML}{3A9E77}
+\definecolor{lavanda}{HTML}{E8DCFF}
+\definecolor{lavandaf}{HTML}{6B48B8}
+\definecolor{cielo}{HTML}{D6ECFF}
+\definecolor{cielof}{HTML}{3D7FC1}
+\definecolor{limon}{HTML}{FFF3BF}
+\definecolor{durazno}{HTML}{FFE1CC}
+\definecolor{tinta}{HTML}{3A3150}
+\definecolor{suave}{HTML}{6D6585}
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize\color{suave} El cuaderno de Lluvi $\cdot$ Todos Florecemos $\cdot$ todos-florecemos.github.io}
+\newcommand{\caja}[2]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,boxrule=0pt,left=4mm,right=4mm,top=2mm,bottom=2mm]#2\end{tcolorbox}}
+\newcommand{\datos}{{\large Nombre: \rule{9cm}{0.4pt}\hfill Fecha: \rule{3.2cm}{0.4pt}}\par\medskip}
+% Lluvi habla: dibujo + globo
+\newcommand{\lluvidice}[2]{\begin{tcolorbox}[colback=cielo,colframe=cielof,arc=4mm,boxrule=1pt,left=3mm,right=3mm,top=2mm,bottom=2mm]
+\begin{tabular}{@{}m{2.1cm}m{0.78\linewidth}@{}}\includegraphics[width=2cm]{lluvi-#1}&\large #2\end{tabular}\end{tcolorbox}}
+\newcommand{\titulo}[1]{{\huge\bfseries #1}\par\smallskip}
+% Gota para colorear
+\newcommand{\gotita}{\tikz[baseline=-1mm]{\draw[cielof,line width=1pt] (0,0.34) .. controls (0.05,0.2) and (0.2,0.05) .. (0.2,-0.08) arc (0:-180:0.2) .. controls (-0.2,0.05) and (-0.05,0.2) .. (0,0.34);}}
+\begin{document}
+
+% ---------------- Portada ----------------
+\thispagestyle{empty}
+\vspace*{1cm}
+\begin{center}
+{\fontsize{44}{50}\selectfont\bfseries\color{cielof} El cuaderno\\[4pt] de Lluvi}\par\vspace{1cm}
+\includegraphics[width=9cm]{lluvi-feliz}\par\vspace{1cm}
+\begin{tcolorbox}[colback=cielo,colframe=cielo,arc=5mm,width=15cm,halign=center]
+\Large ¡Hola! Soy Lluvi, una gotita de agua.\\ Ayudo a crecer a las flores. ¿Me acompañas?
+\end{tcolorbox}
+\vspace{1.2cm}
+{\Large Este cuaderno es de: \rule{9cm}{0.4pt}}\par\vspace{.6cm}
+{\large\color{suave} Para preescolar y primaria. Puedes hacer las hojas en el orden que quieras.}
+\end{center}
+\newpage
+
+% ---------------- Colorear ----------------
+\titulo{Colorea a Lluvi}
+\datos
+\lluvidice{feliz}{Soy de color azul clarito, pero tú me puedes pintar como quieras. Luego dibuja la flor que voy a regar.}
+\begin{center}\includegraphics[width=10.5cm]{lluvi-colorear}\end{center}
+\begin{tcolorbox}[colback=white,colframe=rosaf,arc=4mm,height=8.5cm,title={\large Dibuja aquí tu flor},colbacktitle=rosa,coltitle=tinta]
+\end{tcolorbox}
+\newpage
+
+% ---------------- Laberinto ----------------
+\titulo{El laberinto de Lluvi}
+\datos
+\lluvidice{alerta}{¡La flor tiene mucha sed! Ayúdame a llegar hasta ella. Traza el camino con tu dedo y después con un color.}
+\vspace{2mm}
+\begin{center}
+\begin{tikzpicture}[scale=1.62,line width=2.4pt,line cap=round,draw=lavandaf]
+\fill[lavanda!40,rounded corners=6pt] (-0.15,-0.15) rectangle (9.15,7.15);
+\draw (0,0)--(0,6); \draw (0,7)--(9,7); \draw (9,7)--(9,1); \draw (9,0)--(0,0);
+\draw (0,2)--(1,2);
+\draw (0,5)--(1,5);
+\draw (1,1)--(2,1);
+\draw (1,2)--(1,3);
+\draw (1,2)--(2,2);
+\draw (1,3)--(1,4);
+\draw (1,5)--(2,5);
+\draw (1,6)--(1,7);
+\draw (2,1)--(3,1);
+\draw (2,2)--(3,2);
+\draw (2,3)--(2,4);
+\draw (2,3)--(3,3);
+\draw (2,4)--(3,4);
+\draw (2,5)--(2,6);
+\draw (2,5)--(3,5);
+\draw (2,6)--(3,6);
+\draw (3,1)--(4,1);
+\draw (3,2)--(4,2);
+\draw (3,3)--(4,3);
+\draw (3,6)--(4,6);
+\draw (4,1)--(5,1);
+\draw (4,3)--(5,3);
+\draw (4,4)--(4,5);
+\draw (4,4)--(5,4);
+\draw (4,5)--(4,6);
+\draw (5,1)--(5,2);
+\draw (5,2)--(6,2);
+\draw (5,3)--(5,4);
+\draw (5,3)--(6,3);
+\draw (5,5)--(5,6);
+\draw (5,5)--(6,5);
+\draw (5,6)--(5,7);
+\draw (6,1)--(7,1);
+\draw (6,2)--(7,2);
+\draw (6,3)--(7,3);
+\draw (6,4)--(6,5);
+\draw (6,4)--(7,4);
+\draw (6,5)--(6,6);
+\draw (7,1)--(8,1);
+\draw (7,2)--(8,2);
+\draw (7,3)--(8,3);
+\draw (7,4)--(8,4);
+\draw (7,5)--(7,6);
+\draw (7,5)--(8,5);
+\draw (8,1)--(9,1);
+\draw (8,2)--(8,3);
+\draw (8,5)--(9,5);
+\draw (8,6)--(8,7);
+\node at (-0.55,6.5) {\includegraphics[width=1.4cm]{lluvi-feliz}};
+\node at (9.55,0.5) {\twemoji[height=1.1cm]{1f940}};
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+\caja{menta}{\large Cuando llegues, dibuja una carita feliz junto a la flor. ¡Ya no tiene sed!}
+\newpage
+
+% ---------------- El viaje de Lluvi ----------------
+\titulo{El viaje de Lluvi}
+\datos
+\lluvidice{feliz}{Yo viajo sin parar: del mar al cielo y del cielo a la tierra. Los dibujos están revueltos. Escribe el número 1, 2, 3 o 4 para ordenar mi viaje.}
+\vspace{1mm}
+\newcommand{\escena}[3]{\begin{tcolorbox}[colback=#1,colframe=#1,arc=4mm,height=5.3cm,valign=center,halign=center]
+#2\par\medskip{\large #3}\par\medskip
+\tikz\draw[tinta,line width=1.2pt,rounded corners=3pt] (0,0) rectangle (1.2,1.2);\end{tcolorbox}}
+\begin{tabular}{@{}p{0.485\linewidth}p{0.485\linewidth}@{}}
+\escena{limon}{\twemoji[height=2cm]{1f327} \twemoji[height=2cm]{1f337}}{Caigo como lluvia sobre una flor.} &
+\escena{cielo}{\twemoji[height=2cm]{1f30a}}{Vivo en el mar con muchas gotitas.} \\
+\escena{lavanda}{\twemoji[height=2cm]{2601}}{Me junto con otras gotas y formamos una nube.} &
+\escena{durazno}{\twemoji[height=2cm]{2600} \includegraphics[height=1.6cm]{lluvi-feliz}}{El sol me calienta y subo al cielo.} \\
+\end{tabular}
+\caja{rosa}{\large\textbf{Para primaria.} Completa con las palabras: \quad nube \quad sol \quad mar \quad lluvia\par\medskip
+Lluvi vivía en el \rule{2.5cm}{0.4pt}. El \rule{2.5cm}{0.4pt} la calentó y subió al cielo convertida en vapor.
+Allá se juntó con otras gotas y formó una \rule{2.5cm}{0.4pt}. Después cayó como \rule{2.5cm}{0.4pt} y regó una flor.}
+\newpage
+
+% ---------------- Emociones ----------------
+\titulo{¿Cómo se siente Lluvi?}
+\datos
+\lluvidice{calma}{Yo también tengo emociones, igual que tú. Une con una línea cada dibujo con lo que siento.}
+\vspace{2mm}
+\newcommand{\cara}[1]{\includegraphics[height=2.35cm]{lluvi-#1}}
+\newcommand{\punto}{\tikz\fill[tinta] (0,0) circle (3pt);}
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{m{3.4cm}m{0.6cm}p{3cm}m{0.6cm}>{\raggedright\arraybackslash}m{5cm}}
+\cara{feliz} & \punto & & \punto & \Large Estoy tranquila \\[3mm]
+\cara{aturdido} & \punto & & \punto & \Large Estoy contenta \\[3mm]
+\cara{calma} & \punto & & \punto & \Large Pido silencio \\[3mm]
+\cara{shh} & \punto & & \punto & \Large Estoy preocupada \\[3mm]
+\cara{alerta} & \punto & & \punto & \Large Estoy mareada con tanto ruido \\
+\end{tabular}
+\end{center}
+\begin{tcolorbox}[colback=white,colframe=lavandaf,arc=4mm,height=4.6cm,title={\large ¿Y tú cómo te sientes hoy? Dibuja tu cara},colbacktitle=lavanda,coltitle=tinta]
+\end{tcolorbox}
+\newpage
+
+% ---------------- Programa a Lluvi ----------------
+\titulo{Dale instrucciones a Lluvi}
+\datos
+\lluvidice{feliz}{Dime por dónde camino. Dibuja una flecha en cada cuadrito: \;$\uparrow$ arriba \; $\downarrow$ abajo \; $\leftarrow$ izquierda \; $\rightarrow$ derecha. No puedo pasar por las piedras.}
+\newcommand{\tablero}[4]{% #1 columnas, #2 filas, #3 piedras, #4 flor (x,y)
+\begin{tikzpicture}[scale=1.22]
+\fill[menta,rounded corners=5pt] (-0.1,-0.1) rectangle (#1+0.1,#2+0.1);
+\draw[mentaf,line width=1pt] (0,0) grid (#1,#2);
+\foreach \x/\y in {#3} \node at (\x+0.5,\y+0.5) {\twemoji[height=0.85cm]{1faa8}};
+\node at (0.5,#2-0.5) {\includegraphics[width=1.05cm]{lluvi-feliz}};
+\node at (#4) {\twemoji[height=0.9cm]{1f940}};
+\end{tikzpicture}}
+\newcommand{\renglon}[1]{\foreach \i in {1,...,#1} {\tikz\draw[tinta,line width=1pt,rounded corners=2pt] (0,0) rectangle (0.95,0.95);\,}}
+\begin{tabular}{@{}m{6.4cm}m{10cm}@{}}
+\tablero{4}{3}{1/1,2/1}{3.5,0.5} & {\large\textbf{Fácil.} Mis flechas:}\par\medskip\renglon{6} \\[4mm]
+\tablero{5}{4}{1/3,1/2,3/1,3/2,3/3}{4.5,3.5} & {\large\textbf{Reto.} Mis flechas:}\par\medskip\renglon{8}\par\smallskip\renglon{8} \\
+\end{tabular}
+\caja{limon}{\large\textbf{Inventa tú.} Dibuja en tu libreta un tablero con piedras y una flor. Pide a alguien de tu familia que escriba las flechas para llegar.}
+\newpage
+
+% ---------------- Detective del agua ----------------
+\titulo{Detective del agua}
+\datos
+\lluvidice{alerta}{En mi tierra, Zacatecas, llueve poco. Por eso cada gota cuenta. Esta semana, colorea una gota cada vez que cuides el agua. Hazlo con alguien de tu familia.}
+\vspace{2mm}
+\renewcommand{\arraystretch}{2.7}
+\begin{center}
+\begin{tabular}{|p{7.2cm}|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{cielo}\textbf{Lo que hice} & \textbf{L} & \textbf{M} & \textbf{Mi} & \textbf{J} & \textbf{V} & \textbf{S} & \textbf{D}\\ \hline
+Cerré la llave mientras me cepillé & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+Me bañé rápido & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+Usé un vaso para enjuagarme la boca & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+Regué las plantas con agua guardada & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+Revisé que ninguna llave gotee & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+Mi idea: \rule{4.5cm}{0.4pt} & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita & \gotita \\ \hline
+\end{tabular}
+\end{center}
+\renewcommand{\arraystretch}{1}
+\caja{menta}{\large Al final de la semana cuenta tus gotas: coloreé \rule{1.5cm}{0.4pt} gotas.\par\smallskip
+¿Qué fue lo más fácil? \rule{9.5cm}{0.4pt}\par\smallskip
+¿Qué fue lo más difícil? \rule{9.2cm}{0.4pt}}
+{\color{suave}\small Firma de quien me acompañó: \rule{7cm}{0.4pt}}
+\newpage
+
+% ---------------- Diploma ----------------
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=white,colframe=cielof,arc=6mm,boxrule=3pt,height=24cm,valign=center,halign=center]
+{\fontsize{34}{40}\selectfont\bfseries\color{cielof} Diploma}\par\vspace{2mm}
+{\LARGE de cuidador del agua}\par\vspace{1cm}
+\includegraphics[width=7cm]{lluvi-feliz}\par\vspace{1cm}
+{\Large Lluvi le entrega este diploma a}\par\vspace{1.2cm}
+\rule{12cm}{0.6pt}\par\vspace{.8cm}
+{\Large por ayudarla a cuidar cada gota\\ y a regar las flores.}\par\vspace{1.5cm}
+\twemoji[height=1.1cm]{1f337}\quad\twemoji[height=1.1cm]{1f4a7}\quad\twemoji[height=1.1cm]{1f338}\quad\twemoji[height=1.1cm]{1f4a7}\quad\twemoji[height=1.1cm]{1f33b}\par\vspace{1.5cm}
+\begin{tabular}{c@{\hspace{2cm}}c}
+\rule{5.5cm}{0.4pt} & \rule{5.5cm}{0.4pt}\\
+Fecha & Firma de la maestra o de la familia
+\end{tabular}
+\end{tcolorbox}
+\end{document}

@@ -1,10 +1,10 @@
 """Genera los .tex de la Caja de herramientas desde los YAML (no editar los .tex a mano).
 
     python3 herramientas/apoyo/hacer_tex.py
-    cd contenido/plantillas && for f in banco-ajustes guias-condiciones calendario-inclusivo rubricas-dua; do xelatex $f; xelatex $f; done
+    cd contenido/plantillas && for f in banco-ajustes guias-condiciones calendario-inclusivo rubricas-dua instrumento-bap; do xelatex $f; xelatex $f; done
     mv *.pdf ../material/   (y borrar los .aux/.log/.out)
 
-Salen: banco-ajustes.tex, guias-condiciones.tex, calendario-inclusivo.tex y rubricas-dua.tex en contenido/plantillas/.
+Salen: banco-ajustes.tex, guias-condiciones.tex, calendario-inclusivo.tex, rubricas-dua.tex e instrumento-bap.tex en contenido/plantillas/.
 Cada .tex es autónomo (se puede subir tal cual a Overleaf y compilar con XeLaTeX).
 """
 import sys
@@ -216,8 +216,74 @@ def rubricas():
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- Registro de barreras (BAP)
+def barreras():
+    ba = cargar("barreras.yaml")
+    ctxs = ba["contextos"]
+    out = [preambulo("Registro de barreras para el aprendizaje y la participación", apaisado=True), r"\begin{document}",
+           r"\renewcommand{\casilla}{\leavevmode\textcolor{suave}{\setlength{\fboxsep}{0pt}\raisebox{-0.7mm}{\framebox[3mm]{\rule{0pt}{3mm}}}}}\raggedcolumns",
+           encabezado("Barreras para el aprendizaje y la participación",
+                      "Cómo clasificarlas y registro para detectarlas"),
+           rf"\caja{{amarillo}}{{\small {tx(ba['que_es'])} \textbf{{{tx(ba['idea'])}}}}}",
+           r"\begin{multicols}{3}\small"]
+    for d in ba["dimensiones"]:
+        out.append(rf"\caja{{{d['color']}}}{{\textbf{{\large {tx(d['nombre'])}}}\\[1pt]{tx(d['que'])}")
+        if len(d["sub"]) > 1:
+            out.append(r"\begin{itemize}[leftmargin=1em]")
+            for sb in d["sub"]:
+                out.append(rf"\item \textbf{{{tx(sb['nombre'])}:}} {tx(sb['que'])}")
+            out.append(r"\end{itemize}")
+        out.append("}")
+    out.append(r"\end{multicols}")
+    out.append(r"\begin{multicols}{2}\small")
+    out.append(r"\textbf{¿Dónde aparecen?}\begin{itemize}")
+    for c in ctxs:
+        out.append(rf"\item \textbf{{{tx(c['nombre'])}.}} {tx(c['texto'])}")
+    out.append(r"\end{itemize}\columnbreak")
+    out.append(rf"\textbf{{Transversal:}} {tx(ba['alcance']['transversal'])}\par\smallskip")
+    out.append(rf"\textbf{{Específica:}} {tx(ba['alcance']['especifica'])}\par\smallskip")
+    out.append(r"\textbf{Cuatro preguntas para cada barrera:}\begin{enumerate}")
+    for q in ba["preguntas"]:
+        out.append(rf"\item {tx(q)}")
+    out.append(r"\end{enumerate}")
+    out.append(rf"{{\color{{suave}}Para encontrarlas sirven: {tx(ba['como_detectar'])}}}")
+    out.append(r"\end{multicols}")
+    out.append(r"\vfill{\scriptsize\color{suave}Basado en: " + tx(ba["fuente"]) + r" Las listas de barreras siguen sus tablas 8 y 9.}")
+    # Registro
+    out.append(r"\newpage")
+    out.append(r"{\Large\bfseries Registro de barreras}\par\smallskip")
+    out.append(r"\begin{tabular}{@{}l@{}}Alumno o código: \rule{8.5cm}{0.4pt}\quad Grado y grupo: \rule{3cm}{0.4pt}\quad Edad: \rule{1.5cm}{0.4pt}\quad Fecha: \rule{3cm}{0.4pt}\\[5pt]"
+               r"Docente del grupo: \rule{9cm}{0.4pt}\quad {\small\color{suave}Marca en qué contexto observaste cada barrera. En dos o más contextos = transversal.}\end{tabular}\par\smallskip")
+    out.append(r"\renewcommand{\arraystretch}{1.2}")
+    out.append(r"\begin{longtable}{|>{\raggedright\arraybackslash}p{15cm}|" + "|".join([r">{\centering\arraybackslash}p{2cm}"] * 4) + "|}")
+    cab = r"\hline\rowcolor{amarillo}\textbf{Barrera} & " + " & ".join(rf"\textbf{{{tx(c['nombre'])}}}" for c in ctxs) + r"\\\hline"
+    out.append(cab + r"\endfirsthead")
+    out.append(cab + r"\endhead")
+    for d in ba["dimensiones"]:
+        for sb in d["sub"]:
+            titulo = d["nombre"] if len(d["sub"]) == 1 else f"{d['nombre']}: {sb['nombre'].lower()}"
+            out.append(rf"\multicolumn{{5}}{{|l|}}{{\cellcolor{{{d['color']}}}\bfseries {tx(titulo)}}}\\\hline")
+            for it in sb["items"]:
+                celdas = " & ".join(r"\casilla" if c["id"] in it["en"] else r"\textcolor{suave}{--}" for c in ctxs)
+                out.append(rf"\small {tx(it['t'])} & {celdas}\\\hline")
+            out.append(r"\small Otra: \hrulefill & \casilla & \casilla & \casilla & \casilla\\\hline")
+    out.append(r"\end{longtable}")
+    # Plan
+    out.append(r"\newpage{\Large\bfseries ¿Quién la genera y qué vamos a hacer?}\par\smallskip")
+    out.append(r"\renewcommand{\arraystretch}{1.3}")
+    out.append(r"\begin{tabular}{|>{\raggedright\arraybackslash}p{5.8cm}|p{3.4cm}|>{\centering\arraybackslash}p{2.4cm}|p{8cm}|p{3.2cm}|}\hline")
+    out.append(r"\rowcolor{menta}\textbf{Barrera} & \textbf{Quién la genera} & \textbf{Transversal o específica} & \textbf{Qué vamos a hacer (y quién)} & \textbf{Cuándo revisamos}\\\hline")
+    for _ in range(7):
+        out.append(r"\rule{0pt}{1.25cm} & & \casilla\,T \quad \casilla\,E & & \\\hline")
+    out.append(r"\end{tabular}\par\smallskip")
+    out.append(r"{\small\color{suave}" + tx(ba["dos_lineas"]) + r" Banco de ajustes: todos-florecemos.github.io/ajustes.html. Versión en línea de este registro: todos-florecemos.github.io/barreras.html}")
+    out.append(r"\end{document}")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     for nombre, f in (("banco-ajustes", banco), ("guias-condiciones", condiciones),
-                      ("calendario-inclusivo", calendario), ("rubricas-dua", rubricas)):
+                      ("calendario-inclusivo", calendario), ("rubricas-dua", rubricas),
+                      ("instrumento-bap", barreras)):
         (SALIDA / f"{nombre}.tex").write_text(f() + "\n", encoding="utf-8")
         print("Escribí", f"contenido/plantillas/{nombre}.tex")

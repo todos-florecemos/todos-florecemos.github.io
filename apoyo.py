@@ -1,9 +1,9 @@
 """Caja de herramientas para maestros: material abierto para cualquier docente.
 
 caja.html (puerta), ajustes.html (banco de ajustes razonables), formatos.html (Word y PDF),
-condiciones.html (guías rápidas por condición), fechas.html (calendario de fechas inclusivas)
-y rubricas.html (rúbricas DUA). El contenido está en contenido/ajustes.yaml, condiciones.yaml,
-fechas.yaml y rubricas.yaml. Los PDF salen de herramientas/apoyo/hacer_tex.py y los Word de
+condiciones.html (guías rápidas por condición), fechas.html (calendario de fechas inclusivas),
+rubricas.html (rúbricas DUA) y barreras.html (clasificación de las BAP de Covarrubias con registro).
+El contenido está en contenido/ajustes.yaml, condiciones.yaml, fechas.yaml, rubricas.yaml y barreras.yaml. Los PDF salen de herramientas/apoyo/hacer_tex.py y los Word de
 herramientas/apoyo/hacer_docx.py. Lógica en estaticos/apoyo.js y estilos en estaticos/apoyo.css.
 
 build.py llama a registrar(modulo) antes de generar y a paginas() dentro de main().
@@ -11,7 +11,7 @@ build.py llama a registrar(modulo) antes de generar y a paginas() dentro de main
 import shutil
 
 B = None
-AJ = CO = FE = RU = None
+AJ = CO = FE = RU = BA = None
 
 SECCIONES = [
     ("ajustes.html", "🧰", "Banco de ajustes razonables", "Más de 60 ajustes por tipo de barrera, listos para copiar a tu plan.", "menta"),
@@ -19,6 +19,7 @@ SECCIONES = [
     ("condiciones.html", "🧩", "Guías rápidas por condición", "TEA, TDAH, discapacidad intelectual, auditiva y visual: qué hacer en el aula.", "cielo"),
     ("fechas.html", "📅", "Calendario de fechas inclusivas", "Fechas del ciclo escolar con una actividad para cada una.", "amarillo"),
     ("rubricas.html", "📏", "Rúbricas DUA", "Revisa y adapta una evaluación sin bajar la meta.", "rosa"),
+    ("barreras.html", "🚧", "Clasificar las barreras (BAP)", "Culturales, políticas o prácticas; en el aula, la escuela, la familia o la comunidad. Con registro para llenar.", "durazno"),
 ]
 
 FORMATOS = [
@@ -31,7 +32,7 @@ FORMATOS = [
 ]
 
 PDF = {"ajustes": "banco-ajustes.pdf", "condiciones": "guias-condiciones.pdf",
-       "fechas": "calendario-inclusivo.pdf", "rubricas": "rubricas-dua.pdf"}
+       "fechas": "calendario-inclusivo.pdf", "rubricas": "rubricas-dua.pdf", "barreras": "instrumento-bap.pdf"}
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
          "octubre", "noviembre", "diciembre"]
@@ -40,9 +41,9 @@ ORDINAL = {"1": "Primer", "2": "Segundo", "3": "Tercer", "4": "Cuarto", "u": "Ú
 
 def registrar(b):
     """Agrega la tarjeta «Caja de herramientas» a Maestros y dice de quién cuelga cada página."""
-    global B, AJ, CO, FE, RU
+    global B, AJ, CO, FE, RU, BA
     B = b
-    AJ, CO, FE, RU = (b.cargar(n) for n in ("ajustes.yaml", "condiciones.yaml", "fechas.yaml", "rubricas.yaml"))
+    AJ, CO, FE, RU, BA = (b.cargar(n) for n in ("ajustes.yaml", "condiciones.yaml", "fechas.yaml", "rubricas.yaml", "barreras.yaml"))
     hub = b.HUBS["docentes.html"]
     principales, mas = hub[3], hub[4]
     if not any(t[0] == "caja.html" for t in principales):
@@ -87,7 +88,8 @@ def caja():
               '<li>Si ya sabes qué le pasa a tu alumno, lee su <a href="condiciones.html">guía rápida</a>.</li>'
               '<li>Busca la barrera en el <a href="ajustes.html">banco de ajustes</a> y copia dos o tres para probar.</li>'
               '<li>Anótalos en el <a href="formatos.html">plan de intervención</a> y lleva el registro de si funcionaron.</li>'
-              '<li>Antes del próximo examen, revísalo con las <a href="rubricas.html">rúbricas DUA</a>.</li></ol></section>'
+              '<li>Antes del próximo examen, revísalo con las <a href="rubricas.html">rúbricas DUA</a>.</li></ol>'
+              '<p class="suave">¿No sabes bien qué barrera es? Empieza por <a href="barreras.html">clasificar las barreras</a>.</p></section>'
               + abierto())
     return B.pagina("caja.html", "Caja de herramientas para maestros", cuerpo,
                     "Material abierto para docentes: banco de ajustes razonables, formatos en Word, guías por condición, calendario de fechas inclusivas y rúbricas DUA.",
@@ -283,9 +285,136 @@ def rubricas():
                     scripts=cabeza_js())
 
 
+CTX_CORTO = {"aula": "Aula", "escuela": "Escuela", "familia": "Familia", "comunidad": "Comunidad"}
+
+
+def barreras():
+    dims = BA["dimensiones"]
+    ctx = {c["id"]: c for c in BA["contextos"]}
+    titulos_aj = {b["id"]: (b["emoji"], b["titulo"]) for b in AJ["barreras"]}
+    for d in dims:
+        for sb in d["sub"]:
+            for k in sb["aj"]:
+                if k not in titulos_aj:
+                    raise SystemExit(f"barreras.yaml: la sección de ajustes «{k}» no existe en ajustes.yaml")
+            for it in sb["items"]:
+                for c in it["en"]:
+                    if c not in ctx:
+                        raise SystemExit(f"barreras.yaml: contexto desconocido «{c}»")
+
+    def enlaces_aj(sb):
+        return " ".join(f'<a class="pastilla" href="ajustes.html#{k}">{titulos_aj[k][0]} {esc(titulos_aj[k][1])}</a>' for k in sb["aj"])
+
+    # Las tres dimensiones con sus subcategorías.
+    tarjetas = []
+    for d in dims:
+        subs = []
+        for sb in d["sub"]:
+            nombre = "" if len(d["sub"]) == 1 else f'<h4>{esc(sb["nombre"])}</h4>'
+            subs.append(f'<div class="bap-sub">{nombre}<p>{esc(sb["que"])}</p>'
+                        f'<details><summary>Ver las {len(sb["items"])} barreras de la lista</summary><ul>'
+                        + "".join(f'<li>{esc(it["t"])}</li>' for it in sb["items"])
+                        + f'</ul></details><p class="bap-aj"><small>Ajustes que ayudan:</small> {enlaces_aj(sb)}</p></div>')
+        tarjetas.append(f'<article class="tarjeta {d["color"]} bap-dim" id="{d["id"]}"><h3><span aria-hidden="true">{d["emoji"]}</span> {esc(d["nombre"])}</h3>'
+                        f'<p>{esc(d["que"])}</p>{"".join(subs)}</article>')
+    dimensiones = ('<section class="tarjeta"><h2>Tres tipos de barreras</h2>'
+                   f'<p>{esc(BA["por_que"])}</p><div class="bap-dims">{"".join(tarjetas)}</div></section>')
+
+    # Contextos: círculos uno dentro de otro, con el alumno al centro.
+    anillos = '<span class="bap-yo">🌱<small>Alumno</small></span>'
+    for c in BA["contextos"]:
+        anillos = f'<div class="bap-anillo bap-{c["id"]}"><span class="bap-anillo-n">{c["emoji"]} {esc(c["nombre"])}</span>{anillos}</div>'
+    lista_ctx = "".join(f'<li><strong>{c["emoji"]} {esc(c["nombre"])}.</strong> {esc(c["texto"])}</li>' for c in BA["contextos"])
+    contextos = ('<section class="tarjeta"><h2>¿Dónde aparecen?</h2>'
+                 '<p>Se buscan en cuatro contextos, del más cercano al alumno al más lejano para el maestro.</p>'
+                 f'<div class="bap-ctx"><div class="bap-anillos" aria-hidden="true">{anillos}</div><ol class="bap-ctx-lista">{lista_ctx}</ol></div></section>')
+
+    al = BA["alcance"]
+    alcance = ('<section class="tarjeta"><h2>¿Transversal o específica?</h2><div class="bap-dos">'
+               f'<div class="tarjeta lavanda"><h3>🌐 Transversal</h3><p>{esc(al["transversal"])}</p></div>'
+               f'<div class="tarjeta cielo"><h3>🎯 Específica</h3><p>{esc(al["especifica"])}</p></div></div>'
+               '<h3>Cuatro preguntas para cada barrera</h3><ol>'
+               + "".join(f"<li>{esc(q)}</li>" for q in BA["preguntas"])
+               + f'</ol><p class="suave">Para encontrarlas sirven: {esc(BA["como_detectar"])}</p></section>')
+
+    # Práctica: ¿de qué tipo es?
+    opciones = []
+    for d in dims:
+        for sb in d["sub"]:
+            n = d["nombre"] if len(d["sub"]) == 1 else f'{d["nombre"]}: {sb["nombre"].lower()}'
+            opciones.append(f'<button type="button" class="boton sec chico" data-bap-op="{sb["id"]}">{d["emoji"]} {esc(n)}</button>')
+    datos = B.json.dumps(BA["practica"], ensure_ascii=False).replace("</", "<\\/")
+    practica = ('<section class="tarjeta amarillo bap-practica" id="practica"><h2>🎯 Practica: ¿de qué tipo es?</h2>'
+                '<p class="suave">Lee el caso y elige el tipo de barrera. Son casos inventados.</p>'
+                '<p class="bap-caso" aria-live="polite" data-bap-caso></p>'
+                f'<div class="botones" role="group" aria-label="Tipos de barrera">{"".join(opciones)}</div>'
+                '<p class="bap-retro" aria-live="polite" data-bap-retro hidden></p>'
+                '<p class="botones"><button type="button" class="boton chico" data-bap-sig hidden>Siguiente ➜</button>'
+                '<span class="suave" data-bap-cuenta></span></p>'
+                f'<script type="application/json" id="bap-casos">{datos}</script></section>')
+
+    # Registro (tabla 9 del autor) para llenar en el aparato.
+    bloques = []
+    for d in dims:
+        for sb in d["sub"]:
+            filas = []
+            for i, it in enumerate(sb["items"]):
+                k = f'{sb["id"]}-{i}'
+                cajas = "".join(
+                    f'<label class="bap-c"><input type="checkbox" data-bap-k="{k}" value="{c}"><span>{ctx[c]["emoji"]} {CTX_CORTO[c]}</span></label>'
+                    for c in ("aula", "escuela", "familia", "comunidad") if c in it["en"])
+                filas.append(f'<li class="bap-it" data-k="{k}"><p>{esc(it["t"])}</p><div class="bap-cs" role="group" aria-label="{esc(it["t"])}: ¿dónde?">{cajas}</div></li>')
+            titulo = d["nombre"] if len(d["sub"]) == 1 else f'{d["nombre"]}: {sb["nombre"].lower()}'
+            bloques.append(
+                f'<fieldset class="bap-bloque {d["color"]}" data-sub="{sb["id"]}" data-dim="{esc(d["nombre"])}" data-nombre="{esc(titulo)}">'
+                f'<legend><span aria-hidden="true">{d["emoji"]}</span> {esc(titulo)}</legend><ul class="bap-items">{"".join(filas)}</ul>'
+                f'<label class="bap-campo">Otra barrera de este tipo<input type="text" data-bap-t="o-{sb["id"]}" autocomplete="off"></label>'
+                f'<label class="bap-campo">¿Quién la genera? (docentes, directivos, familia, compañeros…)<input type="text" data-bap-t="q-{sb["id"]}" autocomplete="off"></label>'
+                f'<label class="bap-campo">¿Qué vamos a hacer para quitarla o hacerla más chica?<textarea rows="2" data-bap-t="a-{sb["id"]}"></textarea></label>'
+                '</fieldset>')
+    registro = ('<section class="tarjeta" id="registro"><h2>📋 Registro de barreras</h2>'
+                '<p>Marca en qué contexto observaste cada barrera. Si la marcas en dos o más contextos, el resumen la toma como transversal. '
+                'Se guarda solo en este aparato; el nombre del alumno no se guarda.</p>'
+                '<div class="bap-datos">'
+                '<label class="bap-campo">Nombre o código del alumno <small>(solo para imprimir)</small><input type="text" data-bap-nombre autocomplete="off"></label>'
+                '<label class="bap-campo">Grado y grupo<input type="text" data-bap-t="grado" autocomplete="off"></label>'
+                '<label class="bap-campo">Edad<input type="text" inputmode="numeric" data-bap-t="edad" autocomplete="off"></label>'
+                '<label class="bap-campo">Fecha<input type="date" data-bap-t="fecha"></label>'
+                '<label class="bap-campo">Docente del grupo<input type="text" data-bap-t="docente" autocomplete="off"></label></div>'
+                + "".join(bloques)
+                + '<section class="tarjeta menta bap-resumen" aria-live="polite"><h3>📊 Resumen</h3><div data-bap-resumen><p class="suave">Todavía no marcas ninguna barrera.</p></div></section>'
+                '<p class="botones no-imprimir"><button type="button" class="boton chico" data-bap-imprimir>🖨️ Imprimir el registro</button>'
+                '<button type="button" class="boton sec chico" data-bap-copiar>📋 Copiar el resumen</button>'
+                '<button type="button" class="boton sec chico" data-bap-borrar>↺ Borrar y empezar otro</button></p></section>')
+
+    filas_eq = "".join(
+        "".join(f'<tr>{f"<th scope=rowgroup rowspan={len(g["filas"])}>{esc(g["fuente"])}</th>" if j == 0 else ""}<td>{esc(a)}</td><td>{esc(b)}</td></tr>'
+                for j, (a, b) in enumerate(g["filas"]))
+        for g in BA["equivalencias"])
+    equivalencias = ('<details class="tarjeta necesidad"><summary>🔄 ¿Y las otras clasificaciones?</summary>'
+                     '<p>Si en un documento leíste «barreras pedagógicas» o «físicas», así se acomodan en esta propuesta. Es una guía para orientarte, no una tabla oficial.</p>'
+                     '<div class="tabla-scroll"><table class="ru-tabla bap-eq"><thead><tr><th scope="col">Documento</th><th scope="col">Lo llama</th><th scope="col">Aquí va en</th></tr></thead>'
+                     f'<tbody>{filas_eq}</tbody></table></div></details>')
+
+    cuerpo = (B.cabeza("🚧", "Clasificar las barreras para el aprendizaje y la participación", BA["intro"], "durazno")
+              + f'<section class="tarjeta"><h2>¿Qué es una BAP?</h2><p>{esc(BA["que_es"])}</p><p class="tarjeta amarillo">💡 {esc(BA["idea"])}</p></section>'
+              + '<p class="indice-vida"><a class="pastilla" href="#culturales">🧠 Culturales</a> <a class="pastilla" href="#politicas">📜 Políticas</a> '
+              '<a class="pastilla" href="#practicas">🛠️ Prácticas</a> <a class="pastilla" href="#practica">🎯 Practica</a> <a class="pastilla" href="#registro">📋 Registro</a></p>'
+              + dimensiones + contextos + alcance + practica + registro
+              + f'<p class="tarjeta lavanda">🤝 {esc(BA["dos_lineas"])} Para la segunda línea tienes el <a href="ajustes.html">banco de ajustes</a> y el <a href="formatos.html">plan de intervención</a>; para mirar toda la escuela, el <a href="contexto.html">análisis del contexto</a>.</p>'
+              + equivalencias
+              + f'<p class="botones">{descarga("barreras", "⬇️ Registro en PDF para llenar a mano")}</p>'
+              + f'<p class="suave bap-fuente"><strong>Fuente:</strong> {esc(BA["fuente"])} Las listas de barreras siguen sus tablas 8 y 9; las explicaciones, los casos y las equivalencias son nuestros.</p>'
+              + abierto())
+    return B.pagina("barreras.html", "Clasificar las barreras para el aprendizaje y la participación (BAP)", cuerpo,
+                    "Las barreras para el aprendizaje y la participación clasificadas en culturales, políticas y prácticas, en el aula, la escuela, la familia y la comunidad, con un registro para detectarlas.",
+                    scripts=cabeza_js())
+
+
 def paginas():
     # Los Word de los formatos se copian junto a los PDF (build.py solo copia .pdf y .xlsx).
     for f in (B.CONTENIDO / "material").glob("*.docx"):
         shutil.copy(f, B.SALIDA / "material" / f.name)
     return {"caja.html": caja(), "ajustes.html": ajustes(), "formatos.html": formatos(),
-            "condiciones.html": condiciones(), "fechas.html": fechas(), "rubricas.html": rubricas()}
+            "condiciones.html": condiciones(), "fechas.html": fechas(), "rubricas.html": rubricas(),
+            "barreras.html": barreras()}
