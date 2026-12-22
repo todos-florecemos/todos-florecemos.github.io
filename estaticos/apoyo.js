@@ -184,5 +184,125 @@
     resumen();
   }
 
-  document.addEventListener("DOMContentLoaded", function () { ajustes(); fechas(); rubrica(); });
+  /* ---------- Barreras (BAP): práctica y registro ---------- */
+  function bapPractica() {
+    var caja = $(".bap-practica");
+    if (!caja) return;
+    var casos = [];
+    try { casos = JSON.parse($("#bap-casos").textContent); } catch (e) { return; }
+    for (var i = casos.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = casos[i]; casos[i] = casos[j]; casos[j] = t; }
+    var n = 0, bien = 0, contestado = false;
+    var botones = $$("[data-bap-op]", caja), retro = $("[data-bap-retro]", caja), sig = $("[data-bap-sig]", caja);
+    var nombre = function (id) { var b = $('[data-bap-op="' + id + '"]', caja); return b ? b.textContent.trim() : id; };
+    function mostrar() {
+      contestado = false;
+      if (n >= casos.length) {
+        $("[data-bap-caso]", caja).textContent = "¡Terminaste! Acertaste " + bien + " de " + casos.length + ".";
+        botones.forEach(function (b) { b.hidden = true; });
+        retro.hidden = true;
+        sig.textContent = "↺ Otra vez"; sig.hidden = false;
+        return;
+      }
+      $("[data-bap-caso]", caja).textContent = casos[n].t;
+      botones.forEach(function (b) { b.hidden = false; b.disabled = false; b.classList.remove("bap-ok", "bap-no"); });
+      retro.hidden = true; sig.hidden = true;
+      $("[data-bap-cuenta]", caja).textContent = "Caso " + (n + 1) + " de " + casos.length;
+    }
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (contestado) return;
+        contestado = true;
+        var c = casos[n], ok = b.dataset.bapOp === c.r;
+        if (ok) bien++;
+        b.classList.add(ok ? "bap-ok" : "bap-no");
+        if (!ok) $('[data-bap-op="' + c.r + '"]', caja).classList.add("bap-ok");
+        botones.forEach(function (x) { x.disabled = true; });
+        retro.textContent = (ok ? "✅ ¡Así es! " : "💡 La respuesta es «" + nombre(c.r).replace(/^\S+\s/, "") + "». ") + c.e;
+        retro.hidden = false; sig.textContent = "Siguiente ➜"; sig.hidden = false; sig.focus();
+      });
+    });
+    sig.addEventListener("click", function () {
+      if (n >= casos.length) { n = 0; bien = 0; } else n++;
+      mostrar();
+    });
+    mostrar();
+  }
+
+  function bapRegistro() {
+    var reg = $("#registro");
+    if (!reg || !$(".bap-bloque", reg)) return;
+    var CLAVE = "tf-bap";
+    var datos = { m: {}, t: {} };
+    try { datos = JSON.parse(localStorage.getItem(CLAVE) || "") || datos; } catch (e) { /* vacío */ }
+    datos.m = datos.m || {}; datos.t = datos.t || {};
+    var cajas = $$("[data-bap-k]", reg), textos = $$("[data-bap-t]", reg);
+    cajas.forEach(function (c) { c.checked = (datos.m[c.dataset.bapK] || []).indexOf(c.value) >= 0; });
+    textos.forEach(function (t) { t.value = datos.t[t.dataset.bapT] || ""; });
+    var CTX = { aula: "aula", escuela: "escuela", familia: "familia", comunidad: "comunidad" };
+
+    function leer() {
+      datos = { m: {}, t: {} };
+      cajas.forEach(function (c) { if (c.checked) (datos.m[c.dataset.bapK] = datos.m[c.dataset.bapK] || []).push(c.value); });
+      textos.forEach(function (t) { if (t.value.trim()) datos.t[t.dataset.bapT] = t.value; });
+      try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* nada */ }
+    }
+    function resumen() {
+      var grupos = [], total = 0, trans = 0;
+      $$(".bap-bloque", reg).forEach(function (f) {
+        var items = [];
+        $$(".bap-it", f).forEach(function (li) {
+          var cs = datos.m[li.dataset.k] || [];
+          li.classList.toggle("bap-marcada", cs.length > 0);
+          if (!cs.length) return;
+          total++; if (cs.length > 1) trans++;
+          items.push({ t: $("p", li).textContent, c: cs, tr: cs.length > 1 });
+        });
+        var otra = datos.t["o-" + f.dataset.sub];
+        if (otra) { total++; items.push({ t: otra, c: [], tr: null }); }
+        if (items.length) grupos.push({ f: f, items: items, q: datos.t["q-" + f.dataset.sub], a: datos.t["a-" + f.dataset.sub] });
+      });
+      var div = $("[data-bap-resumen]", reg);
+      if (!total) { div.innerHTML = '<p class="suave">Todavía no marcas ninguna barrera.</p>'; return ""; }
+      var esc = function (x) { var d = document.createElement("div"); d.textContent = x; return d.innerHTML; };
+      var html = "<p><strong>" + total + (total === 1 ? " barrera" : " barreras") + "</strong>: " + trans + " transversal" + (trans === 1 ? "" : "es") +
+        " y " + (total - trans) + " específica" + (total - trans === 1 ? "" : "s") + " o sin contexto.</p>";
+      var txt = "Barreras detectadas (" + total + ")\n";
+      grupos.forEach(function (g) {
+        var nom = g.f.dataset.nombre;
+        html += "<h4>" + esc(nom) + "</h4><ul>";
+        txt += "\n" + nom.toUpperCase() + "\n";
+        g.items.forEach(function (it) {
+          var donde = it.c.map(function (c) { return CTX[c]; }).join(", ");
+          var tipo = it.tr === null ? "" : it.tr ? "transversal" : "específica";
+          html += "<li>" + esc(it.t) + (donde ? " <small>(" + donde + ")</small>" : "") + (tipo ? ' <span class="pastilla">' + tipo + "</span>" : "") + "</li>";
+          txt += "• " + it.t + (donde ? " (" + donde + ")" : "") + (tipo ? ", " + tipo : "") + "\n";
+        });
+        html += "</ul>";
+        if (g.q) { html += "<p><small>Quién la genera:</small> " + esc(g.q) + "</p>"; txt += "Quién la genera: " + g.q + "\n"; }
+        if (g.a) { html += "<p><small>Qué vamos a hacer:</small> " + esc(g.a) + "</p>"; txt += "Qué vamos a hacer: " + g.a + "\n"; }
+      });
+      div.innerHTML = html;
+      return txt;
+    }
+    reg.addEventListener("change", function () { leer(); resumen(); });
+    reg.addEventListener("input", function (e) { if (e.target.matches("[data-bap-t]")) { leer(); resumen(); } });
+    $("[data-bap-imprimir]", reg).addEventListener("click", function () {
+      document.body.classList.add("imprime-bap");
+      window.print();
+      setTimeout(function () { document.body.classList.remove("imprime-bap"); }, 500);
+    });
+    $("[data-bap-copiar]", reg).addEventListener("click", function (e) {
+      var t = resumen();
+      if (t) copiar(t, e.currentTarget);
+    });
+    $("[data-bap-borrar]", reg).addEventListener("click", function () {
+      cajas.forEach(function (c) { c.checked = false; });
+      textos.forEach(function (t) { t.value = ""; });
+      var n = $("[data-bap-nombre]", reg); if (n) n.value = "";
+      leer(); resumen();
+    });
+    resumen();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () { ajustes(); fechas(); rubrica(); bapPractica(); bapRegistro(); });
 })();

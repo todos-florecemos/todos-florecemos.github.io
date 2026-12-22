@@ -178,3 +178,8 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - control-parental.html (Familias): nombre del hijo solo en el aparato (`tf-hijos` [{n, c}], varios hijos) + código del alumno. `TFNube.familia.ver(c)` lee perfiles/<C> y progreso/<C>. Regla nueva: `progreso/$c/.read` con el código (no se puede listar). Estado de las últimas 2 semanas (muy_bien, bien, apoyo, pausa, sin_datos; umbrales en `estadoDe()` de hogar.js) con consejos para padres e hijo, barras de 8 semanas, tareas, insignias y últimas actividades.
 - Mensaje de la maestra para la familia: panel, ficha del alumno → `perfiles/<C>/fam` {x, t} (`N.panel.mensajeFamilia`). Lo lee quien tenga el código: sin nombres ni diagnóstico.
 - tiempo-juntos.html (Familias): 16 frases Nunca/A veces/Seguido en 5 áreas, resultado por área con ideas, historial en `tf-tiempo-juntos` (solo local).
+
+## Clasificar las barreras (BAP) (2026-12-20)
+- `barreras.html` en la Caja de herramientas (función `barreras()` en apoyo.py, contenido en `contenido/barreras.yaml`). Basado en Covarrubias Pizarro (2019): culturales (actitudinales, ideológicas), políticas y prácticas (accesibilidad, didácticas); contextos aula, escuela, familia y comunidad; transversal (2+ contextos) o específica.
+- Cada barrera lleva `en` (contextos donde se puede marcar) y cada subcategoría `aj` (secciones de ajustes.yaml; el build falla si no existen). Práctica «¿de qué tipo es?» con los casos de `practica:`. Registro solo en localStorage `tf-bap` (el nombre del alumno no se guarda); al imprimir sale el resumen.
+- PDF `instrumento-bap.pdf` (en Material): lo genera `herramientas/apoyo/hacer_tex.py` (instrumento-bap.tex). No se publica el PDF del capítulo original, solo se cita.
