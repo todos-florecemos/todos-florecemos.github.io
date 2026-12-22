@@ -10,7 +10,7 @@
 
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con su familia", solo: "🧒 Solo" };
   var NIVELES = { preescolar: "Preescolar", primaria: "Primaria", secundaria: "Secundaria" };
-  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)", leo: "Leo y escribo (letra)" };
+  var TIPOS = { memorama: "Memorama", trivia: "Trivia", sopa: "Sopa de letras", clasifica: "Clasifica", ordena: "Pon en orden", cuenta: "Cuenta", vof: "Verdadero o falso", camino: "El camino de Lluvi", misiones: "Misión en familia", material: "Ficha para imprimir", lsm: "Lengua de señas (LSM)", leo: "Leo y escribo (letra)" };
   var MATERIAL = window.TF_MATERIAL || []; // [{k, t, n, u}] de material.yaml
   var TIPOS_OBS = { "": "📝 General", logro: "🌟 Logro", dificultad: "⚠️ Dificultad", familia: "🤝 Acuerdo con la familia", ajuste: "🧩 Ajuste que funcionó" };
   var MOTIVOS = window.TF_MOTIVOS || {};
@@ -130,7 +130,7 @@
     var nav = el("nav", { class: "chips panel-nav", "aria-label": "Secciones del panel" });
     var nc = window.TFContexto ? window.TFContexto.pendientes((datos.privado || {}).contexto).length : 0;
     var na = alertasPendientes(), nb = Object.keys(datos.buzon || {}).filter(function (k) { return !datos.buzon[k].l; }).length;
-    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#portafolio", "🗂️ Mi portafolio"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
+    [["#alertas", "🔔 Alertas" + (na ? " (" + na + ")" : "")], ["#alumnos", "👧 Alumnos"], ["#clase", "🧭 Control de clase"], ["#nuevo", "➕ Nuevo alumno"], ["#reportes", "📄 Reportes del mes"], ["#juegos", "✏️ Mis juegos"], ["#buzon", "📬 Buzón" + (nb ? " (" + nb + ")" : "")], ["#mimaterial", "📁 Mi material"], ["#portafolio", "🗂️ Mi portafolio"], ["#contexto", "🏫 Contexto escolar" + (nc ? " (" + nc + ")" : "")], ["#examen", "🎓 Examen USICAMM"], ["#proyectar", "📽️ Proyectar"], ["#material", "📚 Material"], ["#galeria", "🖼️ Galería"], ["#contextos", "🐾 Contextos"], ["#datos", "📥 Descargar datos"], ["guia.html", "📘 Guía"]].forEach(function (x) {
       nav.appendChild(el("a", { href: x[0], "aria-current": x[0] === actual ? "page" : false, texto: x[1] }));
     });
     nav.appendChild(el("button", { type: "button", class: "chip-salir", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"]));
@@ -376,6 +376,7 @@
       raiz.appendChild(caja);
     }
     raiz.appendChild(tarjetaSemaforo(c, a, regs));
+    raiz.appendChild(tarjetaMensajeFamilia(c, p));
     var ctxBox = el("div", { class: "tarjeta" }, [el("h2", { texto: "🐾 Contexto" })]);
     (a.ctx || []).forEach(function (id) { var x = animal("contexto", id); if (x) ctxBox.appendChild(el("p", { class: "animal-linea" }, [el("span", { "aria-hidden": "true", texto: x.emoji + " " }), el("strong", { texto: x.animal + ": " }), x.texto])); });
     if (!(a.ctx || []).length) ctxBox.appendChild(el("p", { class: "suave", texto: "Sin contexto asignado." }));
@@ -677,6 +678,7 @@
     if (o.comentario) { L.push(""); L.push("💬 " + o.comentario); }
     L.push("");
     L.push("Para practicar en casa: " + location.origin + location.pathname.replace(/panel\.html$/, "actividades.html") + " con el código " + c + ".");
+    L.push("Para ver su avance: " + location.origin + location.pathname.replace(/panel\.html$/, "control-parental.html") + " con el mismo código.");
     if (window.TF_DOCENTE) L.push("Maestra " + window.TF_DOCENTE);
     return L.join("\n");
   }
@@ -918,11 +920,33 @@
     raiz.appendChild(form);
   }
 
+  // Mensaje que la familia lee en «Control parental» (perfiles/<C>/fam). Lo ve quien tenga el código.
+  function tarjetaMensajeFamilia(c, p) {
+    var txt = el("textarea", { rows: "3", maxlength: "500", placeholder: "Ej. Esta semana practicó mucho las sílabas. En casa pueden leer juntos los letreros de la calle." });
+    txt.value = (p.fam && p.fam.x) || "";
+    var nota = el("small", { class: "suave", texto: p.fam && p.fam.t ? "Publicado el " + fecha(p.fam.t) : "Todavía no hay mensaje." });
+    function guarda(x) {
+      N.panel.mensajeFamilia(c, x).then(function () {
+        datos.perfiles[c] = datos.perfiles[c] || {};
+        datos.perfiles[c].fam = x ? { x: x, t: Date.now() } : null;
+        nota.textContent = x ? "Publicado el " + fecha(Date.now()) : "Mensaje quitado."; msg(x ? "Mensaje guardado." : "Mensaje quitado.");
+      }).catch(function () { msg("No se pudo guardar. Revisa tu internet.", true); });
+    }
+    return el("div", { class: "tarjeta", "data-privado": "" }, [
+      el("h2", { texto: "✉️ Mensaje para la familia" }),
+      el("p", { class: "suave", texto: "Sale en «Control parental» cuando la familia escribe el código. No pongas el nombre del alumno ni datos de su diagnóstico." }),
+      txt, nota,
+      el("div", { class: "botones" }, [
+        el("button", { type: "button", class: "boton chico", onclick: function () { guarda(txt.value.trim().slice(0, 500)); } }, ["Guardar mensaje"]),
+        el("button", { type: "button", class: "boton sec chico", onclick: function () { txt.value = ""; guarda(""); } }, ["Quitar"])])
+    ]);
+  }
+
   function tarjetaAcceso(c, e) {
     var v = window.open("", "_blank");
     if (!v) { msg("Permite las ventanas emergentes para imprimir la tarjeta.", true); return; }
     var url = (location.origin + location.pathname.replace(/panel\.html$/, "actividades.html")).replace(/^https?:\/\//, "");
-    var t = '<div class="t"><div>🌷 Todos Florecemos</div><div class="e">' + (e || "🌱") + '</div><div class="c">' + c + "</div><small>Entra a " + url + " y escribe tu código.</small></div>";
+    var t = '<div class="t"><div>🌷 Todos Florecemos</div><div class="e">' + (e || "🌱") + '</div><div class="c">' + c + "</div><small>Entra a " + url + " y escribe tu código.</small><br><small>Familia: vean su avance en " + url.replace(/actividades\.html$/, "control-parental.html") + "</small></div>";
     v.document.write('<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Tarjeta ' + c + '</title><style>body{font-family:system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:12px;padding:12px}.t{width:8.5cm;height:5.4cm;border:2px dashed #b9a6e6;border-radius:16px;padding:12px;box-sizing:border-box;text-align:center;background:#fff4f7}.e{font-size:40px}.c{font-size:30px;font-weight:800;letter-spacing:4px;margin:4px 0}small{color:#555}</style>' + t + t + t + t + "<script>print()<\/script></html>");
     v.document.close();
   }
@@ -1182,6 +1206,17 @@
     borrar: function (id) { return N.panel.borrarEvidencia(id).then(function () { if (datos.privado && datos.privado.portafolio) delete datos.privado.portafolio[id]; }); },
     archivo: function (id) { return N.panel.archivoEvidencia(id); }
   };
+  /* ---------- control de clase en vivo (estaticos/control.js) ---------- */
+  var pararVista = null;
+  function vistaClase() {
+    raiz.innerHTML = ""; raiz.appendChild(barra("#clase"));
+    raiz.appendChild(el("h1", { texto: "🧭 Control de clase" }));
+    raiz.appendChild(el("p", { texto: "Mira en vivo en qué página está cada alumno, quién se salió y mándalos a todos a la misma actividad." }));
+    var caja = el("div"); raiz.appendChild(caja);
+    if (!window.TFControl) { caja.appendChild(el("p", { texto: "No se pudo cargar el control de clase. Recarga la página." })); return; }
+    pararVista = window.TFControl.montar(caja, { N: N, datos: datos, ACT: ACT, msg: msg, dosToques: dosToques, nombres: nombres, nombreDe: nombreDe });
+  }
+
   function vistaPortafolio() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#portafolio"));
     raiz.appendChild(el("h1", { texto: "🗂️ Mi portafolio" }));
@@ -1467,6 +1502,7 @@
 
   function ruta() {
     var h = location.hash, m;
+    if (pararVista) { pararVista(); pararVista = null; }
     if ((m = h.match(/^#alumno\/([A-Z0-9]{6})/))) vistaAlumno(m[1]);
     else if ((m = h.match(/^#editar\/([A-Z0-9]{6})/))) vistaFormulario(m[1]);
     else if (h === "#nuevo") vistaFormulario(null);
@@ -1484,6 +1520,7 @@
     else if (h === "#contexto") vistaContexto();
     else if (h === "#examen" || h.indexOf("#examen/") === 0) vistaExamen(h.slice(8));
     else if (h === "#proyectar") vistaProyectar();
+    else if (h === "#clase") vistaClase();
     else if (h === "#galeria") vistaGaleria();
     else if (h === "#contextos") vistaContextos();
     else if (h === "#datos") vistaDatos();
