@@ -23,6 +23,12 @@ senas:
   tu: {s: "Pronombre de la persona con quien hablas"}
   ella: {s: "Pronombre para una mujer de la que hablas"}
   nosotros: {s: "Pronombre de un grupo donde estás tú"}
+  ustedes: {s: "Pronombre para varias personas con quienes hablas"}
+  el: {s: "Pronombre para un hombre del que hablas"}
+  mio: {s: "Lo dices de algo que te pertenece a ti"}
+  tuyo: {s: "Lo dices de algo que es de la persona con quien hablas"}
+  su: {s: "Va antes de la cosa de otra persona: «___ casa»"}
+  suyo: {s: "Va después de la cosa de otra persona: «la casa es ___»"}
   ellos: {s: "Pronombre para varios hombres"}
   ellas: {s: "Pronombre para varias mujeres"}
   adulto: {e: "🧑", s: "Persona que ya cumplió 18 años"}
@@ -38,6 +44,9 @@ parecidas:
   - [bien, mal, gracias, mas-o-menos]
   - [hola, adios, adulto, nombre]
   - [yo, perdon]
+  - [el, ella, ellos]
+  - [tu, ustedes, nosotros]
+  - [mio, tuyo, su, suyo]
   - [permiso, amigo]
 # Pistas que podrían quedarle a las dos señas: nunca salen en la misma pregunta de pistas ni en el mismo memorama.
 chocan:
@@ -47,6 +56,7 @@ chocan:
   - [por-favor, permiso]
   - [ella, nina]
   - [mal, mas-o-menos]
+  - [su, suyo]
 # Frases de secundaria: señas en orden y lo que quieren decir.
 frases:
   - {v: [hola, tu, como-estas], t: "Hola, ¿cómo estás?"}
