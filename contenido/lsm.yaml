@@ -8,7 +8,7 @@ pasos:
   - Imita la seña frente a un espejo
 - - ✅
   - Marca «Ya la aprendí»
-aviso: 'Los videos de las unidades 1 y 2 los grabó la maestra Pamela. Los demás son del diccionario ABC Señas (abcsenas.com), no de este sitio. La LSM cambia un poco de una región a otra: la mejor maestra siempre será la comunidad Sorda de tu ciudad.'
+aviso: 'Los videos de las unidades 1 y 2, y varios de la 3, los grabó la maestra Pamela. Los demás son del diccionario ABC Señas (abcsenas.com), no de este sitio. La LSM cambia un poco de una región a otra: la mejor maestra siempre será la comunidad Sorda de tu ciudad.'
 abecedario: https://abcsenas.com/senas/66-abecedario/
 numeros: https://abcsenas.com/categories/numeros-y-medidas
 deletreo:
@@ -199,36 +199,46 @@ unidades:
   - p: alumno
     u: https://abcsenas.com/senas/245-alumno/
   - p: director
+    v: director
     u: https://abcsenas.com/senas/263-director/
   - p: tutor
+    v: tutor
     u: https://abcsenas.com/senas/261-tutor/
   - p: clase
     u: https://abcsenas.com/senas/249-clase/
   - p: lección
     u: https://abcsenas.com/senas/253-leccion/
   - p: baño
+    v: bano
     u: https://abcsenas.com/senas/246-bano/
   - p: recreo
     u: https://abcsenas.com/senas/264-recreo/
   - p: tarea
+    v: tarea
     u: https://abcsenas.com/senas/258-tarea/
   - p: calificación
     u: https://abcsenas.com/senas/209-calificacion/
   - p: puntual
     u: https://abcsenas.com/senas/255-puntual/
   - p: libro
+    v: libro
     u: https://abcsenas.com/senas/225-libro/
   - p: cuaderno
     u: https://abcsenas.com/senas/250-cuaderno/
   - p: lápiz
+    v: lapiz
     u: https://abcsenas.com/senas/222-lapiz/
   - p: pluma
+    v: pluma
     u: https://abcsenas.com/senas/234-pluma/
   - p: goma
+    v: goma
     u: https://abcsenas.com/senas/252-goma/
   - p: sacapuntas
+    v: sacapuntas
     u: https://abcsenas.com/senas/257-sacapuntas/
   - p: regla
+    v: regla
     u: https://abcsenas.com/senas/256-regla/
   - p: escuadra
     u: https://abcsenas.com/senas/251-escuadra/
@@ -239,10 +249,13 @@ unidades:
   - p: página
     u: https://abcsenas.com/senas/230-pagina/
   - p: engrapadora
+    v: engrapadora
     u: https://abcsenas.com/senas/217-engrapadora/
   - p: pizarrón
+    v: pizarron
     u: https://abcsenas.com/senas/214-pizarron/
   - p: lámpara
+    v: lampara
     u: https://abcsenas.com/senas/213-lampara/
   - p: micrófono
     u: https://abcsenas.com/senas/228-microfono/
@@ -722,8 +735,10 @@ unidades:
   - p: casa
     u: https://abcsenas.com/senas/1-casa/
   - p: baño
+    v: bano
     u: https://abcsenas.com/senas/246-bano/
   - p: lámpara
+    v: lampara
     u: https://abcsenas.com/senas/213-lampara/
   - p: puerta
   - p: ventana

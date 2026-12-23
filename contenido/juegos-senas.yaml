@@ -36,6 +36,19 @@ senas:
   nino: {e: "👦", s: "Hombre que todavía va a la primaria"}
   nina: {e: "👧", s: "Mujer que todavía va a la primaria"}
   amigo: {e: "🤝", s: "Persona en quien confías y con quien juegas"}
+  bano: {e: "🚽", s: "Pides permiso para ir ahí en medio de la clase"}
+  libro: {e: "📖", s: "Tiene páginas y sirve para leer"}
+  lapiz: {e: "✏️", s: "Escribes con él y se puede borrar"}
+  pluma: {s: "Escribe con tinta"}
+  goma: {s: "Borra lo que escribiste mal"}
+  sacapuntas: {s: "Lo usas cuando tu lápiz ya no tiene punta"}
+  regla: {e: "📏", s: "Sirve para medir y trazar líneas rectas"}
+  engrapadora: {s: "Une varias hojas con una pieza de metal"}
+  pizarron: {s: "Ahí escribe la maestra para que todo el grupo lo vea"}
+  lampara: {e: "💡", s: "La prendes cuando está oscuro"}
+  tarea: {s: "Trabajo de la escuela que haces en casa"}
+  director: {s: "Persona que está a cargo de toda la escuela"}
+  tutor: {s: "Persona encargada de orientarte y estar al pendiente de ti"}
 # Señas que se parecen en la mano o en el lugar. En primaria y secundaria salen juntas (ese es el reto); en preescolar, nunca.
 parecidas:
   - [buenos-dias, buenas-tardes, buenas-noches]
@@ -48,6 +61,11 @@ parecidas:
   - [tu, ustedes, nosotros]
   - [mio, tuyo, su, suyo]
   - [permiso, amigo]
+  - [director, tutor]
+  - [sacapuntas, goma]
+  - [pluma, engrapadora, libro]
+  - [tarea, regla]
+  - [lapiz, pizarron]
 # Pistas que podrían quedarle a las dos señas: nunca salen en la misma pregunta de pistas ni en el mismo memorama.
 chocan:
   - [hola, buenos-dias, buenas-tardes, buenas-noches]
@@ -57,6 +75,7 @@ chocan:
   - [ella, nina]
   - [mal, mas-o-menos]
   - [su, suyo]
+  - [bano, permiso]
 # Frases de secundaria: señas en orden y lo que quieren decir.
 frases:
   - {v: [hola, tu, como-estas], t: "Hola, ¿cómo estás?"}
@@ -67,3 +86,4 @@ frases:
   - {v: [gracias, adios], t: "Gracias, adiós."}
   - {v: [permiso, por-favor], t: "Permiso, por favor."}
   - {v: [buenos-dias, como-estas], t: "Buenos días, ¿cómo estás?"}
+  - {v: [yo, bano, permiso], t: "¿Me da permiso de ir al baño?"}

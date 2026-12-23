@@ -242,7 +242,7 @@ def juegos_senas():
   <button type="button" role="tab" data-js="memorama" aria-pressed="false">🃏 Memorama</button>
 </div>
 <section class="tarjeta" id="juego-senas"></section>
-<p class="suave centro">¿Quieres repasar antes? Mira las señas de <a href="lsm-1.html">saludos y cortesía</a> y de <a href="lsm-2.html">personas y pronombres</a>.</p>"""
+<p class="suave centro">¿Quieres repasar antes? Mira las señas de <a href="lsm-1.html">saludos y cortesía</a>, de <a href="lsm-2.html">personas y pronombres</a> y de <a href="lsm-3.html">la escuela</a>.</p>"""
               + maestros("<ul><li>Adivina la seña: en preescolar se ve la seña y se elige entre tres dibujos. En primaria se elige la palabra entre señas que se parecen, "
                          "y a veces al revés: se busca el video. En secundaria también hay pistas de cuándo se usa cada seña y frases de dos o tres señas seguidas.</li>"
                          "<li>Memorama: en preescolar se juntan dos señas iguales; en primaria, la seña con su palabra; en secundaria, la seña con una pista de su uso. "
