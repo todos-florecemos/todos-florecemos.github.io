@@ -132,16 +132,28 @@ cuentos:
   paginas:
   - e: 🎉
     t: 'A veces hay mucho ruido: en una fiesta, en el recreo o en el mercado.'
+    img: ruido-1
+    alt: "En una fiesta, Ana, Leo y Sofi bailan con la música fuerte de una bocina. El niño está serio y se tapa un oído."
   - e: 😖
     t: A mí el ruido fuerte me puede molestar mucho. Siento que mi cuerpo se pone inquieto.
+    img: ruido-2
+    alt: "El niño se siente inquieto por el ruido y pone las manos en su pecho. Lluvi lo acompaña."
   - e: 🎧
     t: Puedo taparme los oídos o usar unos audífonos o tapones si los tengo.
+    img: ruido-3
+    alt: "El niño se pone unos audífonos azules contra el ruido y se siente mejor. La fiesta sigue detrás de él."
   - e: 🗣️
     t: 'Puedo decirle a un adulto: «Hay mucho ruido. Necesito un descanso».'
+    img: ruido-4
+    alt: "El niño, con sus audífonos, habla con su mamá y señala un jardín. Ella se agacha para escucharlo."
   - e: 🌿
     t: Podemos ir a un lugar más tranquilo un ratito. Ahí respiro despacio.
+    img: ruido-5
+    alt: "El niño respira despacio con los ojos cerrados, sentado bajo un árbol. Su mamá y Lluvi están con él."
   - e: 👍
     t: Cuando me siento mejor, puedo regresar si quiero. Cuidar cómo me siento está bien.
+    img: ruido-6
+    alt: "El niño regresa a la fiesta con sus audífonos puestos. Ana y Leo lo saludan con la mano."
 - id: perder
   titulo: Cuando pierdo en un juego
   emoji: 🎲
