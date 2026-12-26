@@ -28,7 +28,10 @@
     var c = m && document.getElementById("cuento-" + m[1]);
     lista.hidden = !!c;
     document.querySelectorAll(".solo-lista").forEach(function (n) { n.hidden = !!c; });
-    if (c) { abierto = c; pag = 0; c.hidden = false; muestra(); window.scrollTo(0, 0); }
+    if (c) { abierto = c; pag = 0; c.hidden = false;
+      // Carga todas las ilustraciones del cuento: así no hay espera al pasar la página ni huecos al imprimir.
+      c.querySelectorAll("img[loading]").forEach(function (i) { i.loading = "eager"; });
+      muestra(); window.scrollTo(0, 0); }
   }
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("button");

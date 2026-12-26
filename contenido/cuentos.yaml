@@ -1,5 +1,5 @@
 # Cuentos sociales: historias cortas en primera persona para anticipar situaciones.
-# Cada página: e (pictograma) y t (texto). Frases en positivo y concretas.
+# Cada página: e (pictograma) y t (texto). Opcional: img (estaticos/cuentos/<img>.webp) y alt (descripción). Frases en positivo y concretas.
 cuentos:
 - id: medico
   titulo: Voy al médico
@@ -8,18 +8,32 @@ cuentos:
   paginas:
   - e: 🏥
     t: A veces voy al médico. El médico es una persona que ayuda a que mi cuerpo esté sano.
+    img: medico-1
+    alt: "Un niño camina de la mano de su mamá hacia la puerta de una clínica. Lluvi, la gotita, va a su lado."
   - e: 🪑
     t: Primero llego a una sala con sillas. Ahí espero mi turno. Puedo llevar un juguete o un libro para esperar.
+    img: medico-2
+    alt: "Sala de espera con sillas. El niño ve un libro sentado junto a su mamá y Lluvi espera con ellos."
   - e: 🗣️
     t: Cuando dicen mi nombre, entro al consultorio con mi mamá, mi papá o un adulto que me cuida.
+    img: medico-3
+    alt: "El niño entra al consultorio de la mano de su mamá. La doctora los recibe con una sonrisa."
   - e: 📏
     t: El médico me puede pesar y medir. Me subo a la báscula y me quedo quieto un ratito.
+    img: medico-4
+    alt: "El niño está de pie y quieto en la báscula mientras la doctora lo mide."
   - e: 👂
     t: Me puede revisar los oídos, la garganta o el corazón con su estetoscopio. Puede sentirse frío, pero no duele.
+    img: medico-5
+    alt: "El niño está sentado en la camilla y la doctora escucha su corazón con el estetoscopio."
   - e: 😮‍💨
     t: Si me pongo nervioso, puedo apretar la mano de mi adulto y respirar despacio.
+    img: medico-6
+    alt: "El niño respira despacio con los ojos cerrados y aprieta la mano de su mamá."
   - e: 🌟
     t: Cuando termina, nos vamos a casa. ¡Lo hice muy bien!
+    img: medico-7
+    alt: "El niño camina contento a casa con su mamá y lleva una estrella en el suéter. Lluvi salta de alegría."
 - id: turno
   titulo: Espero mi turno
   emoji: ⏳
@@ -27,16 +41,28 @@ cuentos:
   paginas:
   - e: 👫
     t: En la escuela hay muchos niños. Todos queremos jugar, hablar y usar las cosas.
+    img: turno-1
+    alt: "El niño y sus amigos Ana, Leo y Sofi están en el patio con una pelota y una cuerda. Lluvi, la gotita, va con ellos."
   - e: 🚶‍♂️
     t: A veces hay que formarse en una fila. El primero pasa primero y yo espero mi lugar.
+    img: turno-2
+    alt: "El niño espera al final de la fila para tomar agua. Delante de él están Ana y Leo, y Sofi está bebiendo."
   - e: 🛝
     t: En la resbaladilla también hay turnos. Cuando el niño de adelante baja, es mi turno.
+    img: turno-3
+    alt: "Ana llega al final de la resbaladilla. El niño espera arriba, agarrado del barandal."
   - e: 🙋
     t: Si quiero hablar en clase, levanto la mano y espero a que la maestra me diga.
+    img: turno-4
+    alt: "En el salón, el niño levanta la mano en silencio y la maestra le hace la seña de esperar."
   - e: 😤
     t: Esperar puede ser difícil. Si me desespero, puedo contar despacio hasta diez o mirar cómo juegan los demás.
+    img: turno-5
+    alt: "El niño está sentado en una banca y cuenta con los dedos mientras Ana y Leo juegan con la pelota."
   - e: 😊
     t: Cuando espero mi turno, todos podemos jugar y mis amigos se sienten contentos de jugar conmigo.
+    img: turno-6
+    alt: "El niño le lanza la pelota a Leo. Ana y Sofi aplauden y Lluvi salta de alegría."
 - id: cambio-salon
   titulo: Un cambio en la escuela
   emoji: 🔄
@@ -44,18 +70,32 @@ cuentos:
   paginas:
   - e: 🏫
     t: Algunas veces, en la escuela las cosas cambian. Puede cambiar mi salón, mi maestra o el horario.
+    img: cambio-salon-1
+    alt: "El niño, con su mochila, mira las puertas abiertas de dos salones. La maestra le señala los salones."
   - e: 😟
     t: Los cambios me pueden dar nervios o miedo. Es normal sentirme así.
+    img: cambio-salon-2
+    alt: "El niño está sentado en una banca, preocupado, y abraza su mochila. Lluvi lo acompaña."
   - e: 👀
     t: Antes del cambio, puedo ir a ver mi nuevo salón o conocer a mi nueva maestra.
+    img: cambio-salon-3
+    alt: "El niño visita el salón nuevo de la mano de su mamá. La maestra nueva se agacha y lo saluda."
   - e: 🎒
     t: Mis cosas vienen conmigo. Mi mochila, mis colores y mis amigos siguen siendo míos.
+    img: cambio-salon-4
+    alt: "El niño saca sus colores de la mochila en el salón nuevo. Ana y Leo están a su lado."
   - e: 🗓️
     t: Mi maestra o mi familia me pueden enseñar un dibujo de cómo será mi nuevo día.
+    img: cambio-salon-5
+    alt: "La maestra le enseña al niño cuatro dibujos en orden: un sol, una mochila, una manzana y una casa."
   - e: 🙋
     t: Si tengo dudas, puedo preguntar. Los adultos me van a ayudar.
+    img: cambio-salon-6
+    alt: "El niño levanta la mano y le pregunta algo a la maestra nueva, que lo escucha con atención."
   - e: 🌱
     t: Poco a poco el lugar nuevo se vuelve conocido. Yo también puedo crecer con los cambios.
+    img: cambio-salon-7
+    alt: "El niño riega una plantita en la ventana del salón nuevo. Ana y Sofi dibujan junto a la maestra nueva."
 - id: simulacro
   titulo: El simulacro de sismo
   emoji: 🚨
@@ -63,16 +103,28 @@ cuentos:
   paginas:
   - e: 🔔
     t: En la escuela a veces hacemos simulacros. Es una práctica para saber qué hacer si tiembla.
+    img: simulacro-1
+    alt: "La maestra enseña un dibujo de niños que caminan en fila hacia un árbol. El niño, Ana y Leo la escuchan."
   - e: 🔊
     t: Primero se oye una alarma. Puede sonar fuerte. Si el ruido me molesta, me puedo tapar los oídos.
+    img: simulacro-2
+    alt: "Suena la alarma en el salón. El niño se tapa los oídos y la maestra está tranquila a su lado."
   - e: 🚶
     t: Dejo mis cosas y sigo a mi maestra. Caminamos sin correr, sin gritar y sin empujar.
+    img: simulacro-3
+    alt: "La maestra camina adelante. El niño, Ana y Leo la siguen en fila hacia el patio, sin correr y sin sus mochilas."
   - e: 🌳
     t: Salimos a un lugar seguro del patio, lejos de ventanas y paredes.
+    img: simulacro-4
+    alt: "El grupo está dentro de un círculo verde en medio del patio, lejos de los salones."
   - e: 🧍
     t: Ahí esperamos quietos con nuestro grupo. La maestra cuenta que estemos todos.
+    img: simulacro-5
+    alt: "El niño, Ana y Leo esperan quietos dentro del círculo verde mientras la maestra los cuenta."
   - e: ✅
     t: Cuando termina, regresamos al salón. Practicar nos ayuda a estar tranquilos y seguros.
+    img: simulacro-6
+    alt: "El grupo regresa contento al salón. El niño levanta el pulgar y Lluvi salta."
 - id: ruido
   titulo: Cuando hay mucho ruido
   emoji: 🔊

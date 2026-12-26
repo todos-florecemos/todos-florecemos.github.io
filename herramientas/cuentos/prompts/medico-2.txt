@@ -1,0 +1,10 @@
+Use case: illustration for a children's social story (autism and inclusion friendly website, Mexico).
+STYLE: flat, soft children's picture-book illustration. Clean dark indigo outlines (#2d2250) of even weight, soft pastel fills (sky blue, mint, lavender, peach, pale yellow), minimal shading, rounded shapes. Calm, uncluttered background with few objects, so a child immediately understands the one main action.
+RECURRING CHILD (identical in every page): a Mexican child about 7 years old, warm brown skin, short tousled black hair, round friendly face, simple dot eyes with small highlights, plain yellow sweater, turquoise trousers, white sneakers.
+RECURRING ADULT CARER (when present): Mexican woman, warm brown skin, dark brown hair in a low bun, coral cardigan over a white blouse, long blue skirt.
+RECURRING DOCTOR (when present): Mexican woman, warm brown skin, short wavy black hair, round glasses, white coat over mint scrubs, gentle smile.
+MASCOT LLUVI (always present, small, knee-high, accompanying the child): exactly the water-drop character of the reference image: teardrop body with pointed tip, white upper part and light blue water in the lower half, dark indigo outline, small purple fins at the sides, tiny purple feet, yellow blush marks. Never give it human arms, hair or clothes.
+COMPOSITION: landscape 3:2, full bleed, main action centred with a safe margin on every edge.
+AVOID: any text, letters, numbers, signs, logos, watermarks, national flags, red crosses, needles, blood, scary instruments, extra people, extra fingers.
+
+SCENE: A quiet waiting room with four chairs in a row and a plant. The child sits on a chair looking at an open picture book (blank coloured shapes, no text), a small toy car on the chair beside. The adult carer sits next to the child. Lluvi sits on the floor in front, calm.

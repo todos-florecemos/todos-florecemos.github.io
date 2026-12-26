@@ -880,6 +880,18 @@ def filtros(nombre, opciones):
     return f'<div class="chips-filtro" role="group" aria-label="Filtrar por {esc(nombre)}" data-filtros="{esc(nombre)}">{botones}</div>'
 
 
+def dibujo_cuento(p):
+    """La ilustración de una página de cuento (`img` + `alt` en cuentos.yaml); si no tiene, el emoji."""
+    if not p.get("img"):
+        return f'<span class="cuento-picto" aria-hidden="true">{p["e"]}</span>'
+    if not (ESTATICOS / "cuentos" / f'{p["img"]}.webp').exists():
+        raise SystemExit(f'cuentos.yaml: falta estaticos/cuentos/{p["img"]}.webp')
+    if not p.get("alt"):
+        raise SystemExit(f'cuentos.yaml: la ilustración {p["img"]} no tiene descripción (alt)')
+    return (f'<span class="cuento-ilus"><img src="cuentos/{p["img"]}.webp" alt="{esc(p["alt"])}" '
+            'width="1080" height="720" loading="lazy" decoding="async"></span>')
+
+
 def cuentos():
     colores = ["rosa", "menta", "cielo", "lavanda", "amarillo", "durazno"]
     tarjetas = "".join(
@@ -888,7 +900,7 @@ def cuentos():
     lectores = []
     for c in CUENTOS:
         pags = "".join(
-            f'<div class="cuento-pag"><span class="cuento-picto" aria-hidden="true">{p["e"]}</span><p>{esc(p["t"])}</p></div>'
+            f'<div class="cuento-pag">{dibujo_cuento(p)}<p>{esc(p["t"])}</p></div>'
             for p in c["paginas"])
         lectores.append(
             f'<article class="cuento tarjeta" id="cuento-{esc(c["id"])}" hidden>'
@@ -905,7 +917,8 @@ def cuentos():
               '<ul><li>Léanlo antes de la situación (un día antes de ir al médico, la semana antes del simulacro), no en medio de una crisis.</li>'
               '<li>Léanlo varias veces. La repetición da seguridad.</li>'
               '<li>Pueden imprimirlo y cambiar los dibujos por fotos reales del lugar o de las personas.</li>'
-              '<li>Si necesitan un cuento para una situación especial, pídanselo a la maestra.</li></ul></details>')
+              '<li>Si necesitan un cuento para una situación especial, pídanselo a la maestra.</li></ul></details>'
+              '<p class="suave solo-lista">Las ilustraciones de los cuentos se hicieron con inteligencia artificial (ChatGPT) y se revisaron una por una.</p>')
     return pagina("cuentos.html", "Cuentos sociales", cuerpo,
                   "Cuentos sociales con pictogramas para anticipar situaciones: ir al médico, esperar turno, un simulacro, el ruido y más.",
                   scripts=f'<script src="cuentos.js?v={v("cuentos.js")}" defer></script>')
@@ -1526,7 +1539,8 @@ def service_worker(paginas):
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
     lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg"}
-                  | {f"arasaac/{a}.png" for a in sorted(ARASAAC)})
+                  | {f"arasaac/{a}.png" for a in sorted(ARASAAC)}
+                  | {f'cuentos/{p["img"]}.webp' for c in CUENTOS for p in c["paginas"] if p.get("img")})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
     sw = (ESTATICOS / "sw-plantilla.js").read_text(encoding="utf-8")
     sw = sw.replace("__VERSION__", version).replace("__PRECACHE__", json.dumps(lista))
@@ -1546,6 +1560,7 @@ def main():
     shutil.copytree(ESTATICOS / "mascota", SALIDA / "mascota")
     if (ESTATICOS / "arasaac").exists():
         shutil.copytree(ESTATICOS / "arasaac", SALIDA / "arasaac")
+    shutil.copytree(ESTATICOS / "cuentos", SALIDA / "cuentos")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
     shutil.copytree(ESTATICOS / "senas", SALIDA / "senas")
