@@ -161,16 +161,28 @@ cuentos:
   paginas:
   - e: 🎮
     t: Me gusta jugar con otras personas. En los juegos, a veces gano y a veces pierdo.
+    img: perder-1
+    alt: "El niño, Ana y Leo están contentos y juegan un juego de mesa con un dado y tres fichas. Lluvi los acompaña."
   - e: 😠
     t: Cuando pierdo me puedo sentir enojado o triste. Es normal sentirme así.
+    img: perder-2
+    alt: "La ficha rosa de Ana llegó a la meta y ella levanta los brazos. El niño está enojado y cruza los brazos."
   - e: ✋
     t: Cuando me enojo, primero me detengo. No aviento cosas ni le pego a nadie.
+    img: perder-3
+    alt: "El niño sigue enojado, pero se detiene y pone las dos manos sobre la mesa. Ana y Leo esperan tranquilos."
   - e: 😮‍💨
     t: Respiro hondo tres veces y le digo a mi cuerpo que se calme.
+    img: perder-4
+    alt: "El niño respira hondo con los ojos cerrados y una mano en la panza. Lluvi respira con él."
   - e: 🤝
     t: Puedo decir «buen juego» a quien ganó. Así a todos les dan ganas de volver a jugar conmigo.
+    img: perder-5
+    alt: "El niño, ya tranquilo, le da la mano a Ana. Ella sonríe y Leo los mira."
   - e: 🔁
     t: ¡Puedo jugar otra vez! Cada vez que juego, practico y aprendo.
+    img: perder-6
+    alt: "Las tres fichas están otra vez en la salida. El niño lanza el dado, y Ana y Leo miran emocionados."
 - id: amigo
   titulo: Quiero jugar con alguien
   emoji: 🤗
@@ -178,16 +190,28 @@ cuentos:
   paginas:
   - e: 👀
     t: En el recreo veo a unos niños jugando. Me dan ganas de jugar con ellos.
+    img: amigo-1
+    alt: "En el patio de la escuela, el niño mira desde un árbol a Ana, Leo y Sofi, que juegan con una pelota roja."
   - e: 🚶
     t: Me acerco despacio y miro un poquito a qué están jugando.
+    img: amigo-2
+    alt: "El niño está más cerca. Mira tranquilo, a unos pasos, cómo Ana, Leo y Sofi se lanzan la pelota."
   - e: 🗣️
     t: 'Puedo preguntar: «¿Puedo jugar con ustedes?».'
+    img: amigo-3
+    alt: "El niño les habla a Ana, Leo y Sofi. Ellos dejaron de jugar y lo escuchan. Leo tiene la pelota."
   - e: 🙂
     t: Si me dicen que sí, me uno al juego y sigo las reglas.
+    img: amigo-4
+    alt: "Sofi le lanza la pelota al niño y él se prepara para atraparla. Ana y Leo juegan con ellos."
   - e: 😕
     t: Si me dicen que no, puede que me sienta triste. Puedo buscar a otro amigo o jugar a otra cosa.
+    img: amigo-5
+    alt: "El niño, un poco triste, dibuja figuras en el suelo con gises de colores. Lluvi está a su lado. Los demás juegan lejos."
   - e: 🌈
     t: Hacer amigos lleva tiempo. Cada día puedo intentarlo otra vez.
+    img: amigo-6
+    alt: "El niño y Sofi se saludan con la mano. Lluvi está entre los dos y en el cielo hay un arcoíris."
 - id: ayuda
   titulo: Pido ayuda
   emoji: 🙋
@@ -195,13 +219,25 @@ cuentos:
   paginas:
   - e: 🤔
     t: A veces no entiendo algo o algo me cuesta mucho trabajo.
+    img: ayuda-1
+    alt: "El niño mira una hoja con figuras de colores y se rasca la cabeza porque no entiende. Lluvi está en su mesa."
   - e: 💛
     t: Pedir ayuda está bien. Todas las personas necesitamos ayuda alguna vez.
+    img: ayuda-2
+    alt: "La maestra le da a Leo una caja que estaba en un estante alto. El niño los mira desde su mesa."
   - e: ✋
     t: En el salón, levanto la mano o me acerco a mi maestra.
+    img: ayuda-3
+    alt: "El niño levanta la mano en el salón. La maestra lo ve y camina hacia él."
   - e: 🗣️
     t: 'Puedo decir: «No entiendo, ¿me lo explicas otra vez?» o enseñar una tarjeta de ayuda.'
+    img: ayuda-4
+    alt: "El niño le enseña a la maestra una tarjeta amarilla con el dibujo de una mano. Ella se inclina para escucharlo."
   - e: 👂
     t: Escucho la explicación y lo intento de nuevo.
+    img: ayuda-5
+    alt: "La maestra, agachada junto a la mesa, señala la hoja y explica. El niño escucha con un lápiz en la mano."
   - e: ⭐
     t: Cuando pido ayuda, aprendo más. ¡Pedir ayuda es de valientes!
+    img: ayuda-6
+    alt: "El niño enseña contento su hoja terminada. La maestra levanta el pulgar y Lluvi salta de alegría."
