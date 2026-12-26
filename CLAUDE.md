@@ -188,3 +188,8 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - `barreras.html` en la Caja de herramientas (función `barreras()` en apoyo.py, contenido en `contenido/barreras.yaml`). Basado en Covarrubias Pizarro (2019): culturales (actitudinales, ideológicas), políticas y prácticas (accesibilidad, didácticas); contextos aula, escuela, familia y comunidad; transversal (2+ contextos) o específica.
 - Cada barrera lleva `en` (contextos donde se puede marcar) y cada subcategoría `aj` (secciones de ajustes.yaml; el build falla si no existen). Práctica «¿de qué tipo es?» con los casos de `practica:`. Registro solo en localStorage `tf-bap` (el nombre del alumno no se guarda); al imprimir sale el resumen.
 - PDF `instrumento-bap.pdf` (en Material): lo genera `herramientas/apoyo/hacer_tex.py` (instrumento-bap.tex). No se publica el PDF del capítulo original, solo se cita.
+
+## Cuentos ilustrados (2026-12-26)
+- En `cuentos.yaml` cada página puede llevar `img` (archivo `estaticos/cuentos/<img>.webp`, 1080×720) y `alt` (obligatorio con `img`; el build falla si falta). Sin `img` sale el emoji. El service worker las guarda para usarlas sin internet.
+- Las ilustraciones se generan con ChatGPT (Codex): estilo y personajes en `herramientas/cuentos/estilo.txt`, una escena por página en `herramientas/cuentos/prompts/`. Usar siempre como referencia una página ya hecha y a Lluvi (`estaticos/mascota/lluvi-feliz.svg`) para que no cambien los personajes.
+- Movimiento solo con CSS (`cuento-entra`, `cuento-acerca`); «Sin movimiento» lo apaga. No usar IA para señas de LSM ni fotos realistas de personas.
