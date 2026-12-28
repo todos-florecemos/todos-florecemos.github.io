@@ -64,7 +64,7 @@
     var n = AP.nivel(), bpm = BPM[n], beat = 60 / bpm, ronda = { ok: 0, hechos: 0 }, pat, esperados, toques = [], escuchando = false, timer = null, intentos = 0, leer = false;
     caja.textContent = "";
     caja.appendChild(lluvi());
-    var instr = el("p", { class: "ap-q" }), notas = el("div", { class: "mu-patron", "aria-label": "Ritmo" });
+    var instr = el("p", { class: "ap-q" }), notas = el("div", { class: "mu-patron", role: "group", "aria-label": "Ritmo" });
     var r = el("div", { class: "ap-retro", "aria-live": "polite" }), prog = el("p", { class: "ap-progreso suave" });
     var tambor = el("button", { type: "button", class: "mu-tambor", "aria-label": "Tambor: toca aquí para repetir el ritmo" }, [el("span", { "aria-hidden": "true", texto: "🥁" }), el("small", { texto: "Toca aquí" })]);
     caja.appendChild(prog); caja.appendChild(instr); caja.appendChild(notas);

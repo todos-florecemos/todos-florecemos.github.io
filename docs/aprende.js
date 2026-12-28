@@ -75,8 +75,8 @@
   function sonido(bien) {
     var aj = leer("tf-ajustes", {});
     if (aj.silencio || aj.sinSonido) return;
+    // Equivocarse no suena: solo se ve el mensaje de ánimo.
     if (bien) { tono(660, 0.15, "sine", 0.18); tono(880, 0.25, "sine", 0.18, 0.12); }
-    else tono(330, 0.3, "triangle", 0.12);
   }
 
   /* ---------- aviso con Lluvi ---------- */

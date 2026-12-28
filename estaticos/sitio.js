@@ -43,18 +43,27 @@
 
 
   // Filtros de Material y Avisos: botones con data-valor y elementos con data-nivel o data-grupo.
+  // Una lista puede tener varios grupos (data-filtrable="nivel tipo"): solo se ve lo que cumple con todos.
   document.querySelectorAll("[data-filtros]").forEach(function (grupo) {
     var campo = grupo.getAttribute("data-filtros");
-    var lista = document.querySelector('[data-filtrable="' + campo + '"]');
+    var lista = document.querySelector('[data-filtrable~="' + campo + '"]');
     if (!lista) return;
+    var campos = lista.getAttribute("data-filtrable").split(" "), cuenta = document.querySelector("[data-filtro-cuenta]");
     grupo.querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
-        var val = b.getAttribute("data-valor");
         grupo.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        lista.querySelectorAll("[data-" + campo + "]").forEach(function (n) {
-          var mio = n.getAttribute("data-" + campo);
-          n.hidden = !!val && mio !== val && mio !== "todos" && mio !== "Todos";
+        var pide = campos.map(function (c) {
+          var on = document.querySelector('[data-filtros="' + c + '"] [aria-pressed="true"]');
+          return [c, on ? on.getAttribute("data-valor") : ""];
+        }), hay = 0;
+        lista.querySelectorAll("[data-" + campos[0] + "]").forEach(function (n) {
+          n.hidden = !pide.every(function (p) {
+            var mio = n.getAttribute("data-" + p[0]) || "";
+            return !p[1] || mio === p[1] || mio === "todos" || mio === "Todos";
+          });
+          if (!n.hidden) hay++;
         });
+        if (cuenta) cuenta.textContent = hay ? (hay === 1 ? "1 resultado" : hay + " resultados") : "No hay nada con esa combinación. Prueba con otro filtro.";
       });
     });
   });
@@ -279,18 +288,26 @@
     dlg.innerHTML = '<form method="dialog">' +
       '<img src="mascota/lluvi-feliz.svg" alt="" width="70" height="68" class="perfil-lluvi">' +
       '<h2 id="perfil-t">¿Quién eres?</h2>' +
-      '<p class="perfil-ayuda">Así te muestro primero lo tuyo. Puedes marcar más de una. Si marcas las tres, ves todo el sitio.</p>' +
+      '<p class="perfil-ayuda">Toca una y te muestro primero lo tuyo.</p>' +
       '<div class="perfil-opciones">' + OPCIONES.map(function (o) {
-        return '<label class="perfil-op"><input type="checkbox" name="perfil" value="' + o[0] + '">' +
-          '<span class="perfil-emoji" aria-hidden="true">' + o[1] + '</span><span><strong>' + o[2] + '</strong><small>' + o[3] + '</small></span></label>';
+        return '<button type="button" class="perfil-op" data-soy="' + o[0] + '"><span class="perfil-emoji" aria-hidden="true">' + o[1] + '</span><span><strong>' + o[2] + '</strong><small>' + o[3] + '</small></span></button>';
       }).join("") + '</div>' +
-      '<p class="perfil-nota">Lo puedes cambiar cuando quieras en el menú, en «¿Quién soy?».</p>' +
-      '<div class="botones centro"><button type="button" class="boton sec" data-todo>👀 Ver todo</button>' +
-      '<button type="submit" class="boton" value="listo">✅ Listo</button></div></form>';
+      '<p><button type="button" class="boton sec" data-todo>👀 Ver todo el sitio</button></p>' +
+      '<details class="perfil-varias"><summary>Soy más de una</summary><div class="perfil-opciones">' + OPCIONES.map(function (o) {
+        return '<label class="perfil-op"><input type="checkbox" name="perfil" value="' + o[0] + '">' +
+          '<span class="perfil-emoji" aria-hidden="true">' + o[1] + '</span><span><strong>' + o[2] + '</strong></span></label>';
+      }).join("") + '</div><p><button type="submit" class="boton" value="listo">✅ Listo</button></p></details>' +
+      '<p class="perfil-nota">Lo puedes cambiar cuando quieras en el menú, en «¿Quién soy?».</p></form>';
     document.body.appendChild(dlg);
     dlg.querySelector("[data-todo]").addEventListener("click", function () {
       dlg.querySelectorAll("input").forEach(function (c) { c.checked = true; });
       dlg.close();
+    });
+    dlg.querySelectorAll("[data-soy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        dlg.querySelectorAll("input").forEach(function (c) { c.checked = c.value === b.dataset.soy; });
+        dlg.close();
+      });
     });
     dlg.addEventListener("close", function () {
       var p = [];
@@ -303,6 +320,8 @@
     if (!dlg) crear();
     var p = leer() || [];
     dlg.querySelectorAll("input").forEach(function (c) { c.checked = p.indexOf(c.value) >= 0; });
+    dlg.querySelectorAll("[data-soy]").forEach(function (b) { b.setAttribute("aria-pressed", String(p.length === 1 && p[0] === b.dataset.soy)); });
+    dlg.querySelector("details").open = p.length === 2;
     var menu = document.getElementById("menu"); if (menu) menu.classList.remove("abierto");
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }

@@ -34,7 +34,7 @@
     var rej = el("div", { class: "zac-memo n" + (n === "preescolar" ? 3 : 4) + (n === "secundaria" ? " texto" : "") });
     var abiertas = [], hechas = 0, vueltas = 0, bloqueado = false, r = el("div", { class: "ap-retro", "aria-live": "polite" });
     cartas.forEach(function (ca, i) {
-      var frente = el("span", { class: "zac-frente" }, ca.cara === "dibujo" ? [dibujo(ca.c), n === "preescolar" ? el("small", { texto: ca.c.n }) : null] :
+      var frente = el("span", { class: "zac-frente", "aria-hidden": "true" }, ca.cara === "dibujo" ? [dibujo(ca.c), n === "preescolar" ? el("small", { texto: ca.c.n }) : null] :
         ca.cara === "nombre" ? [n === "secundaria" ? el("span", { class: "zac-e chica", "aria-hidden": "true", texto: ca.c.e }) : null, el("strong", { texto: ca.c.n })] : [el("small", { texto: ca.c.par })]);
       var b = el("button", { type: "button", class: "zac-carta", "aria-label": "Carta " + (i + 1) + ", boca abajo" }, [el("span", { class: "zac-reverso", "aria-hidden": "true", texto: "🌸" }), frente]);
       b.addEventListener("click", function () {

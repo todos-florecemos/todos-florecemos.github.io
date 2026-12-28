@@ -68,13 +68,18 @@ window.TFNube = (function () {
     return anonimo;
   }
   var backFire = {
-    get: function (r) { return conectar().then(function (B) { return B.F.get(B.F.ref(B.db, r)).then(function (x) { return x.val(); }); }); },
+    // Con límite de tiempo: sin señal, Firebase se queda esperando y la página diría «Cargando…» para siempre.
+    get: function (r) {
+      return conTiempo(conectar().then(function (B) { return B.F.get(B.F.ref(B.db, r)).then(function (x) { return x.val(); }); }), espera(r));
+    },
     set: function (r, v) { return conectar().then(function (B) { return B.F.set(B.F.ref(B.db, r), v); }); },
     update: function (r, o) { return conectar().then(function (B) { return B.F.update(B.F.ref(B.db, r), o); }); },
     push: function (r, v) { return conectar().then(function (B) { var p = B.F.push(B.F.ref(B.db, r)); return B.F.set(p, v).then(function () { return p.key; }); }); },
     remove: function (r) { return conectar().then(function (B) { return B.F.remove(B.F.ref(B.db, r)); }); }
   };
   var db = local ? backLocal : backFire;
+  // Los archivos (PDF, imágenes) pesan más y necesitan más tiempo.
+  function espera(ruta) { return /^(archivos|privado-archivos|galeria-img)\//.test(ruta) ? 90000 : 20000; }
 
   // Escuchar cambios en vivo. Devuelve una función para dejar de escuchar.
   function escuchar(ruta, fn) {
@@ -100,14 +105,18 @@ window.TFNube = (function () {
   var alumno = {
     // Lo que está guardado en este celular: { c: código, e: emoji }
     actual: function () { try { return JSON.parse(localStorage.getItem(CLAVE_ALUMNO) || "null"); } catch (e) { return null; } },
-    salir: function () { localStorage.removeItem(CLAVE_ALUMNO); },
+    salir: function () { var a = alumno.actual(); localStorage.removeItem(CLAVE_ALUMNO); if (a) cambiaDueno(a.c, ""); },
     entrar: function (codigo) {
       var c = limpiaCodigo(codigo);
       if (c.length !== 6) return Promise.reject(new Error("formato"));
       if (!configurado) return Promise.reject(new Error("sin configuración"));
       return db.get("perfiles/" + c).then(function (p) {
         if (!p) throw new Error("no existe");
+        var antes = alumno.actual();
         localStorage.setItem(CLAVE_ALUMNO, JSON.stringify({ c: c, e: p.e || "" }));
+        // Si el código anterior ya no existe (la maestra lo cambió), es el mismo alumno: conserva su jardín.
+        if (antes && antes.c !== c && antes.viejo) mueveDueno(antes.c, c);
+        else if (!antes || antes.c !== c) cambiaDueno(antes ? antes.c : "", c);
         return p;
       });
     },
@@ -115,6 +124,7 @@ window.TFNube = (function () {
       var a = alumno.actual();
       if (!a || !configurado) return Promise.resolve(null);
       return db.get("perfiles/" + a.c).then(function (p) {
+        if (!p !== !!a.viejo) { if (p) delete a.viejo; else a.viejo = 1; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); }
         if (p && p.e && p.e !== a.e) { a.e = p.e; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); }
         return p;
       });
@@ -145,6 +155,33 @@ window.TFNube = (function () {
     }
   };
 
+  /* ---------- Varios niños en un mismo aparato ----------
+     El jardín, las letras, las señas y el avatar viven en el celular. Al cambiar de código se guardan
+     aparte (tf-guardado-<CÓDIGO>, o tf-guardado-sin para quien juega sin código) y se ponen los del otro,
+     para que no se mezclen dos hermanos. */
+  var PERSONALES = ["tf-progreso", "tf-lsm", "tf-leo", "tf-aprende", "tf-elige", "tf-trazos", "tf-ciencia", "tf-sentir",
+    "tf-avatar", "tf-mi-nombre", "tf-fichas-hechas", "tf-animo"];
+  function caja(c) { return "tf-guardado-" + (c || "sin"); }
+  function cambiaDueno(de, a) {
+    var mio = {}, hay = false, otro = null;
+    PERSONALES.forEach(function (k) { var v = localStorage.getItem(k); if (v != null) { mio[k] = v; hay = true; } });
+    try { otro = JSON.parse(localStorage.getItem(caja(a)) || "null"); } catch (e) { otro = null; }
+    // Primera vez con código y sin nada guardado: lo que jugó antes sin código es suyo.
+    if (!de && a && !otro && !localStorage.getItem("tf-hay-codigos")) { try { localStorage.setItem("tf-hay-codigos", "1"); } catch (e) {} return; }
+    if (de) { try { localStorage.setItem("tf-hay-codigos", "1"); } catch (e) {} }
+    // Si no cabe la copia, no se toca nada: mejor mezclado que perdido.
+    try { if (hay) localStorage.setItem(caja(de), JSON.stringify(mio)); else localStorage.removeItem(caja(de)); } catch (e) { return; }
+    PERSONALES.forEach(function (k) { localStorage.removeItem(k); });
+    if (otro) PERSONALES.forEach(function (k) { if (otro[k] != null) localStorage.setItem(k, otro[k]); });
+    localStorage.removeItem(caja(a));
+  }
+  // Mismo alumno con código nuevo: lo que tiene puesto sigue puesto y sus avances sin subir van al código nuevo.
+  function mueveDueno(de, a) {
+    localStorage.removeItem(caja(a));
+    guardaPendientes(pendientes().map(function (x) { if (x.c === de) x.c = a; return x; }));
+    subir();
+  }
+
   /* ---------- Control parental ---------- */
   // La familia escribe el código que le dio la maestra y lee el perfil público y las actividades terminadas.
   // progreso/<C> se puede leer con el código (como perfiles/<C>); no se puede listar a todos.
@@ -163,7 +200,9 @@ window.TFNube = (function () {
   /* ---------- Clase en vivo (lado del alumno) ---------- */
   var clase = {
     escuchar: function (c, fn) { return escuchar("clase-ir/" + c, fn); },
-    estado: function (c, d) { return conTiempo(db.set("clase-estado/" + c, d), 8000); }
+    estado: function (c, d) { return conTiempo(db.set("clase-estado/" + c, d), 8000); },
+    // Al terminar la clase el propio celular borra en qué página estaba.
+    borrar: function (c) { return conTiempo(db.remove("clase-estado/" + c), 8000); }
   };
 
   var CLAVE_PEND = "tf-pendientes", subiendo = null;
@@ -173,16 +212,17 @@ window.TFNube = (function () {
   function subir() {
     if (subiendo) return subiendo;
     if (!configurado || !pendientes().length || navigator.onLine === false) return Promise.resolve(false);
+    var viejos = {}; // códigos que ya no existen: su avance se queda en la fila y no estorba a los demás
     subiendo = (function siguiente() {
-      var fila = pendientes();
-      if (!fila.length) return Promise.resolve(true);
-      var x = fila[0];
+      var x = pendientes().find(function (y) { return !viejos[y.c]; });
+      if (!x) return Promise.resolve(!pendientes().length);
       return conTiempo(db.set("progreso/" + x.c + "/" + x.k, x.d), 10000).then(function () { return true; }, function (e) {
         // Permiso negado = ya estaba subido o el código ya no existe: se quita de la fila.
-        if (/permission|PERMISSION/.test(String(e && (e.code || e.message)))) return true;
-        throw e;
+        if (!/permission|PERMISSION/.test(String(e && (e.code || e.message)))) throw e;
+        // Si la maestra cambió el código, el avance espera al código nuevo en lugar de perderse.
+        return db.get("perfiles/" + x.c).then(function (p) { if (!p) viejos[x.c] = 1; return true; });
       }).then(function () {
-        guardaPendientes(pendientes().filter(function (y) { return y.k !== x.k; }));
+        if (!viejos[x.c]) guardaPendientes(pendientes().filter(function (y) { return y.k !== x.k; }));
         return siguiente();
       });
     })().catch(function () { return false; }).then(function (r) { subiendo = null; return r; });
@@ -218,7 +258,23 @@ window.TFNube = (function () {
     guardar: function (c, privado, publico) {
       return Promise.all([db.update("alumnos/" + c, privado), db.update("perfiles/" + c, publico)]);
     },
-    borrar: function (c) { return Promise.all([db.remove("alumnos/" + c), db.remove("perfiles/" + c), db.remove("progreso/" + c)]); },
+    // Borra todo lo que hay del alumno en la nube. Primero la clase y el perfil: sin perfil su celular ya no puede escribir nada.
+    borrar: function (c) {
+      return Promise.all([db.remove("clase-ir/" + c), db.remove("perfiles/" + c)]).then(function () {
+        return Promise.all(["alumnos", "progreso", "alertas", "clase-estado"].map(function (r) { return db.remove(r + "/" + c); }));
+      });
+    },
+    // Código nuevo para el mismo alumno (se perdió la tarjeta o lo supo alguien más). Copia todo y borra el código viejo.
+    cambiarCodigo: function (viejo) {
+      var RUTAS = ["alumnos", "progreso", "alertas", "perfiles"], nuevo = nuevoCodigo();
+      return db.get("perfiles/" + nuevo).then(function (ya) {
+        if (ya) return panel.cambiarCodigo(viejo);
+        return Promise.all(RUTAS.map(function (r) { return db.get(r + "/" + viejo); })).then(function (v) {
+          if (!v[0] && !v[3]) throw new Error("no existe");
+          return Promise.all(RUTAS.map(function (r, i) { return v[i] == null ? null : db.set(r + "/" + nuevo, v[i]); }));
+        }).then(function () { return panel.borrar(viejo); }).then(function () { return nuevo; });
+      });
+    },
     // extra: { ti: título, u: enlace } para las fichas de Material.
     asignar: function (c, id, modo, extra) { return db.set("perfiles/" + c + "/tareas/" + id.replace(/[.#$\[\]\/:]/g, "_"), Object.assign({ a: id, m: modo, t: Date.now() }, extra || {})); },
     quitarTarea: function (c, k) { return db.remove("perfiles/" + c + "/tareas/" + k); },
@@ -227,6 +283,9 @@ window.TFNube = (function () {
     existe: function (c) { return db.get("perfiles/" + c).then(function (p) { return !!p; }); },
     // Metas: alumnos/<C>/metas/<k> = { x: texto, k: tipo, n: cantidad, t: desde, h: cumplida a mano }
     ponMeta: function (c, meta) { return db.push("alumnos/" + c + "/metas", meta); },
+    // Evidencia de una meta: { v: sin | apoyo | solo, x?: qué se vio, t }
+    evidenciaMeta: function (c, k, ev) { return db.push("alumnos/" + c + "/metas/" + k + "/ev", ev); },
+    quitarEvidencia: function (c, k, e) { return db.remove("alumnos/" + c + "/metas/" + k + "/ev/" + e); },
     quitarMeta: function (c, k) { return db.remove("alumnos/" + c + "/metas/" + k); },
     // Plan de lectura: alumnos/<C>/lectura = { n: nivel actual, h: { <push>: { n, t, r?: [1-3 x 6], x?: nota } }, hechas: { <i>: t } }
     nivelLectura: function (c, reg) {
@@ -300,7 +359,17 @@ window.TFNube = (function () {
     escucharClase: function (fn) { return escuchar("clase-estado", function (x) { fn(x || {}); }); },
     iniciarClase: function (cs, cfg) { return Promise.all(cs.map(function (c) { return db.set("clase-ir/" + c, Object.assign({}, cfg)); })); },
     ordenClase: function (cs, orden) { return Promise.all(cs.map(function (c) { return db.update("clase-ir/" + c, orden); })); },
-    terminarClase: function (cs) { return Promise.all(cs.map(function (c) { return Promise.all([db.remove("clase-ir/" + c), db.remove("clase-estado/" + c)]); })); },
+    // Primero se quita la orden (así el celular ya no puede escribir) y luego se borra dónde estaba.
+    terminarClase: function (cs) { return Promise.all(cs.map(function (c) { return db.remove("clase-ir/" + c).then(function () { return db.remove("clase-estado/" + c); }); })); },
+    // Clases que se acabaron solas (nadie tocó «Terminar clase»): se borra su rastro.
+    limpiarClases: function () {
+      return Promise.all([db.get("clase-ir"), db.get("clase-estado")]).then(function (v) {
+        var ir = v[0] || {}, est = v[1] || {}, cs = {};
+        Object.keys(ir).forEach(function (c) { if (!ir[c] || !(ir[c].h > Date.now())) cs[c] = 1; });
+        Object.keys(est).forEach(function (c) { if (!ir[c]) cs[c] = 1; });
+        return panel.terminarClase(Object.keys(cs));
+      });
+    },
     guardarJuego: function (id, j) { return db.set("juegos/" + id, j); },
     borrarJuego: function (id) { return db.remove("juegos/" + id); }
   };
@@ -308,7 +377,7 @@ window.TFNube = (function () {
   /* ---------- Material subido por la maestra (lectura pública, sin iniciar sesión) ---------- */
   function lecturaPublica(ruta) {
     if (local) return backLocal.get(ruta);
-    return cargar().then(function (B) { return B.F.get(B.F.ref(B.db, ruta)).then(function (x) { return x.val(); }); });
+    return conTiempo(cargar().then(function (B) { return B.F.get(B.F.ref(B.db, ruta)).then(function (x) { return x.val(); }); }), espera(ruta));
   }
   var materialPublico = {
     config: function () { return lecturaPublica("material").then(function (x) { return x || {}; }); },

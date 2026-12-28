@@ -61,7 +61,7 @@ def datos():
         temas.append({"id": t["id"], "e": t["emoji"], "t": t["titulo"], "campo": t["campo"], "dua": t["dua"], "n": niveles})
     necesidades = [{"id": n["id"], "e": n["emoji"], "t": n["titulo"], "aula": (n.get("aula") or [])[:2],
                     "ev": (n.get("evaluacion") or [])[:1]} for n in B.DOCENTES.get("necesidades", [])]
-    return {"temas": temas, "campos": P["campos"], "siempre": P.get("siempre", []), "sinInternet": P.get("sin_internet", ""),
+    return {"temas": temas, "campos": P["campos"], "siempre": P.get("siempre", []), "antes": P.get("antes", []), "registro": P.get("registro", []), "sinInternet": P.get("sin_internet", ""),
             "necesidades": necesidades, "niveles": [[k, e, t] for k, e, t in NIVELES_PL]}
 
 

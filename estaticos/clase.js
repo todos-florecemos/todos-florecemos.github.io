@@ -134,6 +134,7 @@
     if (parar) parar(); parar = null;
     clearInterval(latido); latido = null;
     quitaEtiqueta();
+    if (N) N.clase.borrar(C).catch(function () {}); // si la maestra ya la terminó, ella ya lo borró
   }
 
   document.addEventListener("visibilitychange", function () { reporta(); });

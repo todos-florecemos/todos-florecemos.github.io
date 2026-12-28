@@ -71,7 +71,7 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 
 ## ¡Leo y escribo! (2026-12-09)
 - contenido/leo.yaml: 36 lecciones (vocales, consonantes, trabadas) sacadas del PDF de Pamela; dibujos con emoji, sílabas, palabras, oraciones, nota para la maestra. Juegos del hub: sílabas, ¿cómo empieza?, rimas, vocales con color, forma sílabas (leo.js, voz con speechSynthesis).
-- leo.html y leo-<id>.html. Avance en localStorage `tf-leo` {hechas}; «¡Ya me la sé!» suma flor y registra "leo:<id>". Al completar un grupo sale el certificado (certificado.js, compartido con LSM).
+- leo.html y leo-<id>.html. Avance en localStorage `tf-leo` {hechas}; «¡Ya me la sé!» suma flor y registra "leo:<id>". Al completar un grupo sale el certificado (certificado.js, dice «Constancia» porque no acredita un nivel, compartido con LSM).
 - 6 cuentos del cuaderno como trivias leo-* en juegos.yaml. Hojas del cuaderno partidas en 9 PDF (contenido/material/leo-*.pdf), sin la marca de Xodo.
 - La maestra asigna letras desde el panel (k "leo").
 
@@ -193,3 +193,17 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - En `cuentos.yaml` cada página puede llevar `img` (archivo `estaticos/cuentos/<img>.webp`, 1080×720) y `alt` (obligatorio con `img`; el build falla si falta). Sin `img` sale el emoji. El service worker las guarda para usarlas sin internet.
 - Las ilustraciones se generan con ChatGPT (Codex): estilo y personajes en `herramientas/cuentos/estilo.txt`, una escena por página en `herramientas/cuentos/prompts/`. Usar siempre como referencia una página ya hecha y a Lluvi (`estaticos/mascota/lluvi-feliz.svg`) para que no cambien los personajes.
 - Movimiento solo con CSS (`cuento-entra`, `cuento-acerca`); «Sin movimiento» lo apaga. No usar IA para señas de LSM ni fotos realistas de personas.
+
+## Pulido según la evaluación (2026-12-28)
+- REVISIONES.md: qué se probó, qué falta que revisen personas y pasos antes de publicar. No dar por hecho desde el código lo que necesita personas.
+- Pruebas: `herramientas/revisar/flujos.js` y `accesibilidad.js` (Playwright), `herramientas/firebase/probar_reglas.mjs` (emulador).
+- Códigos: `N.panel.cambiarCodigo(c)` copia alumnos/progreso/alertas/perfiles a un código nuevo y borra el viejo. `N.panel.borrar(c)` borra los seis nodos del alumno; un nodo nuevo por alumno debe agregarse en los dos. En el celular, `a.viejo` = el código ya no existe.
+- Varios niños en un aparato: al cambiar de código, las claves de `PERSONALES` (nube.js) se guardan en `tf-guardado-<CÓDIGO>`. Una clave nueva de avance del alumno en localStorage se agrega ahí.
+- Clase en vivo: el celular borra su `clase-estado` al terminar y el panel limpia las vencidas al abrir (`limpiarClases`).
+- Sin castigos: equivocarse no suena, no hay racha (se cuentan días distintos; la insignia sigue siendo `racha3`). `tf-ajustes.silencio` («Sin efectos de sonido» en ♿) apaga los efectos.
+- Aviso de privacidad: fecha fija en `contenido/privacidad.md`; cambiarla solo cuando cambie el texto. Debe coincidir con las reglas.
+- Tablero: `urgentes` (siempre a la vista) y `basicas` en comunicacion.yaml; ajustes y palabras propias en `tf-tablero` {cols, oc, fav, mias, voz, vol}. Agenda `tf-agenda`: [actividad | [emoji, texto], hecho, cambio]; `plantillas` usa los nombres de `agenda` (el build falla si no existen). Agregar actividades siempre al final de `agenda`: se guardan por número.
+- «¿Quién eres?»: un toque entra; «Soy más de una» conserva las casillas. `ATAJOS` en build.py: tres caminos por perfil en la portada. `ahora_mismo()`: fila de Alumnos.
+- Material: filtros nivel + tipo combinados (`data-filtrable="nivel tipo"`). Al cambiar un PDF: `python3 herramientas/material/datos.py`.
+- Metas: además `b` (punto de partida), `ap` (apoyos) y `ev/<push>` {v: sin|apoyo|solo, x, t}.
+- creditos.html (`contenido/creditos.md`): fuentes y licencias. Se reportan errores en buzon.html#sitio.

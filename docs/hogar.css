@@ -64,7 +64,7 @@
 .tj-pregunta:last-child { border: 0; }
 .tj-pregunta p { margin: 0 0 .45rem; font-weight: 700; }
 .tj-opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
-.tj-o { min-height: 48px; border-radius: 14px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.tj-o { min-width: 0; overflow-wrap: anywhere; min-height: 48px; border-radius: 14px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
 .tj-0[aria-checked="true"] { background: var(--durazno); border-color: var(--durazno-f); }
 .tj-1[aria-checked="true"] { background: var(--amarillo); border-color: var(--amarillo-f); }
 .tj-2[aria-checked="true"] { background: var(--menta); border-color: var(--menta-f); }

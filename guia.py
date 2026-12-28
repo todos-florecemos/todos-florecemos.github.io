@@ -60,6 +60,8 @@ def cabeza_js():
 def fig(html):
     """Pone la huella a cada dibujo para que el celular no use una copia vieja."""
     import re
+    # En el celular los esquemas se deslizan de lado: también con el teclado.
+    html = html.replace('<figure class="gu-fig">', '<figure class="gu-fig" tabindex="0" role="group" aria-label="Esquema del tema, en imagen">')
     return re.sub(r'src="(guia/[^"?]+)\?v=FIGV"', lambda m: f'src="{m.group(1)}?v={B.v(m.group(1))}"', html)
 
 

@@ -25,15 +25,15 @@ html.contraste .gu-sobre { color: #fff; }
 .gu-avance .suave { color: #ddd; }
 .gu-como ol { padding-left: 1.3rem; }
 .gu-area h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
-.gu-area-n { background: var(--gu-n); color: #fff; padding: .05rem .5rem; font-size: 1.3rem; }
+.gu-area-n { background: var(--gu-no); color: #fff; padding: .05rem .5rem; font-size: 1.3rem; }
 html.contraste .gu-area-n { background: #000; }
 .gu-lista { display: grid; gap: .7rem; }
 @media (min-width: 760px) { .gu-lista { grid-template-columns: 1fr 1fr; } }
-.gu-ficha-tema { display: flex; gap: .9rem; align-items: flex-start; text-decoration: none; color: var(--texto); background: var(--tarjeta);
+.gu-ficha-tema { min-width: 0; overflow-wrap: anywhere; display: flex; gap: .9rem; align-items: flex-start; text-decoration: none; color: var(--texto); background: var(--tarjeta);
   border: 2px solid var(--borde); border-left: 8px solid var(--gu-n); border-radius: 14px; padding: .8rem .9rem; box-shadow: var(--sombra); }
 .gu-ficha-tema:hover, .gu-ficha-tema:focus-visible { border-color: var(--gu-n); }
 .gu-ficha-tema.hecho { border-left-color: #2e8b57; }
-.gu-n { font-size: 2.8rem; line-height: .9; color: var(--gu-n); min-width: 2.6rem; }
+.gu-n { font-size: 2.8rem; line-height: .9; color: var(--gu-no); min-width: 2.6rem; }
 html.contraste .gu-n { color: #000; }
 .gu-ft { display: grid; gap: .15rem; }
 .gu-ft strong { font-size: 1.05rem; }
@@ -42,7 +42,7 @@ html.contraste .gu-n { color: #000; }
 html.contraste .gu-estado { color: #000; }
 
 /* Cabecera de cada tema */
-.gu-heroe { display: grid; background: var(--gu-n); color: #fff; border-radius: var(--radio); overflow: hidden; }
+.gu-heroe { display: grid; background: var(--gu-no); color: #fff; border-radius: var(--radio); overflow: hidden; }
 html.contraste .gu-heroe { background: #000; }
 .gu-heroe-txt { padding: 1.2rem 1.3rem 1.3rem; }
 .gu-tema { margin: 0; font-size: 1.4rem; }
@@ -74,7 +74,7 @@ html.contraste .gu-trampa strong { color: #fff; text-decoration: underline; }
 .gu-trampa ul { padding-left: 1.2rem; margin: .3rem 0 0; }
 .gu-especial { background: var(--gu-b); color: #2b2b2b; border-radius: 6px; padding: .9rem 1rem; margin: 1.2rem 0; border-top: 5px solid var(--gu-c); }
 html.contraste .gu-especial { border: 3px solid #000; color: #000; }
-.gu-etq { display: inline-block; font-size: 1.2rem; background: var(--gu-n); color: #fff; padding: .05rem .55rem; margin: 0 0 .5rem; }
+.gu-etq { display: inline-block; font-size: 1.2rem; background: var(--gu-no); color: #fff; padding: .05rem .55rem; margin: 0 0 .5rem; }
 .gu-especial .gu-etq { background: var(--gu-c); }
 html.contraste .gu-etq { background: #000; }
 .gu-tit { font-size: 1.35rem; margin: 0 0 .3rem; }
@@ -82,11 +82,11 @@ html.contraste .gu-etq { background: #000; }
 .gu-caja.gu-naranja { background: var(--gu-no); }
 .gu-caja.gu-carbon { background: var(--gu-c); }
 .gu-punto { display: flex; gap: .8rem; align-items: flex-start; margin: .9rem 0; }
-.gu-num { font-size: 2.6rem; line-height: .85; color: var(--gu-n); min-width: 2.2rem; text-align: center; }
+.gu-num { font-size: 2.6rem; line-height: .85; color: var(--gu-no); min-width: 2.2rem; text-align: center; }
 html.contraste .gu-num { color: #000; }
 .gu-punto p { margin: 0; }
 .gu-cifra { margin: .5rem 0 1rem; }
-.gu-gran { display: block; font-size: 3.4rem; line-height: .9; color: var(--gu-n); }
+.gu-gran { display: block; font-size: 3.4rem; line-height: .9; color: var(--gu-no); }
 html.contraste .gu-gran { color: #000; }
 .gu-cifra p { margin: .1rem 0 0; }
 .gu-mini { display: inline-block; vertical-align: top; width: 100%; }
@@ -117,7 +117,7 @@ html.contraste .gu-tabla .gu-clave { color: #000; }
 html.contraste .gu-preguntas { border: 3px solid #000; }
 .gu-q { background: var(--tarjeta); border-radius: 12px; padding: .8rem .9rem; margin: .8rem 0; border: 2px solid var(--borde); }
 .gu-q > p { font-weight: 700; margin: 0 0 .5rem; }
-.gu-q .gu-qn { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--gu-n); color: #fff; font-size: .95rem; margin-right: .4rem; }
+.gu-q .gu-qn { display: inline-flex; align-items: center; justify-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--gu-no); color: #fff; font-size: .95rem; margin-right: .4rem; }
 html.contraste .gu-q .gu-qn { background: #000; }
 .gu-q .us-op { width: 100%; }
 .gu-porque { margin: .6rem 0 0; font-size: .95rem; }

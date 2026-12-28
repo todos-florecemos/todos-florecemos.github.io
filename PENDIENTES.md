@@ -1,5 +1,13 @@
 # Pendientes de Todos Florecemos
 
+## 0. Reglas nuevas de Firebase (2026-12-28)
+
+Copia otra vez **todo** `herramientas/firebase/reglas.json` en **Realtime Database → Reglas** y publica. Impiden que un celular siga avisando dónde está cuando la clase ya se acabó o cuando su código ya no existe. Estas reglas ya incluyen todas las anteriores (1a, 1a-bis, 1a-ter y 1a-quater): basta con pegarlas una vez.
+
+## 0b. Lo que necesita personas
+
+La lista está en `REVISIONES.md`: revisión de LSM, pruebas con alumnos y familias, y especialista en privacidad.
+
 ## 1. Conectar Firebase (para los códigos de alumno y el panel de la maestra)
 
 Sin esto el sitio funciona, pero los alumnos juegan sin código y el panel no abre. Es gratis (plan Spark).

@@ -158,7 +158,7 @@
     var rej = el("div", { class: "zac-memo js-memo" });
     function cierra() { abiertas.forEach(function (x) { x.cierra(); }); abiertas = []; }
     mezcla(cartas).forEach(function (ca, i) {
-      var vi = null, frente = el("span", { class: "zac-frente" }), nombre = "Carta " + (i + 1);
+      var vi = null, frente = el("span", { class: "zac-frente", "aria-hidden": "true" }), nombre = "Carta " + (i + 1);
       var b = el("button", { type: "button", class: "zac-carta", "aria-label": nombre + ", boca abajo" }, [el("span", { class: "zac-reverso", "aria-hidden": "true", texto: "🤟" }), frente]);
       if (ca.c === "video") {
         frente.classList.add("js-carta-video");

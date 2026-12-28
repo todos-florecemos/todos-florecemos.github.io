@@ -1,5 +1,26 @@
 # Tablero de comunicación: categorías con pictogramas [emoji, palabra, pictograma ARASAAC opcional].
+# «urgentes» siempre está a la vista: [emoji, palabra del botón, frase completa, pictograma opcional].
+urgentes:
+- ["🙋", "Ayuda", "Necesito ayuda", ayuda]
+- ["🚽", "Baño", "Necesito ir al baño", bano]
+- ["💧", "Agua", "Quiero agua", agua]
+- ["⏸️", "Pausa", "Necesito una pausa"]
+- ["🤕", "Me duele", "Me duele algo"]
+- ["✅", "Sí", "Sí", si]
+- ["❌", "No", "No", "no"]
 categorias:
+- id: basicas
+  titulo: Para armar frases
+  color: amarillo
+  items:
+  - ["🧑", "Yo", yo]
+  - ["💜", "Quiero"]
+  - ["👎", "No quiero"]
+  - ["➕", "Más"]
+  - ["🏁", "Terminar"]
+  - ["🔁", "Otra vez", otra-vez]
+  - ["👍", "Me gusta"]
+  - ["✋", "Alto", alto]
 - id: necesito
   titulo: Necesito
   color: rosa
@@ -165,6 +186,11 @@ categorias:
   - - 🛝
     - Patio
     - patio
+# Agendas ya armadas: se cargan de un toque y luego se cambian. Los pasos se llaman como en «agenda».
+plantillas:
+- [Día de escuela, [Llego a la escuela, Saludo, Trabajo en mi lugar, Recreo, Lonche, Leo, Recojo mis cosas, Me voy a casa]]
+- [Tarde en casa, [Lonche, Descanso, Leo, Pinto, Recojo mis cosas]]
+- [Terapia o consulta, [Baño, Tomo agua, Voy a terapia, Descanso, Me voy a casa]]
 # Agenda visual del día: actividades para armar la agenda [emoji, texto, pictograma ARASAAC opcional].
 agenda:
 - - 🚪
@@ -215,3 +241,4 @@ agenda:
 - - 🏠
   - Me voy a casa
   - ir-a-casa
+- ["🏥", "Voy a terapia", doctor]
