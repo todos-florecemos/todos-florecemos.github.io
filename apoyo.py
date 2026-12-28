@@ -253,7 +253,7 @@ def rubricas():
     cab = "".join(f'<th scope="col">{esc(n)}</th>' for n in rv["niveles"])
     revisa = (f'<section class="tarjeta" id="revisa"><h2>🔍 {esc(rv["titulo"])}</h2>'
               '<p>Toca en cada fila la casilla que describe tu examen o proyecto. Abajo verás por dónde empezar.</p>'
-              f'<div class="tabla-scroll"><table class="ru-tabla ru-revisa"><thead><tr><th scope="col">Criterio</th>{cab}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
+              f'<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="ru-tabla ru-revisa"><thead><tr><th scope="col">Criterio</th>{cab}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>'
               f'<p class="ru-resumen tarjeta amarillo" aria-live="polite" hidden></p><p class="suave">{esc(rv["uso"])}</p>'
               '<p class="botones"><button type="button" class="boton sec chico" data-ru-limpiar>↺ Empezar de nuevo</button></p></section>')
     modelos = []
@@ -262,13 +262,13 @@ def rubricas():
     for r in md["rubricas"]:
         fl = "".join(f'<tr><th scope="row">{esc(c["n"])}</th>{"".join(f'<td data-nivel="{esc(md["niveles"][i])}">{esc(d)}</td>' for i, d in enumerate(c["d"]))}</tr>' for c in r["criterios"])
         modelos.append(f'<details class="tarjeta necesidad" id="{r["id"]}"><summary><span aria-hidden="true">{r["emoji"]}</span> {esc(r["titulo"])}</summary>'
-                       f'<p class="suave">{esc(r["para"])}</p><div class="tabla-scroll"><table class="ru-tabla"><thead><tr><th scope="col">Criterio</th>{cabm}</tr></thead>'
+                       f'<p class="suave">{esc(r["para"])}</p><div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="ru-tabla"><thead><tr><th scope="col">Criterio</th>{cabm}</tr></thead>'
                        f'<tbody>{fl}</tbody></table></div><p class="tarjeta menta">💡 {esc(r["nota"])}</p></details>')
     pu = RU["puntual"]
     ej = pu["ejemplo"]
     filas_p = "".join(f'<tr><td></td><td>{esc(c)}</td><td></td></tr>' for c in ej["criterios"])
     puntual = (f'<section class="tarjeta"><h2>⭐ {esc(pu["titulo"])}</h2><p>{esc(pu["texto"])}</p>'
-               f'<p><strong>Meta:</strong> {esc(ej["meta"])}</p><div class="tabla-scroll"><table class="ru-tabla ru-punto"><thead><tr>'
+               f'<p><strong>Meta:</strong> {esc(ej["meta"])}</p><div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="ru-tabla ru-punto"><thead><tr>'
                '<th scope="col">😊 Ya lo hace muy bien</th><th scope="col">Lo que se espera</th><th scope="col">🌱 Lo que sigue</th></tr></thead>'
                f'<tbody>{filas_p}</tbody></table></div></section>')
     cuerpo = (B.cabeza("📏", "Rúbricas DUA", RU["intro"], "rosa")
@@ -393,7 +393,7 @@ def barreras():
         for g in BA["equivalencias"])
     equivalencias = ('<details class="tarjeta necesidad"><summary>🔄 ¿Y las otras clasificaciones?</summary>'
                      '<p>Si en un documento leíste «barreras pedagógicas» o «físicas», así se acomodan en esta propuesta. Es una guía para orientarte, no una tabla oficial.</p>'
-                     '<div class="tabla-scroll"><table class="ru-tabla bap-eq"><thead><tr><th scope="col">Documento</th><th scope="col">Lo llama</th><th scope="col">Aquí va en</th></tr></thead>'
+                     '<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="ru-tabla bap-eq"><thead><tr><th scope="col">Documento</th><th scope="col">Lo llama</th><th scope="col">Aquí va en</th></tr></thead>'
                      f'<tbody>{filas_eq}</tbody></table></div></details>')
 
     cuerpo = (B.cabeza("🚧", "Clasificar las barreras para el aprendizaje y la participación", BA["intro"], "durazno")

@@ -19,6 +19,14 @@ siempre:
   - "Da las instrucciones de una en una, dichas y escritas, y pide a un alumno que las repita con sus palabras."
   - "Si un alumno se equivoca, pregúntale cómo llegó a su respuesta antes de corregir."
 
+# «Antes de la clase»: lo que puede estorbar. Se imprime como lista para palomear.
+antes:
+  - "Entrar y moverse: ¿todos alcanzan el pizarrón, su mesa y el material?"
+  - "Entender: ¿la instrucción está dicha, escrita y con un ejemplo o dibujo?"
+  - "Participar: ¿hay otra forma de responder además de escribir o hablar frente al grupo?"
+  - "Estar a gusto: ¿hay ruido, prisa o tiempos largos sentados? ¿Dónde se puede hacer una pausa?"
+registro: ["Lo hizo solo", "Lo hizo con apoyo (¿cuál?)", "Todavía no", "No hubo oportunidad de verlo"]
+
 sin_internet: "Si no hay señal, abre antes los juegos en tu celular (quedan guardados) o lleva la ficha impresa. Las actividades de inicio y cierre funcionan solo con pizarrón."
 
 temas:

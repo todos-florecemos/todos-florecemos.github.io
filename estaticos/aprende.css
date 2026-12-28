@@ -275,3 +275,9 @@ html[data-ap="preescolar"] .ap-op { font-size: 1.25rem; text-align: center; }
   .js-dibujos .ap-op { flex-direction: column; gap: .2rem; font-size: 1.1rem; }
 }
 .js-grande .sena-lento { justify-content: center; }
+
+html.letra-enorme .zac-memo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zac-carta { min-width: 0; }
+#t-tol { min-height: 44px; }
+.zac-frente { transition: transform .35s, visibility .35s; }
+.zac-carta:not(.abierta):not(.hecha) .zac-frente { visibility: hidden; }

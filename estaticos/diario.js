@@ -7,7 +7,8 @@
     escuela: ["📚", "Escuela"], convive: ["🤝", "Convivencia"], cuerpo: ["🏃", "Cuerpo y movimiento"] };
   var FESTEJO = ["⭐", "🎉", "💪", "🌷", "🏆", "😊"];
   function lee() { try { return JSON.parse(localStorage.getItem(CLAVE) || "[]"); } catch (e) { return []; } }
-  function guarda(l) { localStorage.setItem(CLAVE, JSON.stringify(l)); }
+  // Devuelve false si el aparato ya no tiene espacio: así no se da por guardado algo que se perdió.
+  function guarda(l) { try { localStorage.setItem(CLAVE, JSON.stringify(l)); return true; } catch (e) { return false; } }
   function el(tag, attrs, hijos) {
     var n = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
@@ -42,7 +43,8 @@
     raiz.appendChild(el("form", { class: "tarjeta formulario", onsubmit: function (ev) {
       ev.preventDefault();
       var x = txt.value.trim(); if (!x) { txt.focus(); return; }
-      var l = lee(); l.push({ t: Date.now(), f: fecha.value || hoy(), a: area, x: x, e: festejo }); guarda(l);
+      var l = lee(); l.push({ t: Date.now(), f: fecha.value || hoy(), a: area, x: x, e: festejo });
+      if (!guarda(l)) { document.getElementById("d-ok").textContent = "No se guardó: este aparato ya no tiene espacio. Descargue su copia y borre algo antes de intentarlo otra vez."; return; }
       pinta(); var m = document.getElementById("d-ok"); if (m) m.textContent = "¡Guardado! " + festejo;
     } }, [
       el("h2", { texto: "✍️ Anotar un logro" }),

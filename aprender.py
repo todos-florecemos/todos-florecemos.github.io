@@ -132,10 +132,10 @@ def trazar():
 
 def mates():
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Material">
-  <button type="button" role="tab" data-m="bloques" aria-pressed="true">🟦 Bloques</button>
-  <button type="button" role="tab" data-m="regletas" aria-pressed="false">📏 Regletas</button>
-  <button type="button" role="tab" data-m="tienda" aria-pressed="false">🛒 La tiendita</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Material">
+  <button type="button" data-m="bloques" aria-pressed="true">🟦 Bloques</button>
+  <button type="button" data-m="regletas" aria-pressed="false">📏 Regletas</button>
+  <button type="button" data-m="tienda" aria-pressed="false">🛒 La tiendita</button>
 </div>
 <section class="tarjeta ap-mates" id="mates" aria-live="polite"></section>"""
               + maestros("<ul><li><strong>Bloques.</strong> Preescolar cuenta cubitos hasta 10. Primaria forma números hasta 999 con unidades, decenas y centenas y hace sumas. "
@@ -149,10 +149,10 @@ def mates():
 
 def tiempo(lsm):
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Sección">
-  <button type="button" role="tab" data-s="reloj" aria-pressed="true">🕒 El reloj</button>
-  <button type="button" role="tab" data-s="calendario" aria-pressed="false">📅 El calendario</button>
-  <button type="button" role="tab" data-s="dia" aria-pressed="false">🌞 Mi día</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Sección">
+  <button type="button" data-s="reloj" aria-pressed="true">🕒 El reloj</button>
+  <button type="button" data-s="calendario" aria-pressed="false">📅 El calendario</button>
+  <button type="button" data-s="dia" aria-pressed="false">🌞 Mi día</button>
 </div>
 <section class="tarjeta ap-tiempo" id="tiempo" aria-live="polite"></section>"""
               + maestros("<ul><li>Preescolar: horas en punto, momentos del día, qué día sigue y el orden de la rutina con dibujos.</li>"
@@ -166,10 +166,10 @@ def tiempo(lsm):
 
 def zacatecas(datos):
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Juego">
-  <button type="button" role="tab" data-z="memorama" aria-pressed="true">🃏 Memorama</button>
-  <button type="button" role="tab" data-z="rompecabezas" aria-pressed="false">🧩 Rompecabezas</button>
-  <button type="button" role="tab" data-z="conoce" aria-pressed="false">📖 Conoce Zacatecas</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Juego">
+  <button type="button" data-z="memorama" aria-pressed="true">🃏 Memorama</button>
+  <button type="button" data-z="rompecabezas" aria-pressed="false">🧩 Rompecabezas</button>
+  <button type="button" data-z="conoce" aria-pressed="false">📖 Conoce Zacatecas</button>
 </div>
 <section class="tarjeta ap-zac" id="zac" aria-live="polite"></section>"""
               + maestros("<ul><li>Memorama: en preescolar se juntan dibujos iguales; en primaria, el dibujo con su nombre; "
@@ -182,9 +182,9 @@ def zacatecas(datos):
 
 def cuerpo_pag():
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Sección">
-  <button type="button" role="tab" data-c="cuerpo" aria-pressed="true">🧍 Mi cuerpo</button>
-  <button type="button" role="tab" data-c="emociones" aria-pressed="false">😊 Mis emociones</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Sección">
+  <button type="button" data-c="cuerpo" aria-pressed="true">🧍 Mi cuerpo</button>
+  <button type="button" data-c="emociones" aria-pressed="false">😊 Mis emociones</button>
 </div>
 <section class="tarjeta ap-cuerpo" id="cuerpo" aria-live="polite"></section>"""
               + maestros("<ul><li>Preescolar: partes externas del cuerpo y seis emociones básicas.</li>"
@@ -209,12 +209,12 @@ def ciencia(datos):
 
 def musica(datos):
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Sección">
-  <button type="button" role="tab" data-mu="ritmo" aria-pressed="true">👏 Eco de ritmos</button>
-  <button type="button" role="tab" data-mu="crea" aria-pressed="false">🥁 Crea tu ritmo</button>
-  <button type="button" role="tab" data-mu="xilo" aria-pressed="false">🎹 Xilófono</button>
-  <button type="button" role="tab" data-mu="escucha" aria-pressed="false">👂 Escucha y adivina</button>
-  <button type="button" role="tab" data-mu="canciones" aria-pressed="false">🤟 Canciones con señas</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Sección">
+  <button type="button" data-mu="ritmo" aria-pressed="true">👏 Eco de ritmos</button>
+  <button type="button" data-mu="crea" aria-pressed="false">🥁 Crea tu ritmo</button>
+  <button type="button" data-mu="xilo" aria-pressed="false">🎹 Xilófono</button>
+  <button type="button" data-mu="escucha" aria-pressed="false">👂 Escucha y adivina</button>
+  <button type="button" data-mu="canciones" aria-pressed="false">🤟 Canciones con señas</button>
 </div>
 <section class="tarjeta ap-musica" id="musica" aria-live="polite"></section>
 <p class="suave centro">Los sonidos se hacen en el celular: no gastan datos. Cada golpe también se ve en la pantalla y vibra si el celular puede.</p>"""
@@ -237,9 +237,9 @@ def juegos_senas():
     datos = {"senas": [{"v": v, "p": p, **(d["senas"].get(v) or {})} for v, p in con_video.items()],
              "parecidas": d["parecidas"], "chocan": d["chocan"], "frases": d["frases"]}
     cuerpo = (selector_nivel() + """
-<div class="chips-filtro ap-pestanas" role="tablist" aria-label="Juego">
-  <button type="button" role="tab" data-js="adivina" aria-pressed="true">🔍 Adivina la seña</button>
-  <button type="button" role="tab" data-js="memorama" aria-pressed="false">🃏 Memorama</button>
+<div class="chips-filtro ap-pestanas" role="group" aria-label="Juego">
+  <button type="button" data-js="adivina" aria-pressed="true">🔍 Adivina la seña</button>
+  <button type="button" data-js="memorama" aria-pressed="false">🃏 Memorama</button>
 </div>
 <section class="tarjeta" id="juego-senas"></section>
 <p class="suave centro">¿Quieres repasar antes? Mira las señas de <a href="lsm-1.html">saludos y cortesía</a>, de <a href="lsm-2.html">personas y pronombres</a> y de <a href="lsm-3.html">la escuela</a>.</p>"""

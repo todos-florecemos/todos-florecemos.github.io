@@ -96,6 +96,7 @@
     var acciones = el("div", { class: "botones centro no-imprimir pl-acciones" }, [
       el("button", { type: "button", class: "boton", id: "pl-imprimir", texto: "🖨️ Imprimir" }),
       el("button", { type: "button", class: "boton sec", id: "pl-editar", "aria-pressed": "false", texto: "✏️ Editar" }),
+      el("button", { type: "button", class: "boton sec", id: "pl-word", texto: "📝 Bajar en Word" }),
       el("button", { type: "button", class: "boton sec", id: "pl-copiar", texto: "📋 Copiar texto" }),
       el("button", { type: "button", class: "boton sec", id: "pl-compartir", texto: "🔗 Compartir" })
     ]);
@@ -128,12 +129,14 @@
         el("p", { class: "pl-datos" }, [el("span", { texto: "Grupo: ______" }), el("span", { texto: "Fecha: ______" })])
       ]),
       el("p", { class: "pl-proposito" }, [el("strong", { texto: "🎯 Propósito: " }), x.p]),
+      bloque("🚧", "Antes de la clase: ¿qué puede estorbar?", 0, [el("ul", { class: "pl-palomea" }, D.antes.map(function (q) { return el("li", { texto: "☐ " + q }); }))]),
       el("div", { class: "pl-momentos" }, [
         bloque("🌅", "Inicio", s.tm[0], [el("p", { texto: s.inicio }), otra("i")], "amarillo"),
         bloque("🛠️", "Desarrollo", s.tm[1], [lista(s.ps.d, true)].concat(s.ps.extra ? [el("p", { class: "suave", texto: "Si te sobra tiempo: " + s.ps.extra })] : []), "cielo"),
         bloque("🌙", "Cierre", s.tm[2], [el("p", { texto: s.cierre }), otra("c")], "lavanda")
       ]),
       el("p", { class: "pl-evidencia" }, [el("strong", { texto: "✅ ¿Cómo sé que lo lograron? " }), x.ev]),
+      el("p", { class: "pl-registro" }, [el("strong", { texto: "Para anotar cómo le fue a cada quien: " }), D.registro.join(" · ") + "."]),
       recursos.length ? bloque("🧰", "Recursos", 0, [el("div", { class: "pl-rec-rejilla" }, recursos)]) : null,
       bloque("🧩", "Para que todos participen (DUA)", 0, [dua]),
       est.nec.length ? bloque("🤲", "Ajustes para tu grupo", 0, est.nec.map(function (k) {
@@ -156,12 +159,13 @@
     L.push("PLANEACIÓN: " + t.t.toUpperCase());
     L.push(niv[2] + " · " + est.m + " min · " + s.campo[1]);
     L.push("", "Propósito: " + x.p, "");
+    L.push("ANTES DE LA CLASE: ¿QUÉ PUEDE ESTORBAR?"); D.antes.forEach(function (q) { L.push("- " + q); }); L.push("");
     L.push("INICIO (" + s.tm[0] + " min)", s.inicio, "");
     L.push("DESARROLLO (" + s.tm[1] + " min)");
     s.ps.d.forEach(function (p, i) { L.push((i + 1) + ". " + p); });
     if (s.ps.extra) L.push("Si te sobra tiempo: " + s.ps.extra);
     L.push("", "CIERRE (" + s.tm[2] + " min)", s.cierre, "");
-    L.push("Evidencia: " + x.ev, "");
+    L.push("Evidencia: " + x.ev, "Para anotar: " + D.registro.join(" · "), "");
     var base = location.href.replace(/[^/]*$/, "");
     if (x.j.length) { L.push("Juegos:"); x.j.forEach(function (g) { L.push("- " + g.t + ": " + base + "juegos.html#jugar/" + g.id + "/solo"); }); }
     if (x.f.length) { L.push("Fichas:"); x.f.forEach(function (f) { L.push("- " + f.t + ": " + base + f.u); }); }
@@ -204,6 +208,8 @@
       document.body.classList.add("imprime-plan");
       window.print();
       setTimeout(function () { document.body.classList.remove("imprime-plan"); }, 500);
+    } else if (b.id === "pl-word") {
+      word();
     } else if (b.id === "pl-editar") {
       var h = document.getElementById("pl-hoja"), on = !h.isContentEditable;
       h.contentEditable = on ? "true" : "false";
@@ -222,6 +228,18 @@
     }
   });
   raiz.addEventListener("input", function () { var h = document.getElementById("pl-hoja"); if (h) h.dataset.editada = "1"; });
+  // Word abre HTML con extensión .doc y deja editarlo.
+  function word() {
+    var c = document.getElementById("pl-hoja").cloneNode(true);
+    c.querySelectorAll(".no-imprimir").forEach(function (n) { n.remove(); });
+    c.querySelectorAll("img.tw").forEach(function (i) { i.replaceWith(i.alt || ""); });
+    c.querySelectorAll("a").forEach(function (a) { a.setAttribute("href", a.href); });
+    var h = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21.59cm 27.94cm;margin:2cm}body{font-family:Arial,sans-serif;font-size:11pt}h2{font-size:18pt}h3{font-size:14pt}h4{font-size:11.5pt}</style></head><body>' + c.innerHTML + "</body></html>";
+    var a = el("a", { href: URL.createObjectURL(new Blob(["\ufeff" + h], { type: "application/msword" })), download: "planeacion-" + est.t + "-" + est.n + ".doc" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    avisar("Listo. Ábrelo en Word o en LibreOffice para cambiarlo.");
+  }
   function confirmarPerder() {
     var h = document.getElementById("pl-hoja");
     return !(h && h.dataset.editada) || window.confirm("Se perderán los cambios que escribiste. ¿Seguir?");

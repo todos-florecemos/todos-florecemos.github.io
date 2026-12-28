@@ -25,6 +25,8 @@ El **nombre** del alumno es opcional y se guarda **solo en tu celular o computad
 
 En la ficha del alumno toca **🖨️ Tarjeta con su código**. Se abre una hoja con 4 tarjetas para imprimir y recortar. El alumno entra a **Actividades**, escribe su código una vez y su celular lo recuerda.
 
+Si se pierde la tarjeta o alguien más conoce el código, abre la ficha del alumno y toca **🔑 Cambiar su código**. El anterior deja de servir y no se pierde nada.
+
 ## 3. Asignar tareas
 
 En la ficha del alumno, en **📌 Tareas asignadas**, elige una actividad y dónde la debe hacer:

@@ -47,18 +47,12 @@
     { id: "cinco", emoji: "🌷", nombre: "Jardín creciendo", texto: "Terminó 5 actividades." },
     { id: "veinte", emoji: "🌳", nombre: "Gran jardín", texto: "Terminó 20 actividades." },
     { id: "perfecto", emoji: "⭐", nombre: "Tres estrellas", texto: "Sacó 3 estrellas en una actividad." },
-    { id: "racha3", emoji: "🔥", nombre: "Tres días seguidos", texto: "Jugó 3 días seguidos." },
+    { id: "racha3", emoji: "🔥", nombre: "Tres días de juego", texto: "Jugó en 3 días distintos." },
     { id: "familia", emoji: "🏡", nombre: "Equipo familiar", texto: "Hizo una misión con su familia." },
     { id: "explorador", emoji: "🧭", nombre: "Explorador", texto: "Probó 5 tipos de juego distintos." },
     { id: "persistente", emoji: "💪", nombre: "No me rindo", texto: "Repitió una actividad para mejorar." }
   ];
   function tuTexto(t) { return t.replace("Terminó", "Terminaste").replace("Sacó", "Sacaste").replace("Jugó", "Jugaste").replace("Hizo", "Hiciste").replace("Probó", "Probaste").replace("Repitió", "Repetiste").replace("su ", "tu "); }
-  function racha(dias) {
-    var set = {}; (dias || []).forEach(function (d) { set[d] = 1; });
-    var n = 0, d = new Date();
-    while (set[d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")]) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  }
   function insigniasDe(regs) {
     var r = regs.slice().sort(function (x, y) { return x.t - y.t; });
     var g = {}, tipos = {}, mejor = {}, dias = {}, n = 0;
@@ -75,7 +69,7 @@
       if (mejor[x.a] && (x.s || 0) > mejor[x.a]) gana("persistente");
       mejor[x.a] = Math.max(mejor[x.a] || 0, x.s || 0);
       dias[dia(x.t)] = 1;
-      if (dias[dia(x.t - 86400000)] && dias[dia(x.t - 2 * 86400000)]) gana("racha3");
+      if (Object.keys(dias).length >= 3) gana("racha3");
     });
     return g;
   }
@@ -166,7 +160,7 @@
       jar.appendChild(el("div", { class: "stats" }, [
         el("div", { class: "tarjeta rosa" }, [el("strong", { texto: String(flores) }), el("small", { texto: "flores" })]),
         el("div", { class: "tarjeta amarillo" }, [el("strong", { texto: String(est) }), el("small", { texto: "estrellas" })]),
-        el("div", { class: "tarjeta durazno" }, [el("strong", { texto: String(racha(p.dias)) }), el("small", { texto: "días seguidos" })])]));
+        el("div", { class: "tarjeta durazno" }, [el("strong", { texto: String((p.dias || []).length) }), el("small", { texto: (p.dias || []).length === 1 ? "día de juego" : "días de juego" })])]));
       var j = el("div", { class: "jardin", "aria-label": "Tu jardín tiene " + flores + " flores" });
       if (!flores) j.appendChild(el("p", { texto: "Tu jardín espera su primera flor. ¡Termina una actividad para sembrarla!" }));
       p.hechas.slice(0, 40).reverse().forEach(function (h, k) { j.appendChild(el("span", { class: "flor", texto: florDe(h.s, k) })); });
@@ -190,6 +184,7 @@
       // Código y ajustes
       var cod = el("section", { class: "tarjeta" }, [el("h2", { texto: "🔑 Mi código" })]);
       if (alumno) {
+        if (alumno.viejo) cod.appendChild(el("p", { role: "alert" }, ["Tu maestra cambió tu código. Escribe el nuevo en ", el("a", { href: "actividades.html", texto: "Mis actividades" }), " y tu jardín se queda igual."]));
         cod.appendChild(el("p", {}, ["Entraste con tu código ", el("strong", { class: "codigo-chico", "data-privado": "", texto: alumno.c }), ". Así tu maestra ve tu avance."]));
         if (perfil && perfil.nivel && H.niveles[perfil.nivel]) cod.appendChild(el("p", { class: "suave", texto: "Nivel: " + H.niveles[perfil.nivel] }));
         cod.appendChild(dosToques(el("button", { type: "button", class: "boton sec chico" }, ["🚪 Salir de este código"]), "Toca otra vez para salir", function () { N.alumno.salir(); alumno = null; pinta(); }));
@@ -337,6 +332,12 @@
           r14.n < rAntes.n ? "Practicó menos que en las dos semanas anteriores (" + rAntes.n + ")." :
           "Practicó lo mismo que en las dos semanas anteriores.";
         if (comp) zona.appendChild(el("p", { class: "suave", texto: comp }));
+
+        zona.appendChild(el("details", { class: "tarjeta plegable" }, [el("summary", { texto: "¿Qué dicen y qué no dicen estos números?" }), el("ul", {}, [
+          el("li", { texto: "Cuentan lo que terminó en este sitio con su código. No cuentan lo que hace en la libreta, en casa o jugando sin código." }),
+          el("li", { texto: "Pocos días o pocos aciertos no quieren decir que no aprende. Puede haber cambiado de tema, estar cansado o no tener internet." }),
+          el("li", { texto: "No son una calificación ni un diagnóstico, y no sirven para compararlo con otros niños." }),
+          el("li", { texto: "Si algo le preocupa, pregúntele a la maestra qué ha visto en clase." })])]));
 
         // Avance por semana (8 semanas)
         var sem = [], max = 1;

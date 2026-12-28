@@ -200,14 +200,17 @@ REGLAS = {
         },
     },
 
-    # clase-estado/<C>: dónde está el alumno. Lo escribe él mientras hay clase;
-    # solo la maestra lo lee.
+    # clase-estado/<C>: dónde está el alumno. Lo escribe él solo mientras la clase
+    # no ha llegado a su hora de fin (h) y puede borrarlo; solo la maestra lo lee.
     "clase-estado": {
         ".read": ADMIN,
         "$c": {
             ".write": y(CON_SESION, entre_parentesis(o(
                 ES_ADMIN,
-                y(existe("clase-ir", "$c"), ALUMNO_EXISTE),
+                y(ALUMNO_EXISTE, entre_parentesis(o(
+                    "!newData.exists()",
+                    "root.child('clase-ir').child($c).child('h').val() > now",
+                ))),
             ))),
             ".validate": o_borrar(y(
                 tiene("p", "t", "v"),

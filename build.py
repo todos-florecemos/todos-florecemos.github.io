@@ -121,7 +121,7 @@ HUBS = {
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
+         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "creditos.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
          "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html", "usicamm.html": "docentes.html"}
 # «¿Quién eres?»: a qué perfil le sirve cada entrada. Lo que no está aquí lo ven todos.
 PERFIL_DE = {"alumnos.html": "alumno", "familias.html": "familia", "docentes.html": "maestra",
@@ -162,6 +162,8 @@ NIVELES = {"preescolar": "Preescolar", "primaria": "Primaria", "secundaria": "Se
            "familias": "Familias", "maestros": "Maestros", "todos": "Todos"}
 TIPOS_MATERIAL = {"ficha": "Ficha", "cuadernillo": "Cuadernillo", "guia": "Guía",
                   "juego-imprimible": "Juego para imprimir", "lista": "Lista de cotejo", "formato": "Formato"}
+# Lo rehace herramientas/material/datos.py cada vez que cambia un PDF.
+MATERIAL_DATOS = json.loads((CONTENIDO / "material-datos.json").read_text(encoding="utf-8"))
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
          "octubre", "noviembre", "diciembre"]
 
@@ -230,6 +232,7 @@ PANEL_ACC = """
   <button type="button" class="opcion" data-opcion="contraste">🌓 Alto contraste</button>
   <button type="button" class="opcion" data-opcion="facil">🔤 Letra fácil de leer</button>
   <button type="button" class="opcion" data-opcion="calma">🍃 Sin movimiento</button>
+  <button type="button" class="opcion" data-opcion="silencio">🔕 Sin efectos de sonido</button>
   <button type="button" class="opcion" id="acc-leer" aria-pressed="false">🔊 Escuchar esta página</button>
   <button type="button" class="opcion" id="acc-reiniciar">↩️ Volver a como estaba</button>
 </div>
@@ -377,7 +380,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     <div class="contenedor pie-abajo">
       <p>© {date.today().year} {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}</p>
       <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
-      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA.</p>
+      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA. <a href="creditos.html">Fuentes y licencias</a></p>
     </div>
   </div>
 </footer>
@@ -550,6 +553,7 @@ def portada():
     <div><p class="movil-hola-t" id="lluvi-hola">¡Hola! Soy Lluvi</p><p id="lluvi-hola-sub">¿Qué quieres hacer hoy?</p>
     <p class="lluvi-sena" hidden>🤟 La seña de hoy: <a id="lluvi-sena-a" href="lsm.html"></a></p></div>
   </section>
+  {atajos()}
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
   <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>👥 Cambiar quién soy</button></p>
@@ -586,8 +590,13 @@ def portada():
 
 def buzon():
     temas = [("tareas", "📝 Tareas"), ("aprendizaje", "📚 Cómo aprende"), ("conducta", "🙂 Conducta o emociones"),
-             ("salud", "🩺 Salud o terapias"), ("otro", "💬 Otra cosa")]
-    cuerpo = (cabeza("📬", "Buzón de dudas", "Pregunte lo que quiera. Solo la maestra lee estos mensajes.", "amarillo")
+             ("salud", "🩺 Salud o terapias"), ("sitio", "🛠️ Algo del sitio no funciona"), ("otro", "💬 Otra cosa")]
+    cuerpo = (cabeza("📬", "Buzón de dudas", "Un espacio privado para escribirle a la maestra.", "amarillo")
+              + '<section class="tarjeta cielo"><h2>Antes de escribir</h2><ul>'
+              '<li><strong>Quién lo lee:</strong> la maestra y la persona que da soporte técnico al sitio. Nadie más.</li>'
+              '<li><strong>Cuándo le responde:</strong> cuando pueda, en persona o por el medio que usen en la escuela. Aquí no llega la respuesta.</li>'
+              '<li><strong>Qué no escribir:</strong> nombres completos, diagnósticos, direcciones ni teléfonos.</li>'
+              '<li><strong>Si es urgente:</strong> no use el buzón. Llame a la escuela. En una emergencia, marque al 911.</li></ul></section>'
               + '<form id="buzon-form" class="tarjeta formulario" novalidate>'
               + '<label for="tema">¿Sobre qué es su duda?</label><select id="tema" name="tema">'
               + "".join(f'<option value="{k}">{t}</option>' for k, t in temas) + '</select>'
@@ -595,9 +604,9 @@ def buzon():
               + '<textarea id="mensaje" name="mensaje" rows="5" maxlength="800" required></textarea>'
               + '<label for="contacto">¿Cómo le respondo? <span class="suave">(opcional)</span></label>'
               + '<input id="contacto" name="contacto" type="text" maxlength="80" autocomplete="off" placeholder="Ej. código del alumno o su grupo">'
-              + '<small class="suave">No escriba diagnósticos, direcciones ni teléfonos aquí. Si hace falta, la maestra le buscará en la escuela.</small>'
+              + '<small class="suave">Con el código o el grupo basta para que la maestra sepa a quién buscar.</small>'
               + '<button class="boton" type="submit">Enviar</button><p id="buzon-estado" role="status" aria-live="polite"></p></form>'
-              + '<p class="suave">Si es urgente, avise directamente en la escuela.</p>')
+              + '<p class="suave">Puede pedir que se borre su mensaje. Más detalles en el <a href="privacidad.html">aviso de privacidad</a>.</p>')
     return pagina("buzon.html", "Buzón de dudas", cuerpo, "Buzón privado para que las familias envíen dudas a la maestra.",
                   scripts=datos_js() + scripts_nube("buzon.js"))
 
@@ -655,12 +664,14 @@ def lsm_hub():
         f'<a class="seccion {u["color"]}" href="lsm-{u["n"]}.html" data-lsm-u="{u["n"]}" data-lsm-tot="{len(u["senas"])}">'
         f'<span class="emoji" aria-hidden="true">{u["emoji"]}</span><strong>{u["n"]}. {esc(u["titulo"])}</strong>'
         f'<small>{len(u["senas"])} señas</small><span class="lsm-avance pastilla" hidden></span></a>' for u in LSM["unidades"])
-    letras = "".join(f'<a class="lsm-letra" href="{u}" target="_blank" rel="noopener" aria-label="Video de la letra {esc(l)}">{esc(l)}</a>' for l, u in LSM["letras"])
+    letras = "".join(f'<a class="lsm-letra" href="{u}" target="_blank" rel="noopener" ><span class="sr">Video de la letra </span>{esc(l)}<span class="sr"> (se abre en ABC Señas)</span></a>' for l, u in LSM["letras"])
     cultura = "".join(f'<li><span aria-hidden="true">{e}</span> <strong>{esc(t)}.</strong> {esc(x)}</li>' for e, t, x in LSM["cultura"])
     pasos = "".join(f'<li><span aria-hidden="true">{e}</span><small>{esc(t)}</small></li>' for e, t in LSM["pasos"])
     letras_js = json.dumps({l.lower(): u for l, u in LSM["letras"]}, ensure_ascii=False)
     palabras_js = json.dumps(LSM["deletreo"], ensure_ascii=False)
-    cuerpo = (cabeza("🤟", "Manos que hablan", "Aprende Lengua de Señas Mexicana con videos, unidad por unidad.", "lavanda")
+    cuerpo = (cabeza("🤟", "Manos que hablan", "Un primer acercamiento a la Lengua de Señas Mexicana, con videos y unidad por unidad.", "lavanda")
+              + '<p class="tarjeta lavanda">🧏 <strong>Hasta dónde llega:</strong> aquí se aprende vocabulario básico para saludar y convivir. No forma intérpretes ni sustituye un curso con una persona Sorda. '
+              'Las señas pueden cambiar de una región a otra. Los videos con el botón ▶️ se abren en ABC Señas, que es otra página.</p>'
               + sena_del_dia()
               + f'<h2>¿Cómo se aprende?</h2><ol class="pictos">{pasos}</ol>'
               + f'<h2>Unidades</h2><div class="rejilla">{unidades}</div>'
@@ -688,7 +699,7 @@ def lsm_unidad(u):
     senas = "".join(
         f'<li class="sena{" con-video" if x.get("v") else ""}"><strong>{esc(x["p"])}</strong>'
         + (video_sena(x) if x.get("v") else
-           f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener" aria-label="{"Ver video de" if x.get("u") else "Buscar la seña"} {esc(x["p"])} (se abre en otra pestaña)">▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}</a>')
+           f'<a class="boton sec chico" href="{esc(lsm_url(u, x))}" target="_blank" rel="noopener" >▶️ {"Ver video" if x.get("u") else "Buscar en la categoría"}<span class="sr">: {esc(x["p"])} (se abre en otra pestaña)</span></a>')
         + f'<label class="check"><input type="checkbox" data-lsm="{n}:{i}"> Ya la aprendí</label></li>'
         for i, x in enumerate(u["senas"]))
     cats = "".join(f'<a class="boton sec chico" href="{esc(c["u"])}" target="_blank" rel="noopener">📂 {esc(c["n"])}</a>' for c in u["cats"])
@@ -705,7 +716,7 @@ def lsm_unidad(u):
               + (f'<details class="tarjeta plegable"><summary>💬 Frases para practicar</summary><p class="suave">Cada palabra en mayúsculas es una seña.</p><ul class="frases">{frases}</ul></details>' if frases else "")
               + (f'<details class="tarjeta plegable"><summary>✅ ¿Qué aprendí?</summary><ul class="lista-check">{aprendi}</ul></details>' if aprendi else "")
               + '<section class="tarjeta amarillo lsm-certificado" hidden><h2>🏅 ¡Terminaste la unidad!</h2>'
-              '<p>Ya puedes descargar tu certificado. Tu nombre solo se escribe en el certificado: no se guarda en internet.</p>'
+              '<p>Ya puedes descargar tu certificado. Reconoce que terminaste la unidad, no acredita un nivel de LSM. Tu nombre solo se escribe en la hoja: no se guarda en internet.</p>'
               '<label for="cert-nombre">Tu nombre</label><input id="cert-nombre" type="text" maxlength="40" autocomplete="off">'
               '<button type="button" class="boton" id="cert-boton">🖨️ Ver e imprimir mi certificado</button></section>'
               + nav)
@@ -738,7 +749,7 @@ def leo_hub():
     grupos = ""
     for tipo, nombre in LEO_GRUPOS:
         tarj = "".join(f'<a class="leo-letra v-{l["id"] if tipo == "vocal" else ""}" href="leo-{l["id"]}.html" data-leo-id="{l["id"]}" '
-                       f'aria-label="{esc(l["titulo"])}">{esc(letra_grande(l))}</a>' for l in lec if l["tipo"] == tipo)
+                       f'>{esc(letra_grande(l))}<span class="sr">: {esc(l["titulo"])}</span></a>' for l in lec if l["tipo"] == tipo)
         grupos += f'<h3>{nombre}</h3><div class="leo-letras">{tarj}</div>'
     dibujos = [d for l in lec for d in l["dibujos"] if d[0]]
     datos = json.dumps({"silabas": LEO["silabas_juego"], "rimas": LEO["rimas"], "dibujos": dibujos}, ensure_ascii=False).replace("</", "<\\/")
@@ -806,8 +817,29 @@ def leo_leccion(i, l):
                   scripts=datos_js() + scripts_nube("certificado.js", "leo.js"))
 
 
+def ahora_mismo():
+    """Lo que un alumno puede necesitar ya, antes que cualquier juego."""
+    return ('<nav class="ahora" aria-label="Lo que necesito ahora">'
+            '<a class="ahora-a rosa" href="comunicacion.html#necesito"><span aria-hidden="true">🙋</span>Pedir ayuda</a>'
+            '<a class="ahora-a menta" href="calma.html"><span aria-hidden="true">⏸️</span>Una pausa</a>'
+            '<a class="ahora-a cielo" href="comunicacion.html#agenda"><span aria-hidden="true">🗓️</span>Mi agenda</a></nav>')
+
+
+# Portada: tres caminos cortos según «¿Quién eres?». Solo salen cuando ya eligió.
+ATAJOS = {"alumno": ("🧒", "Mi día", [("actividades.html", "⭐", "Ver mi tarea"), ("comunicacion.html#necesito", "🙋", "Pedir ayuda"), ("calma.html", "🍃", "Hacer una pausa")]),
+          "familia": ("🏡", "Para empezar en casa", [("familias.html#empezar", "🌱", "Primeros pasos"), ("control-parental.html", "👨‍👩‍👧", "Ver cómo va"), ("buzon.html", "📬", "Escribir a la maestra")]),
+          "maestra": ("👩‍🏫", "Mi clase", [("panel.html", "🔐", "Abrir el panel"), ("planear.html", "⚡", "Planear una sesión"), ("caja.html", "🧰", "Buscar un ajuste")])}
+
+
+def atajos():
+    return "".join(
+        f'<nav class="atajos" data-perfil="{k}" aria-label="{esc(t)}"><h2><span aria-hidden="true">{e}</span> {esc(t)}</h2><div>'
+        + "".join(f'<a href="{h}"><span aria-hidden="true">{i}</span>{esc(n)}</a>' for h, i, n in xs) + '</div></nav>'
+        for k, (e, t, xs) in ATAJOS.items())
+
+
 def alumnos():
-    cuerpo = (cabeza("🧒", "Para alumnos", "Elige qué quieres hacer.", "rosa") + puertas("alumnos.html") + juego_del_dia())
+    cuerpo = (cabeza("🧒", "Para alumnos", "Elige qué quieres hacer.", "rosa") + ahora_mismo() + puertas("alumnos.html") + juego_del_dia())
     return pagina("alumnos.html", "Para alumnos", cuerpo, "Juegos, cuentos, rincón de calma y actividades para alumnas y alumnos.")
 
 
@@ -933,6 +965,8 @@ def calma():
              "🤗 Pido un abrazo", "🎧 Me tapo los oídos", "🚶 Camino despacio", "🪟 Miro por la ventana", "🗣️ Digo cómo me siento"]
     cuerpo = f"""{cabeza("🍃", "Rincón de calma", "Para cuando el cuerpo está inquieto, enojado o nervioso. Elige lo que te ayude.", "menta")}
 <div id="rincon-calma">
+<p class="tarjeta amarillo">🌷 <strong>Tú decides.</strong> Puedes usar una sola cosa, cambiarla o irte cuando quieras. No tienes que terminar ni explicar nada.</p>
+<details class="tarjeta plegable"><summary>Para la persona adulta que acompaña</summary><p>Este rincón es un apoyo, nunca un castigo ni una condición para volver a la actividad. Ofrézcalo y acepte un «no». Si respirar o los sonidos le incomodan, prueben otra cosa o solo quédense cerca. No sustituye la atención de un profesional de salud.</p></details>
 <section class="tarjeta calma-resp">
   <h2>🌬️ Respira con Lluvi</h2>
   <p class="suave">Cuando Lluvi se infla, tomas aire. Cuando se desinfla, lo sueltas despacio.</p>
@@ -1116,7 +1150,7 @@ def apps_pagina():
     indice = "".join(f'<a href="#{esc(n["id"])}" class="pastilla">{n["emoji"]} {esc(n["titulo"])}</a> ' for n in APPS["necesidades"])
     cuerpo = (cabeza("📱", "Tecnología que incluye", APPS["intro"], "menta") + bl
               + f'<section class="tarjeta"><h2>📲 Lo que ya trae tu celular</h2><p>{esc(cel["texto"])}</p>'
-              f'<div class="tabla-scroll"><table class="tabla-apps"><thead><tr><th scope="col">Para</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead><tbody>{filas}</tbody></table></div>'
+              f'<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="tabla-apps"><thead><tr><th scope="col">Para</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead><tbody>{filas}</tbody></table></div>'
               f'<p class="suave">💡 {esc(cel["consejo"])}</p></section>'
               + f'<h2>Por necesidad</h2><p class="indice-vida">{indice}</p><div class="necesidades">{"".join(nec)}</div>'
               + f'<section class="tarjeta" id="elegir"><h2>🧐 Ocho preguntas antes de recomendar una app</h2><ol class="preguntas-app">{preg}</ol>'
@@ -1171,7 +1205,7 @@ def leer_pagina():
               + f'<section class="tarjeta"><h2>Lo que aprendió en el camino</h2><ol class="preguntas-app">{rec}</ol></section>'
               + f'<section class="tarjeta"><h2>📏 Para valorar la lectura en voz alta</h2><p>{esc(rb["texto"])}</p>'
               f'<p class="etiquetas">{"".join(f"<span class=\"pastilla\">{esc(x)}</span>" for x in rb["aspectos"])}</p>'
-              f'<div class="tabla-scroll"><table class="tabla-apps"><tbody>{filas}</tbody></table></div>'
+              f'<div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla"><table class="tabla-apps"><tbody>{filas}</tbody></table></div>'
               '<p class="suave">Compara a cada alumno con su propio punto de partida, no con el grupo.</p></section>'
               + '<p class="tarjeta lavanda">🔗 Más para leer: <a href="leo.html">¡Leo y escribo!</a> para quien empieza, '
               '<a href="cuentos.html">cuentos sociales</a> y <a href="juegos.html">trivias de comprensión</a> en los juegos.</p>')
@@ -1308,20 +1342,30 @@ def agenda_html():
         return ""
     opciones = "".join(f'<button type="button" class="picto-btn" data-ag="{i}" data-palabra="{esc(a[1])}">{dibujo(a)}{esc(a[1])}</button>'
                        for i, a in enumerate(AGENDA))
+    nombres = [a[1] for a in AGENDA]
+    plantillas = "".join(f'<button type="button" class="boton sec chico" data-plantilla="{",".join(str(nombres.index(x)) for x in pasos)}">🗓️ {esc(t)}</button>'
+                         for t, pasos in COMUNICA_YAML.get("plantillas") or [])
     datos = json.dumps([[a[0], a[1], a[2] if len(a) > 2 else ""] for a in AGENDA], ensure_ascii=False).replace("</", "<\\/")
     return ('<section class="tarjeta agenda" id="agenda"><h2>🗓️ Mi agenda del día</h2>'
             '<p>Toca las actividades en el orden en que van hoy. Cuando termines una, tócala en la agenda para palomearla.</p>'
+            f'<div class="botones" role="group" aria-label="Agendas ya armadas">{plantillas}</div>'
             '<ol id="agenda-hoy" class="pictos agenda-hoy" aria-live="polite"></ol>'
             '<p id="agenda-vacia" class="suave">Todavía no hay nada en la agenda de hoy.</p>'
-            '<div class="botones centro"><button type="button" class="boton sec chico" id="agenda-quita">⌫ Quitar la última</button>'
+            '<p id="agenda-estado" class="suave" role="status"></p>'
+            '<div class="botones centro"><button type="button" class="boton sec chico" id="agenda-cambiar" aria-pressed="false">✏️ Mover o quitar</button>'
             '<button type="button" class="boton sec chico" id="agenda-nueva">🧽 Empezar otra</button>'
             '<button type="button" class="boton sec chico" id="agenda-imprimir">🖨️ Imprimir</button></div>'
-            f'<details class="agenda-opciones" open><summary>Actividades para agregar</summary><div class="tab-rejilla">{opciones}</div></details>'
+            f'<details class="agenda-opciones" open><summary>Actividades para agregar</summary><div class="tab-rejilla">{opciones}</div>'
+            '<form id="agenda-propia" class="agenda-propia"><label for="agenda-texto">Otra actividad</label>'
+            '<div><input id="agenda-texto" type="text" maxlength="30" autocomplete="off" placeholder="Ej. Natación">'
+            '<button class="boton sec" type="submit">➕ Agregar</button></div></form></details>'
             f'<script>window.TF_AGENDA={datos};</script></section>')
 
 
 def comunicacion():
-    chips = '<button type="button" data-cat="" aria-pressed="true">Todo</button>' + "".join(
+    urgentes = "".join(f'<button type="button" class="urgente" data-frase="{esc(u[2])}">{dibujo([u[0], u[1], *u[3:]])}<span class="u-t">{esc(u[1])}</span></button>'
+                       for u in COMUNICA_YAML.get("urgentes") or [])
+    chips = '<button type="button" data-cat="" aria-pressed="true">Todo</button><button type="button" data-cat="mias" aria-pressed="false">⭐ Mis palabras</button>' + "".join(
         f'<button type="button" data-cat="{esc(c["id"])}" aria-pressed="false">{esc(c["titulo"])}</button>' for c in COMUNICA)
     grupos = "".join(
         f'<div class="tab-cat {esc(c["color"])}" data-id="{esc(c["id"])}"><h2>{esc(c["titulo"])}</h2><div class="tab-rejilla">'
@@ -1331,12 +1375,37 @@ def comunicacion():
               ("memorama:emociones", "😀", "Memorama de emociones"), ("trivia:lectura-luna", "🌕", "Leo y entiendo")]
     jl = "".join(f'<a class="seccion menta" href="juegos.html#jugar/{j[0]}/solo"><span class="emoji" aria-hidden="true">{j[1]}</span><strong>{esc(j[2])}</strong></a>' for j in juegos)
     cuerpo = (cabeza("💬", "Comunicación y lenguaje", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
-              + '<div class="tablero-zona"><div class="frase-caja tarjeta"><div id="frase" class="frase" aria-live="polite"></div>'
+              + '<div class="tablero-zona" id="necesito"><div class="frase-caja tarjeta">'
+              f'<div class="urgentes" role="group" aria-label="Lo que necesito ahora">{urgentes}</div>'
+              '<div id="frase" class="frase" role="group" aria-label="Mi frase"></div>'
               '<div class="botones centro"><button type="button" class="boton" id="frase-decir">🔊 Decir</button>'
-              '<button type="button" class="boton sec" id="frase-borra">⌫ Borrar</button><button type="button" class="boton sec" id="frase-limpia">🧽 Limpiar</button></div></div>'
+              '<button type="button" class="boton sec" id="frase-mostrar">👁️ Mostrar</button>'
+              '<button type="button" class="boton sec" id="frase-borra">⌫ <span class="bt">Borrar</span></button><button type="button" class="boton sec" id="frase-limpia">🧽 <span class="bt">Limpiar</span></button></div>'
+              '<p id="frase-estado" class="frase-estado" role="status"></p></div>'
+              '<p class="suave">Lo que tocas aquí solo se oye y se ve en este aparato. No le llega un mensaje a nadie: enséñale la pantalla a quien esté contigo.</p>'
               f'<div class="chips-filtro" role="group" aria-label="Categoría">{chips}</div>'
-              f'<div id="tablero">{grupos}</div>'
+              '<div id="tablero"><div class="tab-cat lavanda" data-id="mias" id="cat-mias" hidden><h2>⭐ Mis palabras</h2><div class="tab-rejilla"></div>'
+              '<p class="suave" id="mias-vacia" hidden>Aquí salen tus favoritas y las palabras que agregues en «Cambiar mi tablero».</p></div>'
+              f'{grupos}</div>'
+              '<details class="tarjeta" id="tablero-ajustes"><summary><strong>⚙️ Cambiar mi tablero</strong></summary>'
+              '<p>Los cambios se quedan guardados en este aparato y las palabras no se mueven solas de lugar.</p>'
+              '<div class="grupo-op" role="group" aria-label="Tamaño de los dibujos"><strong>Dibujos</strong>'
+              '<button type="button" data-cols="4" aria-pressed="true">Normales</button><button type="button" data-cols="3" aria-pressed="false">Grandes</button>'
+              '<button type="button" data-cols="2" aria-pressed="false">Muy grandes</button></div>'
+              '<div class="grupo-op" role="group" aria-label="Al tocar una palabra"><strong>Al tocar una palabra</strong>'
+              '<button type="button" data-modo="" aria-pressed="true">Decirla</button><button type="button" data-modo="fav" aria-pressed="false">⭐ Ponerla en Mis palabras</button>'
+              '<button type="button" data-modo="oc" aria-pressed="false">Esconderla o mostrarla</button></div>'
+              '<div class="grupo-op"><button type="button" id="tab-voz" aria-pressed="true">🔊 Con voz</button>'
+              '<label for="tab-volumen">Volumen <input type="range" id="tab-volumen" min="1" max="10" value="10"></label></div>'
+              '<form id="tab-propia" class="agenda-propia"><label for="tab-texto">Agregar una palabra mía</label><div>'
+              '<input id="tab-texto" type="text" maxlength="24" autocomplete="off" placeholder="Ej. Tableta">'
+              '<label for="tab-emoji" class="sr">Dibujo</label><select id="tab-emoji">'
+              + "".join(f'<option value="{e}">{e} {n}</option>' for e, n in [("⭐", "Estrella"), ("🍎", "Comida"), ("🧸", "Juguete"), ("👕", "Ropa"), ("🐶", "Animal"), ("📺", "Pantalla"), ("🎵", "Música"), ("🚌", "Salir"), ("🧑", "Persona"), ("❤️", "Me gusta")])
+              + '</select><button class="boton sec" type="submit">➕ Agregar</button></div></form>'
+              '<p><button type="button" class="boton sec" id="tab-original">↩️ Volver al tablero original</button></p></details>'
               '<p class="centro"><button type="button" class="boton sec" id="tablero-imprimir">🖨️ Imprimir tablero</button></p></div>'
+              + '<dialog id="mostrar" class="mostrar" aria-labelledby="mostrar-t"><div id="mostrar-d" class="mostrar-d" aria-hidden="true"></div><p id="mostrar-t"></p>'
+              '<button type="button" class="boton" id="mostrar-cerrar">✖️ Cerrar</button></dialog>'
               + agenda_html() +
               f'<h2>Juegos de palabras</h2><div class="rejilla">{jl}</div>'
               '<details class="tarjeta"><summary><strong>Para familias y maestros</strong></summary><ul>'
@@ -1384,24 +1453,36 @@ var m=location.search.match(/[?&]q=([^&]+)/);if(m){q.value=decodeURIComponent(m[
                   "Glosario de inclusión educativa para familias y maestros: BAP, DUA, ajustes razonables, USAER, TEA, TDAH y más, explicado sencillo.")
 
 
+def peso_material(archivo):
+    """Páginas y peso del PDF, para saber qué se va a descargar (contenido/material-datos.json)."""
+    d = MATERIAL_DATOS.get(archivo)
+    if not d:
+        return ""
+    mb = d["kb"] / 1024
+    peso = f"{mb:.1f} MB" if mb >= 1 else f'{d["kb"]} KB'
+    return f'<p class="suave">{d["p"]} {"página" if d["p"] == 1 else "páginas"} · {d["hoja"]} · {peso}</p>'
+
+
 def material():
-    niveles = [k for k in NIVELES if any(m.get("nivel") == k for m in MATERIAL)]
+    niveles = [k for k in NIVELES if k != "todos" and any(m.get("nivel") == k for m in MATERIAL)]
     tarjetas = []
     for m in MATERIAL:
         nivel = m.get("nivel", "todos")
         tarjetas.append(
-            f'<article class="tarjeta material" data-nivel="{esc(nivel)}" data-mat="{esc(m["archivo"].replace(".", "_"))}">'
+            f'<article class="tarjeta material" data-nivel="{esc(nivel)}" data-tipo="{esc(m.get("tipo", ""))}" data-mat="{esc(m["archivo"].replace(".", "_"))}">'
             f'<div class="etiquetas"><span class="pastilla">{esc(NIVELES.get(nivel, nivel))}</span>'
             f'<span class="pastilla">{esc(m.get("materia", ""))}</span>'
             f'<span class="pastilla">{esc(TIPOS_MATERIAL.get(m.get("tipo"), m.get("tipo", "")))}</span></div>'
-            f'<h2>📄 {esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>'
+            f'<h2>📄 {esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>{peso_material(m["archivo"])}'
             f'<a class="boton" href="material/{esc(m["archivo"])}" download>⬇️ Descargar PDF</a></article>')
     vacio = '<p class="tarjeta material-vacio">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
     cuerpo = (cabeza("📚", "Material", "Fichas, cuadernillos y formatos para descargar e imprimir.", "menta")
               + '<p class="tarjeta amarillo pl-aviso-material" data-perfil="maestra">⚡ <strong>¿Vas a planear una clase?</strong> '
               'En <a href="planear.html">Planeación rápida</a> eliges nivel y tema, y te sugiere qué fichas de aquí usar, con juegos y opciones DUA.</p>'
               + filtros("nivel", [(k, NIVELES[k]) for k in niveles])
-              + f'<div class="lista-material" data-filtrable="nivel">{"".join(tarjetas)}</div>{vacio}')
+              + filtros("tipo", [(k, t) for k, t in TIPOS_MATERIAL.items() if any(m.get("tipo") == k for m in MATERIAL)])
+              + f'<p class="suave" data-filtro-cuenta role="status">{len(MATERIAL)} materiales</p>'
+              + f'<div class="lista-material" data-filtrable="nivel tipo">{"".join(tarjetas)}</div>{vacio}')
     return pagina("material.html", "Material", cuerpo, "Material didáctico para descargar e imprimir, por nivel y materia.",
                   scripts=datos_js() + scripts_nube("material.js"))
 
@@ -1444,6 +1525,11 @@ def familias():
         f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
         f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in n["ideas"])}</ul></details>' for n in FAMILIAS.get("necesidades", []))
     cuerpo = (cabeza("🏡", "Para familias", "Herramientas y guías para apoyar en casa.", "durazno")
+              + '<section class="tarjeta empezar" id="empezar"><h2>🌱 ¿Por dónde empiezo?</h2><ol>'
+              '<li><a href="familias-primeros-pasos.html"><strong>Lea «Primeros pasos»</strong></a><span>Es corta y no necesita saber nada antes.</span></li>'
+              '<li><a href="diario.html"><strong>Anote algo que su hijo ya hace bien</strong></a><span>Se queda en su celular y sirve para platicar con la escuela.</span></li>'
+              '<li><a href="buzon.html"><strong>Escríbale a la maestra</strong></a><span>Con una duda basta.</span></li></ol>'
+              '<p class="suave">¿Ya tiene el código de su hijo? Entre a <a href="control-parental.html">Control parental</a>.</p></section>'
               + '<h2>Herramientas para la casa</h2>' + puertas("familias.html")
               + f'<h2>Guías</h2><div class="rejilla">{tarjetas}</div>'
               + '<h2>Ideas según la necesidad</h2><p class="suave">Toca una para abrirla.</p>'
@@ -1575,10 +1661,10 @@ def main():
         "index.html": portada(), "acerca.html": acerca(), "material.html": material(), "avisos.html": avisos(),
         "dua.html": dua(), "glosario.html": glosario(), "cuentos.html": cuentos(), "calma.html": calma(), "silencio.html": silencio(), "diario.html": diario(), "docentes.html": docentes(), "apps.html": apps_pagina(), "leer.html": leer_pagina(), "contexto.html": contexto_pagina(), "usicamm.html": usicamm_pagina(), "encuesta.html": encuesta_pagina(), "vida-diaria.html": vida_diaria(), "comunicacion.html": comunicacion(), "familias.html": familias(), "alumnos.html": alumnos(), "lsm.html": lsm_hub(), "leo.html": leo_hub(), "buzon.html": buzon(), "app.html": app_pagina(), "galeria.html": galeria(), "juegos.html": juegos_pagina(),
         "actividades.html": actividades_pagina(), "panel.html": panel_pagina(),
-        "guia.html": pagina_md("guia.md", "guia.html"),
+        "guia.html": pagina_md("guia.md", "guia.html"), "creditos.html": pagina_md("creditos.md", "creditos.html"),
         **apoyo.paginas(),  # Caja de herramientas para maestros (apoyo.py)
         "privacidad.html": pagina_md("privacidad.md", "privacidad.html", {
-            "fecha": fecha_larga(date.today()), "docente": DOCENTE["nombre"], "titulo": DOCENTE["titulo"].lower(),
+            "docente": DOCENTE["nombre"], "titulo": DOCENTE["titulo"].lower(),
             "lugar": DOCENTE["lugar"], "contacto": contacto}),
     }
     paginas.update(aprender.paginas())  # Aprende jugando (aprender.py)

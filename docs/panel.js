@@ -115,9 +115,19 @@
       datos.buzon = r[6] || {}; datos.galeria = r[7] || {}; datos.privado = r[8] || {};
       datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
       datos.alertas = r[4] || {}; datos.material = r[5] || {}; registraMaterial();
+      N.panel.limpiarClases().catch(function () {});
       ruta();
-    }).catch(function () {
+    }).catch(function (e) {
       raiz.innerHTML = "";
+      if (!/permission/i.test(String(e && (e.code || e.message)))) {
+        raiz.appendChild(el("div", { class: "tarjeta", role: "alert" }, [
+          el("h1", { texto: "No pude traer los datos" }),
+          el("p", { texto: "Parece un problema de internet. No se borró nada: lo guardado sigue en la nube." }),
+          el("div", { class: "botones" }, [el("button", { type: "button", class: "boton", onclick: cargar }, ["🔄 Intentar otra vez"]),
+            el("button", { type: "button", class: "boton sec", onclick: function () { N.docente.salir().then(entrada); } }, ["Salir"])])
+        ]));
+        return;
+      }
       raiz.appendChild(el("div", { class: "tarjeta" }, [
         el("h1", { texto: "Esta cuenta no tiene permiso" }),
         el("p", { texto: "Solo la cuenta de la maestra puede abrir el panel. Si es la correcta, revisa que su UID esté en las reglas de Firebase." }),
@@ -366,7 +376,26 @@
       el("a", { class: "boton sec", href: "#reporte/" + c, texto: "📄 Reporte para la familia" }),
       el("a", { class: "boton sec", href: "#expediente/" + c, texto: "📋 Expediente" }),
       dosToques(el("button", { type: "button", class: "boton sec peligro" }, ["🗑️ Borrar alumno"]), "Toca otra vez para borrar todo", function () {
-        N.panel.borrar(c).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); });
+        // También los mensajes del buzón donde la familia puso el código.
+        var msjs = Object.keys(datos.buzon || {}).filter(function (k) { var m = datos.buzon[k]; return ((m.c || "") + " " + (m.m || "")).toUpperCase().indexOf(c) >= 0; });
+        Promise.all([N.panel.borrar(c)].concat(msjs.map(function (k) { return N.panel.borrarBuzon(k).then(function () { delete datos.buzon[k]; }); }))).then(function () { delete datos.alumnos[c]; delete datos.perfiles[c]; delete datos.progreso[c]; delete datos.alertas[c]; ponNombre(c, ""); location.hash = "#alumnos"; msg("Alumno borrado."); })
+          .catch(function () { msg("No se pudo borrar todo. Revisa tu internet y vuelve a intentarlo.", true); });
+      })
+    ]));
+    var cambiando = false;
+    raiz.appendChild(el("details", { class: "tarjeta plegable cambia-codigo" }, [
+      el("summary", { texto: "🔑 Cambiar su código" }),
+      el("p", { texto: "Úsalo si se perdió la tarjeta o alguien más conoce el código. El código de ahora deja de servir y sus datos pasan completos al nuevo." }),
+      el("p", { class: "suave", texto: "Después entrega la tarjeta nueva al alumno y a su familia. Su jardín se conserva al escribir el código nuevo en el mismo celular." }),
+      dosToques(el("button", { type: "button", class: "boton sec" }, ["🔑 Dar un código nuevo"]), "Toca otra vez para cambiarlo", function () {
+        if (cambiando) return;
+        cambiando = true;
+        var n = nombres()[c];
+        N.panel.cambiarCodigo(c).then(function (nuevo) {
+          if (n) ponNombre(nuevo, n);
+          ponNombre(c, "");
+          return cargar().then(function () { location.hash = "#alumno/" + nuevo; msg("Listo. Su código nuevo es " + nuevo + "."); });
+        }).catch(function () { cambiando = false; msg("No se pudo cambiar el código. Revisa tu internet y vuelve a intentarlo.", true); });
       })
     ]));
     var als = alertasDe(c);
@@ -566,6 +595,32 @@
     var av = avanceMeta(m, regs), vencida = !av.ok && m.f && Date.now() > m.f + 86400000;
     return { av: av, vencida: vencida };
   }
+  /* Lo que se ha visto de una meta. «Sin evidencia» no es «no puede»: solo dice que todavía no se ha visto. */
+  var LOGRO = { sin: ["⚪", "Sin evidencia todavía"], apoyo: ["🤝", "Lo hace con apoyo"], solo: ["🌟", "Lo hace solo"] };
+  function evidencias(m) { return lista(m.ev).sort(function (x, y) { return x.t - y.t; }); }
+  function logroDe(m) { var e = evidencias(m); return LOGRO[e.length ? e[e.length - 1].v : "sin"] || LOGRO.sin; }
+  function seguimientoMeta(c, a, m) {
+    var evs = evidencias(m);
+    var v = el("select", { "aria-label": "Cómo lo hizo" }, ["apoyo", "solo", "sin"].map(function (k) { return el("option", { value: k, texto: LOGRO[k][0] + " " + LOGRO[k][1] }); }));
+    var x = el("input", { type: "text", maxlength: "200", placeholder: "Qué viste. Ej. Pidió agua con el tablero", "aria-label": "Qué viste" });
+    return el("details", { class: "meta-seg" }, [
+      el("summary", { texto: "Punto de partida, apoyos y evidencias (" + evs.length + ")" }),
+      el("p", {}, [el("strong", { texto: "Punto de partida: " }), m.b || "sin anotar"]),
+      el("p", {}, [el("strong", { texto: "Apoyos acordados: " }), m.ap || "sin anotar"]),
+      evs.length ? el("ul", { class: "meta-evs" }, evs.slice().reverse().map(function (e) {
+        return el("li", {}, [el("span", {}, [el("strong", { texto: (LOGRO[e.v] || LOGRO.sin).join(" ") }), " · " + fecha(e.t) + (e.x ? ": " + e.x : "")]),
+          dosToques(el("button", { type: "button", class: "boton sec chico", "aria-label": "Quitar evidencia del " + fecha(e.t) }, ["Quitar"]), "¿Seguro?", function () {
+            N.panel.quitarEvidencia(c, m._k, e._k).then(function () { delete a.metas[m._k].ev[e._k]; vistaAlumno(c); }).catch(sinRed);
+          })]);
+      })) : null,
+      el("div", { class: "formulario" }, [el("label", { texto: "Anotar una evidencia" }), v, x,
+        el("button", { type: "button", class: "boton sec chico", onclick: function () {
+          var e = { v: v.value, t: Date.now() }; if (x.value.trim()) e.x = x.value.trim();
+          N.panel.evidenciaMeta(c, m._k, e).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); msg("Evidencia guardada."); }).catch(sinRed);
+        } }, ["Guardar evidencia"])])
+    ]);
+  }
+  function sinRed() { msg("No se pudo guardar. Revisa tu conexión.", true); }
   function tarjetaMetas(c, a, regs) {
     var box = el("div", { class: "tarjeta" }, [el("h2", { texto: "🎯 Metas" }),
       el("p", { class: "suave", texto: "Ponle objetivos a tu alumno. Las que dependen de sus actividades se marcan solas cuando las cumple; las metas libres las marcas tú." })]);
@@ -579,6 +634,8 @@
         ]),
         m.k !== "manual" ? el("div", { class: "barra-meta", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(av.n), "aria-valuenow": String(av.v) }, [el("span", { style: "width:" + pct + "%" })]) : null,
         el("small", { class: "suave", texto: (TIPOS_META[m.k] || "") + " desde el " + fecha(m.t) + (m.f ? " · para el " + fecha(m.f) : "") + (e.vencida ? " · ya pasó la fecha" : "") }),
+        el("p", { class: "meta-logro", texto: logroDe(m).join(" ") }),
+        seguimientoMeta(c, a, m),
         el("div", { class: "botones" }, [
           m.k === "manual" || !av.ok ? el("button", { type: "button", class: "boton sec chico", onclick: function () {
             var h = m.h ? null : Date.now();
@@ -595,15 +652,22 @@
     var tipo = el("select", { "aria-label": "Cómo se mide" }, Object.keys(TIPOS_META).map(function (k) { return el("option", { value: k, texto: TIPOS_META[k] }); }));
     var num = el("input", { type: "number", min: "1", max: "200", value: "5", "aria-label": "Cantidad", class: "num" });
     var limite = el("input", { type: "date", "aria-label": "Fecha límite (opcional)" });
+    var base = el("input", { type: "text", maxlength: "200", id: "meta-base", placeholder: "Ej. Señala lo que quiere, sin palabras ni dibujos" });
+    var apoyos = el("input", { type: "text", maxlength: "200", id: "meta-apoyos", placeholder: "Ej. Tablero a la mano y 10 segundos de espera" });
     tipo.addEventListener("change", function () { num.disabled = tipo.value === "manual"; });
     box.appendChild(el("div", { class: "formulario meta-nueva" }, [
       el("label", { texto: "Nueva meta" }), txt,
       el("div", { class: "dos" }, [el("div", {}, [el("label", { texto: "¿Cómo se mide?" }), tipo]), el("div", {}, [el("label", { texto: "¿Cuántas?" }), num])]),
+      el("label", { for: "meta-base", texto: "Punto de partida: ¿qué hace hoy? (opcional)" }), base,
+      el("label", { for: "meta-apoyos", texto: "Apoyos que va a tener (opcional)" }), apoyos,
       el("label", { texto: "Fecha límite (opcional)" }), limite,
+      el("small", { class: "suave", texto: "No escribas nombres ni diagnósticos." }),
       el("button", { type: "button", class: "boton", onclick: function () {
         var x = txt.value.trim(); if (!x) { msg("Escribe la meta.", true); return; }
         var meta = { x: x, k: tipo.value, t: Date.now() };
         if (tipo.value !== "manual") meta.n = Math.max(1, Math.min(200, parseInt(num.value, 10) || 1));
+        if (base.value.trim()) meta.b = base.value.trim();
+        if (apoyos.value.trim()) meta.ap = apoyos.value.trim();
         if (limite.value) meta.f = new Date(limite.value + "T12:00:00").getTime();
         N.panel.ponMeta(c, meta).then(function () { return N.panel.alumnos(); }).then(function (aa) { datos.alumnos = aa; vistaAlumno(c); msg("Meta guardada."); })
           .catch(function () { msg("No se pudo guardar. Revisa tu conexión.", true); });
@@ -628,7 +692,7 @@
   /* Las mismas insignias que gana el alumno en su celular (juegos.js), calculadas con lo que llegó a la nube. */
   var INSIGNIAS_R = [
     ["primera", "🌱", "Primera flor"], ["cinco", "🌷", "Jardín creciendo"], ["veinte", "🌳", "Gran jardín"], ["perfecto", "⭐", "Tres estrellas"],
-    ["racha3", "🔥", "Tres días seguidos"], ["familia", "🏡", "Equipo familiar"], ["explorador", "🧭", "Explorador"], ["persistente", "💪", "No me rindo"]
+    ["racha3", "🔥", "Tres días de juego"], ["familia", "🏡", "Equipo familiar"], ["explorador", "🧭", "Explorador"], ["persistente", "💪", "No me rindo"]
   ];
   function insigniasHasta(regs, hasta) {
     var r = regs.filter(function (x) { return x.t <= hasta; }).sort(function (x, y) { return x.t - y.t; });
@@ -646,8 +710,7 @@
       if (mejor[x.a] && (x.s || 0) > mejor[x.a]) gana("persistente");
       mejor[x.a] = Math.max(mejor[x.a] || 0, x.s || 0);
       dias[dia(x.t)] = 1;
-      var d0 = new Date(x.t), d1 = new Date(x.t - 86400000), d2 = new Date(x.t - 2 * 86400000);
-      if (dias[dia(d1)] && dias[dia(d2)] && dias[dia(d0)]) gana("racha3");
+      if (Object.keys(dias).length >= 3) gana("racha3");
     });
     return g;
   }
@@ -784,7 +847,7 @@
       var metas = lista(a.metas).sort(function (x, y) { return x.t - y.t; });
       if (metas.length) h.push("<h2>Metas</h2><ul>" + metas.map(function (m) {
         var av = avanceMeta(m, d.todos);
-        return "<li>" + (av.ok ? "✅ " : "🎯 ") + esc(m.x) + (m.k !== "manual" ? " <small>(" + av.v + " de " + av.n + ")</small>" : "") + (av.ok ? " <b>¡Lograda!</b>" : " <small>en proceso</small>") + "</li>";
+        return "<li>" + (av.ok ? "✅ " : "🎯 ") + esc(m.x) + (m.k !== "manual" ? " <small>(" + av.v + " de " + av.n + ")</small>" : "") + (av.ok ? " <b>¡Lograda!</b>" : " <small>en proceso</small>") + (evidencias(m).length ? " " + logroDe(m).join(" ") : "") + "</li>";
       }).join("") + "</ul>");
     }
     if (o.comentario) h.push('<h2>Mensaje de la maestra</h2><p class="nota">' + esc(o.comentario).replace(/\n/g, "<br>") + "</p>");
@@ -1283,10 +1346,10 @@
     }
     if (inc.metas) {
       var metas = lista(a.metas).sort(function (x, y) { return x.t - y.t; });
-      h.push("<h2>Metas</h2>" + (metas.length ? "<table><tr><th>Meta</th><th>Cómo se mide</th><th>Avance</th><th>Estado</th><th>Fechas</th></tr>" + metas.map(function (m) {
+      h.push("<h2>Metas</h2>" + (metas.length ? "<table><tr><th>Meta</th><th>Cómo se mide</th><th>Avance</th><th>Estado</th><th>Evidencia</th><th>Fechas</th></tr>" + metas.map(function (m) {
         var e = estadoMeta(m, regs);
-        return "<tr><td>" + esc(m.x) + "</td><td>" + esc(TIPOS_META[m.k] || m.k) + "</td><td>" + (m.k === "manual" ? "–" : e.av.v + " de " + e.av.n) + "</td><td>" +
-          (e.av.ok ? "✅ Lograda" : e.vencida ? "⏰ Vencida" : "🎯 En proceso") + "</td><td>Desde " + esc(fecha(m.t)) + (m.f ? "<br>Límite " + esc(fecha(m.f)) : "") + "</td></tr>";
+        return "<tr><td>" + esc(m.x) + (m.b ? "<br><small>Punto de partida: " + esc(m.b) + "</small>" : "") + (m.ap ? "<br><small>Apoyos: " + esc(m.ap) + "</small>" : "") + "</td><td>" + esc(TIPOS_META[m.k] || m.k) + "</td><td>" + (m.k === "manual" ? "–" : e.av.v + " de " + e.av.n) + "</td><td>" +
+          (e.av.ok ? "✅ Lograda" : e.vencida ? "⏰ Vencida" : "🎯 En proceso") + "</td><td>" + logroDe(m).join(" ") + evidencias(m).slice(-3).map(function (v) { return "<br><small>" + esc(fecha(v.t)) + (v.x ? ": " + esc(v.x) : "") + "</small>"; }).join("") + "</td><td>Desde " + esc(fecha(m.t)) + (m.f ? "<br>Límite " + esc(fecha(m.f)) : "") + "</td></tr>";
       }).join("") + "</table>" : '<p class="vacio">Sin metas.</p>'));
     }
     if (inc.lectura) {
@@ -1335,7 +1398,7 @@
   }
 
   /* ---------- buzón ---------- */
-  var TEMAS = { tareas: "📝 Tareas", aprendizaje: "📚 Cómo aprende", conducta: "🙂 Conducta o emociones", salud: "🩺 Salud o terapias", otro: "💬 Otra cosa" };
+  var TEMAS = { tareas: "📝 Tareas", aprendizaje: "📚 Cómo aprende", conducta: "🙂 Conducta o emociones", salud: "🩺 Salud o terapias", sitio: "🛠️ Algo del sitio no funciona", otro: "💬 Otra cosa" };
   function vistaBuzon() {
     raiz.innerHTML = ""; raiz.appendChild(barra("#buzon"));
     raiz.appendChild(el("h1", { texto: "📬 Buzón de dudas" }));

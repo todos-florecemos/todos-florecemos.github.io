@@ -39,7 +39,7 @@
   function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function hoy() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function leerJSON(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
-  function guardarJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function guardarJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function calma() { return html.classList.contains("calma") || matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
   /* ---------- voz y sonido ---------- */
@@ -58,11 +58,11 @@
   }
   var audio = null;
   function sonido(tipo) {
-    var aj = leerJSON("tf-ajustes", {});
-    if (aj.silencio) return;
+    if (leerJSON("tf-ajustes", {}).silencio) return;
+    if (tipo === "mal") return; // equivocarse no suena: solo se ve el mensaje de ánimo
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var notas = tipo === "bien" ? [660, 880] : tipo === "gana" ? [523, 659, 784, 1046] : [300, 220];
+      var notas = tipo === "bien" ? [660, 880] : [523, 659, 784, 1046];
       notas.forEach(function (f, i) {
         var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.12;
         o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t);
@@ -107,17 +107,12 @@
     { id: "cinco", emoji: "🌷", nombre: "Jardín creciendo", texto: "Terminaste 5 actividades." },
     { id: "veinte", emoji: "🌳", nombre: "Gran jardín", texto: "Terminaste 20 actividades." },
     { id: "perfecto", emoji: "⭐", nombre: "Tres estrellas", texto: "Sacaste 3 estrellas en una actividad." },
-    { id: "racha3", emoji: "🔥", nombre: "Tres días seguidos", texto: "Jugaste 3 días seguidos." },
+    { id: "racha3", emoji: "🔥", nombre: "Tres días de juego", texto: "Jugaste en 3 días distintos." },
     { id: "familia", emoji: "🏡", nombre: "Equipo familiar", texto: "Hiciste una misión con tu familia." },
     { id: "explorador", emoji: "🧭", nombre: "Explorador", texto: "Probaste 5 tipos de juego distintos." },
     { id: "persistente", emoji: "💪", nombre: "No me rindo", texto: "Repetiste una actividad para mejorar." }
   ];
-  function racha(dias) {
-    var set = {}; dias.forEach(function (d) { set[d] = 1; });
-    var n = 0, d = new Date();
-    while (set[d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")]) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  }
+  var sinEspacio = false; // el celular está lleno y no se pudo guardar el jardín
   function anotar(id, tipo, modo, ok, tot, s) {
     var p = progreso(), nuevas = [];
     var antes = p.estrellas[id] || 0;
@@ -132,11 +127,11 @@
     if (p.hechas.length >= 5) gana("cinco");
     if (p.hechas.length >= 20) gana("veinte");
     if (s === 3) gana("perfecto");
-    if (racha(p.dias) >= 3) gana("racha3");
+    if (p.dias.length >= 3) gana("racha3");
     if (tipo === "misiones") gana("familia");
     if (Object.keys(p.tipos).length >= 5) gana("explorador");
     if (antes && s > antes) gana("persistente");
-    guardarJSON(CLAVE, p);
+    sinEspacio = !guardarJSON(CLAVE, p);
     window.TFNube && TFNube.alumno.registrar({ a: id, m: modo, ok: ok, tot: tot, s: s });
     return nuevas;
   }
@@ -247,6 +242,7 @@
     });
     var a = window.TFNube && TFNube.alumno.actual();
     if (a) fin.appendChild(el("p", { class: "suave", texto: navigator.onLine === false ? "📶 Sin internet: tu avance se le enviará a tu maestra cuando vuelva la señal." : "Tu maestra ya puede ver este avance." }));
+    if (sinEspacio) fin.appendChild(el("p", { class: "tarjeta amarillo", texto: "Este celular no tiene espacio y no pude guardar tu flor. Pide ayuda a un adulto para liberar espacio." }));
     fin.appendChild(el("div", { class: "botones centro" }, [
       el("button", { type: "button", class: "boton", onclick: function () { abrirJuego(actActual.id, modoActual); } }, ["🔁 Otra vez"]),
       el("a", { class: "boton sec", href: "#" }, ["🌷 Elegir otra"])
@@ -300,9 +296,9 @@
             a.b.classList.add("hecha"); z.b.classList.add("hecha"); hallados++; sonido("bien");
             info.textContent = azar(ANIMO_BIEN) + " " + a.c.texto + ". Llevas " + hallados + " de " + n + ".";
             abiertas = [];
-            if (hallados === n) setTimeout(function () { fin(n, Math.max(n, intentos)); }, 700);
+            if (hallados === n) setTimeout(function () { fin(n, Math.max(n, intentos - n)); }, 700); // las primeras vueltas son para conocer las cartas
           } else {
-            bloqueo = true; sonido("mal");
+            bloqueo = true; info.textContent = "No son iguales. Fíjate dónde están y sigue buscando.";
             setTimeout(function () {
               [a, z].forEach(function (x) { x.b.classList.remove("vuelta"); x.b.setAttribute("aria-label", "Carta tapada"); });
               abiertas = []; bloqueo = false;
@@ -848,9 +844,13 @@
     var N = window.TFNube, a = N && N.alumno.actual();
     var caja = el("div", { class: "tarjeta mi-caja", "data-privado": "" });
     if (a) {
+      if (a.viejo) {
+        caja.appendChild(el("p", {}, [el("strong", { texto: "🔑 Tu código cambió. " }), "Pide el nuevo a tu maestra y escríbelo aquí. Tu jardín se conserva."]));
+        caja.appendChild(formularioCodigo(N, "Tu código nuevo"));
+      }
       caja.appendChild(el("div", { class: "fila" }, [
         el("span", { class: "yo-emoji", "aria-hidden": "true", texto: a.e || "🌱" }),
-        el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: "Tus avances le llegan a tu maestra." })]),
+        el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: a.viejo ? "Si eres otra persona, toca «Salir»." : "Tus avances le llegan a tu maestra. Si te toca prestar el celular, toca «Salir»: tu jardín se guarda." })]),
         el("button", { type: "button", class: "boton sec chico", onclick: function () { if (confirmar(this)) { N.alumno.salir(); perfil = null; pintar(); } } }, ["Salir"])
       ]));
       if (!a.e && perfil) {
@@ -860,24 +860,27 @@
         caja.appendChild(elige);
       }
     } else if (N && N.configurado) {
-      var inp = el("input", { type: "text", id: "codigo", inputmode: "text", autocomplete: "off", autocapitalize: "characters", maxlength: "7", placeholder: "Ej. K7M2QX", "aria-describedby": "codigo-ayuda" });
-      var msg = el("p", { class: "retro", role: "status" });
-      var form = el("form", { class: "entrar", onsubmit: function (ev) {
-        ev.preventDefault(); msg.textContent = "Buscando…"; msg.className = "retro";
-        N.alumno.entrar(inp.value).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
-          msg.className = "retro mal";
-          msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
-        });
-      } }, [
-        el("label", { for: "codigo", texto: "¿Tienes código de tu maestra?" }),
-        el("div", { class: "fila" }, [inp, el("button", { type: "submit", class: "boton" }, ["Entrar"])]),
-        el("small", { id: "codigo-ayuda", class: "suave", texto: "Solo lo escribes una vez. Si no tienes, puedes jugar igual." }), msg
-      ]);
-      caja.appendChild(form);
+      caja.appendChild(formularioCodigo(N, "¿Tienes código de tu maestra?"));
     } else {
       caja.appendChild(el("p", {}, [el("strong", { texto: "🌱 Puedes jugar sin código. " }), "Tus estrellas y tu jardín se guardan en este celular."]));
     }
     cont.appendChild(caja);
+  }
+  function formularioCodigo(N, etiqueta) {
+    var inp = el("input", { type: "text", id: "codigo", inputmode: "text", autocomplete: "off", autocapitalize: "characters", maxlength: "7", placeholder: "Ej. K7M2QX", "aria-describedby": "codigo-ayuda" });
+    var msg = el("p", { class: "retro", role: "status" });
+    var form = el("form", { class: "entrar", onsubmit: function (ev) {
+      ev.preventDefault(); msg.textContent = "Buscando…"; msg.className = "retro";
+      N.alumno.entrar(inp.value).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
+        msg.className = "retro mal";
+        msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
+      });
+    } }, [
+      el("label", { for: "codigo", texto: etiqueta }),
+      el("div", { class: "fila" }, [inp, el("button", { type: "submit", class: "boton" }, ["Entrar"])]),
+      el("small", { id: "codigo-ayuda", class: "suave", texto: "Solo lo escribes una vez. Si no tienes, puedes jugar igual." }), msg
+    ]);
+    return form;
   }
   var pendiente = null;
   function confirmar(btn) {
@@ -1033,7 +1036,7 @@
     cont.appendChild(el("div", { class: "stats" }, [
       el("div", { class: "tarjeta rosa" }, [el("strong", { texto: String(p.hechas.length) }), el("small", { texto: "actividades" })]),
       el("div", { class: "tarjeta amarillo" }, [el("strong", { texto: String(est) }), el("small", { texto: "estrellas" })]),
-      el("div", { class: "tarjeta durazno" }, [el("strong", { texto: String(racha(p.dias)) }), el("small", { texto: "días seguidos" })])
+      el("div", { class: "tarjeta durazno" }, [el("strong", { texto: String(p.dias.length) }), el("small", { texto: p.dias.length === 1 ? "día de juego" : "días de juego" })])
     ]));
     cont.appendChild(j);
     cont.appendChild(el("h3", { texto: "Mis insignias" }));
