@@ -11,7 +11,7 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 
 ## Lo más importante
 
-- **El sitio no pide el nombre de los alumnos.** Cada alumno usa un código de 6 letras y números y un emoji.
+- **El nombre de los alumnos no se manda a internet.** Cada alumno usa un código de 6 letras y números y un emoji. Si alguien escribe un nombre o un apodo en «Mi perfil» o en «Control parental», se queda en ese aparato.
 - **El código es como una llave.** Quien lo tenga puede ver el avance del alumno. Compártalo solo con su familia. Si se pierde, la maestra da uno nuevo y el anterior deja de servir.
 - **Las notas y observaciones solo las ven las dos cuentas que administran el sitio:** la de la maestra y la de la persona que le da soporte técnico.
 - **Nada se vende** ni se usa para publicidad.
@@ -23,7 +23,7 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 
 | Dato | Alumno y familia, con el código | Maestra y soporte técnico | Cualquier visitante |
 |---|---|---|---|
-| Emoji, nivel, tareas y mensaje para la familia | Sí | Sí | No |
+| Emoji, nivel, tareas, juegos recomendados y mensaje para la familia | Sí | Sí | No |
 | Actividades terminadas, aciertos y fechas | Sí | Sí | No |
 | Grupo, contexto, gustos, notas, metas y observaciones | No | Sí | No |
 | Avisos de «Necesito ayuda» y de cómo se siente | No | Sí | No |
@@ -45,7 +45,7 @@ Esto no se manda a internet. Lo puede ver quien use el mismo celular o la misma 
 
 Lo que se escribe en el buscador no se guarda ni se manda: la búsqueda se hace en el propio aparato.
 
-Si varios niños usan el mismo aparato, cada código guarda su propio jardín. Para borrar todo esto, borre los datos del sitio en su navegador.
+Si varios niños usan el mismo aparato, cada código guarda su propio jardín. El diario, el tablero y la agenda son del aparato: no cambian al salir. Para borrar todo esto, borre los datos del sitio en su navegador.
 
 ## Lo que se guarda en internet
 

@@ -105,7 +105,7 @@
 
       // Saludo con el avatar
       var hola = nombre ? "¡Hola, " + nombre + "!" : "¡Hola! ¿Cómo te llamas?";
-      var inp = el("input", { type: "text", id: "mi-nombre", maxlength: "30", autocomplete: "off", value: nombre, placeholder: "Escribe tu nombre" });
+      var inp = el("input", { type: "text", id: "mi-nombre", maxlength: "30", autocomplete: "off", value: nombre, placeholder: "Tu nombre o un apodo" });
       var cab = el("section", { class: "tarjeta perfil-cab" }, [
         avatarHTML(emoji(), av.f, av.a, true),
         el("div", { class: "perfil-hola" }, [

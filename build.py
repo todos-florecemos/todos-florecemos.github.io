@@ -429,7 +429,7 @@ def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
         act = {}
         for tipo, bancos in JUEGOS.items():
             for b in bancos:
-                act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
+                act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo, **({"g": b["gusto"]} if b.get("gusto") else {})}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
         for l in LEO["lecciones"]:
             act[f"leo:{l['id']}"] = {"t": l["titulo"], "n": "todos", "k": "leo", "u": f"leo-{l['id']}.html"}
@@ -1646,9 +1646,9 @@ def app_pagina():
               '<p class="suave" data-instalar-espera>Si no ves el botón, sigue los pasos de tu aparato.</p></div></section>'
               '<h2>¿Qué tiene de bueno?</h2><ul class="app-ventajas">'
               '<li>🌷 Se abre con un toque, en pantalla completa y sin la barra del navegador.</li>'
-              '<li>📡 Los juegos, cuentos, el rincón de calma y ¡Leo y escribo! funcionan <b>sin internet</b>.</li>'
+              '<li>📡 Casi todos los juegos, los cuentos, el rincón de calma y ¡Leo y escribo! funcionan <b>sin internet</b>. Los videos de señas y los PDF sí lo necesitan.</li>'
               '<li>🔄 Se actualiza sola cada vez que la maestra agrega algo.</li>'
-              '<li>🔒 No pide permisos, no tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta.</li></ul>'
+              '<li>🔒 No tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta. Solo pide el micrófono si usas «Guardar silencio», para medir el ruido.</li></ul>'
               '<h2>Cómo instalarla</h2><div class="rejilla app-rejilla">' + tarjetas + "</div>"
               '<p class="suave">Para quitarla, se borra como cualquier otra app (deja presionado el ícono). Tu avance en los juegos se queda guardado en el celular.</p>')
     return pagina("app.html", "Instala la app", cuerpo, f"Instala {SITIO['nombre']} como app en tu celular o computadora. Funciona sin internet.")
@@ -1675,7 +1675,7 @@ def service_worker(paginas):
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
     recursos.update(re.findall(r'data-indice="(buscar\.json\?v=[0-9a-f]+)"', paginas["index.html"]))
-    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg", "letras/nunito.woff2"}
+    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg", "letras/nunito.woff2", "letras/atkinson-400.woff2", "letras/atkinson-700.woff2"}
                   | {f"arasaac/{a}.png" for a in sorted(ARASAAC)}
                   | {f'cuentos/{p["img"]}.webp' for c in CUENTOS for p in c["paginas"] if p.get("img")})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]

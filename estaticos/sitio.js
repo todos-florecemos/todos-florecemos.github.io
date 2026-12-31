@@ -74,6 +74,10 @@
     });
     if (texto) { texto.addEventListener("input", filtra); if (texto.value) filtra(); }
   });
+  // La fila de filtros se difumina a la derecha solo mientras queda algo por ver.
+  document.addEventListener("scroll", function (e) {
+    var f = e.target; if (f.classList && f.classList.contains("chips-filtro")) f.classList.toggle("al-final", f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+  }, true);
   function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
 
   // Panel de accesibilidad
@@ -121,7 +125,8 @@
     limpiar();
     if (!hablando || i >= bloques.length) { parar(); return; }
     var n = bloques[i++];
-    var texto = (n.innerText || "").trim();
+    // innerText de algo escondido sí trae su texto: lo que no se ve (cuento cerrado, privado al proyectar) no se lee.
+    var texto = n.getClientRects().length && !n.closest("[aria-hidden=true]") ? (n.innerText || "").trim() : "";
     if (!texto) { siguiente(); return; }
     n.classList.add("leyendo");
     n.scrollIntoView({ block: "center", behavior: html.classList.contains("calma") ? "auto" : "smooth" });
@@ -136,7 +141,7 @@
     leerBoton.addEventListener("click", function () {
       if (hablando) { parar(); return; }
       bloques = Array.prototype.slice.call(document.querySelectorAll("main h1, main h2, main p, main li, main .seccion"))
-        .filter(function (n) { return !n.closest(".seccion") || n.classList.contains("seccion"); });
+        .filter(function (n) { return (!n.closest(".seccion") || n.classList.contains("seccion")) && !n.parentElement.closest("li, p"); });
       i = 0; hablando = true;
       leerBoton.textContent = "⏹️ Detener lectura"; leerBoton.setAttribute("aria-pressed", "true");
       cerrar(); siguiente();
@@ -365,6 +370,11 @@
 /* Buscador: el enlace de la cabecera (o la tecla /) abre la búsqueda sin salir de la página.
    buscar.js y el índice se bajan hasta que hacen falta. Sin JavaScript, el enlace lleva a buscar.html. */
 (function () {
+  // Página 404: la palabra va después de #, que no se manda al servidor.
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.classList.contains("b-forma") || window.TFBuscar) return;
+    e.preventDefault(); location.href = "buscar.html#q=" + encodeURIComponent(f.querySelector("input").value.trim());
+  });
   var yo = document.currentScript || document.querySelector("script[data-buscar-js]"), pide = null;
   window.TF_INDICE = yo && yo.getAttribute("data-indice");
   function carga() {
@@ -414,10 +424,10 @@
   var K = "tf-ultimo", pag = location.pathname.split("/").pop();
   function anota() {
     if (document.documentElement.classList.contains("proyectando")) return;
-    var m = location.hash.match(/^#cuento\/([a-z0-9-]+)/), u = "", e = "", t = "", h;
+    var m = location.hash.match(/^#cuento\/([a-z0-9-]+)(\/\d+)?/), u = "", e = "", t = "", h;
     if (/^leo-/.test(pag)) { u = pag; e = "🔤"; h = document.querySelector("main h1"); }
     else if (/^lsm-\d+\.html$/.test(pag)) { u = pag; e = "🤟"; h = document.querySelector("main h1"); }
-    else if (pag === "cuentos.html" && m) { u = pag + "#cuento/" + m[1]; e = "📖"; h = document.querySelector("#cuento-" + m[1] + " h1"); }
+    else if (pag === "cuentos.html" && m) { u = pag + "#cuento/" + m[1] + (m[2] || ""); e = "📖"; h = document.querySelector("#cuento-" + m[1] + " h1"); }
     if (!u || !h) return;
     t = document.title.split(" · ")[0]; if (m) { var c = document.querySelector('#cuentos-lista a[href="#cuento/' + m[1] + '"] strong'); t = c ? c.textContent : t; }
     try { localStorage.setItem(K, JSON.stringify({ u: u, e: e, t: t })); } catch (x) {}
@@ -425,13 +435,13 @@
   function pinta() {
     var s = document.getElementById("seguir"), d = null; if (!s) return;
     try { d = JSON.parse(localStorage.getItem(K) || "null"); } catch (x) {}
-    if (!d || !/^(leo-[a-z-]+\.html|lsm-\d+\.html|cuentos\.html#cuento\/[a-z0-9-]+)$/.test(d.u || "")) return;
+    if (!d || !/^(leo-[a-z-]+\.html|lsm-\d+\.html|cuentos\.html#cuento\/[a-z0-9-]+(\/\d+)?)$/.test(d.u || "")) return;
     s.querySelector("a").href = d.u; s.querySelector(".seguir-ico").textContent = d.e || "🌷"; s.querySelector("strong").textContent = d.t || "";
     s.hidden = false;
     s.querySelector("button").addEventListener("click", function () { try { localStorage.removeItem(K); } catch (x) {} s.hidden = true; });
   }
   function listo() { anota(); pinta(); }
-  window.addEventListener("hashchange", anota);
+  window.addEventListener("hashchange", anota); window.addEventListener("tf-pagina", anota);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo); else listo();
 })();
 

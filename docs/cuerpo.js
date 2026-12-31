@@ -234,7 +234,7 @@
   }
   function hoy(lista) {
     var n = AP.nivel(), reg = AP.leer("tf-sentir", []), elegido = null, fuerza = 2, r = el("div", { class: "ap-retro", "aria-live": "polite" });
-    caja.appendChild(el("p", { class: "tarjeta lavanda", texto: "🔒 Esto se guarda solo en este celular. Nadie más lo ve." }));
+    caja.appendChild(el("p", { class: "tarjeta lavanda", texto: "🔒 Esto se guarda solo en este celular. No le llega a tu maestra. Si lo prestas, puedes borrarlo aquí abajo." }));
     caja.appendChild(el("p", { class: "ap-q", texto: "¿Cómo te sientes ahorita?" }));
     var bs = el("div", { class: "cu-emos" });
     lista.forEach(function (e) { bs.appendChild(el("button", { type: "button", class: "cu-emo", "aria-pressed": "false", onclick: function () { elegido = e; bs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.classList.remove("sel"); }); this.classList.add("sel"); this.setAttribute("aria-pressed", "true"); } }, [el("span", { "aria-hidden": "true", texto: e[0] }), el("small", { texto: e[1] })])); });
@@ -253,7 +253,7 @@
       pintaRegistro();
     } }), el("a", { class: "boton sec", href: "calma.html", texto: "🍃 Rincón de calma" })]));
     caja.appendChild(r);
-    var hist = el("div", { class: "cu-hist" }); caja.appendChild(hist);
+    var hist = el("div", { class: "cu-hist", "data-privado": "" }); caja.appendChild(hist);
     function pintaRegistro() {
       hist.textContent = "";
       if (!reg.length) return;

@@ -15,6 +15,7 @@ sinonimos:
   - [leer, lectura, lectoescritura, letras, silabas, abecedario]
   - [escribir, trazos, trazar, escritura]
   - [habla, hablar, lenguaje, comunicacion]
+  - [no habla, no hablan, no dice palabras, lenguaje, comunicacion, tablero]
   - [platica, comunicacion, pictogramas, caa, saac, dibujos]
   - [hoja, ficha, imprimir, pdf, cuadernillo]
   - [planeacion, planear, sesion, clase]
@@ -57,3 +58,20 @@ sugerencias:
   alumno: [animales, sumas, cuentos, vocales, señas]
   familia: [autismo, tareas, calma, derechos, lavarse las manos]
   maestra: [autismo, ajustes, sumas, emociones, rúbrica]
+# accesos: botones con dibujo para quien no sabe qué escribir o todavía no escribe.
+accesos:
+  alumno:
+    - ["💬", Quiero comunicarme, comunicacion.html]
+    - ["🍃", Necesito calmarme, calma.html]
+    - ["🔤", Aprendo a leer, leo.html]
+    - ["🎲", Quiero jugar, juegos.html]
+  familia:
+    - ["🌱", Primeros pasos, familias-primeros-pasos.html]
+    - ["💬", Comunicarnos, comunicacion.html]
+    - ["🍃", Calmarnos, calma.html]
+    - ["⭐", Tareas y actividades, actividades.html]
+  maestra:
+    - ["⚡", Planear una clase, planear.html]
+    - ["🧩", Guías por condición, condiciones.html]
+    - ["🧰", Ajustes para copiar, ajustes.html]
+    - ["📚", Material para imprimir, material.html]

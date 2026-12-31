@@ -1648,3 +1648,14 @@ html.proyectando .compartir, html.proyectando .seguir { display: none !important
 .perdida h1 { font-size: clamp(1.4rem, 7vw, 2.2rem); line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
 .b-forma .boton { justify-content: center; }
 @media (max-width: 480px) { html.letra-enorme .ctx-escala { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Con letra grande los filtros se acomodan en varias filas: deslizar es más difícil. */
+@media (max-width: 700px) {
+  html:is(.letra-grande, .letra-enorme) :is(.chips-filtro[data-filtros], .chips-filtro.en-fila) { flex-wrap: wrap; overflow-x: visible; margin-inline: 0; padding-inline: 0; -webkit-mask-image: none; mask-image: none; }
+  .chips-filtro.al-final { -webkit-mask-image: none; mask-image: none; }
+}
+.b-tambien { margin-top: .7rem; font-weight: 800; } .b-falta { font-weight: 800; white-space: nowrap; }
+.b-accesos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1rem; }
+.b-accesos a { display: flex; align-items: center; gap: .6rem; min-height: 60px; padding: .5rem .8rem; border-radius: 16px; background: var(--menta); color: var(--texto); font-weight: 800; line-height: 1.25; text-decoration: none; }
+.b-accesos span { font-size: 1.6rem; line-height: 1; flex: none; } html.contraste .b-accesos a { border: 2px solid #000; }
+html.letra-enorme .b-accesos { grid-template-columns: 1fr; }
+@media (max-width: 480px) { .b-accesos a { padding-inline: .6rem; gap: .45rem; font-size: .95rem; } }

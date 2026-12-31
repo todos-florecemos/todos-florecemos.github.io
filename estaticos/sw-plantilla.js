@@ -3,7 +3,12 @@ var CACHE = "tf-__VERSION__";
 var PRECACHE = __PRECACHE__;
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    return Promise.all(PRECACHE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
+    // Lo que ya se bajó en un intento anterior no se repite. Un dibujo que falle se perdona; si falta una página,
+    // un programa o los estilos, la instalación se cancela: sigue la versión anterior completa y se intenta otro día.
+    function baja(u) { return c.match(u).then(function (x) { return x || c.add(new Request(u, { cache: "reload" })); }); }
+    return Promise.all(PRECACHE.map(function (u) {
+      return baja(u).catch(function () { return baja(u); }).catch(function (e) { if (!/\.(png|webp|svg|woff2)$/.test(u)) throw e; });
+    }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {

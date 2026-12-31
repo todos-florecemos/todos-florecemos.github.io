@@ -3,7 +3,7 @@
    Con ?local=1 todo se guarda en este navegador, para probar sin Firebase.
 
    Rutas:
-   - perfiles/<CÓDIGO>: lo que el celular del alumno necesita (emoji, nivel, gustos, ajustes, tareas).
+   - perfiles/<CÓDIGO>: lo que el celular del alumno necesita (emoji, nivel, juegos recomendados, ajustes, tareas).
      Se lee con el código. Nunca lleva nombre ni animales de contexto.
    - alumnos/<CÓDIGO>: ficha privada (contexto, nota, observaciones). Solo la maestra.
    - progreso/<CÓDIGO>/<id>: cada actividad terminada. El alumno escribe; la maestra lee todo y la familia lee con el código.
@@ -106,7 +106,8 @@ window.TFNube = (function () {
     // Lo que está guardado en este celular: { c: código, e: emoji }
     actual: function () { try { return JSON.parse(localStorage.getItem(CLAVE_ALUMNO) || "null"); } catch (e) { return null; } },
     salir: function () { var a = alumno.actual(); localStorage.removeItem(CLAVE_ALUMNO); if (a) cambiaDueno(a.c, ""); },
-    entrar: function (codigo) {
+    // mismo: solo si la persona confirmó que sigue siendo ella (su maestra le cambió el código).
+    entrar: function (codigo, mismo) {
       var c = limpiaCodigo(codigo);
       if (c.length !== 6) return Promise.reject(new Error("formato"));
       if (!configurado) return Promise.reject(new Error("sin configuración"));
@@ -114,8 +115,8 @@ window.TFNube = (function () {
         if (!p) throw new Error("no existe");
         var antes = alumno.actual();
         localStorage.setItem(CLAVE_ALUMNO, JSON.stringify({ c: c, e: p.e || "" }));
-        // Si el código anterior ya no existe (la maestra lo cambió), es el mismo alumno: conserva su jardín.
-        if (antes && antes.c !== c && antes.viejo) mueveDueno(antes.c, c);
+        // Un código que ya no existe pudo cambiarlo la maestra o ser de otro alumno: sin confirmar, cada quien con su jardín.
+        if (antes && antes.c !== c && antes.viejo && mismo) mueveDueno(antes.c, c);
         else if (!antes || antes.c !== c) cambiaDueno(antes ? antes.c : "", c);
         return p;
       });

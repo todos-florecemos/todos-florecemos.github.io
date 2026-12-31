@@ -210,10 +210,18 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 
 ## Mejora general: buscador, material con portada y celular más despejado (2026-12-30)
 - **Buscador**: `buscar.py` arma `docs/buscar.json` con lo público (páginas, juegos, material, letras, cuentos, señas, guías y glosario) y `estaticos/buscar.js` busca en el aparato: sin acentos, con sinónimos, letras cambiadas y frases («mi hijo no habla»). Sinónimos, palabras de más y sugerencias en `contenido/buscar.yaml`. No guarda ni manda lo que se escribe. La construcción se detiene si un resultado apunta a algo que no existe. Las páginas privadas y con noindex no entran (excepción: buzón, diario, perfil, control parental y tiempo juntos, que sí se ofrecen por su nombre).
-- Se abre con la lupa de la cabecera o la tecla `/`; `buscar.html?q=` sirve de enlace. `buscar.js` y el índice se bajan hasta que se usan y quedan guardados para usarse sin internet.
+- Se abre con la lupa de la cabecera o la tecla `/`; `buscar.html#q=` sirve de enlace (con # para que la palabra no se mande al servidor). `buscar.js` y el índice se bajan hasta que se usan y quedan guardados para usarse sin internet.
 - **Material**: portada de cada PDF (`estaticos/miniaturas/`). Al agregar o cambiar un PDF: `python3 herramientas/material/miniaturas.py`. Los de la maestra (`privado: true`) no llevan. Cada material tiene ancla `material.html#m-…`, botón Ver y Compartir.
 - **«Sigue donde te quedaste»** (`tf-ultimo`, solo en el aparato): letras, señas y cuentos. No recuerda guías de condiciones ni de familias a propósito: el celular puede ser de varios.
 - **Compartir**: `[data-compartir]` en `sitio.js`. No sale en páginas privadas ni en las de alumnos.
 - **Letras**: Nunito y Atkinson Hyperlegible (esta para «Letra fácil de leer») van en `estaticos/letras/` con su licencia; no se piden a otro sitio.
 - En el celular, buscar y ♿ van en la cabecera; los filtros largos son una fila que se desliza (`.en-fila` o `[data-filtros]`). Las palabras solo se parten con letra enorme.
 - `404.html` usa `<base href="/">` porque GitHub Pages la sirve desde cualquier dirección.
+
+## Correcciones de la revisión con Codex (2026-12-30)
+- **Código que ya no existe**: al escribir otro se pregunta «¿El jardín de este celular es tuyo?». Solo con «Sí» pasa el jardín (`alumno.entrar(codigo, true)`); si no, cada quien con el suyo.
+- **Gustos**: ya no van en `perfiles/<C>`. El panel guarda ahí `rec` (hasta 6 juegos) y limpia los perfiles viejos al abrirse, siempre que los gustos estén en `alumnos/<C>`.
+- **Al proyectar** también se esconden cómo se siente, tareas, «Para ti» y el registro de emociones (`data-privado`).
+- «Escuchar esta página» no lee lo que está escondido. La página del cuento va en la dirección (`#cuento/medico/4`).
+- **Sin internet**: si al actualizar falta una página, un programa o los estilos, el service worker nuevo no se instala y sigue el anterior completo. El buscador marca lo que necesita internet.
+- En el buscador la ñ no es n, «letra a» busca la letra y las frases de `sinonimos` cuentan como una palabra. `accesos` son los botones con dibujo.

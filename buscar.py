@@ -25,7 +25,7 @@ def registrar(b):
 
 def caja(i="b-texto"):
     return (f'<form class="b-forma" role="search" action="buscar.html"><label class="sr" for="{i}">Buscar en el sitio</label>'
-            f'<input id="{i}" name="q" type="search" placeholder="¿Qué buscas?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'
+            f'<input id="{i}" type="search" placeholder="¿Qué buscas?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">'
             '<button type="submit" class="boton">Buscar</button></form>')
 
 
@@ -59,7 +59,7 @@ def indice(paginas_):
             for h, pe, *_ in (t[5] if t[0] == "tema" else [t]):
                 emojis.setdefault(h.split("#")[0], pe)
     for i, l in enumerate(B.LEO["lecciones"]):
-        pon(l["titulo"], f"leo-{l['id']}.html", "letra", "🔤", "Lección de ¡Leo y escribo!", " ".join(x[1] for x in l.get("dibujos", [])), "alumno")
+        pon(l["titulo"], f"leo-{l['id']}.html", "letra", "🔤", "Lección de ¡Leo y escribo!", "letra " + " ".join(x[1] for x in l.get("dibujos", [])), "alumno")
     for u in B.LSM["unidades"]:
         pon(u["titulo"], f"lsm-{u['n']}.html", "sena", "🤟", f"Unidad {u['n']} de Manos que hablan. {u.get('sub', '')}",
             ", ".join(str(s["p"]) for s in u["senas"]))
@@ -98,11 +98,15 @@ def indice(paginas_):
     for nombre in D["paginas"]:
         if nombre not in paginas_:
             raise SystemExit(f"buscar.yaml: no existe la página {nombre}")
+    for grupo in D["accesos"].values():
+        for a in grupo:
+            if a[2] not in paginas_:
+                raise SystemExit(f"buscar.yaml: no existe {a[2]}")
     for f in filas:  # un resultado que no abre es peor que no salir
         archivo, _, ancla = f[1].partition("#")
         if archivo not in paginas_:
             raise SystemExit(f"Buscador: no existe {archivo}")
         if ancla and "/" not in ancla and f'id="{ancla}"' not in paginas_[archivo]:
             raise SystemExit(f"Buscador: {archivo} no tiene «{ancla}»")
-    return json.dumps({"tipos": [[e, n] for _, e, n in TIPOS], "sin": D["sinonimos"], "sug": D["sugerencias"], "f": filas},
+    return json.dumps({"tipos": [[e, n] for _, e, n in TIPOS], "sin": D["sinonimos"], "sug": D["sugerencias"], "acc": D["accesos"], "f": filas},
                       ensure_ascii=False, separators=(",", ":"))

@@ -2,7 +2,7 @@
    entrar con código, hermanos en un mismo aparato, cambio de código, metas, borrado completo, clase en vivo,
    modo proyectar, tablero, agenda, «¿Quién eres?», buzón, filtros de material,
    buscador, compartir, «Sigue donde te quedaste» y página no encontrada.
-   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles buscar] */
+   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles buscar privado] */
 const { chromium } = require("playwright");
 const U = "http://localhost:8123/";
 let bien = 0, mal = 0;
@@ -68,8 +68,11 @@ const ok = (n, x) => { if (x) bien++; else { mal++; console.log("✗", n); } };
     const base = db(); delete base.perfiles.ANAAAA;
     const p = await ctx({}, { "tf-local-db": base, "tf-alumno": { c: "ANAAAA", e: "⭐" }, "tf-progreso": { estrellas: {}, hechas: [reg("trivia:ana", 3)], dias: [], insignias: {} } });
     await p.goto(U + "actividades.html?local=1"); await p.waitForSelector("text=Tu código cambió");
-    await p.evaluate(() => TFNube.alumno.entrar("LUISSS"));
+    await p.fill("#codigo", "LUISSS"); await p.click(".entrar button[type=submit]"); await p.click('[data-mismo="si"]'); await p.waitForSelector("text=Tu código es LUISSS");
     ok("con el código nuevo conserva su jardín", (await p.lee("tf-progreso")).hechas[0].a === "trivia:ana");
+    const q = await ctx({}, { "tf-local-db": base, "tf-alumno": { c: "ANAAAA", e: "⭐" }, "tf-progreso": { estrellas: {}, hechas: [reg("trivia:ana", 3)], dias: [], insignias: {} } });
+    await q.goto(U + "actividades.html?local=1"); await q.waitForSelector("text=Tu código cambió"); await q.fill("#codigo", "LUISSS"); await q.click(".entrar button[type=submit]"); await q.click('[data-mismo="no"]'); await q.waitForSelector("text=Tu código es LUISSS");
+    ok("otra persona no hereda el jardín del código borrado", !JSON.stringify(await q.lee("tf-progreso")).includes("trivia:ana"));
   }
   async function clase() {
     const base = db(); base["clase-ir"] = { ANAAAA: { on: T, h: T + 6000 } }; base["clase-estado"] = {};
@@ -126,17 +129,36 @@ const ok = (n, x) => { if (x) bien++; else { mal++; console.log("✗", n); } };
     await q.goto(U + "buzon.html?local=1#sitio"); await q.fill("#mensaje", "Una prueba"); await q.click("text=Enviar"); await q.waitForSelector("text=ya está en el buzón"); ok("el buzón confirma", (Object.values((await q.lee("tf-local-db")).buzon)[0]).tema === "sitio");
     await q.goto(U + "planear.html#p/primaria/emociones/45"); await q.waitForSelector("#pl-word"); const [d] = await Promise.all([q.waitForEvent("download"), q.click("#pl-word")]); ok("la planeación baja en Word", d.suggestedFilename().endsWith(".doc"));
   }
+  async function privado() {
+    const base = db(); base.alumnos.ANAAAA.gus = ["loro"]; base.perfiles.ANAAAA.gus = ["loro"];
+    const m = await ctx({}, { "tf-local-db": base }); await m.addInitScript(() => sessionStorage.setItem("tf-docente-local", "1")); await m.goto(U + "panel.html?local=1#alumno/ANAAAA"); await m.waitForSelector("#meta-base", { state: "attached" }); await m.waitForTimeout(300);
+    const d = await m.lee("tf-local-db"); ok("los gustos salen del perfil que abre el código", !(d.perfiles.ANAAAA.gus || []).length && d.perfiles.ANAAAA.rec.length > 0 && d.alumnos.ANAAAA.gus[0] === "loro");
+    const p = await ctx({}, { "tf-local-db": d, "tf-alumno": { c: "ANAAAA", e: "⭐" }, "tf-animo": { d: "x", n: "amarillo" }, "tf-sentir": [{ e: "😢", n: "triste", f: 3, t: T }] });
+    await p.goto(U + "actividades.html?local=1"); await p.waitForSelector("text=Para ti"); ok("«Para ti» sigue funcionando", await p.isVisible("text=¿Cómo te sientes hoy?"));
+    await p.evaluate(() => document.documentElement.classList.add("proyectando")); ok("al proyectar no se ve cómo se siente ni sus recomendaciones", !(await p.isVisible("text=¿Cómo te sientes hoy?")) && !(await p.isVisible("text=Para ti")));
+    await p.goto(U + "cuerpo.html"); await p.click('[data-c="emociones"]'); await p.waitForTimeout(200); const h = p.locator("text=Lo que he sentido"); if (!(await h.count())) await p.locator("text=/me siento hoy/i").first().click();
+    ok("el registro de emociones se ve en su celular", await h.isVisible()); await p.evaluate(() => document.documentElement.classList.add("proyectando")); ok("y no al proyectar", !(await h.isVisible()));
+    const v = await ctx(); await v.addInitScript(() => { window.dicho = []; speechSynthesis.speak = (u) => { window.dicho.push(u.text); setTimeout(() => u.onend && u.onend(), 5); }; });
+    await v.goto(U + "cuentos.html"); await v.click(".acc-boton"); await v.click("#acc-leer"); await v.waitForTimeout(1500);
+    const t = (await v.evaluate(() => window.dicho)).join(" "); ok("la voz no lee los cuentos cerrados", t.includes("Voy al médico") && !t.includes("El médico es una persona"));
+    await v.goto(U + "cuentos.html#cuento/medico"); await v.click(".c-sig:visible"); await v.click(".c-sig:visible"); await v.click("[data-buscar]"); await v.waitForSelector("#b-dlg"); await v.fill("#b-dlg", "sol"); await v.keyboard.press("ArrowLeft"); await v.keyboard.press("Escape");
+    ok("las flechas del buscador no cambian la página del cuento", (await v.innerText(".cuento-num:visible")).startsWith("3 "));
+    await v.goto(U + "index.html"); await v.click("#seguir a"); ok("«Sigue» abre el cuento en su página", (await v.innerText(".cuento-num:visible")).startsWith("3 "));
+    await v.goto(U + "404.html"); await v.fill(".perdida input", "autismo"); const pedidas = []; v.on("request", (x) => pedidas.push(x.url())); await v.click(".perdida .b-forma button"); await v.waitForSelector(".b-lista a"); ok("lo buscado en la 404 no sale del aparato", !pedidas.some((x) => /autismo/.test(x.split("#")[0])) && !/autismo/.test(v.url()));
+  }
   async function buscar() {
     const p = await ctx(); await p.goto(U + "juegos.html"); await p.keyboard.press("/"); await p.waitForSelector(".b-dialogo[open] .b-sug button");
     ok("la tecla / abre el buscador y se puede escribir", await p.evaluate(() => document.activeElement.id === "b-dlg"));
     const primeros = (q, n = 5) => p.evaluate(([q, n]) => TFBuscar.busca(q).then((x) => x.r.slice(0, n).map((y) => y.u)), [q, n]);
     for (const [q, u] of [["autismo", "condiciones.html#tea"], ["matemticas", "mates.html"], ["temblor", "cuentos.html#cuento/simulacro"], ["ajustes para tdah", "ajustes.html"], ["mi hijo no habla", "familias.html#n-lenguaje"],
       ["guia dua", "dua.html"], ["berrinches", "calma.html"], ["LAVARSE LAS MANOS", "vida-diaria.html#manos"], ["letra m", "leo-m.html"]]) { const r = await primeros(q); ok(`«${q}» encuentra ${u} (${r})`, r.includes(u)); }
+    for (const [q, u] of [["letra a", "leo-a.html"], ["letra ñ", "leo-enie.html"], ["ñ", "leo-enie.html"], ["letra n", "leo-n.html"], ["vocal e", "leo-e.html"], ["mi hijo no habla", "comunicacion.html"]]) { const r = await primeros(q, 1); ok(`«${q}» pone primero ${u} (${r})`, r[0] === u); }
+    for (const q of ["silla de ruedas", "nino", "calificaciones"]) console.log("  ", q, "→", (await primeros(q)).join(" "));
     ok("lo que no existe no inventa resultados", !(await primeros("xyzxyz")).length);
     ok("no salen páginas privadas", await p.evaluate(() => fetch(TF_INDICE).then((r) => r.json()).then((d) => !d.f.some((f) => /panel|presentacion|examen-|maestra\//.test(f[1])))));
     await p.fill("#b-dlg", "fracciones"); await p.waitForSelector(".b-lista a"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
     ok("con flecha y Enter se abre el primero", !(await p.isVisible(".b-dialogo[open]")));
-    await p.goto(U + "buscar.html?q=sumas"); await p.waitForSelector(".b-lista a"); ok("buscar.html abre con la búsqueda hecha", (await p.innerText(".b-estado")).includes("resultado"));
+    await p.goto(U + "buscar.html#q=sumas"); await p.waitForSelector(".b-lista a"); ok("buscar.html abre con la búsqueda hecha", (await p.innerText(".b-estado")).includes("resultado"));
     ok("no se guarda lo que se busca", !(await p.evaluate(() => JSON.stringify(localStorage))).includes("sumas"));
     await p.goto(U + "leo-m.html"); await p.goto(U); ok("la portada ofrece seguir con la última letra", (await p.getAttribute("#seguir a", "href")) === "leo-m.html" && await p.isVisible("#seguir"));
     await p.click("#seguir button"); await p.reload(); ok("la ✕ lo quita", !(await p.isVisible("#seguir")) && !(await p.lee("tf-ultimo")));
@@ -148,7 +170,7 @@ const ok = (n, x) => { if (x) bien++; else { mal++; console.log("✗", n); } };
     await c.waitForSelector("text=Enlace copiado"); ok("compartir copia el enlace del material", /material\.html#m-/.test(await c.evaluate(() => navigator.clipboard.readText())));
     await p.goto(U + "404.html"); ok("la página no encontrada ofrece buscar", await p.isVisible(".perdida input"));
   }
-  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles, buscar };
+  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles, buscar, privado };
   const solo = process.argv.slice(2);
   await Promise.all(Object.entries(pruebas).filter(([n]) => !solo.length || solo.includes(n)).map(([n, f]) => f().catch((e) => { mal++; console.log("✗", n, "se detuvo:", e.message.split("\n").slice(0, 3).join(" ")); })));
   console.log(`${bien} bien, ${mal} mal`);

@@ -807,7 +807,7 @@
     function teclas(ev) {
       if (!cuerpo.isConnected || (zona && zona.hidden)) return document.removeEventListener("keydown", teclas);
       var d = { ArrowUp: "arriba", ArrowDown: "abajo", ArrowLeft: "izq", ArrowRight: "der" }[ev.key];
-      if (d && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { ev.preventDefault(); var b2 = cuerpo.querySelector(".f-" + d); if (b2 && !b2.disabled) b2.click(); }
+      if (d && !document.querySelector("dialog[open]") && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { ev.preventDefault(); var b2 = cuerpo.querySelector(".f-" + d); if (b2 && !b2.disabled) b2.click(); }
     }
     document.addEventListener("keydown", teclas);
     mapa();
@@ -848,12 +848,12 @@
     var caja = el("div", { class: "tarjeta mi-caja", "data-privado": "" });
     if (a) {
       if (a.viejo) {
-        caja.appendChild(el("p", {}, [el("strong", { texto: "🔑 Tu código cambió. " }), "Pide el nuevo a tu maestra y escríbelo aquí. Tu jardín se conserva."]));
-        caja.appendChild(formularioCodigo(N, "Tu código nuevo"));
+        caja.appendChild(el("p", {}, [el("strong", { texto: "🔑 Tu código cambió. " }), "Pide el nuevo a tu maestra y escríbelo aquí."]));
+        caja.appendChild(formularioCodigo(N, "Tu código nuevo", a));
       }
       caja.appendChild(el("div", { class: "fila" }, [
         el("span", { class: "yo-emoji", "aria-hidden": "true", texto: a.e || "🌱" }),
-        el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: a.viejo ? "Si eres otra persona, toca «Salir»." : "Tus avances le llegan a tu maestra. Si te toca prestar el celular, toca «Salir»: tu jardín se guarda." })]),
+        el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: a.viejo ? "Si eres otra persona, toca «Salir»." : "Tus avances le llegan a tu maestra. Si te toca prestar el celular, toca «Salir»: tu jardín se guarda. El diario, el tablero y la agenda son del celular: se quedan a la vista." })]),
         el("button", { type: "button", class: "boton sec chico", onclick: function () { if (confirmar(this)) { N.alumno.salir(); perfil = null; pintar(); } } }, ["Salir"])
       ]));
       if (!a.e && perfil) {
@@ -869,20 +869,34 @@
     }
     cont.appendChild(caja);
   }
-  function formularioCodigo(N, etiqueta) {
+  function formularioCodigo(N, etiqueta, viejo) {
     var inp = el("input", { type: "text", id: "codigo", inputmode: "text", autocomplete: "off", autocapitalize: "characters", maxlength: "7", placeholder: "Ej. K7M2QX", "aria-describedby": "codigo-ayuda" });
     var msg = el("p", { class: "retro", role: "status" });
     var form = el("form", { class: "entrar", onsubmit: function (ev) {
-      ev.preventDefault(); msg.textContent = "Buscando…"; msg.className = "retro";
-      N.alumno.entrar(inp.value).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
-        msg.className = "retro mal";
-        msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
-      });
+      ev.preventDefault();
+      if (viejo && inp.value.replace(/[^a-z0-9]/gi, "").length === 6) { pregunta(); return; }
+      entra(false);
     } }, [
       el("label", { for: "codigo", texto: etiqueta }),
       el("div", { class: "fila" }, [inp, el("button", { type: "submit", class: "boton" }, ["Entrar"])]),
       el("small", { id: "codigo-ayuda", class: "suave", texto: "Solo lo escribes una vez. Si no tienes, puedes jugar igual." }), msg
     ]);
+    // El celular puede haber cambiado de manos: el jardín guardado solo pasa al código nuevo si es la misma persona.
+    function pregunta() {
+      msg.className = "retro"; msg.textContent = "";
+      msg.appendChild(el("strong", { texto: "¿El jardín de este celular es tuyo?" }));
+      msg.appendChild(el("span", { class: "botones" }, [
+        el("button", { type: "button", class: "boton chico", "data-mismo": "si", onclick: function () { entra(true); } }, [(viejo.e || "🌱") + " Sí, es mío"]),
+        el("button", { type: "button", class: "boton sec chico", "data-mismo": "no", onclick: function () { entra(false); } }, ["No, soy otra persona"])]));
+      msg.querySelector("button").focus({ preventScroll: true }); msg.scrollIntoView({ block: "center" });
+    }
+    function entra(mismo) {
+      msg.textContent = "Buscando…"; msg.className = "retro";
+      N.alumno.entrar(inp.value, mismo).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
+        msg.className = "retro mal";
+        msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
+      });
+    }
     return form;
   }
   var pendiente = null;
@@ -928,7 +942,7 @@
     var N = window.TFNube, a = N && N.alumno.actual();
     if (!a || !N.configurado || !perfil) return;
     var hoyEs = hoy(), ult = leerJSON("tf-animo", {});
-    var caja = el("div", { class: "tarjeta animo" });
+    var caja = el("div", { class: "tarjeta animo", "data-privado": "" });
     cont.appendChild(caja);
     function inicio() {
       caja.innerHTML = "";
@@ -957,13 +971,13 @@
           ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
           N.alumno.pideAyuda(k).then(function () {
             caja.innerHTML = "";
-            caja.appendChild(el("p", { class: "retro ok", texto: "Listo, ya le avisé a tu maestra. Ella va a buscarte para platicar." }));
-            caja.appendChild(el("p", { texto: "Mientras, busca a un adulto de confianza que esté cerca. Si estás en peligro ahora mismo, pide ayuda a un adulto o llama al 911." }));
+            caja.appendChild(el("p", { class: "retro ok", texto: "Listo. Tu aviso ya está guardado para tu maestra. Puede tardar en verlo." }));
+            caja.appendChild(el("p", { texto: "Si necesitas ayuda ahora, busca a un adulto de confianza que esté cerca. Si estás en peligro ahora mismo, pide ayuda a un adulto o llama al 911." }));
             caja.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: inicio }, ["Volver"]));
-            hablar("Listo, ya le avisé a tu maestra.");
+            hablar("Listo. Tu aviso ya está guardado para tu maestra. Si necesitas ayuda ahora, busca a un adulto de confianza.");
           }).catch(function () {
             caja.innerHTML = "";
-            caja.appendChild(el("p", { class: "retro mal", texto: "No pude avisarle porque no hay internet. Por favor busca a tu maestra o a otro adulto de confianza y cuéntale." }));
+            caja.appendChild(el("p", { class: "retro mal", texto: "No pude mandar el aviso. Por favor busca a tu maestra o a otro adulto de confianza y cuéntale." }));
             caja.appendChild(el("button", { type: "button", class: "boton sec chico", onclick: function () { elige("rojo"); } }, ["Intentar otra vez"]));
           });
         } }, [M[k]]));
@@ -982,8 +996,8 @@
     var tareas = perfil && perfil.tareas ? Object.keys(perfil.tareas).map(function (k) { return perfil.tareas[k]; }) : [];
     tareas = tareas.filter(function (t) { return busca(t.a) || ((t.a.indexOf("material:") === 0 || t.a.indexOf("lsm:") === 0 || t.a.indexOf("leo:") === 0) && t.u); }).sort(function (x, y) { return y.t - x.t; });
     if (tareas.length) {
-      cont.appendChild(el("h2", { texto: "📌 Tu maestra te dejó" }));
-      var r0 = el("div", { class: "rejilla-act" });
+      cont.appendChild(el("h2", { "data-privado": "", texto: "📌 Tu maestra te dejó" }));
+      var r0 = el("div", { class: "rejilla-act", "data-privado": "" });
       tareas.forEach(function (t) {
         if (t.a.indexOf("material:") === 0) { r0.appendChild(tarjetaFicha(t)); return; }
         if (t.a.indexOf("lsm:") === 0 || t.a.indexOf("leo:") === 0) { r0.appendChild(tarjetaSenas(t)); return; }
@@ -991,13 +1005,13 @@
       });
       cont.appendChild(r0);
     }
-    // Para ti, según sus gustos
-    var gus = (perfil && perfil.gus) || [];
-    if (gus.length) {
-      var para = todas().filter(function (a) { return gus.indexOf(a.b.gusto) >= 0 && sirveNivel(a.b, nivel); });
+    // Para ti: la lista ya viene hecha del panel (perfil.rec), sin decir los gustos. gus solo queda en perfiles viejos.
+    var rec = (perfil && perfil.rec) || [], gus = (perfil && perfil.gus) || [];
+    if (rec.length || gus.length) {
+      var para = rec.length ? rec.map(busca).filter(Boolean) : todas().filter(function (a) { return gus.indexOf(a.b.gusto) >= 0 && sirveNivel(a.b, nivel); });
       if (para.length) {
-        cont.appendChild(el("h2", { texto: "💖 Para ti" }));
-        var r1 = el("div", { class: "rejilla-act" });
+        cont.appendChild(el("h2", { "data-privado": "", texto: "💖 Para ti" }));
+        var r1 = el("div", { class: "rejilla-act", "data-privado": "" });
         para.slice(0, 6).forEach(function (a) { r1.appendChild(tarjeta(a, a.tipo === "misiones" ? "familia" : "solo")); });
         cont.appendChild(r1);
       }

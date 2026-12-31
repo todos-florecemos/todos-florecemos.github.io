@@ -1,9 +1,10 @@
 /* Buscador del sitio. El índice (buscar.json) lo arma buscar.py. Todo ocurre en el aparato: no se guarda ni se manda lo que se escribe.
    Entiende sin acentos, plurales, sinónimos (contenido/buscar.yaml) y letras cambiadas. */
 (function () {
-  var datos = null, pidiendo = null, dlg = null, MAX = 40;
+  var LETRA = 3, datos = null, pidiendo = null, dlg = null, MAX = 40;
   var VACIAS = " a al con como de del el en es ella hija hijo la las lo los me mi mis muy no nina nino para por que se su sus tiene un una unos unas y o ";
-  function limpia(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function limpia(t) { return String(t || "").toLowerCase().normalize("NFC").replace(/ñ/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "ñ").replace(/[^a-z0-9ñ]+/g, " ").trim(); }
+  function sinEnie(t) { return t.replace(/ñ/g, "n"); }  // «nino» también encuentra «niño», pero la letra ñ no es la n
   function raiz(p) { return p.length > 4 ? p.replace(/(?:es|s)$/, "") : p; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function perfil() { try { var p = JSON.parse(localStorage.getItem("tf-perfil") || "[]"); return p.length && p.length < 3 ? p : []; } catch (e) { return []; } }
@@ -14,6 +15,7 @@
       var vocab = {};
       d.f = d.f.map(function (f) {
         var x = { t: f[0], u: f[1], k: f[2], e: f[3], d: f[4], p: f[6], nt: " " + limpia(f[0]), nm: " " + limpia(f[5]), nd: " " + limpia(f[4]) };
+        x.enie = /ñ/.test(x.nt + x.nm + x.nd);
         (x.nt + x.nm).split(" ").forEach(function (w) { if (w.length > 3) vocab[w] = 1; });
         return x;
       });
@@ -49,16 +51,27 @@
     return r;
   }
   function puntos(x, v) {
+    if (v.length === 1) return (x.nt + " ").indexOf(" " + v + " ") >= 0 ? (x.k === LETRA ? 40 : 6) : 0;
+    var p = puntosEn(x.nt, x.nm, x.nd, v);
+    return p || (v.indexOf("ñ") < 0 && x.enie ? puntosEn(sinEnie(x.nt), sinEnie(x.nm), sinEnie(x.nd), v) * .9 : 0);
+  }
+  function puntosEn(nt, nm, nd, v) {
     var w = " " + v;
-    var i = x.nt.indexOf(w); if (i >= 0) return (x.nt.charAt(i + w.length) === " " || x.nt.length === i + w.length ? 12 : 9) + (i === 0 ? 2 : 0);
-    if (x.nm.indexOf(w) >= 0) return 5;
-    if (x.nd.indexOf(w) >= 0) return 3;
+    var i = nt.indexOf(w); if (i >= 0) return (nt.charAt(i + w.length) === " " || nt.length === i + w.length ? 12 : 9) + (i === 0 ? 2 : 0);
+    if (nm.indexOf(w) >= 0) return 5;
+    if (nd.indexOf(w) >= 0) return 3;
     return 0;
   }
   function busca(q) {
-    var ps = limpia(q).split(" ").filter(Boolean), utiles = ps.filter(function (p) { return VACIAS.indexOf(" " + p + " ") < 0; });
+    // Las frases con sinónimos («silla de ruedas», «no habla») cuentan como una sola palabra.
+    var t = " " + limpia(q) + " ", ps = [];
+    datos.sin.forEach(function (g) { g.forEach(function (w) { if (w.indexOf(" ") > 0 && t.indexOf(" " + w + " ") >= 0) { ps.push(w); t = t.replace(" " + w + " ", " "); } }); });
+    ps = ps.concat(t.split(" ").filter(Boolean));
+    // «letra a», «vocal e»: ahí la letra suelta es lo que se busca.
+    var deLetra = /^ ?(la )?(letra|vocal|consonante) [a-zñ] $/.test(t);
+    var utiles = ps.filter(function (p) { return (deLetra && p.length === 1) || VACIAS.indexOf(" " + p + " ") < 0; });
     if (utiles.length) ps = utiles;
-    if (!ps.length) return { r: [], cambio: "" };
+    if (!ps.length) return { r: [], cambio: "", exactos: 0 };
     // «parte»: vale con que coincida alguna palabra; van primero los que tienen más.
     function corre(ps, parte) {
       var vs = ps.map(variantes), mio = perfil(), frase = " " + ps.join(" ");
@@ -72,20 +85,21 @@
         if (parte) s += van * 20;
         if (ps.length > 1 && x.nt.indexOf(frase) >= 0) s += 6;
         if (x.p && mio.length) s += mio.some(function (p) { return x.p.indexOf(p) >= 0; }) ? 2 : -1;
-        if (x.k === 0) s += 1.5;
+        if (x.k === 0) s += 1.5; else if (x.k === 7) s -= 3;  // las páginas antes que las definiciones
         return [s, x];
       }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).map(function (y) { return y[1]; });
     }
-    var r = corre(ps), cambio = "";
+    var r = corre(ps), cambio = "", exactos;
     if (!r.length) {
       var otra = ps.map(function (p) { return datos.vocab.indexOf(p) >= 0 ? p : corrige(p) || p; });
       if (otra.join() !== ps.join()) { r = corre(otra); if (r.length) cambio = otra.join(" "); }
     }
-    if (ps.length > 1 && r.length < 5) {
+    exactos = r.length;
+    if (ps.length > 1 && r.length < 5 && !deLetra) {
       var ya = {}; r.forEach(function (x) { ya[x.u] = 1; });
       r = r.concat(corre(cambio ? cambio.split(" ") : ps, true).filter(function (x) { return !ya[x.u]; }).slice(0, 12));
     }
-    return { r: r, cambio: cambio };
+    return { r: r, cambio: cambio, exactos: exactos };
   }
 
   /* ---------- pantalla (la misma en la ventana y en buscar.html) ---------- */
@@ -95,7 +109,8 @@
     var estado = sale.querySelector(".b-estado"), tipos = sale.querySelector(".b-tipos"), lista = sale.querySelector(".b-lista"), nada = sale.querySelector(".b-nada");
     function sugerencias() {
       var p = perfil(), xs = []; (p.length ? p : ["alumno", "familia", "maestra"]).forEach(function (k) { (datos.sug[k] || []).slice(0, p.length ? 5 : 2).forEach(function (s) { if (xs.indexOf(s) < 0) xs.push(s); }); });
-      return '<p><strong>Prueba con</strong></p><div class="b-sug">' + xs.map(function (s) { return '<button type="button" class="boton sec chico" data-sug="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>";
+      var as = []; (p.length ? p : ["alumno"]).forEach(function (k) { (datos.acc[k] || []).slice(0, p.length === 2 ? 2 : 4).forEach(function (a) { as.push(a); }); });
+      return '<div class="b-accesos">' + as.map(function (a) { return '<a href="' + esc(a[2]) + '"><span aria-hidden="true">' + a[0] + "</span>" + esc(a[1]) + "</a>"; }).join("") + '</div><p><strong>Prueba con</strong></p><div class="b-sug">' + xs.map(function (s) { return '<button type="button" class="boton sec chico" data-sug="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>";
     }
     function pinta() {
       var q = input.value.trim();
@@ -110,11 +125,21 @@
       tipos.innerHTML = '<button type="button" data-k="-1" aria-pressed="' + (tipo < 0) + '">Todo</button>' + datos.tipos.map(function (t, k) {
         return hay[k] ? '<button type="button" data-k="' + k + '" aria-pressed="' + (tipo === k) + '">' + t[0] + " " + esc(t[1]) + " <small>" + hay[k] + "</small></button>" : "";
       }).join("");
-      lista.innerHTML = ver.slice(0, MAX).map(function (x) {
-        return '<li><a href="' + esc(x.u) + '"><span class="b-ico" aria-hidden="true">' + x.e + "</span><span><strong>" + esc(x.t) + "</strong><small>" + esc(datos.tipos[x.k][1]) + (x.d ? " · " + esc(x.d) : "") + "</small></span></a></li>";
+      lista.innerHTML = ver.slice(0, MAX).map(function (x, i) {
+        var aparte = tipo < 0 && i === b.exactos ? '<li class="b-tambien">' + (i ? "También podría servirte" : "Esto se parece a lo que buscas") + "</li>" : "";
+        return aparte + '<li><a href="' + esc(x.u) + '"><span class="b-ico" aria-hidden="true">' + x.e + "</span><span><strong>" + esc(x.t) + "</strong><small>" + esc(datos.tipos[x.k][1]) + (x.d ? " · " + esc(x.d) : "") + "</small></span></a></li>";
       }).join("");
-      nada.hidden = !!n;
+      nada.hidden = !!n; sinRed();
       if (!n) { estado.textContent = "No encontré nada con «" + q + "»."; nada.innerHTML = '<p>Escribe otra palabra o una más corta.</p>' + sugerencias() + '<p data-perfil="familia maestra">¿Falta algo? <a href="buzon.html#sitio">Dile a la maestra</a>.</p>'; }
+    }
+    // Sin internet, avisa qué resultados no están guardados en este aparato.
+    function sinRed() {
+      if (navigator.onLine !== false || !window.caches) return;
+      lista.querySelectorAll("a").forEach(function (a) {
+        caches.match(a.href.split("#")[0], { ignoreSearch: true }).then(function (x) {
+          if (!x && !a.querySelector(".b-falta")) a.querySelector("small").insertAdjacentHTML("afterbegin", '<span class="b-falta">📡 Necesita internet</span> · ');
+        });
+      });
     }
     function pronto() { clearTimeout(espera); espera = setTimeout(pinta, 90); }
     input.addEventListener("input", function () { tipo = -1; pronto(); });
@@ -146,7 +171,7 @@
         '<button type="button" class="b-cerrar" aria-label="Cerrar el buscador">✕</button></form><div class="b-salida"></div>';
       document.body.appendChild(dlg);
       dlg.querySelector(".b-cerrar").addEventListener("click", function () { dlg.close(); });
-      dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".b-lista a")) dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".b-lista a, .b-accesos a")) dlg.close(); });
       dlg.vista = monta(dlg);
     }
     var menu = document.getElementById("menu"); if (menu) menu.classList.remove("abierto");
@@ -156,7 +181,8 @@
 
   var pag = document.getElementById("buscar-pagina");
   if (pag) {
-    var i = pag.querySelector("input"); i.value = new URLSearchParams(location.search).get("q") || "";
+    var i = pag.querySelector("input"); i.value = new URLSearchParams(location.hash.slice(1)).get("q") || "";
+    if (i.value) history.replaceState(null, "", location.pathname);  // que la búsqueda no se quede en el historial
     monta(pag); if (!i.value) i.focus({ preventScroll: true });
   }
 })();
