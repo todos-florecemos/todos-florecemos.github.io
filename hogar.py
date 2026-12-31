@@ -23,7 +23,7 @@ def registrar(b):
     H = b.cargar("hogar.yaml")
     alum = b.HUBS["alumnos.html"][3]
     if not any(t[0] == "perfil.html" for t in alum):
-        alum.insert(1, ("perfil.html", "🙋", "Mi perfil", "Tu nombre, tu avatar, tu jardín y tus insignias.", "lavanda"))
+        alum.insert(3, ("perfil.html", "🙋", "Mi perfil", "Tu nombre, tu avatar, tu jardín y tus insignias.", "lavanda"))
     fam = b.HUBS["familias.html"][3]
     if not any(t[0] == "control-parental.html" for t in fam):
         fam.insert(0, ("control-parental.html", "👨‍👩‍👧", "Control parental", "Con el código de la maestra, vean cómo va su hijo o hija.", "menta"))

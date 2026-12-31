@@ -1,16 +1,16 @@
 /* Todos Florecemos: juegos, actividades y jardín de logros.
-   Datos: window.TF_JUEGOS (de contenido/juegos.yaml) y window.TF_GUSTOS (de contextos.yaml).
+   Datos: window.TF_JUEGOS (de contenido/juegos.yaml). El progreso, el nivel y la tarjeta final están en jardin.js.
    La página dice qué mostrar con <main data-pagina="juegos|actividades">. */
 (function () {
   var D = window.TF_JUEGOS || {};
-  var GUSTOS = window.TF_GUSTOS || [];
+  var J = window.TFJardin;
   var IDENTIDAD = window.TF_IDENTIDAD || ["⭐", "🚀", "🌈"];
   var main = document.getElementById("contenido");
   var PAGINA = main ? main.getAttribute("data-pagina") : "";
   var html = document.documentElement;
 
   var TIPOS = {
-    memorama: { nombre: "Memorama", emoji: "🃏", color: "rosa" },
+    memorama: { nombre: "Memorama", emoji: "🎴", color: "rosa" },
     trivia: { nombre: "Trivia", emoji: "❓", color: "cielo" },
     sopa: { nombre: "Sopa de letras", emoji: "🔤", color: "amarillo" },
     clasifica: { nombre: "Clasifica", emoji: "🧺", color: "menta" },
@@ -20,7 +20,7 @@
     camino: { nombre: "El camino de Lluvi", emoji: "🧭", color: "menta" },
     misiones: { nombre: "Misión en familia", emoji: "🏡", color: "durazno" }
   };
-  var NIVELES = [["todos", "Todos"], ["preescolar", "Preescolar"], ["primaria", "Primaria"], ["secundaria", "Secundaria"]];
+  var NIVELES = [["todos", "Todos"], ["preescolar", "🧸 Preescolar"], ["primaria", "🎒 Primaria"], ["secundaria", "🎧 Secundaria"]];
   var MODOS = { clase: "🏫 En clase", familia: "🏡 Con mi familia", solo: "🧒 Yo solo" };
 
   /* ---------- utilidades ---------- */
@@ -100,42 +100,7 @@
   };
 
   /* ---------- progreso guardado en el celular ---------- */
-  var CLAVE = "tf-progreso";
-  function progreso() { return leerJSON(CLAVE, { estrellas: {}, hechas: [], dias: [], insignias: {}, tipos: {} }); }
-  var INSIGNIAS = [
-    { id: "primera", emoji: "🌱", nombre: "Primera flor", texto: "Terminaste tu primera actividad." },
-    { id: "cinco", emoji: "🌷", nombre: "Jardín creciendo", texto: "Terminaste 5 actividades." },
-    { id: "veinte", emoji: "🌳", nombre: "Gran jardín", texto: "Terminaste 20 actividades." },
-    { id: "perfecto", emoji: "⭐", nombre: "Tres estrellas", texto: "Sacaste 3 estrellas en una actividad." },
-    { id: "racha3", emoji: "🔥", nombre: "Tres días de juego", texto: "Jugaste en 3 días distintos." },
-    { id: "familia", emoji: "🏡", nombre: "Equipo familiar", texto: "Hiciste una misión con tu familia." },
-    { id: "explorador", emoji: "🧭", nombre: "Explorador", texto: "Probaste 5 tipos de juego distintos." },
-    { id: "persistente", emoji: "💪", nombre: "No me rindo", texto: "Repetiste una actividad para mejorar." }
-  ];
-  var sinEspacio = false; // el celular está lleno y no se pudo guardar el jardín
-  function anotar(id, tipo, modo, ok, tot, s) {
-    var p = progreso(), nuevas = [];
-    var antes = p.estrellas[id] || 0;
-    p.estrellas[id] = Math.max(antes, s);
-    p.hechas.unshift({ a: id, m: modo, ok: ok, tot: tot, s: s, t: Date.now() });
-    p.hechas = p.hechas.slice(0, 200);
-    if (p.dias.indexOf(hoy()) < 0) p.dias.push(hoy());
-    p.dias = p.dias.slice(-60);
-    p.tipos[tipo] = 1;
-    function gana(k) { if (!p.insignias[k]) { p.insignias[k] = Date.now(); nuevas.push(k); } }
-    gana("primera");
-    if (p.hechas.length >= 5) gana("cinco");
-    if (p.hechas.length >= 20) gana("veinte");
-    if (s === 3) gana("perfecto");
-    if (p.dias.length >= 3) gana("racha3");
-    if (tipo === "misiones") gana("familia");
-    if (Object.keys(p.tipos).length >= 5) gana("explorador");
-    if (antes && s > antes) gana("persistente");
-    sinEspacio = !guardarJSON(CLAVE, p);
-    window.TFNube && TFNube.alumno.registrar({ a: id, m: modo, ok: ok, tot: tot, s: s });
-    return nuevas;
-  }
-  function estrellasDe(ok, tot) { var r = tot ? ok / tot : 1; return r >= 0.9 ? 3 : r >= 0.6 ? 2 : 1; }
+  var progreso = J.progreso, INSIGNIAS = J.INSIGNIAS;
 
   /* ---------- catálogo ---------- */
   function todas() {
@@ -161,17 +126,21 @@
   function sirveNivel(b, nivel) { return !nivel || nivel === "todos" || b.nivel === "todos" || b.nivel === nivel; }
 
   var perfil = null; // de Firebase, si el alumno entró con código
-  function ajustes() { return (perfil && perfil.ajustes) || {}; }
+  // Los ajustes que puso la maestra (actividades cortas, voz) se quedan en el celular: sirven sin internet y desde cualquier enlace.
+  function ajustes() { var a = window.TFNube && TFNube.alumno.actual(); return (perfil && perfil.ajustes) || (a && a.aj) || {}; }
+  // Un banco «para todos» se juega con la dificultad del nivel elegido.
+  function nivelDe(b) { var n = b.nivel && b.nivel !== "todos" ? b.nivel : J.nivel(); return n === "todos" ? "primaria" : n; }
+  function nombreNivel(b) { var n = NIVELES.find(function (x) { return x[0] === b.nivel && x[0] !== "todos"; }); return n ? n[1].replace(/^\S+ /, "") : ""; }
 
+  // Una misión es para hacer en familia, salvo que la maestra la haya dejado para la clase.
+  function modoDe(act, modo) { return act.tipo === "misiones" && modo !== "clase" ? "familia" : /^(clase|familia|solo)$/.test(modo) ? modo : "solo"; }
   function tarjeta(act, modo) {
     var t = TIPOS[act.tipo], s = progreso().estrellas[act.id] || 0;
-    var g = act.b.gusto && GUSTOS.find(function (x) { return x.id === act.b.gusto; });
-    return el("a", { class: "act " + t.color, href: "#jugar/" + act.id + "/" + (modo || "solo") }, [
+    return el("a", { class: "act " + t.color, href: "#jugar/" + act.id + "/" + modoDe(act, modo) }, [
       el("span", { class: "act-emoji", "aria-hidden": "true", texto: act.b.emoji || t.emoji }),
       el("strong", { texto: act.b.titulo }),
-      el("small", { texto: t.nombre + (act.b.nivel && act.b.nivel !== "todos" ? " · " + act.b.nivel : "") + (act.b.maestra ? " · de tu maestra" : "") }),
+      el("small", { texto: t.nombre + (nombreNivel(act.b) ? " · " + nombreNivel(act.b) : "") + (act.b.maestra ? " · de tu maestra" : "") }),
       el("span", { class: "act-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
-      g ? el("span", { class: "act-gusto", title: g.texto, texto: g.emoji }) : null,
       act.b.lluvi || act.tipo === "camino" ? el("img", { class: "act-lluvi", src: "mascota/lluvi-feliz.svg", alt: "Con Lluvi", title: "Con Lluvi", width: "34", height: "33" }) : null
     ]);
   }
@@ -189,78 +158,97 @@
 
   /* ---------- pantalla de juego ---------- */
   var zona = null, modoActual = "solo", actActual = null;
+  var partida = 0;          // cada vez que se abre o se cierra un juego cambia: lo que quedó pendiente del anterior ya no cuenta
+  var desdeLista = false;   // se abrió tocando una tarjeta de esta página
+  var alturaLista = 0;      // para regresar al mismo lugar de la lista
+  // Si llegó con un enlace desde otra página del sitio (señas, letras, planeación), «Volver» regresa ahí.
+  var vieneDe = (function () { try { var r = new URL(document.referrer); return location.hash.indexOf("#jugar/") === 0 && r.origin === location.origin && r.pathname !== location.pathname ? r.pathname : ""; } catch (e) { return ""; } })();
+  function alCatalogo(ev) {
+    if (ev) ev.preventDefault();
+    vieneDe = "";
+    if (desdeLista) { desdeLista = false; history.back(); } else location.replace(location.pathname + location.search + "#");
+  }
+  function volver(ev) {
+    if (!vieneDe) return alCatalogo(ev);
+    if (history.length > 1) { ev.preventDefault(); history.back(); }
+  }
+  function botonEfectos() {
+    var b = el("button", { type: "button", class: "voz efectos" });
+    function pinta() {
+      var no = !!leerJSON("tf-ajustes", {}).silencio;
+      b.textContent = no ? "🔕" : "🔔"; b.setAttribute("aria-label", no ? "Activar efectos de sonido" : "Quitar efectos de sonido"); b.title = no ? "Efectos de sonido: no" : "Efectos de sonido: sí";
+    }
+    b.addEventListener("click", function () {
+      var a = leerJSON("tf-ajustes", {}); a.silencio = !a.silencio; guardarJSON("tf-ajustes", a); pinta();
+      document.dispatchEvent(new CustomEvent("tf-ajustes"));
+    });
+    document.addEventListener("tf-ajustes", function f() { if (b.isConnected) pinta(); else document.removeEventListener("tf-ajustes", f); });
+    pinta(); return b;
+  }
   function abrirJuego(id, modo) {
     var act = busca(id);
-    if (!act) { if (!cargandoMaestra) location.hash = ""; return; }
-    actActual = act; modoActual = MODOS[modo] ? modo : "solo";
+    if (!act) { if (!cargandoMaestra) location.replace(location.pathname + location.search + "#"); return; }
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    actActual = act; modoActual = modoDe(act, modo);
     if (!zona) { zona = el("section", { class: "zona-juego", "aria-live": "polite" }); }
     main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = true; });
     if (!zona.parentNode) main.appendChild(zona);
     zona.hidden = false; zona.innerHTML = "";
-    var aj = leerJSON("tf-ajustes", {});
+    var datos = [TIPOS[act.tipo].nombre, nombreNivel(act.b), modoActual === "solo" ? "" : MODOS[modoActual]].filter(Boolean).join(" · ");
     var cab = el("div", { class: "juego-cab" }, [
-      el("a", { class: "boton sec", href: "#", texto: "← Volver" }),
-      el("div", { class: "juego-titulo" }, [el("strong", { texto: act.b.titulo }), el("small", { texto: TIPOS[act.tipo].nombre + " · " + MODOS[modoActual] })]),
-      el("button", { type: "button", class: "voz", "aria-label": aj.silencio ? "Activar sonidos" : "Silenciar sonidos", onclick: function () {
-        var a = leerJSON("tf-ajustes", {}); a.silencio = !a.silencio; guardarJSON("tf-ajustes", a);
-        this.textContent = a.silencio ? "🔕" : "🔔"; this.setAttribute("aria-label", a.silencio ? "Activar sonidos" : "Silenciar sonidos");
-      } }, [aj.silencio ? "🔕" : "🔔"])
+      el("a", { class: "boton sec", href: vieneDe || "#", onclick: volver, texto: "← Volver" }),
+      el("div", { class: "juego-titulo" }, [el("h1", { class: "juego-nombre", texto: act.b.titulo }), el("small", { texto: datos })]),
+      botonEfectos()
     ]);
     var cuerpo = el("div", { class: "juego-cuerpo" });
     zona.appendChild(cab); zona.appendChild(cuerpo);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
     PISTA = null;
-    JUEGOS[act.tipo](act.b, cuerpo, function (ok, tot) { terminar(cuerpo, ok, tot); });
+    var mia = ++partida;
+    JUEGOS[act.tipo](act.b, cuerpo, function (ok, tot, detalle) { if (mia !== partida) return; partida++; terminar(cuerpo, ok, tot, detalle); });
     avisaLluvi("abre", { titulo: act.b.titulo });
   }
   function cerrarJuego() {
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    if (zona) zona.hidden = true;
+    partida++;
+    if (zona) { zona.hidden = true; zona.innerHTML = ""; }
     PISTA = null; avisaLluvi("cierra");
     main.querySelectorAll(":scope > *:not(.zona-juego)").forEach(function (n) { n.hidden = false; });
     pintar();
+    window.scrollTo({ top: alturaLista, behavior: "instant" });
   }
-  function terminar(cuerpo, ok, tot) {
-    var s = actActual.tipo === "misiones" ? 3 : estrellasDe(ok, tot);
-    var nuevas = anotar(actActual.id, actActual.tipo, modoActual, ok, tot, s);
-    PISTA = null; avisaLluvi("fin", { s: s, ok: ok, tot: tot });
+  function terminar(cuerpo, ok, tot, detalle) {
+    var mision = actActual.tipo === "misiones";
+    var r = J.anotar({ id: actActual.id, tipo: actActual.tipo, modo: modoActual, ok: ok, tot: tot, s: mision ? 3 : 0 });
+    PISTA = null; avisaLluvi("fin", { s: r.s, ok: ok, tot: tot });
     sonido("gana"); confeti();
-    var frases = ["¡Lo lograste!", "¡Muy bien hecho!", "¡Tu jardín creció!", "¡Excelente trabajo!"];
+    var titulo = azar(["¡Lo lograste!", "¡Muy bien hecho!", "¡Tu jardín creció!", "¡Excelente trabajo!"]);
     cuerpo.innerHTML = "";
-    var fin = el("div", { class: "fin tarjeta" }, [
-      el("div", { class: "riego", "aria-hidden": "true" }, [
-        el("img", { class: "riego-lluvi", src: "mascota/lluvi-feliz.svg", alt: "", width: "90", height: "87" }),
-        el("span", { class: "riego-gota g1" }), el("span", { class: "riego-gota g2" }), el("span", { class: "riego-gota g3" }),
-        el("span", { class: "riego-flor", texto: ["🌱", "🌷", "🌻", "🌸"][s] })
-      ]),
-      el("p", { class: "suave riego-txt", texto: "Lluvi regó tu flor. ¡Mira cómo creció tu jardín!" }),
-      el("h2", { texto: frases[Math.floor(Math.random() * frases.length)] }),
-      el("p", { class: "fin-estrellas", "aria-label": s + " de 3 estrellas", texto: "★★★".slice(0, s) + "☆☆☆".slice(s) }),
-      actActual.tipo !== "misiones" ? el("p", { texto: "Aciertos: " + ok + " de " + tot }) : el("p", { texto: "Misión cumplida. ¡Gracias por hacerla en familia!" }),
-      s < 3 && actActual.tipo !== "misiones" ? el("p", { class: "suave", texto: "Si lo intentas otra vez, puedes ganar más estrellas." }) : null
-    ]);
-    nuevas.forEach(function (k) {
-      var i = INSIGNIAS.find(function (x) { return x.id === k; });
-      if (i) fin.appendChild(el("p", { class: "insignia-nueva" }, [el("span", { "aria-hidden": "true", texto: i.emoji + " " }), "Nueva insignia: ", el("strong", { texto: i.nombre })]));
-    });
-    var a = window.TFNube && TFNube.alumno.actual();
-    if (a) fin.appendChild(el("p", { class: "suave", texto: navigator.onLine === false ? "📶 Sin internet: tu avance se le enviará a tu maestra cuando vuelva la señal." : "Tu maestra ya puede ver este avance." }));
-    if (sinEspacio) fin.appendChild(el("p", { class: "tarjeta amarillo", texto: "Este celular no tiene espacio y no pude guardar tu flor. Pide ayuda a un adulto para liberar espacio." }));
-    fin.appendChild(el("div", { class: "botones centro" }, [
-      el("button", { type: "button", class: "boton", onclick: function () { abrirJuego(actActual.id, modoActual); } }, ["🔁 Otra vez"]),
-      el("a", { class: "boton sec", href: "#" }, ["🌷 Elegir otra"])
-    ]));
-    cuerpo.appendChild(fin);
-    hablar(fin.querySelector("h2").textContent);
+    cuerpo.appendChild(J.tarjetaFin({ r: r, titulo: titulo, sinEstrellas: mision,
+      detalle: mision ? "Misión cumplida. ¡Gracias por hacerla en familia!" : detalle || "Aciertos: " + ok + " de " + tot,
+      otraVez: function () { abrirJuego(actActual.id, modoActual); }, salir: { href: "#", clic: alCatalogo, texto: PAGINA === "actividades" ? "⭐ Elegir otra actividad" : "" } }));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    hablar(titulo);
   }
 
-  function aviso(cuerpo, texto, bien) {
+  /* ---------- piezas iguales en todos los juegos ---------- */
+  // Qué hay que hacer, siempre arriba y con su botón de escuchar.
+  function consigna(texto, voz) { return el("div", { class: "consigna" }, [el("p", { class: "juego-info", texto: texto }), botonVoz(voz || texto)]); }
+  // El alumno decide cuándo seguir: ningún juego avanza solo.
+  function botonSigue(donde, ultimo, fn) {
+    var b = el("button", { type: "button", class: "boton siguiente", onclick: fn }, [ultimo ? J.TERMINAR : J.SIGUIENTE]);
+    donde.appendChild(b); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" }); return b;
+  }
+  // Dibujo de un paso: emoji o, si no existe el emoji, un dibujo propio («dibujos/crisalida.svg»).
+  function dibujo(e) { return /^dibujos\//.test(e) ? el("img", { class: "tw dibujo-propio", src: e, alt: "", width: "32", height: "32" }) : el("span", { "aria-hidden": "true", texto: e + " " }); }
+
+  function aviso(cuerpo, texto, bien, callado) {
     var n = $(".retro", cuerpo);
     if (!n) { n = el("p", { class: "retro", role: "status" }); cuerpo.appendChild(n); }
     n.className = "retro con-lluvi " + (bien ? "ok" : "mal"); n.textContent = "";
     n.appendChild(el("img", { class: "retro-lluvi", src: "mascota/lluvi-" + (bien ? "feliz" : "calma") + ".svg", alt: "", width: "44", height: "43" }));
     n.appendChild(el("span", { texto: texto }));
-    avisaLluvi(bien ? "bien" : "mal");
+    if (!callado) avisaLluvi(bien ? "bien" : "mal");
   }
   var ANIMO_BIEN = ["¡Muy bien!", "¡Correcto!", "¡Eso es!", "¡Súper!"];
   var ANIMO_MAL = ["¡Casi! Inténtalo otra vez.", "No pasa nada, sigue intentando.", "Ups, prueba otra opción."];
@@ -270,16 +258,17 @@
   var JUEGOS = {};
 
   JUEGOS.memorama = function (b, cuerpo, fin) {
-    var n = ajustes().corta || b.nivel === "preescolar" ? 4 : b.nivel === "secundaria" ? 8 : 6;
+    var n = ajustes().corta || nivelDe(b) === "preescolar" ? 4 : nivelDe(b) === "secundaria" ? 8 : 6;
     var pares = mezcla(b.pares).slice(0, n), cartas = [];
-    var soloImagen = b.nivel === "preescolar";
+    var soloImagen = nivelDe(b) === "preescolar";
     pares.forEach(function (p, i) {
       cartas.push({ par: i, cara: p[0], texto: p[1], img: true });
       cartas.push({ par: i, cara: soloImagen ? p[0] : p[1], texto: p[1], img: soloImagen });
     });
     cartas = mezcla(cartas);
     var abiertas = [], hallados = 0, intentos = 0, bloqueo = false;
-    var info = el("p", { class: "juego-info", texto: "Encuentra las parejas. Toca dos cartas." });
+    var info = consigna(soloImagen ? "Toca dos cartas. Busca los dibujos iguales." : "Toca dos cartas. Junta cada dibujo con su palabra.");
+    var cuenta = el("p", { class: "suave memo-cuenta", texto: "Parejas: 0 de " + n });
     var rejilla = el("div", { class: "memo memo-" + n });
     cartas.forEach(function (c) {
       var btn = el("button", { type: "button", class: "carta", "aria-label": "Carta tapada" }, [
@@ -297,11 +286,12 @@
           var a = abiertas[0], z = abiertas[1];
           if (a.c.par === z.c.par) {
             a.b.classList.add("hecha"); z.b.classList.add("hecha"); hallados++; sonido("bien");
-            info.textContent = azar(ANIMO_BIEN) + " " + a.c.texto + ". Llevas " + hallados + " de " + n + ".";
+            cuenta.textContent = "Parejas: " + hallados + " de " + n;
+            aviso(cuerpo, azar(ANIMO_BIEN) + " Pareja: " + a.c.texto + ".", true, true);
             abiertas = [];
-            if (hallados === n) setTimeout(function () { fin(n, Math.max(n, intentos - n)); }, 700); // las primeras vueltas son para conocer las cartas
+            if (hallados === n) botonSigue(cuerpo, true, function () { fin(n, J.totalMemorama(n, intentos), "Encontraste las " + n + " parejas en " + intentos + " intentos."); });
           } else {
-            bloqueo = true; info.textContent = "No son iguales. Fíjate dónde están y sigue buscando.";
+            bloqueo = true; aviso(cuerpo, "No son pareja. Fíjate dónde están y sigue buscando.", false, true);
             setTimeout(function () {
               [a, z].forEach(function (x) { x.b.classList.remove("vuelta"); x.b.setAttribute("aria-label", "Carta tapada"); });
               abiertas = []; bloqueo = false;
@@ -311,7 +301,7 @@
       });
       rejilla.appendChild(btn);
     });
-    cuerpo.appendChild(info); cuerpo.appendChild(rejilla);
+    cuerpo.appendChild(info); cuerpo.appendChild(cuenta); cuerpo.appendChild(rejilla);
     PISTA = function () {
       var libres = Array.prototype.filter.call(rejilla.children, function (b) { return !b.classList.contains("hecha"); });
       if (!libres.length) return null;
@@ -361,8 +351,7 @@
             if (!intentado) ok++;
             ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
             aviso(cuerpo, (opinion ? azar(ANIMO_OPINION) : azar(ANIMO_BIEN)) + (q.x ? " " + q.x : ""), true);
-            var sig = el("button", { type: "button", class: "boton siguiente", onclick: function () { i++; if (i < preguntas.length) pregunta(); else fin(ok, preguntas.length); } }, [i + 1 < preguntas.length ? "Siguiente →" : "Terminar 🌷"]);
-            cuerpo.appendChild(sig); sig.focus();
+            botonSigue(cuerpo, i + 1 === preguntas.length, function () { i++; if (i < preguntas.length) pregunta(); else fin(ok, preguntas.length); });
           } else {
             intentado = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal");
             aviso(cuerpo, azar(ANIMO_MAL), false);
@@ -385,10 +374,11 @@
   };
 
   JUEGOS.sopa = function (b, cuerpo, fin) {
-    var palabras = b.palabras.map(function (p) { return p.toUpperCase(); });
+    // En la cuadrícula van sin acento, como en cualquier sopa de letras; en la lista se leen bien escritas.
+    var escrita = {}, palabras = b.palabras.map(function (p) { var s = p.toUpperCase().normalize("NFD").replace(/\u0301/g, "").normalize("NFC"); escrita[s] = p; return s; });
     if (ajustes().corta) palabras = palabras.slice(0, 4);
-    var tam = Math.max(b.nivel === "secundaria" ? 10 : 8, Math.max.apply(null, palabras.map(function (p) { return p.length; })));
-    var dirs = b.nivel === "secundaria" ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0]];
+    var tam = Math.max(nivelDe(b) === "secundaria" ? 10 : 8, Math.max.apply(null, palabras.map(function (p) { return p.length; })));
+    var dirs = nivelDe(b) === "secundaria" ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0]];
     var g, puestas;
     for (var intento = 0; intento < 50; intento++) {
       g = []; for (var r = 0; r < tam; r++) g.push(new Array(tam).fill(""));
@@ -412,9 +402,9 @@
     var LETRAS = "ABCDEFGHIJLMNOPRSTUVZ";
     for (r = 0; r < tam; r++) for (var c2 = 0; c2 < tam; c2++) if (!g[r][c2]) g[r][c2] = LETRAS[Math.floor(Math.random() * LETRAS.length)];
     var halladas = {}, inicio = null;
-    var info = el("p", { class: "juego-info", texto: "Toca la primera letra de la palabra y luego la última." });
+    var info = consigna("Toca la primera letra de la palabra y luego la última.", "Busca estas palabras: " + palabras.map(function (p) { return escrita[p].toLowerCase(); }).join(", ") + ". Toca la primera letra y luego la última.");
     var lista = el("ul", { class: "sopa-lista" });
-    palabras.forEach(function (p) { lista.appendChild(el("li", { "data-p": p, texto: p })); });
+    palabras.forEach(function (p) { lista.appendChild(el("li", { "data-p": p, texto: escrita[p] })); });
     var rej = el("div", { class: "sopa", role: "grid", "aria-label": "Sopa de letras" });
     rej.style.gridTemplateColumns = "repeat(" + tam + ", 1fr)";
     var celdas = [];
@@ -443,7 +433,7 @@
         for (var x = 0; x < encontrada.length; x++) celdas[s.f + s.d[0] * x][s.c + s.d[1] * x].classList.add("hallada");
         lista.querySelector('[data-p="' + encontrada + '"]').classList.add("hallada");
         aviso(cuerpo, azar(ANIMO_BIEN) + " Encontraste " + encontrada + ".", true);
-        if (Object.keys(halladas).length === palabras.length) setTimeout(function () { fin(palabras.length, palabras.length); }, 700);
+        if (Object.keys(halladas).length === palabras.length) { rendir.remove(); botonSigue(cuerpo, true, function () { fin(palabras.length, palabras.length, "Encontraste las " + palabras.length + " palabras."); }); }
       } else { sonido("mal"); aviso(cuerpo, azar(ANIMO_MAL), false); }
     }
     PISTA = function () {
@@ -455,7 +445,10 @@
     };
     var rendir = el("button", { type: "button", class: "boton sec", onclick: function () {
       Object.keys(puestas).forEach(function (p) { if (!halladas[p]) { var s = puestas[p]; for (var x = 0; x < p.length; x++) celdas[s.f + s.d[0] * x][s.c + s.d[1] * x].classList.add("pista"); } });
-      setTimeout(function () { fin(Object.keys(halladas).length, palabras.length); }, 1800);
+      var h = Object.keys(halladas).length;
+      rej.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); this.remove(); PISTA = null;
+      aviso(cuerpo, "Mira dónde estaban las que faltan. Tómate tu tiempo.", false, true);
+      botonSigue(cuerpo, true, function () { fin(h, palabras.length, "Encontraste " + h + " de " + palabras.length + " palabras."); });
     } }, ["🏳️ Ya no encuentro más"]);
     cuerpo.appendChild(info); cuerpo.appendChild(lista); cuerpo.appendChild(rej); cuerpo.appendChild(el("div", { class: "botones centro" }, [rendir]));
   };
@@ -466,9 +459,10 @@
     var i = 0, ok = 0;
     function siguiente() {
       cuerpo.innerHTML = "";
-      var it = items[i], fallo = false;
-      cuerpo.appendChild(el("p", { class: "juego-info", texto: (i + 1) + " de " + items.length + ". ¿A dónde va?" }));
-      cuerpo.appendChild(el("div", { class: "pregunta" }, [el("span", { class: "p-emoji grande", "aria-hidden": "true", texto: it[0] }), el("h2", { texto: it[1] }), botonVoz(it[1] + ". ¿A dónde va?")]));
+      var it = items[i], fallo = false, q = b.pregunta || "¿A dónde va?";
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Pregunta " + (i + 1) + " de " + items.length }));
+      cuerpo.appendChild(el("div", { class: "pregunta" }, [el("span", { class: "p-emoji grande", "aria-hidden": "true", texto: it[0] }), el("h2", { texto: it[1] }), botonVoz(it[1] + ". " + q + " " + b.grupos.map(function (gr) { return gr[1]; }).join(", ") + ".")]));
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: q }));
       var cestas = el("div", { class: "cestas" });
       b.grupos.forEach(function (gr, k) {
         cestas.appendChild(el("button", { type: "button", class: "cesta", onclick: function () {
@@ -476,16 +470,10 @@
           if (k === it[2]) {
             this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++;
             cestas.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-            var avanza = function () { i++; if (i < items.length) siguiente(); else fin(ok, items.length); };
-            if (it[3]) {
-              // Con explicación: se lee con calma y el alumno decide cuándo seguir.
-              aviso(cuerpo, azar(ANIMO_BIEN) + " " + it[3], true);
-              if (ajustes().voz) hablar(it[3]);
-              cuerpo.appendChild(el("div", { class: "fila centro" }, [botonVoz(it[3]), el("button", { type: "button", class: "boton siguiente", onclick: avanza }, [i + 1 < items.length ? "Siguiente →" : "Terminar 🌷"])]));
-            } else {
-              aviso(cuerpo, azar(ANIMO_BIEN), true);
-              setTimeout(avanza, 900);
-            }
+            aviso(cuerpo, azar(ANIMO_BIEN) + (it[3] ? " " + it[3] : " " + it[1] + ": " + gr[1].toLowerCase() + "."), true);
+            if (it[3] && ajustes().voz) hablar(it[3]);
+            var fila = el("div", { class: "fila centro" }, [it[3] ? botonVoz(it[3]) : null]); cuerpo.appendChild(fila);
+            botonSigue(fila, i + 1 === items.length, function () { i++; if (i < items.length) siguiente(); else fin(ok, items.length); });
           } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, it[3] ? "Piénsalo otra vez. ¿Qué podría pasar?" : azar(ANIMO_MAL), false); }
         } }, [el("span", { "aria-hidden": "true", texto: gr[0] }), gr[1]]));
       });
@@ -504,25 +492,25 @@
   };
 
   JUEGOS.ordena = function (b, cuerpo, fin) {
-    var pasos = b.pasos, puestos = 0, errores = 0;
-    var info = el("p", { class: "juego-info", texto: "Toca los pasos en el orden correcto." });
+    var pasos = b.pasos, puestos = 0, conDuda = {};
+    var info = consigna("Toca los pasos en el orden correcto.", function () { return "Toca los pasos en el orden correcto. " + Array.prototype.map.call(monton.querySelectorAll(".paso"), function (x) { return x.textContent; }).join(". "); });
     var linea = el("ol", { class: "linea" });
     var monton = el("div", { class: "monton" });
     mezcla(pasos.map(function (p, k) { return k; })).forEach(function (k) {
       monton.appendChild(el("button", { type: "button", class: "paso", "data-k": k, onclick: function () {
         if (k === puestos) {
           sonido("bien"); this.remove(); puestos++;
-          linea.appendChild(el("li", {}, [el("span", { "aria-hidden": "true", texto: pasos[k][0] + " " }), pasos[k][1]]));
+          linea.appendChild(el("li", {}, [dibujo(pasos[k][0]), pasos[k][1]]));
           aviso(cuerpo, azar(ANIMO_BIEN), true);
-          if (puestos === pasos.length) setTimeout(function () { fin(Math.max(0, pasos.length - errores), pasos.length); }, 800);
+          if (puestos === pasos.length) botonSigue(cuerpo, true, function () { var bien = pasos.length - Object.keys(conDuda).length; fin(bien, pasos.length, "Pusiste los " + pasos.length + " pasos en orden. A la primera: " + bien + "."); });
         } else {
-          errores++; sonido("mal"); var yo = this; yo.classList.add("sacude"); setTimeout(function () { yo.classList.remove("sacude"); }, 500);
+          conDuda[puestos] = 1; sonido("mal"); var yo = this; yo.classList.add("sacude"); setTimeout(function () { yo.classList.remove("sacude"); }, 500);
           aviso(cuerpo, "Ese no va todavía. ¿Qué pasa primero?", false);
         }
-      } }, [el("span", { "aria-hidden": "true", texto: pasos[k][0] }), pasos[k][1]]));
+      } }, [dibujo(pasos[k][0]), pasos[k][1]]));
     });
     cuerpo.appendChild(info);
-    cuerpo.appendChild(el("div", { class: "fila" }, [el("h3", { texto: "Tu orden" }), botonVoz(function () { return "Pasos: " + Array.prototype.map.call(monton.querySelectorAll(".paso"), function (x) { return x.textContent; }).join(". "); })]));
+    cuerpo.appendChild(el("div", { class: "fila" }, [el("h3", { texto: "Tu orden" }), botonVoz(function () { return linea.children.length ? "Tu orden: " + Array.prototype.map.call(linea.children, function (x) { return x.textContent; }).join(". ") : "Todavía no hay pasos en tu orden."; })]));
     cuerpo.appendChild(linea); cuerpo.appendChild(monton);
     PISTA = function () {
       var sig = Array.prototype.find.call(monton.children, function (x) { return +x.getAttribute("data-k") === puestos; });
@@ -539,7 +527,7 @@
       var n = 1 + Math.floor(Math.random() * b.max), e = b.emojis[Math.floor(Math.random() * b.emojis.length)], fallo = false;
       var opciones = [n];
       while (opciones.length < 3) { var x = 1 + Math.floor(Math.random() * b.max); if (opciones.indexOf(x) < 0) opciones.push(x); }
-      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Ronda " + (i + 1) + " de " + rondas }));
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Pregunta " + (i + 1) + " de " + rondas }));
       cuerpo.appendChild(el("div", { class: "fila centro" }, [el("h2", { texto: "¿Cuántos hay?" }), botonVoz("¿Cuántos hay?")]));
       var caja = el("div", { class: "conteo", "aria-label": "Hay " + n });
       for (var k = 0; k < n; k++) caja.appendChild(el("span", { texto: e }));
@@ -552,7 +540,7 @@
             this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++; hablar(String(n));
             ops.querySelectorAll("button").forEach(function (z) { z.disabled = true; });
             aviso(cuerpo, azar(ANIMO_BIEN) + " Son " + n + ".", true);
-            setTimeout(function () { i++; if (i < rondas) ronda(); else fin(ok, rondas); }, 1100);
+            botonSigue(cuerpo, i + 1 === rondas, function () { i++; if (i < rondas) ronda(); else fin(ok, rondas); });
           } else { fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal"); aviso(cuerpo, "Cuenta otra vez, despacito, con tu dedo.", false); }
         } }, [String(o)]));
       });
@@ -572,31 +560,31 @@
     ronda();
   };
 
-  /* Verdadero o falso: sin reloj; después de cada respuesta se explica y el alumno decide cuándo seguir. */
+  /* Verdadero o falso: sin reloj; si no era, se intenta otra vez; al acertar se explica y el alumno decide cuándo seguir. */
   JUEGOS.vof = function (b, cuerpo, fin) {
     var frases = mezcla(b.frases);
     if (ajustes().corta) frases = frases.slice(0, 5);
     var i = 0, ok = 0;
     function siguiente() {
       cuerpo.innerHTML = "";
-      var q = frases[i];
-      cuerpo.appendChild(el("p", { class: "juego-info", texto: (i + 1) + " de " + frases.length + ". ¿Es verdad?" }));
+      var q = frases[i], fallo = false;
+      cuerpo.appendChild(el("p", { class: "juego-info", texto: "Pregunta " + (i + 1) + " de " + frases.length + ". ¿Es verdad?" }));
       cuerpo.appendChild(el("div", { class: "pregunta" }, [q.e ? el("span", { class: "p-emoji grande", "aria-hidden": "true", texto: q.e }) : null,
         el("h2", { texto: q.f }), botonVoz(q.f + ". ¿Verdadero o falso?")]));
       var ops = el("div", { class: "cestas" });
       [[true, "✅", "Verdadero"], [false, "❌", "Falso"]].forEach(function (o) {
         ops.appendChild(el("button", { type: "button", class: "cesta", onclick: function () {
           if (this.disabled) return;
-          var bien = o[0] === !!q.v;
+          if (o[0] !== !!q.v) {
+            fallo = true; this.classList.add("incorrecta"); this.disabled = true; sonido("mal");
+            aviso(cuerpo, "Esa no es. Léela otra vez y elige de nuevo.", false); return;
+          }
+          this.classList.add("correcta"); sonido("bien"); if (!fallo) ok++;
           ops.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
-          this.classList.add(bien ? "correcta" : "incorrecta");
-          sonido(bien ? "bien" : "mal"); if (bien) ok++;
-          var texto = (bien ? azar(ANIMO_BIEN) : "Era " + (q.v ? "verdadero" : "falso") + ".") + (q.x ? " " + q.x : "");
-          aviso(cuerpo, texto, bien);
+          var texto = azar(ANIMO_BIEN) + " Es " + (q.v ? "verdadero" : "falso") + "." + (q.x ? " " + q.x : "");
+          aviso(cuerpo, texto, true);
           if (ajustes().voz) hablar(texto);
-          cuerpo.appendChild(el("button", { type: "button", class: "boton siguiente", onclick: function () {
-            i++; if (i < frases.length) siguiente(); else fin(ok, frases.length);
-          } }, [i + 1 < frases.length ? "Siguiente →" : "Terminar 🌷"]));
+          botonSigue(cuerpo, i + 1 === frases.length, function () { i++; if (i < frases.length) siguiente(); else fin(ok, frases.length); });
         } }, [el("span", { "aria-hidden": "true", texto: o[1] }), o[2]]));
       });
       cuerpo.appendChild(ops);
@@ -666,7 +654,7 @@
   JUEGOS.camino = function (b, cuerpo, fin) {
     var mapas = b.mapas.map(function (x) { return Array.isArray(x) ? { m: x } : x; });
     if (ajustes().corta) mapas = mapas.slice(0, 3);
-    var directo = b.nivel === "preescolar", i = 0, ok = 0;
+    var directo = nivelDe(b) === "preescolar", i = 0, ok = 0;
     function mapa() {
       cuerpo.innerHTML = "";
       var M = mapas[i].m, max = mapas[i].max, F = M.length, C = M[0].length, ini, meta, gotas = 0, choques = 0;
@@ -732,8 +720,7 @@
         var fl = celdas[meta[0]][meta[1]].querySelector(".camino-flor"); if (fl) fl.textContent = "🌸";
         pintaLluvi("feliz"); if (!choques) ok++;
         aviso(cuerpo, azar(ANIMO_BIEN) + " Lluvi regó la flor.", true);
-        cuerpo.appendChild(el("button", { type: "button", class: "boton siguiente", onclick: function () { i++; if (i < mapas.length) mapa(); else fin(ok, mapas.length); } }, [i + 1 < mapas.length ? "Siguiente camino →" : "Terminar 🌷"]));
-        cuerpo.querySelector(".siguiente").focus();
+        botonSigue(cuerpo, i + 1 === mapas.length, function () { i++; if (i < mapas.length) mapa(); else fin(ok, mapas.length, "Lluvi llegó a las " + mapas.length + " flores. Sin chocar: " + ok + "."); });
         flechas.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
       }
       function mueve(d) {
@@ -814,7 +801,8 @@
   };
 
   /* ---------- páginas ---------- */
-  var filtroNivel = leerJSON("tf-nivel", "todos"), filtroTipo = "todos", pestana = "clase";
+  var filtroNivel = J.nivel(), filtroTipo = "todos", pestana = "clase", desplegados = {};
+  function chipsNivel() { return chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; J.ponNivel(v); pintar(); }, "¿En qué nivel vas?"); }
 
   function agrupada(cont, lista, modoDe) {
     if (!lista.length) { cont.appendChild(el("p", { texto: "No hay actividades con ese filtro todavía." })); return; }
@@ -825,22 +813,27 @@
       cont.appendChild(el("h3", { class: "grupo-tipo", texto: TIPOS[t].emoji + " " + TIPOS[t].nombre }));
       var rej = el("div", { class: "rejilla-act" });
       // Solo 4 por tipo al inicio, para que la página no se vea saturada
-      de.forEach(function (a, i) { var c = tarjeta(a, typeof modoDe === "function" ? modoDe(a) : modoDe); if (i >= 4) c.hidden = true; rej.appendChild(c); });
+      de.forEach(function (a, i) { var c = tarjeta(a, typeof modoDe === "function" ? modoDe(a) : modoDe); if (i >= 4 && !desplegados[t]) c.hidden = true; rej.appendChild(c); });
       cont.appendChild(rej);
-      if (de.length > 4) {
+      if (de.length > 4 && !desplegados[t]) {
         var mas = el("button", { type: "button", class: "boton sec chico ver-mas", "aria-expanded": "false", onclick: function () {
-          rej.querySelectorAll("[hidden]").forEach(function (c) { c.hidden = false; }); mas.remove();
-        } }, ["Ver los " + de.length + " de " + TIPOS[t].nombre.toLowerCase()]);
+          rej.querySelectorAll("[hidden]").forEach(function (c) { c.hidden = false; }); desplegados[t] = 1; mas.remove();
+        } }, ["Ver los " + de.length + ": " + TIPOS[t].nombre]);
         cont.appendChild(mas);
       }
     });
   }
 
   function catalogoJuegos(cont) {
-    cont.appendChild(chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; guardarJSON("tf-nivel", v); pintar(); }, "Nivel"));
-    var tipos = [["todos", "Todos los juegos"], ["lluvi", "💧 Con Lluvi"]].concat(Object.keys(TIPOS).filter(function (t) { return t !== "misiones"; }).map(function (t) { return [t, TIPOS[t].emoji + " " + TIPOS[t].nombre]; }));
+    function sirve(a, tipo) { return a.tipo !== "misiones" && (tipo === "todos" || a.tipo === tipo || (tipo === "lluvi" && (a.b.lluvi || a.tipo === "camino"))) && sirveNivel(a.b, filtroNivel); }
+    function hay(tipo) { return todas().some(function (a) { return sirve(a, tipo); }); }
+    // Solo se ofrecen los tipos que sí tienen juegos en ese nivel.
+    if (!hay(filtroTipo)) filtroTipo = "todos";
+    cont.appendChild(chipsNivel());
+    var tipos = [["todos", "Todos los juegos"], ["lluvi", "💧 Con Lluvi"]].concat(Object.keys(TIPOS).map(function (t) { return [t, TIPOS[t].emoji + " " + TIPOS[t].nombre]; })).filter(function (t) { return hay(t[0]); });
     cont.appendChild(chips(tipos, filtroTipo, function (v) { filtroTipo = v; pintar(); }, "Tipo de juego"));
-    agrupada(cont, todas().filter(function (a) { return a.tipo !== "misiones" && (filtroTipo === "todos" || a.tipo === filtroTipo || (filtroTipo === "lluvi" && (a.b.lluvi || a.tipo === "camino"))) && sirveNivel(a.b, filtroNivel); }), "solo");
+    agrupada(cont, todas().filter(function (a) { return sirve(a, filtroTipo); }), "solo");
+    cont.appendChild(el("a", { class: "tarjeta tambien", href: "aprende.html" }, [el("strong", { texto: "¿Quieres más?" }), " Ve a Aprende jugando: cuentos para elegir, trazos, mates, música y juegos de señas."]));
   }
 
   function cajaAlumno(cont) {
@@ -854,7 +847,7 @@
       caja.appendChild(el("div", { class: "fila" }, [
         el("span", { class: "yo-emoji", "aria-hidden": "true", texto: a.e || "🌱" }),
         el("div", {}, [el("strong", { texto: "¡Hola! Tu código es " + a.c }), el("small", { class: "suave", texto: a.viejo ? "Si eres otra persona, toca «Salir»." : "Tus avances le llegan a tu maestra. Si te toca prestar el celular, toca «Salir»: tu jardín se guarda. El diario, el tablero y la agenda son del celular: se quedan a la vista." })]),
-        el("button", { type: "button", class: "boton sec chico", onclick: function () { if (confirmar(this)) { N.alumno.salir(); perfil = null; pintar(); } } }, ["Salir"])
+        el("button", { type: "button", class: "boton sec chico", onclick: function () { if (confirmar(this)) { N.alumno.salir(); perfil = null; filtroNivel = J.nivel(); pintar(); } } }, ["Salir"])
       ]));
       if (!a.e && perfil) {
         var elige = el("div", { class: "emojis-elige", role: "group", "aria-label": "Elige tu emoji" });
@@ -892,7 +885,7 @@
     }
     function entra(mismo) {
       msg.textContent = "Buscando…"; msg.className = "retro";
-      N.alumno.entrar(inp.value, mismo).then(function (p) { perfil = p; pintar(); }).catch(function (e) {
+      N.alumno.entrar(inp.value, mismo).then(function (p) { perfil = p; filtroNivel = J.nivel(); pintar(); }).catch(function (e) {
         msg.className = "retro mal";
         msg.textContent = e.message === "formato" ? "El código tiene 6 letras o números." : e.message === "no existe" ? "No encontré ese código. Revísalo con tu maestra." : "No me pude conectar. Revisa tu internet.";
       });
@@ -960,7 +953,7 @@
       if (n === "verde") { caja.appendChild(el("p", { class: "retro ok", texto: "¡Qué bueno! Que tengas un gran día. 🌷" })); setTimeout(inicio, 2500); return; }
       if (n === "amarillo") {
         caja.appendChild(el("p", { class: "retro", texto: "Está bien no sentirse al cien. ¿Quieres respirar un ratito o leer un cuento?" }));
-        caja.appendChild(el("div", { class: "botones" }, [el("a", { class: "boton sec", href: "calma.html", texto: "🍃 Rincón de calma" }), el("a", { class: "boton sec", href: "cuentos.html", texto: "📖 Cuentos" }),
+        caja.appendChild(el("div", { class: "botones" }, [el("a", { class: "boton sec", href: "calma.html", texto: "🍃 Rincón de calma" }), el("a", { class: "boton sec", href: "cuentos.html", texto: "📖 Cuentos sociales" }),
           el("button", { type: "button", class: "boton sec", onclick: inicio }, ["Volver"])]));
         return;
       }
@@ -991,7 +984,7 @@
   function actividades(cont) {
     cajaAlumno(cont);
     cajaAnimo(cont);
-    var nivel = (perfil && perfil.nivel) || filtroNivel;
+    var nivel = filtroNivel;
     // Tareas de la maestra
     var tareas = perfil && perfil.tareas ? Object.keys(perfil.tareas).map(function (k) { return perfil.tareas[k]; }) : [];
     tareas = tareas.filter(function (t) { return busca(t.a) || ((t.a.indexOf("material:") === 0 || t.a.indexOf("lsm:") === 0 || t.a.indexOf("leo:") === 0) && t.u); }).sort(function (x, y) { return y.t - x.t; });
@@ -1016,7 +1009,6 @@
         cont.appendChild(r1);
       }
     }
-    if (!perfil) cont.appendChild(chips(NIVELES, filtroNivel, function (v) { filtroNivel = v; guardarJSON("tf-nivel", v); pintar(); }, "Nivel"));
     var tabs = el("div", { class: "pestanas", role: "tablist" });
     [["clase", "🏫 En clase"], ["familia", "🏡 Con mi familia"], ["solo", "🧒 Yo solo"], ["jardin", "🌷 Mi jardín"]].forEach(function (t) {
       tabs.appendChild(el("button", { type: "button", role: "tab", "aria-selected": String(pestana === t[0]), onclick: function () { pestana = t[0]; pintar(); } }, [t[1]]));
@@ -1031,8 +1023,9 @@
       solo: "Juegos para practicar tú solo, a tu ritmo y sin prisa."
     }[pestana];
     panelT.appendChild(el("p", { class: "suave", texto: ayuda }));
+    panelT.appendChild(chipsNivel());
     var lista = todas().filter(function (a) { return sirveNivel(a.b, nivel); });
-    if (pestana === "familia") lista = lista.filter(function (a) { return a.tipo === "misiones"; }).concat(lista.filter(function (a) { return a.tipo === "memorama" || a.tipo === "trivia"; }).slice(0, 6));
+    if (pestana === "familia") lista = lista.filter(function (a) { return a.tipo === "misiones"; }).concat(lista.filter(function (a) { return a.tipo === "memorama"; }).slice(0, 4), lista.filter(function (a) { return a.tipo === "trivia"; }).slice(0, 4));
     else lista = lista.filter(function (a) { return a.tipo !== "misiones"; });
     agrupada(panelT, lista, pestana);
   }
@@ -1074,14 +1067,19 @@
     if (PAGINA === "juegos") catalogoJuegos(contenedor); else actividades(contenedor);
   }
 
-  function ruta() {
-    var m = location.hash.match(/^#jugar\/([a-z]+:[a-z0-9-]+)(?:\/([a-z]+))?/);
-    if (m) abrirJuego(m[1], m[2]); else if (zona && !zona.hidden) cerrarJuego(); else pintar();
+  function ruta(ev) {
+    var m = location.hash.match(/^#jugar\/([a-z]+:[a-z0-9-]+)(?:\/([a-z]+))?/), abierto = zona && !zona.hidden;
+    if (m) {
+      if (ev && !abierto) { desdeLista = true; vieneDe = ""; }
+      abrirJuego(m[1], m[2]);
+    } else if (abierto) { desdeLista = false; cerrarJuego(); } else pintar();
   }
   window.addEventListener("hashchange", ruta);
+  // La altura se guarda al tocar la tarjeta, antes de que el juego la tape.
+  if (main) main.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".app-juegos a[href^='#jugar']")) alturaLista = window.scrollY; }, true);
 
-  if (PAGINA === "actividades" && window.TFNube && TFNube.alumno.actual()) {
-    TFNube.alumno.perfil().then(function (p) { perfil = p; pintar(); }).catch(function () {});
+  if ((PAGINA === "actividades" || PAGINA === "juegos") && window.TFNube && TFNube.alumno.actual()) {
+    TFNube.alumno.perfil().then(function (p) { perfil = p; filtroNivel = J.nivel(); pintar(); }).catch(function () {});
   }
   if (window.TFNube && (TFNube.configurado || TFNube.local)) {
     usaJuegosMaestra(TFNube.juegos.guardados());

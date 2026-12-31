@@ -110,6 +110,7 @@
     });
   }
   function otro() {
+    if (AP.esperando(retro)) { AP.quitaSigue(retro); if (ronda.hechos >= POR_RONDA) return adelante(); }
     var l = G[AP.nivel()][grupo][1], prev = item;
     do { item = AP.uno(l); } while (l.length > 1 && item === prev);
     trazos = []; retro.className = "ap-retro"; retro.textContent = ""; ronda.intentos = 0;
@@ -178,7 +179,14 @@
     for (var i = 0; i < N * N; i++) m[i] = d[i * 4 + 3] > 60 ? 1 : 0;
     return m;
   }
+  function adelante() {
+    AP.quitaSigue(retro);
+    if (ronda.hechos < POR_RONDA) return otro();
+    var ok = ronda.ok; ronda = { ok: 0, hechos: 0, intentos: 0 };
+    AP.finRonda(retro, "trazar:" + AP.nivel(), ok, POR_RONDA, function () { retro.textContent = ""; otro(); }, "¡Cinco trazos listos!");
+  }
   function revisar() {
+    if (AP.esperando(retro)) return;
     var largo = trazos.reduce(function (a, t) { return a + t.length; }, 0);
     if (largo < 6) { AP.retro(retro, "Primero traza con el dedo sobre la pizarra.", false); return; }
     var tol = +tolSel.value, zonaG = [0.15, 0.11, 0.075][tol - 1] * N, umbral = [0.58, 0.7, 0.8][tol - 1];
@@ -198,10 +206,7 @@
       guiaVisible = true; pinta();
       var estrellas = prec > 0.9 && cob > 0.9 ? " ¡Quedó perfecto!" : "";
       AP.retro(retro, AP.animo() + estrellas + " (" + ronda.hechos + " de " + POR_RONDA + ")", true);
-      if (ronda.hechos >= POR_RONDA) {
-        var ok = ronda.ok; ronda = { ok: 0, hechos: 0, intentos: 0 };
-        setTimeout(function () { AP.finRonda(retro, "trazar:" + AP.nivel(), ok, POR_RONDA, function () { retro.textContent = ""; otro(); }, "¡Cinco trazos listos!"); }, 900);
-      } else setTimeout(otro, 1500);
+      AP.sigue(retro, ronda.hechos >= POR_RONDA, adelante);
     } else {
       var msj = cob < umbral && prec >= umbral ? "Te faltó repasar un pedacito. Puedes seguir trazando encima." :
         prec < umbral && cob >= umbral ? "Se salió un poco del camino. Borra y vuelve a intentarlo despacio." :
@@ -217,6 +222,6 @@
   document.getElementById("t-voz").addEventListener("click", function () { if (item) AP.hablar(item.v); });
   memoria.addEventListener("change", function () { trazos = []; mostrarGuia(); });
   window.addEventListener("resize", tamano);
-  AP.alCambiarNivel(function () { grupo = 0; grupos(); otro(); });
+  AP.alCambiarNivel(function () { AP.quitaSigue(retro); ronda = { ok: 0, hechos: 0, intentos: 0 }; grupo = 0; grupos(); otro(); });
   grupos(); otro(); tamano();
 })();

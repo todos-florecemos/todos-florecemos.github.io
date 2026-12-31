@@ -9,9 +9,9 @@
   // Hub: avance de cada unidad
   document.querySelectorAll("[data-lsm-u]").forEach(function (a) {
     var u = a.dataset.lsmU, tot = +a.dataset.lsmTot, n = Object.keys(datos.s).filter(function (k) { return k.split(":")[0] === u; }).length;
-    if (!n) return;
+    if (!n && !datos.fin[u]) return;
     var p = a.querySelector(".lsm-avance"); p.hidden = false;
-    p.textContent = datos.fin[u] ? "🏅 Terminada" : n + " de " + tot;
+    p.textContent = n >= tot ? "🏅 Terminada" : n + " de " + tot;
   });
 
   // Deletreo
@@ -45,12 +45,7 @@
     cert.hidden = n < tot;
     if (n === tot && !datos.fin[u]) {
       datos.fin[u] = Date.now(); guarda(datos);
-      try {
-        var p = JSON.parse(localStorage.getItem("tf-progreso") || "null");
-        if (p && p.hechas) { p.hechas.unshift({ a: "lsm:" + u, m: "solo", ok: tot, tot: tot, s: 3, t: Date.now() }); localStorage.setItem("tf-progreso", JSON.stringify(p)); }
-        else localStorage.setItem("tf-progreso", JSON.stringify({ estrellas: {}, hechas: [{ a: "lsm:" + u, m: "solo", ok: tot, tot: tot, s: 3, t: Date.now() }], dias: [], insignias: {}, tipos: {} }));
-      } catch (e) {}
-      if (window.TFNube) TFNube.alumno.registrar({ a: "lsm:" + u, m: "solo", ok: tot, tot: tot, s: 3 });
+      TFJardin.anotarUnaVez({ id: "lsm:" + u, tipo: "lsm", ok: tot, tot: tot });
     }
   }
   document.querySelectorAll("[data-lsm]").forEach(function (c) {

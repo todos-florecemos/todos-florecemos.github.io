@@ -91,7 +91,7 @@
     secundaria: [["📱", "Llevas una hora intentando un ejercicio de mate y no sale.", "frustración"], ["🎤", "Mañana expones frente a todo el grupo y no dejas de pensar en eso.", "ansiedad"], ["💬", "Le contaste a otros un secreto de tu amigo y él se enteró.", "culpa"], ["🎟️", "Cancelaron el concierto al que ibas a ir con tus amigos.", "decepción"], ["🥇", "Tu equipo ganó el concurso de ciencias con un proyecto que tú propusiste.", "orgullo"], ["😢", "Tu compañera llora porque murió su mascota y sientes un nudo en la garganta.", "empatía"]]
   };
 
-  var seccion = AP.pestanas("c", function () { pinta(); });
+  var seccion = AP.pestanas("c", function () { modo = "explorar"; ronda = { ok: 0, hechos: 0 }; pinta(); });
   var modo = "explorar", ronda = { ok: 0, hechos: 0 }, objetivo = null, intentos = 0;
 
   function partesNivel() { var n = NIV[AP.nivel()]; return PARTES.filter(function (p) { return p[2].split(" ").indexOf(n) >= 0; }); }
@@ -146,12 +146,15 @@
       return;
     }
     var r = info.querySelector(".ap-retro");
+    if (AP.esperando(r)) return;
     intentos++;
     if (p[0] === objetivo[0]) {
       ronda.hechos++; if (intentos === 1) ronda.ok++;
       AP.retro(r, AP.animo() + " " + (AP.nivel() === "secundaria" ? p[3] : f.txt), true);
-      if (ronda.hechos >= 5) { var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; setTimeout(function () { AP.finRonda(caja, "cuerpo:partes-" + AP.nivel(), ok, 5, pinta, "¡Encontraste las 5!"); }, 1500); }
-      else setTimeout(function () { nuevoObjetivo(info); fig.querySelectorAll(".cu-sel").forEach(function (x) { x.classList.remove("cu-sel"); }); }, 1700);
+      AP.sigue(r, ronda.hechos >= 5, function () {
+        if (ronda.hechos >= 5) { var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; AP.finRonda(caja, "cuerpo:partes-" + AP.nivel(), ok, 5, pinta, "¡Encontraste las 5!"); return; }
+        nuevoObjetivo(info); fig.querySelectorAll(".cu-sel").forEach(function (x) { x.classList.remove("cu-sel"); });
+      });
     } else AP.retro(r, "Esa es " + p[1].replace(/^(el|la|los|las) /, "") + ". " + (intentos > 1 ? "Pista: " + pista(objetivo) : "Busca otra vez."), false);
   }
   function pista(o) { return o[2] === "sec" ? o[3].split(".")[0] + "." : /cabeza|cabello|ojos|nariz|boca|orejas|cuello/.test(o[0]) ? "está en la cabeza o cerca." : /pies|piernas|rodillas|tobillos/.test(o[0]) ? "está en las piernas." : "está en el tronco o en los brazos."; }
@@ -205,7 +208,7 @@
     caja.appendChild(rej);
     if (fig) { var f = el("div", { class: "cu-fila" }, [fig, info]); caja.appendChild(f); } else caja.appendChild(info);
     caja.appendChild(el("p", { class: "suave", texto: "En las señas de emociones la cara también habla. " }, []));
-    caja.lastChild.appendChild(el("a", { href: "calma.html", texto: "¿Necesitas calmarte? Ve al rincón de calma." }));
+    caja.lastChild.appendChild(el("a", { href: "calma.html", texto: "¿Necesitas calmarte? Ve al Rincón de calma." }));
   }
   function situacion(lista) {
     var n = AP.nivel(), s = uno(SITUACIONES[n]), r = el("div", { class: "ap-retro", "aria-live": "polite" });
@@ -225,8 +228,10 @@
           this.classList.add("sel"); bs.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
           ronda.hechos++; if (intentos === 1) ronda.ok++;
           AP.retro(r, "Es lo más común sentir " + e[1] + (n === "secundaria" ? ". " + e[3] + " Qué ayuda: " + e[4] : ".") + " Cada quien puede sentir distinto, y está bien.", true);
-          if (ronda.hechos >= 5) { var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; setTimeout(function () { AP.finRonda(caja, "cuerpo:emociones-" + n, ok, 5, pinta, "¡Conoces muy bien las emociones!"); }, n === "secundaria" ? 4000 : 2200); }
-          else bs.parentNode.appendChild(el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton", texto: "➡️ Siguiente", onclick: function () { pinta(); } })]));
+          AP.sigue(r, ronda.hechos >= 5, function () {
+            if (ronda.hechos < 5) return pinta();
+            var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; AP.finRonda(caja, "cuerpo:emociones-" + n, ok, 5, pinta, "¡Conoces muy bien las emociones!");
+          });
         } else { this.disabled = true; AP.retro(r, "Podría ser, pero piensa: ¿qué sentiría la mayoría de las personas? Prueba otra.", false); }
       } }, [el("span", { "aria-hidden": "true", texto: e[0] }), el("small", { texto: e[1] })]));
     });

@@ -87,7 +87,7 @@
     function anota(s) { (Array.isArray(s.v) ? s.v.map(function (v) { return POR[v]; }) : [s]).forEach(function (x) { if (repaso.indexOf(x) < 0) repaso.push(x); }); }
     function pregunta() {
       var q = lista[i], enVideo = q.t === "busca" || q.t === "pista", intentos = 0, listo = false;
-      var texto = ENUNCIADO[q.t](q.s), r = el("div", { class: "ap-retro", "aria-live": "polite" }), pie = el("div", { class: "botones centro" });
+      var texto = ENUNCIADO[q.t](q.s), r = el("div", { class: "ap-retro", "aria-live": "polite" });
       var titulo = el("p", { class: "ap-q", tabindex: "-1", texto: texto });
       caja.textContent = "";
       caja.appendChild(el("p", { class: "suave js-cuenta", texto: "Pregunta " + (i + 1) + " de " + lista.length }));
@@ -103,9 +103,7 @@
         listo = true; if (!intentos) bien++;
         b.classList.add("bien"); ops.querySelectorAll(".ap-op").forEach(function (x) { x.disabled = true; });
         AP.retro(r, AP.animo() + (q.t === "frase" ? " Dijo: " + q.s.t : " Es " + cita(q.s) + ".") + " Ahora hazla tú con tus manos.", true);
-        pie.appendChild(el("button", { type: "button", class: "boton", texto: i < lista.length - 1 ? "Siguiente ➡️" : "Terminar ✅", onclick: sigue }));
-        pie.firstChild.focus({ preventScroll: true });
-        pie.scrollIntoView({ block: "nearest", behavior: AP.sinMovimiento() ? "auto" : "smooth" });
+        AP.sigue(r, i === lista.length - 1, sigue);
       }
       q.o.forEach(function (o, k) {
         var b;
@@ -121,7 +119,7 @@
       });
       if (enVideo) { caja.appendChild(el("p", { class: "suave", texto: "Toca cada video para verlo y luego elige." })); caja.appendChild(ops); }
       else caja.appendChild(el("div", { class: "js-pregunta" }, [q.t === "frase" ? frase(q.s.v) : unVideo(q.s.v), ops]));
-      caja.appendChild(r); caja.appendChild(pie);
+      caja.appendChild(r);
       if (i) titulo.focus({ preventScroll: true });
       if (n === "preescolar" && i) AP.hablar(texto);
     }
@@ -188,10 +186,10 @@
         estado.textContent = "Parejas: " + hechas + " de " + pares;
         AP.retro(r, "¡Pareja! Es " + cita(a.s) + ".", true);
         if (hechas === pares) {
-          caja.appendChild(el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton", texto: "Terminar ✅", onclick: function () {
-            AP.finRonda(caja, "juegos-senas:memorama-" + n, pares, Math.max(pares, vueltas - Math.round(pares * 0.5)), memorama, "¡Encontraste todas las parejas!");
+          AP.sigue(r, true, function () {
+            AP.finRonda(caja, "juegos-senas:memorama-" + n, pares, TFJardin.totalMemorama(pares, vueltas), memorama, "¡Encontraste todas las parejas!");
             caja.scrollIntoView({ block: "start" });
-          } })]));
+          });
         }
       });
       rej.appendChild(b);

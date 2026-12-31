@@ -12,7 +12,7 @@ B = None
 P = {}
 NIVELES_PL = [("preescolar", "🧸", "Preescolar"), ("primaria", "🎒", "Primaria"), ("secundaria", "🎧", "Secundaria")]
 DURACIONES = [30, 45, 60, 90]
-TIPO_EMOJI = {"memorama": "🃏", "trivia": "❓", "sopa": "🔤", "clasifica": "🧺", "ordena": "🔢", "cuenta": "🖐️",
+TIPO_EMOJI = {"memorama": "🎴", "trivia": "❓", "sopa": "🔤", "clasifica": "🧺", "ordena": "🔢", "cuenta": "🖐️",
               "misiones": "🏠", "vof": "⚖️", "camino": "🧭"}
 
 
@@ -29,9 +29,13 @@ def j(x):
     return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 
 
-def juego(jid):
-    tipo = jid.split(":", 1)[0]
-    return {"id": jid, "t": B.nombre_juego(jid), "e": TIPO_EMOJI.get(tipo, "🎮")}
+def juego(jid, nivel=None, tema=""):
+    tipo, i = jid.split(":", 1)
+    nombre = B.nombre_juego(jid)
+    b = next(x for x in B.JUEGOS[tipo] if x["id"] == i)
+    if nivel and b.get("nivel", "todos") not in (nivel, "todos"):
+        raise SystemExit(f"planear.yaml: {jid} es de {b['nivel']} y está en {tema}/{nivel}")
+    return {"id": jid, "t": nombre, "e": b.get("emoji") or TIPO_EMOJI.get(tipo, "🎮")}
 
 
 def datos():
@@ -53,8 +57,8 @@ def datos():
                     raise SystemExit(f"planear.yaml: la página {h} no existe ({t['id']}/{n})")
             niveles[n] = {
                 "p": x["proposito"], "i": x["inicio"], "d": x["desarrollo"], "c": x["cierre"], "ev": x["evidencia"],
-                "j": [juego(i) for i in x.get("juegos") or []],
-                "casa": juego(x["casa"]) if x.get("casa") else None,
+                "j": [juego(i, n, t["id"]) for i in x.get("juegos") or []],
+                "casa": juego(x["casa"], n, t["id"]) if x.get("casa") else None,
                 "f": [{"u": "material/" + f, "t": fichas[f]} for f in x.get("fichas") or []],
                 "pg": [{"u": h, "t": txt} for h, txt in x.get("paginas") or []],
             }

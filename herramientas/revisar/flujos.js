@@ -1,8 +1,9 @@
 /* Recorre los flujos delicados con alumnos inventados y sin internet (modo ?local=1, todo en el navegador):
    entrar con código, hermanos en un mismo aparato, cambio de código, metas, borrado completo, clase en vivo,
    modo proyectar, tablero, agenda, «¿Quién eres?», buzón, filtros de material,
-   buscador, compartir, «Sigue donde te quedaste» y página no encontrada.
-   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles buscar privado] */
+   buscador, compartir, «Sigue donde te quedaste», página no encontrada,
+   todos los juegos de principio a fin (una sola flor por partida) y «Volver» según la puerta de donde se vino.
+   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles buscar privado juegos rondas menus] */
 const { chromium } = require("playwright");
 const U = "http://localhost:8123/";
 let bien = 0, mal = 0;
@@ -170,7 +171,109 @@ const ok = (n, x) => { if (x) bien++; else { mal++; console.log("✗", n); } };
     await c.waitForSelector("text=Enlace copiado"); ok("compartir copia el enlace del material", /material\.html#m-/.test(await c.evaluate(() => navigator.clipboard.readText())));
     await p.goto(U + "404.html"); ok("la página no encontrada ofrece buscar", await p.isVisible(".perdida input"));
   }
-  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles, buscar, privado };
+  // Toca opciones hasta acertar y sigue: sirve para cualquier juego de preguntas. Devuelve false si no hay salida.
+  async function contesta(p, zona, tope = 60) {
+    return p.evaluate(async ([zona, tope]) => {
+      const espera = (ms) => new Promise((r) => setTimeout(r, ms)), z = () => document.querySelector(zona);
+      const visto = (b) => b && !b.disabled && b.offsetParent;
+      for (let n = 0; n < tope; n++) {
+        if (z().querySelector(".fin")) return true;
+        const leer = [...z().querySelectorAll("button")].find((b) => /Ya leí/.test(b.textContent)); if (visto(leer)) { leer.click(); await espera(20); continue; }
+        const sig = z().querySelector(".siguiente"); if (visto(sig)) { sig.click(); await espera(20); continue; }
+        const op = [...z().querySelectorAll(".opcion, .opciones button, .cesta, .cu-emo, .ap-op, .burbuja, .leo-dibujo.chico, .leo-centro .boton.sec:not([data-di])")].find(visto);
+        if (!op) return false;
+        op.click(); await espera(20);
+      }
+      return false;
+    }, [zona, tope]);
+  }
+  async function juegos() {
+    const p = await ctx(); await p.goto(U + "juegos.html"); await p.waitForSelector(".act");
+    const J = await p.evaluate(() => Object.fromEntries(Object.entries(TF_JUEGOS).map(([t, l]) => [t, l.map((b) => ({ id: b.id, titulo: b.titulo, nivel: b.nivel || "todos", pasos: (b.pasos || []).map((x) => Array.isArray(x) ? x[1] : x) }))])));
+    const flores = async (q = p) => ((await q.lee("tf-progreso")) || { hechas: [] }).hechas;
+    const Z = ".zona-juego";
+    // Cada tipo en su propia ventana, para que no tarde.
+    await Promise.all(Object.entries(J).map(async ([tipo, bancos]) => { const p = await ctx(); for (const b of bancos) {
+      const id = tipo + ":" + b.id, antes = (await flores(p)).length;
+      await p.goto(U + "juegos.html#jugar/" + id + "/solo"); await p.waitForSelector(Z + " .juego-nombre");
+      let llego = true;
+      if (["trivia", "vof", "clasifica", "cuenta"].includes(tipo)) llego = await contesta(p, Z);
+      else if (tipo === "ordena") { for (const x of b.pasos) await p.locator(Z + " .paso:not([disabled])", { hasText: x }).first().click(); await p.click(Z + " .siguiente"); }
+      else if (tipo === "memorama") { await p.evaluate(async () => { for (let k = 0; k < 12 && !document.querySelector(".zona-juego .siguiente"); k++) { document.querySelectorAll(".brilla").forEach((x) => x.classList.remove("brilla")); TFJuego.pista(); [...document.querySelectorAll(".zona-juego .brilla")].forEach((x) => x.click()); await new Promise((r) => setTimeout(r, 30)); } }); await p.click(Z + " .siguiente"); }
+      else if (tipo === "sopa") { await p.click(Z + " button:has-text(\"Ya no encuentro\")"); await p.click(Z + " .siguiente"); }
+      else if (tipo === "misiones") { for (const c of await p.locator(Z + " input[type=checkbox]").all()) await c.check(); await p.click(Z + " >> text=¡Lo hicimos!"); await p.locator(Z + " .opcion").first().click(); }
+      else if (tipo === "camino") continue; // revisar_caminos() en build.py ya comprueba que tengan solución
+      const fin = llego && await p.locator(Z + " .fin").count(), h = await flores(p);
+      ok(`${id} termina, da una sola flor y ofrece qué sigue`, fin === 1 && h.length === Math.min(200, antes + 1) && h[0].a === id && h[0].m === (tipo === "misiones" ? "familia" : "solo") && (await p.locator(Z + " .fin .botones > *").count()) === 2);
+    } }));
+    // Salir con el juego recién acabado no le pasa la flor a otro.
+    const n = (await flores()).length; await p.goto(U + "juegos.html"); await p.waitForSelector(".act");
+    await p.goto(U + "juegos.html#jugar/ordena:manos/solo"); await p.waitForSelector(Z + " .paso");
+    for (const x of J.ordena.find((b) => b.id === "manos").pasos) await p.locator(Z + " .paso:not([disabled])", { hasText: x }).first().click();
+    await p.evaluate(() => { location.hash = "#jugar/vof:mi-casa/solo"; }); await p.waitForSelector(Z + " .cesta, " + Z + " .opciones"); await p.waitForTimeout(1500);
+    ok("un juego sin terminar no deja flor en el siguiente", (await flores()).length === n && !(await p.locator(Z + " .fin").count()));
+    // Verdadero o falso deja intentar otra vez.
+    const v = await p.evaluate(() => { const t = document.querySelector(".zona-juego h2").textContent, q = TF_JUEGOS.vof.find((b) => b.id === "mi-casa").frases.find((f) => t.includes(f.f)); return !!q.v; });
+    await p.locator(Z + " .juego-cuerpo button", { hasText: v ? "Falso" : "Verdadero" }).click();
+    ok("verdadero o falso se puede volver a intentar", !(await p.locator(Z + " .siguiente").count()) && await p.locator(Z + " .juego-cuerpo button", { hasText: v ? "Verdadero" : "Falso" }).isEnabled());
+    // Filtros: ningún tipo que se ofrece está vacío, y la lista guarda su lugar.
+    for (const niv of ["Preescolar", "Primaria", "Secundaria"]) {
+      await p.goto(U + "juegos.html?" + niv); await p.locator(".app-juegos .chips-filtro button", { hasText: niv }).click();
+      const total = await p.locator(".app-juegos .chips-filtro >> nth=1 >> button").count(); let vacios = 0;
+      for (let k = 0; k < total; k++) { await p.locator(".app-juegos .chips-filtro >> nth=1 >> button").nth(k).click(); if (!(await p.locator(".app-juegos a.act").count())) vacios++; }
+      ok(`en ${niv} ningún filtro sale vacío`, total > 3 && !vacios);
+    }
+    await p.goto(U + "juegos.html?volver"); await p.evaluate(() => window.scrollTo(0, 1500)); const y = await p.evaluate(() => scrollY);
+    await p.evaluate(() => [...document.querySelectorAll(".app-juegos a.act")].find((a) => a.offsetParent && a.getBoundingClientRect().top > 100).click()); await p.waitForSelector(Z + " .juego-nombre");
+    await p.click(Z + " .juego-cab a"); await p.waitForSelector(".app-juegos a.act"); await p.waitForTimeout(100);
+    ok("«Volver» regresa al mismo lugar de la lista", Math.abs((await p.evaluate(() => scrollY)) - y) < 40);
+    await p.goto(U + "actividades.html#jugar/misiones:chef/clase"); await p.waitForSelector(Z + " .mision"); ok("una misión dejada para la clase se queda en clase", /En clase/.test(await p.innerText(Z + " .juego-cab small")));
+    await p.goto(U + "lsm.html"); await p.click('a[href="juegos.html#jugar/vof:lsm-mitos/solo"]'); await p.click(Z + " .juego-cab a"); await p.waitForURL("**/lsm.html*"); ok("un juego abierto desde Señas regresa a Señas", true);
+  }
+  async function rondas() {
+    for (const n of ["preescolar", "primaria", "secundaria"]) {
+      const p = await ctx({}, { "tf-nivel": n });
+      const flor = async () => ((await p.lee("tf-progreso")) || { hechas: [] }).hechas;
+      for (const [pag, zona, id] of [["cuerpo.html#emociones", null, "cuerpo:emociones"], ["musica.html#escucha", null, "musica:escucha"], ["juegos-senas.html#adivina", "#juego-senas", "juegos-senas:adivina"]]) {
+        await p.goto(U + pag); const z = zona || "main";
+        await p.evaluate(() => { const b = [...document.querySelectorAll("main button")].find((x) => /¿Qué sentiría\?/.test(x.textContent)); if (b) b.click(); });
+        const antes = (await flor()).length, si = await contesta(p, z, 90), h = await flor();
+        ok(`${id} (${n}) termina con una flor`, si && h.length === antes + 1 && h[0].a.startsWith(id));
+      }
+      if (n !== "preescolar") continue;
+      for (const j of ["silabas", "inicio", "rimas", "vocales"]) {
+        await p.goto(U + "leo.html?" + j); await p.click(`#leo-juegos-chips [data-juego=${j}]`); const antes = (await flor()).length;
+        const si = await contesta(p, "#leo-juego", 90), h = await flor(); ok(`leo ${j} termina en 5 con una flor`, si && h.length === antes + 1 && h[0].a === "leo-juego:" + j);
+      }
+      await p.goto(U + "leo-a.html"); const antes = (await flor()).length; for (let k = 0; k < 3; k++) await p.click("#leo-terminar"); ok("marcar una letra dos veces da una sola flor", (await flor()).length === antes + 1);
+    }
+  }
+  async function menus() {
+    const p = await ctx(), marca = () => p.evaluate(() => [...document.querySelectorAll('#menu [aria-current], .barra-abajo [aria-current]')].map((a) => a.getAttribute("href")).join()), va = () => p.getAttribute("main .volver", "href");
+    for (const [puerta, pag] of [["familias", "comunicacion"], ["alumnos", "comunicacion"], ["docentes", "lsm"], ["familias", "calma"], ["docentes", "silencio"], ["familias", "apps"], ["docentes", "aprende"]]) {
+      await p.goto(U + puerta + ".html"); await p.goto(U + pag + ".html");
+      ok(`${pag} regresa a ${puerta} si se vino de ahí`, (await va()) === puerta + ".html" && (await marca()) === `${puerta}.html,${puerta}.html`);
+    }
+    await p.goto(U + "mates.html"); ok("una actividad de adentro conserva la puerta en el menú", (await va()) === "aprende.html" && (await marca()) === "docentes.html,docentes.html");
+    await p.goto(U + "lsm.html"); await p.goto(U + "juegos-senas.html"); ok("Juegos de señas regresa a Señas", (await va()) === "lsm.html");
+    await p.goto(U + "aprende.html"); await p.goto(U + "juegos-senas.html"); ok("Juegos de señas regresa a Aprende jugando", (await va()) === "aprende.html");
+    await p.goto(U + "app.html"); ok("Instalar app solo se marca a sí misma", (await marca()) === "app.html");
+    await p.goto(U + "cuerpo.html#emociones"); await p.click("main button:has-text('¿Qué sentiría?')"); await p.evaluate(() => location.hash = "#cuerpo"); await p.waitForTimeout(60); ok("cambiar de pestaña empieza de cero", !(await p.locator(".ap-progreso").count()));
+    await p.goto(U + "leo.html"); ok("«Ver las letras» tiene a dónde ir", await p.locator("#letras").count() === 1);
+    const q = await ctx({}, { "tf-perfil": ["familia"] }); await q.goto(U + "calma.html"); ok("sin puerta visitada manda el perfil", (await q.getAttribute("main .volver", "href")) === "familias.html");
+    // Mismo nombre en la tarjeta que en el título de la página.
+    const malos = await p.evaluate(async () => {
+      const lee = async (h) => new DOMParser().parseFromString(await (await fetch(h)).text(), "text/html"), limpia = (t) => t.replace(/[^\p{L}\p{N} ]/gu, "").trim().toLowerCase(), r = [];
+      for (const hub of ["alumnos.html", "familias.html", "docentes.html", "aprende.html", "caja.html"]) for (const a of (await lee(hub)).querySelectorAll(".puertas-sub a.seccion, .tema-enlaces a, main .rejilla > a.seccion")) {
+        const h = a.getAttribute("href"); if (/#|^http/.test(h)) continue;
+        const t = (await lee(h)).querySelector("main h1:not(.cubierta-proyectar h1)"), n = limpia((a.querySelector("strong") || a).textContent);
+        if (t && !limpia(t.textContent).startsWith(n.replace(/ bap$/, "")) && !n.startsWith(limpia(t.textContent))) r.push(`${hub}: «${n}» abre «${limpia(t.textContent)}»`);
+      }
+      return r;
+    });
+    malos.forEach((m) => console.log("  ", m)); ok("cada tarjeta se llama igual que su página", !malos.length);
+  }
+  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles, buscar, privado, juegos, rondas, menus };
   const solo = process.argv.slice(2);
   await Promise.all(Object.entries(pruebas).filter(([n]) => !solo.length || solo.includes(n)).map(([n, f]) => f().catch((e) => { mal++; console.log("✗", n, "se detuvo:", e.message.split("\n").slice(0, 3).join(" ")); })));
   console.log(`${bien} bien, ${mal} mal`);

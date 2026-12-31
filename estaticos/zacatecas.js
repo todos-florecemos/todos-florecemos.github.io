@@ -29,7 +29,8 @@
     });
     cartas = mezcla(cartas);
     caja.textContent = "";
-    caja.appendChild(el("p", { class: "ap-q", texto: n === "preescolar" ? "Encuentra los dibujos iguales." : n === "primaria" ? "Junta cada dibujo con su nombre." : "Junta cada lugar, tradición o ser vivo con el dato que le corresponde." }));
+    var texto = n === "preescolar" ? "Encuentra los dibujos iguales." : n === "primaria" ? "Junta cada dibujo con su nombre." : "Junta cada lugar, tradición o ser vivo con el dato que le corresponde.";
+    caja.appendChild(el("div", { class: "ap-lee" }, [el("p", { class: "ap-q", texto: texto }), AP.botonVoz(texto, "Escuchar la instrucción")]));
     var estado = el("p", { class: "suave", "aria-live": "polite", texto: "Parejas: 0 de " + pares });
     var rej = el("div", { class: "zac-memo n" + (n === "preescolar" ? 3 : 4) + (n === "secundaria" ? " texto" : "") });
     var abiertas = [], hechas = 0, vueltas = 0, bloqueado = false, r = el("div", { class: "ap-retro", "aria-live": "polite" });
@@ -50,9 +51,9 @@
             a.b.classList.add("hecha"); z.b.classList.add("hecha"); a.b.disabled = z.b.disabled = true; abiertas = []; hechas++;
             estado.textContent = "Parejas: " + hechas + " de " + pares;
             AP.retro(r, "¡Pareja! " + a.ca.c.n + ": " + a.ca.c.dato, true, n === "preescolar" ? false : undefined);
-            if (hechas === pares) setTimeout(function () { AP.finRonda(caja, "zacatecas:memorama-" + n, pares, Math.max(pares, vueltas - Math.round(pares * 0.5)), memorama, "¡Encontraste todas las parejas!"); }, 1600);
+            if (hechas === pares) AP.sigue(r, true, function () { AP.finRonda(caja, "zacatecas:memorama-" + n, pares, TFJardin.totalMemorama(pares, vueltas), memorama, "¡Encontraste todas las parejas!"); });
           } else {
-            bloqueado = true;
+            bloqueado = true; r.className = "ap-retro suave"; r.textContent = "No son pareja. Fíjate dónde están y sigue buscando.";
             setTimeout(function () { [a, z].forEach(function (x) { x.b.classList.remove("abierta"); x.b.setAttribute("aria-label", "Carta boca abajo"); }); abiertas = []; bloqueado = false; }, n === "preescolar" ? 1400 : 1100);
           }
         }
@@ -130,13 +131,13 @@
       fin.appendChild(AP.botonVoz(p.dato, "Escuchar el dato"));
       caja.appendChild(fin);
       var cierra = function () { var f = el("div"); caja.appendChild(f); AP.finRonda(f, "zacatecas:rompecabezas-" + AP.nivel(), 1, 1, function () { opcionesPuzzle(p); }, "¡Rompecabezas terminado en " + movs + " movimientos!"); };
-      if (AP.nivel() === "preescolar" || !p.pregunta) { AP.hablar("¡Lo armaste! " + p.dato); setTimeout(cierra, 900); return; }
+      if (AP.nivel() === "preescolar" || !p.pregunta) { AP.hablar("¡Lo armaste! " + p.dato); AP.sigue(fin, true, cierra); return; }
       var r2 = el("div", { class: "ap-retro", "aria-live": "polite" }), bs = el("div", { class: "ap-opciones-r" });
       fin.appendChild(el("p", { class: "ap-tipo", texto: "Una pregunta para terminar" }));
       fin.appendChild(el("p", { class: "ap-q", texto: p.pregunta }));
       mezcla(p.o.map(function (x, i) { return i; })).forEach(function (i) {
         bs.appendChild(el("button", { type: "button", class: "ap-op", texto: p.o[i], onclick: function () {
-          if (i === p.ok) { this.classList.add("bien"); bs.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); AP.retro(r2, AP.animo(), true); setTimeout(cierra, 900); }
+          if (i === p.ok) { this.classList.add("bien"); bs.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); AP.retro(r2, AP.animo(), true); AP.sigue(r2, true, cierra); }
           else { this.classList.add("mal"); this.disabled = true; AP.retro(r2, AP.calma(), false); }
         } }));
       });

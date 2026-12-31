@@ -270,7 +270,7 @@ temas:
         - "Pon en orden los pasos para escribir una carta como repaso de la estructura de un texto."
         - "Voluntarios leen su oración. El grupo cuenta cuántas palabras tiene."
       evidencia: "Escribe una oración con al menos una palabra de la consonante del día."
-      juegos: ["ordena:carta", "trivia:sinonimos"]
+      juegos: ["ordena:carta", "trivia:lectura-mercado"]
       fichas: ["leo-consonantes-1.pdf", "leo-consonantes-2.pdf", "leo-trabadas.pdf"]
       paginas: [["leo.html", "¡Leo y escribo!"], ["trazar.html", "Pizarra para trazar"]]
     secundaria:
@@ -279,14 +279,14 @@ temas:
         - "Muestra dos mensajes de WhatsApp, uno claro y uno confuso, y pregunta qué los hace distintos."
         - "Pregunta a quién le escribirían una carta hoy y por qué."
       desarrollo:
-        - "Pon en orden los pasos para preparar una exposición o escribir una carta."
+        - "Pon en orden los pasos para preparar una exposición."
         - "Cada alumno hace un borrador de un párrafo sobre un tema que elija."
         - "Intercambien borradores y anoten una cosa que se entiende bien y una pregunta para el autor."
       cierre:
         - "Cada quien corrige una parte de su texto con la sugerencia que recibió."
         - "Busquen sinónimos para la palabra que más repitieron."
       evidencia: "El texto tiene propósito, destinatario y una corrección hecha a partir de la revisión."
-      juegos: ["ordena:exposicion", "ordena:carta", "trivia:sinonimos"]
+      juegos: ["ordena:exposicion", "trivia:sinonimos"]
       fichas: []
       paginas: [["trazar.html", "Pizarra para trazar"]]
 
@@ -547,9 +547,9 @@ temas:
         - "Hagan la tabla de registro en la libreta para dos semanas."
       cierre:
         - "Cada equipo presenta su hipótesis en una frase."
-        - "Lean juntos el huerto de la escuela (trivia de comprensión) como cierre."
+        - "Lean juntos la noticia del agua (trivia de comprensión) y comenten qué pasaría con sus plantas."
       evidencia: "El plan del experimento con hipótesis, variable y tabla de registro."
-      juegos: ["ordena:experimento", "trivia:comprende-huerto", "memorama:laboratorio"]
+      juegos: ["ordena:experimento", "trivia:comprende-noticia-agua", "memorama:laboratorio"]
       fichas: []
       paginas: [["ciencia.html", "Pequeños científicos"]]
 
@@ -725,10 +725,10 @@ temas:
         - "Cada equipo recibe una situación y la representa con un final seguro."
         - "Hagan juntos la lista de adultos de confianza en la escuela y en casa."
       cierre:
-        - "Pon en orden con el grupo los pasos de «Resuelvo un problema»."
+        - "Pon en orden con el grupo los pasos de «Cuando me enojo»: también ayudan cuando algo asusta."
         - "Cada alumno escribe o dibuja a sus tres adultos de confianza."
       evidencia: "Identifica la señal de riesgo y la acción segura en una situación."
-      juegos: ["clasifica:semaforo-primaria", "trivia:seguridad"]
+      juegos: ["clasifica:semaforo-primaria", "ordena:calma"]
       fichas: []
       paginas: [["cuentos.html", "Cuentos sociales"]]
     secundaria:
@@ -778,7 +778,7 @@ temas:
       evidencia: "Nombra un lugar, una comida o una fiesta de su comunidad."
       juegos: ["memorama:mexico"]
       fichas: []
-      paginas: [["zacatecas.html", "Memorama de Zacatecas"], ["musica.html", "Rincón de música"]]
+      paginas: [["zacatecas.html", "Juegos de Zacatecas"], ["musica.html", "Rincón de música"]]
     primaria:
       proposito: "Que ubiquen lugares de Zacatecas y México y conozcan algunas tradiciones."
       inicio:
@@ -795,7 +795,7 @@ temas:
       juegos: ["vof:mexico-primaria", "memorama:mexico"]
       casa: "misiones:entrevista"
       fichas: []
-      paginas: [["zacatecas.html", "Memorama de Zacatecas"]]
+      paginas: [["zacatecas.html", "Juegos de Zacatecas"]]
     secundaria:
       proposito: "Que relacionen la historia de Zacatecas con la de México y valoren su patrimonio."
       inicio:
@@ -812,4 +812,4 @@ temas:
       juegos: ["trivia:zacatecas", "trivia:historia-mx", "sopa:zacatecas"]
       casa: "misiones:noticia"
       fichas: []
-      paginas: [["zacatecas.html", "Memorama de Zacatecas"]]
+      paginas: [["zacatecas.html", "Juegos de Zacatecas"]]

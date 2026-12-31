@@ -33,16 +33,33 @@
   /* ---------- juegos del hub ---------- */
   var zona = document.getElementById("leo-juego");
   if (zona && window.TF_LEO) {
-    var J = window.TF_LEO, aciertos = 0, ronda = 0;
+    var J = window.TF_LEO, POR_RONDA = 5, ronda = 0, hechos = 0, ok = 0, fallo = false, vista = 0, cualJuego = "silabas";
     function mezcla(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function aviso(ok, txt) { var p = zona.querySelector(".leo-aviso"); p.textContent = (ok ? "✅ " : "🤔 ") + txt; p.className = "leo-aviso " + (ok ? "bien" : "otra"); }
-    function marco(titulo, ayuda) {
-      zona.innerHTML = "";
-      zona.appendChild(el("h3", { texto: titulo })); zona.appendChild(el("p", { class: "suave", texto: ayuda }));
+    // Rondas de 5, como en los demás juegos: el alumno decide cuándo seguir y al final sale su flor.
+    function empieza(k) { cualJuego = k; ronda = Math.floor(Math.random() * 1000); hechos = 0; ok = 0; JUEGOS[k](); }
+    function marco(titulo, ayuda, sinCuenta) {
+      vista++; fallo = false; zona.innerHTML = "";
+      zona.appendChild(el("h3", { texto: titulo }));
+      zona.appendChild(el("div", { class: "consigna" }, [el("p", { texto: ayuda }), "speechSynthesis" in window ? el("button", { type: "button", class: "voz", "aria-label": "Escuchar qué hay que hacer", "data-di": ayuda, texto: "🔊" }) : null]));
+      if (!sinCuenta) zona.appendChild(el("p", { class: "suave", texto: "Pregunta " + (hechos + 1) + " de " + POR_RONDA }));
       var c = el("div", { class: "leo-centro" }); zona.appendChild(c);
       zona.appendChild(el("p", { class: "leo-aviso", role: "status", "aria-live": "polite" }));
       return c;
     }
+    function acierto(c, txt) {
+      aviso(true, txt); if (!fallo) ok++; hechos++; ronda++;
+      c.querySelectorAll("button:not([data-di])").forEach(function (b) { b.disabled = true; });
+      var b = el("button", { type: "button", class: "boton siguiente", texto: hechos >= POR_RONDA ? TFJardin.TERMINAR : TFJardin.SIGUIENTE, onclick: function () {
+        if (hechos < POR_RONDA) return JUEGOS[cualJuego]();
+        vista++; zona.innerHTML = "";
+        zona.appendChild(TFJardin.tarjetaFin({ r: TFJardin.anotar({ id: "leo-juego:" + cualJuego, tipo: "leo-juego", ok: ok, tot: POR_RONDA }), titulo: "¡Terminaste la ronda!", detalle: "Aciertos: " + ok + " de " + POR_RONDA,
+          otraVez: function () { empieza(cualJuego); }, salir: { href: "#letras", texto: "🔤 Ver las letras" } }));
+        hablar("¡Muy bien!");
+      } });
+      zona.appendChild(b); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
+    }
+    function casi(b, txt) { fallo = true; b.disabled = true; aviso(false, txt); }
     var JUEGOS = {
       silabas: function () {
         var x = J.silabas[ronda % J.silabas.length], c = marco("👏 Aplaudo las sílabas", "Di la palabra aplaudiendo cada pedacito. ¿Cuántos aplausos son?");
@@ -50,8 +67,8 @@
         var b = el("div", { class: "botones centro" }); c.appendChild(b);
         [1, 2, 3, 4].forEach(function (n) {
           b.appendChild(el("button", { type: "button", class: "boton sec", onclick: function () {
-            if (n === x[2]) { aviso(true, "¡Sí! " + x[1] + " tiene " + n + (n > 1 ? " sílabas." : " sílaba.")); hablar(x[1], true); ronda++; setTimeout(JUEGOS.silabas, 1600); }
-            else aviso(false, "Casi. Aplaude otra vez despacio.");
+            if (n === x[2]) { acierto(c, "¡Sí! " + x[1] + " tiene " + n + (n > 1 ? " sílabas." : " sílaba.")); hablar(x[1], true); }
+            else casi(this, "Casi. Aplaude otra vez despacio.");
           } }, [Array(n + 1).join("👏") + " " + n]));
         });
       },
@@ -63,8 +80,8 @@
         var b = el("div", { class: "botones centro" }); c.appendChild(b);
         mezcla([ini].concat(otras)).forEach(function (l) {
           b.appendChild(burbuja(l, { onclick: function () {
-            if (l === ini) { aviso(true, "¡Sí! «" + x[1] + "» empieza con " + l + "."); ronda++; setTimeout(JUEGOS.inicio, 1600); }
-            else aviso(false, "Escucha otra vez el primer sonido.");
+            if (l === ini) acierto(c, "¡Sí! «" + x[1] + "» empieza con " + l + ".");
+            else casi(this, "Escucha otra vez el primer sonido.");
           } }));
         });
         hablar(x[1]);
@@ -78,13 +95,13 @@
         mezcla([[x[2], x[3], true], [otra[0], otra[1], false]]).forEach(function (o) {
           b.appendChild(el("button", { type: "button", class: "leo-dibujo chico", onclick: function () {
             hablar(o[1]);
-            if (o[2]) { aviso(true, "¡Sí! " + x[1] + " y " + x[3] + " riman."); ronda++; setTimeout(JUEGOS.rimas, 1800); }
-            else aviso(false, o[1] + " no termina igual. Prueba la otra.");
+            if (o[2]) acierto(c, "¡Sí! " + x[1] + " y " + x[3] + " riman.");
+            else casi(this, o[1] + " no termina igual. Prueba la otra.");
           } }, [el("span", { "aria-hidden": "true", texto: o[0] }), o[1]]));
         });
       },
       forma: function () {
-        var c = marco("🧩 Forma sílabas", "Toca una consonante y luego una vocal. Escucha la sílaba que formaste.");
+        var c = marco("🧩 Forma sílabas", "Toca una consonante y luego una vocal. Escucha la sílaba que formaste.", true);
         var elegida = "m", res = el("p", { class: "leo-resultado", "aria-live": "polite", texto: "m + ? =" });
         var cons = el("div", { class: "botones centro", role: "group", "aria-label": "Consonantes" });
         "m p s l t d n r f b j ñ ch ll".split(" ").forEach(function (l) {
@@ -105,21 +122,21 @@
         var b = el("div", { class: "botones centro" }); c.appendChild(b);
         mezcla("aeiou".split("")).forEach(function (o) {
           b.appendChild(burbuja(o, { class: "burbuja grande v-" + o, onclick: function () {
-            if (o === v) { aviso(true, "¡Muy bien! Es la " + v + "."); ronda++; setTimeout(JUEGOS.vocales, 1400); }
-            else aviso(false, "Esa es la " + o + ". Escucha otra vez.");
+            if (o === v) acierto(c, "¡Muy bien! Es la " + v + ".");
+            else casi(this, "Esa es la " + o + ". Escucha otra vez.");
           } }));
         });
-        setTimeout(function () { hablar(v, true); }, 200);
+        var esta = vista; setTimeout(function () { if (esta === vista) hablar(v, true); }, 200);
       }
     };
     var chips = document.querySelectorAll("#leo-juegos-chips button");
     chips.forEach(function (b) {
       b.addEventListener("click", function () {
         chips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        ronda = 0; JUEGOS[b.dataset.juego]();
+        if ("speechSynthesis" in window) speechSynthesis.cancel(); empieza(b.dataset.juego);
       });
     });
-    JUEGOS.silabas();
+    empieza("silabas");
   }
 
   /* ---------- lección ---------- */
@@ -129,13 +146,16 @@
   // ¿Cuál dice…?
   var cual = document.getElementById("cual-dice");
   if (cual && sils.length > 1) {
-    var meta = cual.querySelector(".cual-meta"), op = cual.querySelector(".cual-opciones"), avi = cual.querySelector(".leo-aviso"), objetivo = "", bien = 0;
+    var meta = cual.querySelector(".cual-meta"), op = cual.querySelector(".cual-opciones"), avi = cual.querySelector(".leo-aviso"), objetivo = "", bien = 0, listo = false;
+    var sig = el("button", { type: "button", class: "boton siguiente", texto: TFJardin.SIGUIENTE, onclick: function () { nueva(); } }); sig.hidden = true; cual.appendChild(sig);
     function nueva() {
+      listo = false; sig.hidden = true; avi.textContent = "";
       var pool = sils.slice().sort(function () { return Math.random() - 0.5; }).slice(0, Math.min(4, sils.length));
       objetivo = pool[Math.floor(Math.random() * pool.length)]; op.innerHTML = "";
       pool.forEach(function (s) {
         op.appendChild(burbuja(s, { onclick: function () {
-          if (s === objetivo) { bien++; avi.textContent = "✅ ¡Sí! Dice " + s + ". (" + bien + ")"; setTimeout(nueva, 1200); }
+          if (listo) return hablar(s, true);
+          if (s === objetivo) { listo = true; bien++; avi.textContent = "✅ ¡Sí! Dice " + s + ". Llevas " + bien + "."; sig.hidden = false; sig.focus({ preventScroll: true }); }
           else avi.textContent = "🤔 Esa dice " + s + ". Escucha otra vez.";
           hablar(s, true);
         } }));
@@ -157,12 +177,8 @@
   fin.addEventListener("click", function () {
     if (datos.hechas[id]) { delete datos.hechas[id]; guarda(); pinta(); return; }
     datos.hechas[id] = Date.now(); guarda();
-    try {
-      var p = JSON.parse(localStorage.getItem("tf-progreso") || "null") || { estrellas: {}, hechas: [], dias: [], insignias: {}, tipos: {} };
-      p.hechas.unshift({ a: "leo:" + id, m: "solo", ok: 1, tot: 1, s: 3, t: Date.now() }); p.hechas = p.hechas.slice(0, 200);
-      localStorage.setItem("tf-progreso", JSON.stringify(p));
-    } catch (e) {}
-    if (window.TFNube) TFNube.alumno.registrar({ a: "leo:" + id, m: "solo", ok: 1, tot: 1, s: 3 });
+    // La flor de cada letra se gana una sola vez, aunque la desmarque y la vuelva a marcar.
+    TFJardin.anotarUnaVez({ id: "leo:" + id, tipo: "leo", ok: 1, tot: 1 });
     hablar("¡Muy bien!"); pinta();
   });
   pinta();

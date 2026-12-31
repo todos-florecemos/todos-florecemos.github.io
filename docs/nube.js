@@ -102,6 +102,13 @@ window.TFNube = (function () {
 
   /* ---------- Alumno ---------- */
   var CLAVE_ALUMNO = "tf-alumno";
+  // Nivel y ajustes que puso la maestra. El nivel se pone una vez (o si ella lo cambia); después el alumno puede elegir otro.
+  function ponDeMaestra(p) {
+    var a = alumno.actual(); if (!a) return;
+    if (p.nivel && p.nivel !== a.nv) { a.nv = p.nivel; localStorage.setItem("tf-nivel", JSON.stringify(p.nivel)); }
+    if (p.ajustes) a.aj = p.ajustes; else delete a.aj;
+    localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a));
+  }
   var alumno = {
     // Lo que está guardado en este celular: { c: código, e: emoji }
     actual: function () { try { return JSON.parse(localStorage.getItem(CLAVE_ALUMNO) || "null"); } catch (e) { return null; } },
@@ -114,10 +121,11 @@ window.TFNube = (function () {
       return db.get("perfiles/" + c).then(function (p) {
         if (!p) throw new Error("no existe");
         var antes = alumno.actual();
-        localStorage.setItem(CLAVE_ALUMNO, JSON.stringify({ c: c, e: p.e || "" }));
+        localStorage.setItem(CLAVE_ALUMNO, JSON.stringify({ c: c, e: p.e || "", aj: p.ajustes || undefined }));
         // Un código que ya no existe pudo cambiarlo la maestra o ser de otro alumno: sin confirmar, cada quien con su jardín.
         if (antes && antes.c !== c && antes.viejo && mismo) mueveDueno(antes.c, c);
         else if (!antes || antes.c !== c) cambiaDueno(antes ? antes.c : "", c);
+        ponDeMaestra(p);
         return p;
       });
     },
@@ -125,7 +133,11 @@ window.TFNube = (function () {
       var a = alumno.actual();
       if (!a || !configurado) return Promise.resolve(null);
       return db.get("perfiles/" + a.c).then(function (p) {
+        // Mientras contestaba, otra persona pudo entrar con su código en este aparato: esta respuesta ya no es suya.
+        var hoy = alumno.actual(); if (!hoy || hoy.c !== a.c) return null;
         if (!p !== !!a.viejo) { if (p) delete a.viejo; else a.viejo = 1; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); }
+        if (p) ponDeMaestra(p);
+        a = alumno.actual() || a;
         if (p && p.e && p.e !== a.e) { a.e = p.e; localStorage.setItem(CLAVE_ALUMNO, JSON.stringify(a)); }
         return p;
       });
@@ -161,7 +173,7 @@ window.TFNube = (function () {
      aparte (tf-guardado-<CÓDIGO>, o tf-guardado-sin para quien juega sin código) y se ponen los del otro,
      para que no se mezclen dos hermanos. */
   var PERSONALES = ["tf-progreso", "tf-ultimo", "tf-lsm", "tf-leo", "tf-aprende", "tf-elige", "tf-trazos", "tf-ciencia", "tf-sentir",
-    "tf-avatar", "tf-mi-nombre", "tf-fichas-hechas", "tf-animo"];
+    "tf-avatar", "tf-mi-nombre", "tf-fichas-hechas", "tf-animo", "tf-nivel"];
   function caja(c) { return "tf-guardado-" + (c || "sin"); }
   function cambiaDueno(de, a) {
     var mio = {}, hay = false, otro = null;

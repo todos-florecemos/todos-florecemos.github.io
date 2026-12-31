@@ -91,7 +91,7 @@
     var s = el("section", { class: "ci-bloque ci-juego" }, [el("h3", { texto: "🎮 Juego: ¿flota o se hunde?" })]);
     var items = mezcla(FLOTA).slice(0, 6), i = 0, ok = 0, intento = 0, r = el("div", { class: "ap-retro", "aria-live": "polite" }), zona = el("div");
     function uno() {
-      zona.textContent = "";
+      zona.textContent = ""; r.textContent = ""; r.className = "ap-retro";
       if (i >= items.length) { AP.finRonda(zona, "ciencia:flota-juego", ok, items.length, function () { i = 0; ok = 0; items = mezcla(FLOTA).slice(0, 6); uno(); }, "¡Clasificaste todo!"); return; }
       var it = items[i]; intento = 0;
       zona.appendChild(el("p", { class: "ap-dibujo", "aria-hidden": "true", texto: it[0] }));
@@ -99,8 +99,9 @@
       AP.hablar(zona.lastChild.textContent);
       zona.appendChild(el("div", { class: "cestas" }, [["🛟", "Flota", 1], ["⬇️", "Se hunde", 0]].map(function (c) {
         return el("button", { type: "button", class: "cesta", onclick: function () {
+          if (AP.esperando(r)) return;
           intento++;
-          if (c[2] === it[2]) { if (intento === 1) ok++; AP.retro(r, AP.animo() + " " + (it[2] ? "Flota." : "Se hunde."), true); i++; setTimeout(uno, 1300); }
+          if (c[2] === it[2]) { if (intento === 1) ok++; AP.retro(r, AP.animo() + " " + (it[2] ? "Flota." : "Se hunde."), true); i++; AP.sigue(r, i >= items.length, uno); }
           else AP.retro(r, "Mmm, piénsalo otra vez. Si tienes una tina, ¡pruébalo!", false);
         } }, [el("span", { "aria-hidden": "true", texto: c[0] }), c[1]]);
       })));

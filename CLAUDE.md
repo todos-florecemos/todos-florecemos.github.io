@@ -234,3 +234,13 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Los emojis se quedan en juegos, tableros y botones de alumnos porque sirven de pictograma; los títulos (`h2`) ya no empiezan con emoji.
 - No pintar manos haciendo señas con IA, ni a la maestra, ni alumnos reales. Las pinturas se declaran en `creditos.md` y en el pie.
 - Con letra enorme, letra fácil o alto contraste el texto va debajo de la pintura, nunca encima.
+
+## Menús y juegos parejos (2026-12-30)
+- **`estaticos/jardin.js` (window.TFJardin)** es lo que comparten todos los juegos: progreso, insignias, estrellas, nivel (`tf-nivel`) y la tarjeta de «¡Terminaste!». Un juego nuevo usa `anotar()` y `tarjetaFin()`; no escribe `tf-progreso` por su cuenta. `scripts_nube()` lo carga solo. Las reglas de insignias siguen repetidas en panel.js y hogar.js porque ahí se calculan desde la nube: si cambia una, cambiar las tres.
+- **Avance**: ningún juego sigue ni termina solo. Siempre «Siguiente →» y «Terminar 🌷» (`botonSigue()` en juegos.js, `AP.sigue(r, ultimo, fn)` en Aprende jugando). Al fallar se intenta otra vez, también en Verdadero o falso. Los tres memoramas califican igual (`totalMemorama`).
+- **Una partida, una flor**: en juegos.js cada partida tiene su número (`partida`); lo que quede pendiente de otra no cuenta. Letras y unidades de señas dan su flor una sola vez (`anotarUnaVez`).
+- **Nivel**: uno solo para todo el sitio. El que pone la maestra se aplica al entrar o cuando ella lo cambia (`a.nv` en `tf-alumno`); después el alumno puede elegir otro. Los bancos `todos` se juegan con la dificultad del nivel elegido (`nivelDe`).
+- **juegos.yaml**: cada banco lleva `emoji` propio y un título que no se repita en su tipo (`revisar_juegos()` detiene la construcción si no). `clasifica` acepta `pregunta`. En las sopas las palabras van con acento: la lista los muestra y la cuadrícula no. Un paso puede usar un dibujo de `estaticos/dibujos/` cuando no hay emoji. `planear.py` no deja poner un juego de otro nivel.
+- **Volver y menú**: una página puede estar en varias puertas (`puertas_de()`), y `TF_puerta` en build.py lleva «← Volver» y la marca del menú a la de donde se vino (sessionStorage `tf-puerta` y `tf-seccion`). Sin puerta visitada manda el perfil y luego `PADRE`. `OTRO_PADRE` es para lo que cuelga de dos secciones (Juegos de señas).
+- **Un nombre por página**: el de la tarjeta, el menú y el título es el mismo (Hablo con dibujos, Cuentos sociales, Rincón de calma, Conóceme, Instalar app, Juegos de Zacatecas). La prueba `menus` lo revisa.
+- Pruebas nuevas en `flujos.js`: `juegos` (todos los bancos de principio a fin), `rondas` (Aprende jugando y letras) y `menus`.

@@ -82,14 +82,14 @@ HUBS = {
         ("actividades.html", "⭐", "Mis actividades", "Lo que te dejó tu maestra y tu jardín.", "amarillo"),
         ("juegos.html", "🎲", "Juegos", "Memorama, trivia, sopa de letras y más.", "rosa"),
         ("tema", "📖", "Leer y escribir", "Letras, sílabas y cuentos.", "menta", [
-            ("leo.html", "🔤", "¡Leo y escribo!"), ("cuentos.html", "📚", "Cuentos")]),
+            ("leo.html", "🔤", "¡Leo y escribo!"), ("cuentos.html", "📖", "Cuentos sociales")]),
         ("tema", "💬", "Comunicarnos", "Con dibujos y con señas.", "cielo", [
             ("comunicacion.html", "🗣️", "Hablo con dibujos"), ("lsm.html", "🤟", "Manos que hablan")]),
         ("tema", "🍃", "Estar tranquilo", "Respira, descansa y guarda silencio.", "lavanda", [
             ("calma.html", "🍃", "Rincón de calma"), ("silencio.html", "🤫", "Guardar silencio")]),
     ], [
         ("vida-diaria.html", "🏠", "Vida diaria", "Pasos para lo de todos los días.", "durazno"),
-        ("galeria.html", "🖼️", "Galería", "Trabajos de tus compañeros.", "amarillo"),
+        ("galeria.html", "🖼️", "Galería de trabajos", "De tus compañeros.", "amarillo"),
     ]),
     "familias.html": ("🏡", "Para familias", "durazno", [
         ("buzon.html", "📬", "Buzón de dudas", "Escríbale a la maestra en privado.", "amarillo"),
@@ -98,7 +98,7 @@ HUBS = {
             ("vida-diaria.html", "🏠", "Vida diaria"), ("cuentos.html", "📖", "Cuentos sociales"),
             ("calma.html", "🍃", "Rincón de calma")]),
         ("tema", "💬", "Comunicarnos", "Para pedir y decir con dibujos o señas.", "cielo", [
-            ("comunicacion.html", "🗣️", "Tablero de comunicación"), ("lsm.html", "🤟", "Manos que hablan")]),
+            ("comunicacion.html", "🗣️", "Hablo con dibujos"), ("lsm.html", "🤟", "Manos que hablan")]),
     ], [
         ("dua.html#familias", "🧩", "¿Qué es el DUA?", "Cómo aprende su hijo en la escuela.", "lavanda"),
         ("apps.html", "📱", "Tecnología que incluye", "Apps revisadas y lo que ya trae su celular.", "menta"),
@@ -121,8 +121,10 @@ HUBS = {
 PADRE = {"actividades.html": "alumnos.html", "juegos.html": "alumnos.html", "cuentos.html": "alumnos.html",
          "calma.html": "alumnos.html", "comunicacion.html": "alumnos.html", "vida-diaria.html": "alumnos.html",
          "diario.html": "familias.html", "buzon.html": "familias.html", "galeria.html": "alumnos.html", "dua.html": "docentes.html", "glosario.html": "docentes.html",
-         "guia.html": "docentes.html", "silencio.html": "docentes.html", "privacidad.html": "index.html", "creditos.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
-         "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html", "usicamm.html": "docentes.html"}
+         "guia.html": "docentes.html", "silencio.html": "alumnos.html", "privacidad.html": "index.html", "creditos.html": "index.html", "app.html": "index.html", "lsm.html": "alumnos.html", "leo.html": "alumnos.html",
+         "apps.html": "docentes.html", "leer.html": "docentes.html", "contexto.html": "docentes.html", "usicamm.html": "docentes.html", "panel.html": "docentes.html", "encuesta.html": "index.html"}
+# Páginas que también cuelgan de otra sección que no es una puerta.
+OTRO_PADRE = {}
 # «¿Quién eres?»: a qué perfil le sirve cada entrada. Lo que no está aquí lo ven todos.
 PERFIL_DE = {"alumnos.html": "alumno", "familias.html": "familia", "docentes.html": "maestra",
              "material.html": "familia maestra", "buzon.html": "familia maestra"}
@@ -133,7 +135,23 @@ def dp(h):
     return f' data-perfil="{PERFIL_DE[h]}"' if h in PERFIL_DE else ""
 
 
-NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!"}
+NOMBRE_PAGINA = {"lsm.html": "Manos que hablan", "leo.html": "¡Leo y escribo!", "caja.html": "Caja de herramientas",
+                 "usicamm.html": "Prepárate para USICAMM", "usicamm-guia.html": "Guía de estudio"}
+
+
+def padre_de(h):
+    return PADRE.get(h, "familias.html" if h.startswith("familias-") else "lsm.html" if h.startswith("lsm-") else "leo.html" if h.startswith("leo-") else "")
+
+
+def puertas_de(h):
+    """Puertas (alumnos, familias, docentes) en las que sale una página. Primero la de costumbre (PADRE).
+    Las de adentro (una unidad de señas, un cuento) heredan las de su sección."""
+    padre = padre_de(h)
+    if padre and padre not in HUBS:
+        return puertas_de(padre)
+    en = [hub for hub, (_, _, _, principales, mas) in HUBS.items() for t in principales + mas
+          if any(x.split("#")[0] == h for x in ([p[0] for p in t[5]] if t[0] == "tema" else [t[0]]))]
+    return list(dict.fromkeys(([padre] if padre in HUBS else []) + en))
 
 
 def tarjeta_puerta(t):
@@ -273,6 +291,19 @@ GOTA_TEMPORIZADOR = (
     '<ellipse cx="70" cy="170" rx="12" ry="6.5" fill="#ffd86b" opacity=".8"/><ellipse cx="150" cy="170" rx="12" ry="6.5" fill="#ffd86b" opacity=".8"/>'
     '<path d="M100 178 Q108 184 116 178" stroke="#2b2150" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>')
 
+# «Volver» y el menú siguen la puerta por la que se entró (solo en esta pestaña). Sin puerta visitada, la de su perfil;
+# si no, la de costumbre. Va dentro de la página para que el menú no cambie a la vista.
+PUERTA = ('<script>function TF_puerta(a,ps){try{var s=sessionStorage,T=TF_puerta;if(a){T.a=a;T.p=ps;'
+          'if(a==="index.html"){s.removeItem("tf-puerta");s.removeItem("tf-seccion")}else if(/^(alumnos|familias|docentes).html$/.test(a)){s.setItem("tf-puerta",a);s.removeItem("tf-seccion")}'
+          'else if(a==="lsm.html"||a==="aprende.html")s.setItem("tf-seccion",a);'
+          'var v=document.querySelector("main .volver[data-a]"),n=v&&JSON.parse(v.dataset.a);'
+          'var q={alumno:"alumnos.html",familia:"familias.html",maestra:"docentes.html"},f=(JSON.parse(localStorage.getItem("tf-perfil")||"[]")||[]).map(function(x){return q[x]}).filter(Boolean);'
+          'var ok=ps.filter(function(x){return !f.length||f.indexOf(x)>=0}),d=s.getItem("tf-puerta");T.d=ok.indexOf(d)>=0?d:ok[0]||ps[0];'
+          'if(n){var c=s.getItem("tf-seccion"),h=n[c]?c:n[T.d]?T.d:"";if(h){v.setAttribute("href",h);v.textContent="← "+n[h]}}}'
+          'if(T.p.length>1)document.querySelectorAll("#menu a,.barra-abajo a").forEach(function(x){if(x.getAttribute("href")===T.d)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")})}catch(e){}}'
+          # Con «Atrás» el navegador puede mostrar la página guardada sin volver a correrla.
+          'addEventListener("pageshow",function(e){var T=TF_puerta;if(e.persisted&&T.a){if(T.p.length)sessionStorage.setItem("tf-puerta",T.d);T(T.a,T.p)}})</script>')
+
 # Páginas que no se muestran en modo proyectar (datos de alumnos o de familias).
 PRIVADAS = {"panel.html", "diario.html", "buzon.html"}
 CUBIERTA = ('<section class="cubierta-proyectar tarjeta"><p class="cubierta-emoji" aria-hidden="true">📽️🙈</p>'
@@ -304,8 +335,8 @@ ESCENA_LADO = {"Para alumnos": "alumnos", "Para familias": "familias", "Para mae
 OBJETO_CABEZA = {"Mis actividades": "regadera", "Cuentos sociales": "libro", "Buscar": "lupa", "Buzón de dudas": "sobre", "Diario de logros": "cuaderno",
                  "Planeación rápida": "tabla", "Caja de herramientas": "caja", "Galería de trabajos": "pintura", "Vida diaria": "cepillo", "Guardar silencio": "audifonos",
                  "Aprende jugando": "lupa", "Prepárate para USICAMM": "birrete", "Control parental": "abaco", "Tiempo juntos": "bloques", "Mi perfil": "mochila",
-                 "Tecnología que incluye": "celular", "Leer para comprender": "libro", "Glosario": "lupa", "Avisos": "campana", "Instala la app": "celular",
-                 "Comunicación y lenguaje": "telefono", "Análisis del contexto": "casa", "Encuesta sobre la escuela": "tabla", "Sin internet": "telefono", "Banco de ajustes razonables": "regadera", "Formatos editables": "cuaderno", "Guías rápidas por condición": "lupa",
+                 "Tecnología que incluye": "celular", "Leer para comprender": "libro", "Glosario": "lupa", "Avisos": "campana", "Instalar app": "celular",
+                 "Hablo con dibujos": "telefono", "Análisis del contexto": "casa", "Encuesta sobre la escuela": "tabla", "Sin internet": "telefono", "Banco de ajustes razonables": "regadera", "Formatos editables": "cuaderno", "Guías rápidas por condición": "lupa",
                  "Calendario de fechas inclusivas": "campana", "Rúbricas DUA": "tabla", "Clasificar las barreras para el aprendizaje y la participación": "bloques", "Manos que hablan": "salvia"}
 PLANTAS = ["nopal", "girasol", "biznaga", "cempasuchil", "dalia", "brote", "maguey", "salvia"]
 
@@ -332,19 +363,28 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     titulo_completo = f"{titulo} · {SITIO['nombre']}" if titulo else f"{SITIO['nombre']}: {SITIO['lema']}"
     desc = esc(" ".join((descripcion or SITIO["descripcion"]).split()))
     actual = ' aria-current="page"'
-    padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
-    hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
-    menu = "".join(f'<li{dp(h)}><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico">{icono(ICONO_MENU[h])}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU) + (
+    padre, puertas_ = padre_de(archivo), puertas_de(archivo)
+    en_menu = archivo in dict(MENU)
+    marcadas = {archivo} if en_menu else {archivo, puertas_[0] if puertas_ else padre}
+    menu = "".join(f'<li{dp(h)}><a href="{h}"{actual if h in marcadas else ""}><span class="ico">{icono(ICONO_MENU[h])}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU) + (
         f'<li><button type="button" class="menu-perfil" data-perfil-cambiar><span class="ico">{icono("user-switch")}</span><span>¿Quién soy?</span></button></li>')
-    barra = "".join(f'<a href="{h}"{dp(h)}{actual if h in (archivo, padre, hub) else ""}><span class="ico">{icono(ICONO_MENU[h], 26)}</span><span>{t}</span></a>'
+    barra = "".join(f'<a href="{h}"{dp(h)}{actual if h in marcadas else ""}><span class="ico">{icono(ICONO_MENU[h], 26)}</span><span>{t}</span></a>'
                     for h, e, t in BARRA) + ('<button class="menu-boton mas" type="button" aria-expanded="false" aria-controls="menu">'
                                              f'<span class="ico">{icono("list", 26)}</span><span>Más</span></button>')
     volver = ""
     if padre and padre != "index.html":
-        volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
-        if indexar and archivo not in PRIVADAS and "alumnos.html" not in (padre, hub):
+        def nombre(x):
+            return HUBS[x][1] if x in HUBS else NOMBRE_PAGINA[x]
+        # Una página puede estar en varias puertas: PUERTA (abajo) cambia el enlace y el menú a la de donde se vino.
+        otras = puertas_ if padre in HUBS else [padre] + ([OTRO_PADRE[archivo]] if archivo in OTRO_PADRE else [])
+        datos_v = f' data-a="{esc(json.dumps({x: nombre(x) for x in otras}, ensure_ascii=False))}"' if len(otras) > 1 else ""
+        volver = f'<a class="volver" href="{padre}"{datos_v}>← {esc(nombre(padre))}</a>'
+        if indexar and archivo not in PRIVADAS and puertas_[:1] != ["alumnos.html"]:
             volver = f'<div class="volver-fila">{volver}<button type="button" class="compartir" data-compartir hidden>{COMPARTIR} Compartir</button></div>'
-    cuerpo = EMOJI_H2.sub(r"\1", volver + cuerpo)
+    puerta_js = ""
+    if archivo in HUBS or archivo in NOMBRE_PAGINA or archivo == "index.html" or len(puertas_) > 1 or archivo in OTRO_PADRE:
+        puerta_js = f'<script>TF_puerta({json.dumps(archivo)},{json.dumps([] if en_menu else puertas_)})</script>'
+    cuerpo = EMOJI_H2.sub(r"\1", volver + puerta_js + cuerpo)
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
     robots = "" if indexar else '<meta name="robots" content="noindex, nofollow">\n'
@@ -382,6 +422,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta name="apple-mobile-web-app-title" content="Florecemos">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 {PRE}
+{PUERTA}
 <link rel="preload" href="letras/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="letras/andika-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css?v={v('estilos.css')}">
@@ -415,21 +456,21 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
       </div>
       <div>
         <h2>Para entrar rápido</h2>
-        <ul><li{dp("alumnos.html")}><a href="alumnos.html">Alumnos</a></li><li{dp("familias.html")}><a href="familias.html">Familias</a></li><li{dp("docentes.html")}><a href="docentes.html">Maestros</a></li><li{dp("material.html")}><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><button type="button" class="enlace-boton" data-perfil-cambiar>Cambiar quién soy</button></li></ul>
+        <ul><li{dp("alumnos.html")}><a href="alumnos.html">Alumnos</a></li><li{dp("familias.html")}><a href="familias.html">Familias</a></li><li{dp("docentes.html")}><a href="docentes.html">Maestros</a></li><li><a href="avisos.html">Avisos</a></li><li{dp("material.html")}><a href="material.html">Material</a></li><li><button type="button" class="enlace-boton" data-perfil-cambiar>¿Quién soy?</button></li></ul>
       </div>
       <div>
         <h2>Contacto</h2>
-        <ul><li>{esc(DOCENTE['lugar'])}</li><li><a href="buzon.html">Buzón de dudas</a></li>{f'<li><a href="mailto:{esc(SITIO["contacto"])}">{esc(SITIO["contacto"])}</a></li>' if SITIO.get("contacto") else ""}<li><a href="acerca.html">Conoce a la maestra</a></li></ul>
+        <ul><li>{esc(DOCENTE['lugar'])}</li><li{dp("buzon.html")}><a href="buzon.html">Buzón de dudas</a></li>{f'<li><a href="mailto:{esc(SITIO["contacto"])}">{esc(SITIO["contacto"])}</a></li>' if SITIO.get("contacto") else ""}<li><a href="acerca.html">Conóceme</a></li></ul>
       </div>
     </div>
     <div class="contenedor pie-abajo">
       <p>© {date.today().year} {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}</p>
-      <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
+      <p><a href="privacidad.html">Aviso de privacidad</a><span data-perfil="maestra"> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></span></p>
       <p class="creditos">Emoji: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA. Pinturas hechas con ayuda de inteligencia artificial. <a href="creditos.html">Fuentes y licencias</a></p>
     </div>
   </div>
 </footer>
-<nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>
+<nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>{"<script>TF_puerta()</script>" if puerta_js else ""}
 {PANEL_ACC}
 <script>window.TF_TW="{TW}";</script>
 <script src="sitio.js?v={v('sitio.js')}" data-buscar-js="buscar.js?v={v('buscar.js')}" data-indice="buscar.json?v=__INDICE__" defer></script>{clase_js()}
@@ -455,7 +496,6 @@ def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
         partes.append(f"window.TF_CONTEXTO={j({k: CONTEXTO[k] for k in ('escala', 'semaforo', 'dimensiones', 'familias')})};")
     if con_juegos:
         partes.append(f"window.TF_JUEGOS={j(JUEGOS)};")
-        partes.append(f"window.TF_GUSTOS={j(gustos)};")
         partes.append(f"window.TF_IDENTIDAD={j(CONTEXTOS.get('identidad', []))};")
         partes.append(f"window.TF_MOTIVOS={j(MOTIVOS)};")
     if con_panel:
@@ -483,7 +523,7 @@ def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
 
 
 def scripts_nube(*extra):
-    s = f'<script src="nube.js?v={v("nube.js")}"></script>'
+    s = f'<script src="nube.js?v={v("nube.js")}"></script>\n<script src="jardin.js?v={v("jardin.js")}"></script>'
     for e in extra:
         s += f'\n<script src="{e}?v={v(e)}"></script>'
     return s
@@ -500,9 +540,24 @@ def cabeza(emoji, titulo, texto, color="lavanda"):
     return f'<section class="cabeza-simple"><div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div>{pintura(OBJETO_CABEZA.get(titulo) or planta_de(titulo), "pintura", "eager")}</section>'
 
 
-TIPO_JUEGO = {"memorama": ("🃏", "Memorama", "rosa"), "trivia": ("❓", "Trivia", "cielo"), "sopa": ("🔤", "Sopa de letras", "amarillo"),
+TIPO_JUEGO = {"memorama": ("🎴", "Memorama", "rosa"), "trivia": ("❓", "Trivia", "cielo"), "sopa": ("🔤", "Sopa de letras", "amarillo"),
               "clasifica": ("🧺", "Clasifica", "menta"), "ordena": ("🔢", "Pon en orden", "lavanda"), "cuenta": ("🖐️", "Cuenta", "durazno"), "vof": ("⚖️", "Verdadero o falso", "cielo"),
               "camino": ("🧭", "El camino de Lluvi", "menta")}
+
+
+def revisar_juegos():
+    """Cada juego lleva su dibujo y no hay dos con el mismo nombre dentro de un tipo: en la lista se verían iguales."""
+    for tipo, bancos in JUEGOS.items():
+        vistos = {}
+        for b in bancos:
+            if not b.get("emoji"):
+                raise SystemExit(f"juegos.yaml: {tipo}:{b['id']} no tiene emoji propio")
+            if b["titulo"].lower() in vistos:
+                raise SystemExit(f"juegos.yaml: {tipo}:{b['id']} se llama igual que {vistos[b['titulo'].lower()]}")
+            vistos[b["titulo"].lower()] = b["id"]
+            for p in b.get("pasos", []) if tipo == "ordena" else []:
+                if p[0].startswith("dibujos/") and not (ESTATICOS / p[0]).exists():
+                    raise SystemExit(f"juegos.yaml: falta estaticos/{p[0]}")
 
 
 def revisar_caminos():
@@ -605,7 +660,7 @@ def portada():
   {atajos()}
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color caminos" aria-label="Elige tu camino">{tarjetas_html}</nav>
-  <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>Cambiar quién soy</button></p>
+  <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>¿Quién soy?</button></p>
   <section class="porque" aria-labelledby="porque-t">
     <h2 id="porque-t">¿Por qué Todos Florecemos?</h2>
     <ul>{porque_html}</ul>
@@ -724,7 +779,7 @@ def lsm_hub():
               '<button type="button" class="boton sec" id="otra-palabra">🔄 Otra palabra</button></section>'
               + '<h2>🎲 Juegos de señas</h2><div class="rejilla-act">'
               '<a class="act amarillo" href="juegos-senas.html#adivina"><span class="act-emoji" aria-hidden="true">🔍</span><strong>Adivina la seña</strong><small>Con los videos de la maestra</small></a>'
-              '<a class="act lavanda" href="juegos-senas.html#memorama"><span class="act-emoji" aria-hidden="true">🃏</span><strong>Memorama de señas</strong><small>Con los videos de la maestra</small></a>'
+              '<a class="act lavanda" href="juegos-senas.html#memorama"><span class="act-emoji" aria-hidden="true">🎴</span><strong>Memorama de señas</strong><small>Con los videos de la maestra</small></a>'
               '<a class="act cielo" href="juegos.html#jugar/vof:lsm-mitos/solo"><span class="act-emoji" aria-hidden="true">⚖️</span><strong>¿Es verdad? Lengua de señas</strong><small>Verdadero o falso</small></a>'
               '<a class="act rosa" href="juegos.html#jugar/trivia:lsm-convivir/solo"><span class="act-emoji" aria-hidden="true">❓</span><strong>Convivir en señas</strong><small>Trivia</small></a>'
               '<a class="act menta" href="juegos.html#jugar/clasifica:lsm-respeto/solo"><span class="act-emoji" aria-hidden="true">🧺</span><strong>¿Cómo se dice con respeto?</strong><small>Clasifica</small></a></div>'
@@ -809,7 +864,7 @@ def leo_hub():
               '<button type="button" data-juego="vocales" aria-pressed="false">🎨 Vocales</button>'
               '<button type="button" data-juego="forma" aria-pressed="false">🧩 Forma sílabas</button></div>'
               '<div id="leo-juego" class="leo-juego"></div></section>'
-              + f'<h2>🔤 Las letras</h2><p class="suave">Toca una para aprenderla. Las que ya terminaste se ponen con ⭐.</p>{grupos}'
+              + f'<h2 id="letras">🔤 Las letras</h2><p class="suave">Toca una para aprenderla. Las que ya terminaste se ponen con ⭐.</p>{grupos}'
               + f'<h2>📚 Ya leo cuentos</h2><div class="rejilla-act">{cuentos_html}</div>'
               + f'<details class="tarjeta plegable"><summary>🖨️ Hojas para imprimir</summary><ul>{hojas_html}</ul></details>'
               + f'<p class="suave">{esc(LEO["intro"])}</p>'
@@ -862,14 +917,14 @@ def ahora_mismo():
     """Lo que un alumno puede necesitar ya, antes que cualquier juego."""
     return ('<nav class="ahora" aria-label="Lo que necesito ahora">'
             '<a class="ahora-a rosa" href="comunicacion.html#necesito"><span aria-hidden="true">🙋</span>Pedir ayuda</a>'
-            '<a class="ahora-a menta" href="calma.html"><span aria-hidden="true">⏸️</span>Una pausa</a>'
+            '<a class="ahora-a menta" href="calma.html"><span aria-hidden="true">🍃</span>Hacer una pausa</a>'
             '<a class="ahora-a cielo" href="comunicacion.html#agenda"><span aria-hidden="true">🗓️</span>Mi agenda</a></nav>')
 
 
 # Portada: tres caminos cortos según «¿Quién eres?». Solo salen cuando ya eligió.
 ATAJOS = {"alumno": ("🧒", "Mi día", [("actividades.html", "⭐", "Ver mi tarea"), ("comunicacion.html#necesito", "🙋", "Pedir ayuda"), ("calma.html", "🍃", "Hacer una pausa")]),
-          "familia": ("🏡", "Para empezar en casa", [("familias.html#empezar", "🌱", "Primeros pasos"), ("control-parental.html", "👨‍👩‍👧", "Ver cómo va"), ("buzon.html", "📬", "Escribir a la maestra")]),
-          "maestra": ("👩‍🏫", "Mi clase", [("panel.html", "🔐", "Abrir el panel"), ("planear.html", "⚡", "Planear una sesión"), ("caja.html", "🧰", "Buscar un ajuste")])}
+          "familia": ("🏡", "Para empezar en casa", [("familias-primeros-pasos.html", "🌱", "Primeros pasos"), ("control-parental.html", "👨‍👩‍👧", "Ver cómo va"), ("buzon.html", "📬", "Escribir a la maestra")]),
+          "maestra": ("👩‍🏫", "Mi clase", [("panel.html", "🔐", "Abrir el panel"), ("planear.html", "⚡", "Planear una sesión"), ("ajustes.html", "🧰", "Buscar un ajuste")])}
 
 
 def atajos():
@@ -1423,7 +1478,7 @@ def comunicacion():
     juegos = [("memorama:acciones", "🏃", "Memorama de acciones"), ("memorama:mi-casa-cosas", "🛏️", "Cosas de mi casa"),
               ("memorama:emociones", "😀", "Memorama de emociones"), ("trivia:lectura-luna", "🌕", "Leo y entiendo")]
     jl = "".join(f'<a class="seccion menta" href="juegos.html#jugar/{j[0]}/solo"><span class="emoji" aria-hidden="true">{j[1]}</span><strong>{esc(j[2])}</strong></a>' for j in juegos)
-    cuerpo = (cabeza("💬", "Comunicación y lenguaje", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
+    cuerpo = (cabeza("🗣️", "Hablo con dibujos", "Un tablero para decir lo que necesito con dibujos, y juegos para aprender palabras nuevas.", "rosa")
               + '<div class="tablero-zona" id="necesito"><div class="frase-caja tarjeta">'
               f'<div class="urgentes" role="group" aria-label="Lo que necesito ahora">{urgentes}</div>'
               '<div id="frase" class="frase" role="group" aria-label="Mi frase"></div>'
@@ -1462,7 +1517,7 @@ def comunicacion():
               '<li>Modelen: ustedes también toquen los dibujos cuando le hablen («¿quieres <em>agua</em>?»).</li>'
               '<li>Respondan siempre que lo use, para que vea que funciona.</li>'
               '<li>Si su hijo usa un tablero propio, pidan a la maestra que lo adaptemos aquí.</li></ul></details>' + CREDITO_ARASAAC)
-    return pagina("comunicacion.html", "Comunicación y lenguaje", cuerpo,
+    return pagina("comunicacion.html", "Hablo con dibujos", cuerpo,
                   "Tablero de comunicación con pictogramas que habla en voz alta y juegos de vocabulario para niñas y niños.",
                   scripts=f'<script src="tablero.js?v={v("tablero.js")}" defer></script>')
 
@@ -1668,7 +1723,7 @@ def app_pagina():
     ]
     tarjetas = "".join(f'<section class="tarjeta {c} app-pasos"><h2><span aria-hidden="true">{e}</span> {t}</h2><ol>'
                        + "".join(f"<li>{x}</li>" for x in xs) + "</ol></section>" for e, t, c, xs in pasos)
-    cuerpo = (cabeza("📲", "Instala la app", f"Ten {SITIO['nombre']} en tu celular, junto a tus otras apps.", "rosa")
+    cuerpo = (cabeza("📲", "Instalar app", f"Ten {SITIO['nombre']} en tu celular, junto a tus otras apps.", "rosa")
               + '<section class="tarjeta app-caja centro"><img class="app-icono" src="app/icono-192.png" alt="" width="96" height="96">'
               '<p class="app-lista" data-app-instalada hidden><b>✅ Ya tienes la app.</b> Búscala con el dibujo de Lluvi en tu pantalla de inicio.</p>'
               '<div data-app-instalable><button type="button" class="boton boton-instalar" data-instalar hidden>📲 Instalar la app</button>'
@@ -1680,7 +1735,7 @@ def app_pagina():
               '<li>🔒 No tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta. Solo pide el micrófono si usas «Guardar silencio», para medir el ruido.</li></ul>'
               '<h2>Cómo instalarla</h2><div class="rejilla app-rejilla">' + tarjetas + "</div>"
               '<p class="suave">Para quitarla, se borra como cualquier otra app (deja presionado el ícono). Tu avance en los juegos se queda guardado en el celular.</p>')
-    return pagina("app.html", "Instala la app", cuerpo, f"Instala {SITIO['nombre']} como app en tu celular o computadora. Funciona sin internet.")
+    return pagina("app.html", "Instalar app", cuerpo, f"Instala {SITIO['nombre']} como app en tu celular o computadora. Funciona sin internet.")
 
 
 def no_encontrada():
@@ -1706,6 +1761,7 @@ def service_worker(paginas):
         recursos.update(re.findall(r'(?:src|srcset)="(visual/[a-z0-9-]+\.webp)"', paginas[n]))
     recursos.update(re.findall(r'data-indice="(buscar\.json\?v=[0-9a-f]+)"', paginas["index.html"]))
     lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.png", "visual/pie.webp", "letras/grandstander.woff2", "letras/andika-400.woff2", "letras/andika-700.woff2", "letras/atkinson-400.woff2", "letras/atkinson-700.woff2"}
+                  | {f"dibujos/{d.name}" for d in (ESTATICOS / "dibujos").glob("*.svg")}
                   | {f"arasaac/{a}.png" for a in sorted(ARASAAC)}
                   | {f'cuentos/{p["img"]}.webp' for c in CUENTOS for p in c["paginas"] if p.get("img")})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
@@ -1716,6 +1772,7 @@ def service_worker(paginas):
 
 def main():
     revisar_caminos()
+    revisar_juegos()
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
     SALIDA.mkdir()
@@ -1729,6 +1786,7 @@ def main():
         shutil.copytree(ESTATICOS / "arasaac", SALIDA / "arasaac")
     shutil.copytree(ESTATICOS / "cuentos", SALIDA / "cuentos")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
+    shutil.copytree(ESTATICOS / "dibujos", SALIDA / "dibujos")
     shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
     shutil.copytree(ESTATICOS / "letras", SALIDA / "letras")
     shutil.copytree(ESTATICOS / "visual", SALIDA / "visual")

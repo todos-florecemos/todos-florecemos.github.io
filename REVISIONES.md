@@ -11,6 +11,7 @@ Registro interno de lo que se revisó, cómo y qué falta. Se actualiza cada vez
 | Hermanos en un aparato, aparato sin espacio, modo proyectar (13 páginas), tablero, agenda, filtros | `herramientas/revisar/flujos.js` con alumnos inventados | bien |
 | Contraste AA, etiquetas y roles, 320 px con letra muy grande, alto contraste | `herramientas/revisar/accesibilidad.js` en 59 páginas | sin fallas de axe |
 | Buscador, compartir, «Sigue donde te quedaste», portadas de material y página no encontrada (2026-12-30) | `herramientas/revisar/flujos.js buscar`; accesibilidad en 61 páginas: normal, alto contraste y letra muy grande a 320 px | bien |
+| Los 148 bancos de juegos menos «El camino de Lluvi» (se comprueba al construir), de principio a fin; rondas de Aprende jugando y letras en los tres niveles; «Volver», menú y nombres (2026-12-30) | `herramientas/revisar/flujos.js juegos rondas menus` | bien |
 | Código cambiado o de otro alumno, gustos fuera del perfil, proyectar, voz, cuentos y 404 (2026-12-30, revisión con Codex) | `herramientas/revisar/flujos.js privado codigoViejo` | bien |
 
 Las pruebas usan datos inventados. El contenedor de Claude no llega al Firebase real.

@@ -110,7 +110,7 @@
     if (x.pg.length) recursos.push(el("div", {}, [el("h4", { texto: "🌷 En este sitio" }),
       el("ul", { class: "pl-recursos" }, x.pg.map(function (p) { return el("li", {}, [enlace(p.u, p.t)]); }))]));
     if (x.casa) recursos.push(el("div", {}, [el("h4", { texto: "🏡 Para hacer en casa con la familia" }),
-      el("ul", { class: "pl-recursos" }, [el("li", {}, [enlace("juegos.html#jugar/" + x.casa.id + "/solo", x.casa.e + " " + x.casa.t)])])]));
+      el("ul", { class: "pl-recursos" }, [el("li", {}, [enlace("juegos.html#jugar/" + x.casa.id + "/familia", x.casa.e + " " + x.casa.t)])])]));
 
     var dua = el("div", { class: "pl-dua" }, [
       el("div", { class: "pl-dua-c rosa" }, [el("h4", { texto: "❤️ Para motivar" }), lista(t.dua.motivar)]),
@@ -169,7 +169,7 @@
     var base = location.href.replace(/[^/]*$/, "");
     if (x.j.length) { L.push("Juegos:"); x.j.forEach(function (g) { L.push("- " + g.t + ": " + base + "juegos.html#jugar/" + g.id + "/solo"); }); }
     if (x.f.length) { L.push("Fichas:"); x.f.forEach(function (f) { L.push("- " + f.t + ": " + base + f.u); }); }
-    if (x.casa) L.push("Para casa: " + x.casa.t + ": " + base + "juegos.html#jugar/" + x.casa.id + "/solo");
+    if (x.casa) L.push("Para casa: " + x.casa.t + ": " + base + "juegos.html#jugar/" + x.casa.id + "/familia");
     L.push("", "DUA");
     L.push("Motivar: " + t.dua.motivar.join(" "));
     L.push("Presentar: " + t.dua.presentar.join(" "));

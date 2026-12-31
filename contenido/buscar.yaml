@@ -15,7 +15,7 @@ sinonimos:
   - [leer, lectura, lectoescritura, letras, silabas, abecedario]
   - [escribir, trazos, trazar, escritura]
   - [habla, hablar, lenguaje, comunicacion]
-  - [no habla, no hablan, no dice palabras, lenguaje, comunicacion, tablero]
+  - [no habla, no hablan, no dice palabras, lenguaje, comunicacion, tablero, hablo]
   - [platica, comunicacion, pictogramas, caa, saac, dibujos]
   - [hoja, ficha, imprimir, pdf, cuadernillo]
   - [planeacion, planear, sesion, clase]
@@ -38,7 +38,7 @@ paginas:
   avisos.html: noticias recordatorios
   buzon.html: contacto escribir mensaje pregunta duda maestra
   calma.html: respirar relajarse crisis enojo ansiedad temporizador
-  comunicacion.html: tablero pictogramas pedir ayuda baño agenda rutina
+  comunicacion.html: tablero de comunicación lenguaje pictogramas pedir ayuda baño agenda rutina
   control-parental.html: avance calificaciones código hijo hija
   docentes.html: profesor profesora docente
   dua.html: diseño universal para el aprendizaje

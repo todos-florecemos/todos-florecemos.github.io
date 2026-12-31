@@ -102,12 +102,14 @@
     });
   }
   panel.querySelectorAll("[data-tam]").forEach(function (b) {
-    b.addEventListener("click", function () { aj.tam = Number(b.dataset.tam); guardar(aj); aplicar(); marcar(); });
+    b.addEventListener("click", function () { aj = leer(); aj.tam = Number(b.dataset.tam); guardar(aj); aplicar(); marcar(); });
   });
   panel.querySelectorAll("[data-opcion]").forEach(function (b) {
-    b.addEventListener("click", function () { var k = b.dataset.opcion; aj[k] = !aj[k]; guardar(aj); aplicar(); marcar(); });
+    b.addEventListener("click", function () { var k = b.dataset.opcion; aj = leer(); aj[k] = !aj[k]; guardar(aj); aplicar(); marcar(); document.dispatchEvent(new CustomEvent("tf-ajustes")); });
   });
   marcar();
+  // La campana de los juegos cambia el mismo ajuste.
+  document.addEventListener("tf-ajustes", function () { aj = leer(); marcar(); });
 
   // Escuchar la página (voz del navegador, en español)
   var leerBoton = document.getElementById("acc-leer");

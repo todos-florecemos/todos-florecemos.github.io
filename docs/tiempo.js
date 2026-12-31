@@ -244,16 +244,21 @@
       caja.appendChild(el("div", { class: "botones" }, [el("button", { type: "button", class: "boton sec chico", texto: "↩️ Empezar de nuevo", onclick: function () { orden = []; lista.textContent = ""; fichas.querySelectorAll("button").forEach(function (x) { x.disabled = false; }); } })]));
     }
     caja.appendChild(r);
-    caja.appendChild(el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton sec", texto: "➡️ Otro reto", onclick: nuevo })]));
+    caja.appendChild(el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton sec", texto: "🔀 Otro reto", onclick: function () { if (AP.esperando(r)) adelante(); else nuevo(); } })]));
   }
   function pintaCal() { if (seccion() === "calendario") { var vieja = caja.querySelector(".ap-cal"); if (vieja) vieja.replaceWith(calendario()); } }
+  function adelante() {
+    if (ronda.hechos < POR_RONDA) return nuevo();
+    var ok = ronda.ok; ronda = { ok: 0, hechos: 0 };
+    AP.finRonda(caja, "tiempo:" + seccion() + "-" + AP.nivel(), ok, POR_RONDA, nuevo);
+  }
   function termina(r, bien, msj) {
+    if (AP.esperando(r)) return;
     intentos++;
     AP.retro(r, (bien ? AP.animo() + " " : "") + msj, bien);
     if (!bien) return;
     ronda.hechos++; if (intentos === 1) ronda.ok++;
-    if (ronda.hechos >= POR_RONDA) { var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; setTimeout(function () { AP.finRonda(caja, "tiempo:" + seccion() + "-" + AP.nivel(), ok, POR_RONDA, nuevo); }, 1200); }
-    else setTimeout(nuevo, 1800);
+    AP.sigue(r, ronda.hechos >= POR_RONDA, adelante);
   }
   AP.alCambiarNivel(function () { ronda = { ok: 0, hechos: 0 }; nuevo(); });
   nuevo();

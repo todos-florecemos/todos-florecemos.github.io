@@ -14,7 +14,7 @@ ACTIVIDADES = [
     ("trazar.html", "✍️", "Pizarra para trazar", "Letras, números, figuras y gráficas con el dedo.", "rosa"),
     ("mates.html", "🧮", "Matemáticas con material", "Bloques, regletas y la tiendita con monedas.", "amarillo"),
     ("tiempo.html", "🕒", "Reloj y calendario", "La hora, los días, los meses y mi día.", "cielo"),
-    ("zacatecas.html", "⛰️", "Memorama de Zacatecas", "Memorama y rompecabezas de lo nuestro.", "durazno"),
+    ("zacatecas.html", "⛰️", "Juegos de Zacatecas", "Memorama y rompecabezas de lo nuestro.", "durazno"),
     ("cuerpo.html", "🧍", "Mi cuerpo y mis emociones", "Toca el cuerpo y aprende su nombre y su seña.", "menta"),
     ("ciencia.html", "🔬", "Pequeños científicos", "Experimentos caseros paso a paso.", "cielo"),
     ("musica.html", "🎵", "Rincón de música", "Ritmos, canciones con señas y tu propio ritmo.", "rosa"),
@@ -32,11 +32,12 @@ def registrar(b):
     for hub in ("alumnos.html", "docentes.html"):
         lista = b.HUBS[hub][3]
         if not any(t[0] == "aprende.html" for t in lista):
-            lista.insert(1 if hub == "alumnos.html" else 2, tarjeta)
+            lista.insert(2, tarjeta)
     b.PADRE["aprende.html"] = "alumnos.html"
     for a in ACTIVIDADES:
         b.PADRE[a[0]] = "aprende.html"
-    b.PADRE["juegos-senas.html"] = "lsm.html"
+    # «Juegos de señas» también está en Manos que hablan: regresa a la sección de donde se vino.
+    b.OTRO_PADRE["juegos-senas.html"] = "lsm.html"
     b.NOMBRE_PAGINA["aprende.html"] = "Aprende jugando"
 
 
@@ -167,7 +168,7 @@ def tiempo(lsm):
 def zacatecas(datos):
     cuerpo = (selector_nivel() + """
 <div class="chips-filtro ap-pestanas" role="group" aria-label="Juego">
-  <button type="button" data-z="memorama" aria-pressed="true">🃏 Memorama</button>
+  <button type="button" data-z="memorama" aria-pressed="true">🎴 Memorama</button>
   <button type="button" data-z="rompecabezas" aria-pressed="false">🧩 Rompecabezas</button>
   <button type="button" data-z="conoce" aria-pressed="false">📖 Conoce Zacatecas</button>
 </div>
@@ -176,7 +177,7 @@ def zacatecas(datos):
                          "en secundaria, cada lugar o tradición con un dato de su historia.</li>"
                          "<li>Rompecabezas: de 4 a 9 piezas en preescolar, hasta 16 en primaria y deslizante en secundaria (las piezas solo se mueven al hueco).</li>"
                          "<li>Al terminar aparece un dato del lugar para platicarlo. Pregunten quién ya fue, qué comió o qué le contaron en casa.</li></ul>"))
-    return pag("zacatecas.html", "Memorama de Zacatecas", "⛰️", "Animales, lugares, comida y tradiciones de nuestro estado.",
+    return pag("zacatecas.html", "Juegos de Zacatecas", "⛰️", "Animales, lugares, comida y tradiciones de nuestro estado.",
                "durazno", cuerpo, "Memorama y rompecabezas de Zacatecas: la Bufa, la Catedral, el tamborazo, el asado de boda y la fauna del estado.", "zacatecas.js", datos)
 
 
@@ -239,7 +240,7 @@ def juegos_senas():
     cuerpo = (selector_nivel() + """
 <div class="chips-filtro ap-pestanas" role="group" aria-label="Juego">
   <button type="button" data-js="adivina" aria-pressed="true">🔍 Adivina la seña</button>
-  <button type="button" data-js="memorama" aria-pressed="false">🃏 Memorama</button>
+  <button type="button" data-js="memorama" aria-pressed="false">🎴 Memorama</button>
 </div>
 <section class="tarjeta" id="juego-senas"></section>
 <p class="suave centro">¿Quieres repasar antes? Mira las señas de <a href="lsm-1.html">saludos y cortesía</a>, de <a href="lsm-2.html">personas y pronombres</a> y de <a href="lsm-3.html">la escuela</a>.</p>"""

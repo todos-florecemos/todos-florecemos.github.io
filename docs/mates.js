@@ -4,7 +4,7 @@
   var caja = document.getElementById("mates");
   if (!caja || !window.AP) return;
   var el = AP.el, azar = AP.azar, uno = AP.uno;
-  var POR_RONDA = 5, ronda = { ok: 0, hechos: 0 }, reto = null, piezas = [], intentos = 0, verCuenta = false;
+  var POR_RONDA = 5, ronda = { ok: 0, hechos: 0 }, reto = null, piezas = [], intentos = 0, verCuenta = false, resuelto = false;
   var NUM = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
   function dinero(v) { return "$" + (v % 1 ? v.toFixed(2) : v.toLocaleString("es-MX")); }
 
@@ -151,6 +151,7 @@
   /* ---------- general ---------- */
   var actual = AP.pestanas("m", function () { ronda = { ok: 0, hechos: 0 }; nuevo(); });
   function nuevo() {
+    resuelto = false;
     var n = AP.nivel(), h = actual();
     reto = h === "regletas" ? retoRegletas(n) : h === "tienda" ? retoTienda(n) : retoBloques(n);
     piezas = []; intentos = 0; verCuenta = false; pinta();
@@ -177,11 +178,19 @@
     caja.appendChild(el("div", { class: "botones centro" }, [
       el("button", { type: "button", class: "boton", texto: "✅ Revisar", onclick: function () { revisar(r); } }),
       el("button", { type: "button", class: "boton sec", texto: "🧽 Quitar todo", onclick: function () { piezas = []; pinta(); } }),
-      el("button", { type: "button", class: "boton sec", texto: "➡️ Otro reto", onclick: nuevo })
+      el("button", { type: "button", class: "boton sec", texto: "🔀 Otro reto", onclick: function () { if (resuelto) adelante(); else nuevo(); } })
     ]));
     caja.appendChild(r);
+    if (resuelto) AP.sigue(r, ronda.hechos >= POR_RONDA, adelante);
+  }
+  // Después de acertar: el reto que sigue o el final de la ronda.
+  function adelante() {
+    if (ronda.hechos < POR_RONDA) return nuevo();
+    var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; resuelto = false;
+    AP.finRonda(caja, "mates:" + actual() + "-" + AP.nivel(), ok, POR_RONDA, nuevo, "¡Ronda de " + (actual() === "tienda" ? "la tiendita" : actual()) + " terminada!");
   }
   function revisar(r) {
+    if (resuelto) return;
     var h = actual(), bien = false, msj = "";
     intentos++;
     if (h === "bloques") {
@@ -208,8 +217,7 @@
     if (bien) {
       ronda.hechos++; if (intentos === 1) ronda.ok++;
       AP.retro(r, AP.animo() + " " + msj, true);
-      if (ronda.hechos >= POR_RONDA) { var ok = ronda.ok; ronda = { ok: 0, hechos: 0 }; setTimeout(function () { AP.finRonda(caja, "mates:" + actual() + "-" + AP.nivel(), ok, POR_RONDA, nuevo, "¡Ronda de " + (actual() === "tienda" ? "la tiendita" : actual()) + " terminada!"); }, 1200); }
-      else setTimeout(nuevo, 1800);
+      resuelto = true; AP.sigue(r, ronda.hechos >= POR_RONDA, adelante);
     } else AP.retro(r, msj, false);
   }
   AP.alCambiarNivel(function () { ronda = { ok: 0, hechos: 0 }; nuevo(); });

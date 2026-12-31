@@ -39,8 +39,10 @@
     brote.src = "mascota/lluvi-" + c + ".svg";
     brote.alt = ALT[c];
     for (var i = 0; i < CARAS.length; i++) if (CARAS[i][0] === c) msg.textContent = CARAS[i][1];
-    if (c === "aturdido" && chkSon.checked && Date.now() - ultimoSonido > 8000) { ultimoSonido = Date.now(); campanita(); }
+    if (c === "aturdido" && chkSon.checked && !sinEfectos() && Date.now() - ultimoSonido > 8000) { ultimoSonido = Date.now(); campanita(); }
   }
+  // «Sin efectos de sonido» de los ajustes (♿) también apaga esta campanita.
+  function sinEfectos() { try { return !!JSON.parse(localStorage.getItem("tf-ajustes") || "{}").silencio; } catch (e) { return false; } }
   function campanita() {
     if (!ctx) return;
     var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;

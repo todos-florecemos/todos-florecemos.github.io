@@ -70,7 +70,7 @@
     caja.appendChild(prog); caja.appendChild(instr); caja.appendChild(notas);
     var bot = el("div", { class: "botones centro" }, [
       el("button", { type: "button", class: "boton", texto: "▶️ Escuchar a Lluvi", onclick: function () { tocar(); } }),
-      n === "secundaria" ? el("button", { type: "button", class: "boton sec", "aria-pressed": "false", texto: "📖 Leer sin escuchar", onclick: function () { leer = !leer; this.setAttribute("aria-pressed", String(leer)); nuevo(); } }) : null
+      n === "secundaria" ? el("button", { type: "button", class: "boton sec", "aria-pressed": "false", texto: "📖 Leer sin escuchar", onclick: function () { leer = !leer; this.setAttribute("aria-pressed", String(leer)); if (ronda.hechos < 5) nuevo(); } }) : null
     ]);
     caja.appendChild(bot); caja.appendChild(tambor); caja.appendChild(r);
     function pinta() {
@@ -82,8 +82,8 @@
       pat = patron(n, ronda.hechos); esperados = onsets(pat); toques = []; intentos = 0; clearTimeout(timer);
       prog.textContent = "Ritmo " + (ronda.hechos + 1) + " de 5" + (n === "secundaria" ? " · compás de " + esperados.total : "");
       instr.textContent = leer ? "Lee el ritmo y tócalo en el tambor. Cuenta " + esperados.total + " tiempos antes de empezar si te ayuda." : n === "preescolar" ? "Escucha a Lluvi y luego toca el tambor igual." : "Escucha el ritmo y repítelo en el tambor.";
-      pinta(); r.className = "ap-retro"; r.textContent = "";
-      if (!leer) setTimeout(tocar, 500);
+      pinta(); r.className = "ap-retro"; r.textContent = ""; AP.quitaSigue(r);
+      if (!leer) setTimeout(function () { if (caja.contains(r)) tocar(); }, 500);
     }
     function tocar() {
       if (!ctx()) return;
@@ -103,6 +103,7 @@
     tambor.addEventListener("pointerdown", function (e) { e.preventDefault(); golpe(); });
     tambor.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); golpe(); } });
     function evalua() {
+      if (!caja.contains(r) || AP.esperando(r)) return;
       intentos++;
       var tol = { preescolar: 0.5, primaria: 0.33, secundaria: 0.25 }[n], ok = toques.length === esperados.l.length;
       var msj = "";
@@ -117,8 +118,7 @@
       if (ok) {
         ronda.hechos++; if (intentos === 1) ronda.ok++;
         AP.retro(r, AP.animo() + (n !== "preescolar" ? " Tocaste: " + pat.map(function (k) { return NOMBRE[k]; }).join(", ") + "." : ""), true);
-        if (ronda.hechos >= 5) { var okk = ronda.ok; setTimeout(function () { AP.finRonda(caja, "musica:eco-" + n, okk, 5, eco, "¡Tienes muy buen ritmo!"); }, 1500); }
-        else setTimeout(nuevo, 1800);
+        AP.sigue(r, ronda.hechos >= 5, function () { if (ronda.hechos >= 5) AP.finRonda(caja, "musica:eco-" + n, ronda.ok, 5, eco, "¡Tienes muy buen ritmo!"); else nuevo(); });
       } else AP.retro(r, msj || AP.calma(), false);
     }
     nuevo();
@@ -213,7 +213,7 @@
       instr.textContent = modo === "melodia" && mel ? mel[0] + ": " + mel[1].map(function (k, j) { return (j === pos ? "▶" : "") + NOTAS[k][0]; }).join(" ") : instr.textContent;
     }
     function empieza() {
-      melSel.textContent = ""; r.className = "ap-retro"; r.textContent = "";
+      melSel.textContent = ""; r.className = "ap-retro"; r.textContent = ""; AP.quitaSigue(r);
       if (modo === "libre") { instr.textContent = "Toca las barras como quieras. Las más largas suenan más grave."; return; }
       if (modo === "simon") { simon = [azar(0, 7)]; aciertos = 0; turnoSimon(); return; }
       MELODIAS[n].forEach(function (m) { melSel.appendChild(el("button", { type: "button", class: "boton sec chico", texto: m[0], onclick: function () { mel = m; pos = 0; guia(); tocaMel(); } })); });
@@ -221,8 +221,9 @@
     }
     function tocaMel() { var t = ahora() + 0.1; mel[1].forEach(function (k, j) { INSTR.xilo(t + j * 0.45, NOTAS[k][1]); (function (k, j) { setTimeout(function () { var b = barras.children[k]; b.classList.remove("suena"); void b.offsetWidth; b.classList.add("suena"); }, (j * 0.45 + 0.1) * 1000); })(k, j); }); }
     function turnoSimon() {
+      if (!caja.contains(r) || modo !== "simon") return; // ya cambió de pestaña
       sPos = 0; instr.textContent = simon.length === 1 ? "Escucha la nota de Lluvi y repítela." : "Escucha las " + simon.length + " notas de Lluvi y repítelas.";
-      simon.forEach(function (k, j) { setTimeout(function () { suena(k); }, 600 + j * 700); });
+      simon.forEach(function (k, j) { setTimeout(function () { if (caja.contains(r)) suena(k); }, 600 + j * 700); });
     }
     function toca(i) {
       if (modo === "melodia" && mel) {
@@ -230,11 +231,12 @@
         return;
       }
       if (modo === "simon") {
+        if (AP.esperando(r)) return;
         if (i === simon[sPos]) {
           sPos++;
           if (sPos === simon.length) {
             aciertos++;
-            if (simon.length >= 4) { setTimeout(function () { AP.finRonda(caja, "musica:simon", 4, 4, xilo, "¡Repetiste las 4 notas!"); }, 700); return; }
+            if (simon.length >= 4) { AP.retro(r, AP.animo(), true); AP.sigue(r, true, function () { AP.finRonda(caja, "musica:simon", 4, 4, xilo, "¡Repetiste las 4 notas!"); }); return; }
             AP.retro(r, AP.animo(), true); simon.push(azar(0, 7)); setTimeout(turnoSimon, 1200);
           }
         } else { AP.retro(r, "Casi. Escucha otra vez.", false); setTimeout(turnoSimon, 1200); }
@@ -275,15 +277,16 @@
       caja.appendChild(el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton", texto: "▶️ Escuchar el sonido", onclick: oir })]));
       caja.appendChild(el("div", { class: "cestas" }, p.o.map(function (o, i) {
         return el("button", { type: "button", class: "cesta", onclick: function () {
+          if (AP.esperando(r)) return;
           intentos++;
           if (i === g.k) { if (intentos === 1) ronda.ok++; ronda.hechos++; AP.retro(r, AP.animo() + " " + o[1] + ".", true); this.classList.add("bien");
-            if (ronda.hechos >= 5) setTimeout(function () { AP.finRonda(caja, "musica:escucha-" + n, ronda.ok, 5, escucha, "¡Qué buen oído!"); }, 1300); else setTimeout(nueva, 1500); }
+            AP.sigue(r, ronda.hechos >= 5, function () { if (ronda.hechos >= 5) AP.finRonda(caja, "musica:escucha-" + n, ronda.ok, 5, escucha, "¡Qué buen oído!"); else nueva(); }); }
           else { this.disabled = true; AP.retro(r, "Escúchalo otra vez con atención.", false); }
         } }, [el("span", { "aria-hidden": "true", texto: o[0] }), o[1]]);
       })));
       caja.appendChild(r);
       if (n === "preescolar") AP.hablar(p.q);
-      setTimeout(oir, n === "preescolar" ? 2200 : 600);
+      setTimeout(function () { if (caja.contains(r)) oir(); }, n === "preescolar" ? 2200 : 600);
     }
     nueva();
   }

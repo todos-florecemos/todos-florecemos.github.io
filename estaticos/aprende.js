@@ -1,7 +1,7 @@
 /* Aprende jugando: lo que comparten las 9 actividades.
    Nivel (tf-nivel, el mismo de los juegos), voz, aviso con Lluvi, sonidos cortos y flores en el jardín (tf-progreso). */
 (function () {
-  var html = document.documentElement;
+  var html = document.documentElement, J = window.TFJardin;
   var NIV = ["preescolar", "primaria", "secundaria"];
   function leer(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -24,8 +24,7 @@
   function uno(l) { return l[Math.floor(Math.random() * l.length)]; }
 
   /* ---------- nivel ---------- */
-  var nivel = leer("tf-nivel", "todos");
-  try { var al = leer("tf-alumno", null); if (al && al.nivel && NIV.indexOf(al.nivel) >= 0 && NIV.indexOf(nivel) < 0) nivel = al.nivel; } catch (e) {}
+  var nivel = J.nivel();
   var elegido = NIV.indexOf(nivel) >= 0;
   if (!elegido) nivel = "primaria";
   var oyentes = [];
@@ -38,7 +37,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ap-nivel]");
     if (!b) return;
-    elegido = true; guardar("tf-nivel", b.dataset.apNivel); ponNivel(b.dataset.apNivel, true);
+    elegido = true; J.ponNivel(b.dataset.apNivel); ponNivel(b.dataset.apNivel, true);
   });
   ponNivel(nivel, false);
 
@@ -92,46 +91,33 @@
   var ANIMOS = ["¡Muy bien!", "¡Eso es!", "¡Lo lograste!", "¡Excelente!", "¡Qué bien lo hiciste!"];
   var CALMA = ["Casi. Inténtalo otra vez.", "Respira y prueba de nuevo.", "Todavía no, pero vas bien.", "Revisa con calma, tú puedes."];
 
-  /* ---------- flores en el jardín ---------- */
-  function hoy() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function anotar(id, ok, tot) {
-    var s = !tot ? 3 : ok / tot >= 0.9 ? 3 : ok / tot >= 0.6 ? 2 : 1;
-    var p = leer("tf-progreso", null) || { estrellas: {}, hechas: [], dias: [], insignias: {}, tipos: {} };
-    p.estrellas = p.estrellas || {}; p.hechas = p.hechas || []; p.dias = p.dias || []; p.insignias = p.insignias || {}; p.tipos = p.tipos || {};
-    var antes = p.estrellas[id] || 0;
-    p.estrellas[id] = Math.max(antes, s);
-    p.hechas.unshift({ a: id, m: "solo", ok: ok, tot: tot, s: s, t: Date.now() });
-    p.hechas = p.hechas.slice(0, 200);
-    if (p.dias.indexOf(hoy()) < 0) p.dias.push(hoy());
-    p.dias = p.dias.slice(-60);
-    p.tipos["aprende-" + id.split(":")[0]] = 1;
-    if (!p.insignias.primera) p.insignias.primera = Date.now();
-    if (p.hechas.length >= 5 && !p.insignias.cinco) p.insignias.cinco = Date.now();
-    if (p.hechas.length >= 20 && !p.insignias.veinte) p.insignias.veinte = Date.now();
-    if (s === 3 && !p.insignias.perfecto) p.insignias.perfecto = Date.now();
-    if (antes && s > antes && !p.insignias.persistente) p.insignias.persistente = Date.now();
-    guardar("tf-progreso", p);
-    var hechas = leer("tf-aprende", {}); hechas[id.split(":")[0]] = (hechas[id.split(":")[0]] || 0) + 1; guardar("tf-aprende", hechas);
-    if (window.TFNube) try { TFNube.alumno.registrar({ a: id, m: "solo", ok: ok, tot: tot, s: s }); } catch (e) {}
-    return s;
+  /* ---------- seguir y terminar: igual que en los juegos ---------- */
+  // El alumno decide cuándo seguir. El botón sale debajo del aviso y se quita solo al tocarlo.
+  function quitaSigue(r) { var n = r.nextElementSibling; if (n && n.classList.contains("ap-sigue")) n.remove(); }
+  function sigue(r, ultimo, fn) {
+    quitaSigue(r);
+    var b = el("button", { type: "button", class: "boton siguiente", texto: ultimo ? J.TERMINAR : J.SIGUIENTE, onclick: function () { caja.remove(); fn(); } });
+    var caja = el("div", { class: "botones centro ap-sigue" }, [b]);
+    r.after(caja); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" });
+    return b;
   }
-  /* Tarjeta de fin de ronda: Lluvi riega una flor. */
+  // ¿Ya acertó y falta tocar «Siguiente»? Mientras tanto no se vuelve a contar.
+  function esperando(r) { var n = r.nextElementSibling; return !!(n && n.classList.contains("ap-sigue")); }
+
+  /* ---------- flores en el jardín (las reglas están en jardin.js) ---------- */
+  function anotar(id, ok, tot) {
+    var k = id.split(":")[0], r = J.anotar({ id: id, tipo: "aprende-" + k, ok: ok, tot: tot });
+    var hechas = leer("tf-aprende", {}); hechas[k] = (hechas[k] || 0) + 1; guardar("tf-aprende", hechas);
+    return r;
+  }
   function finRonda(caja, id, ok, tot, otraVez, texto) {
-    var s = anotar(id, ok, tot);
+    var titulo = texto || "¡Terminaste la ronda!";
+    caja.className = caja.className.replace(/\b(ap-retro|retro|con-lluvi|ok|mal)\b/g, " ").trim();
     caja.textContent = "";
-    caja.appendChild(el("div", { class: "ap-fin" }, [
-      el("div", { class: "riego", "aria-hidden": "true" }, [
-        el("img", { class: "riego-lluvi", src: "mascota/lluvi-feliz.svg", alt: "", width: "90", height: "87" }),
-        el("span", { class: "riego-gota g1" }), el("span", { class: "riego-gota g2" }), el("span", { class: "riego-gota g3" }),
-        el("span", { class: "riego-flor", texto: ["🌱", "🌷", "🌻", "🌸"][s] })
-      ]),
-      el("h2", { texto: texto || "¡Terminaste la ronda!" }),
-      tot ? el("p", { class: "ap-estrellas", texto: "⭐".repeat(s) + "  " + ok + " de " + tot }) : null,
-      el("p", { class: "suave", texto: "Lluvi regó una flor en tu jardín." }),
-      el("div", { class: "botones centro" }, [el("button", { type: "button", class: "boton", onclick: otraVez, texto: "🔁 Otra ronda" })])
-    ]));
+    caja.appendChild(J.tarjetaFin({ r: anotar(id, ok, tot), titulo: titulo, detalle: tot > 1 ? "Aciertos: " + ok + " de " + tot : "", otraVez: otraVez,
+      salir: { href: "aprende.html", texto: "🎒 Elegir otra actividad" } }));
     sonido(true);
-    if (nivel === "preescolar") hablar((texto || "¡Terminaste la ronda!") + " Lluvi regó una flor en tu jardín.");
+    if (nivel === "preescolar") hablar(titulo + " Lluvi regó una flor en tu jardín.");
   }
 
   /* Pestañas simples: botones con data-<clave> dentro de .ap-pestanas */
@@ -141,12 +127,17 @@
     bs.forEach(function (b) {
       b.addEventListener("click", function () {
         bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        actual = b.getAttribute("data-" + clave); f(actual);
+        actual = b.getAttribute("data-" + clave); history.replaceState(null, "", "#" + actual); f(actual);
       });
       if (b.getAttribute("aria-pressed") === "true") actual = b.getAttribute("data-" + clave);
     });
-    var h = location.hash.slice(1);
-    bs.forEach(function (b) { if (b.getAttribute("data-" + clave) === h) { bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); actual = h; } });
+    function deHash() {
+      var h = location.hash.slice(1), b = Array.prototype.find.call(bs, function (x) { return x.getAttribute("data-" + clave) === h; });
+      if (!b || h === actual) return false;
+      bs.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); actual = h; return true;
+    }
+    deHash();
+    window.addEventListener("hashchange", function () { if (deHash()) f(actual); });
     return function () { return actual; };
   }
 
@@ -159,7 +150,7 @@
 
   window.AP = {
     el: el, mezcla: mezcla, azar: azar, uno: uno, hablar: hablar, botonVoz: botonVoz, tono: tono, audio: audio, sonido: sonido,
-    retro: retro, anotar: anotar, finRonda: finRonda, pestanas: pestanas, leer: leer, guardar: guardar,
+    retro: retro, anotar: anotar, finRonda: finRonda, sigue: sigue, quitaSigue: quitaSigue, esperando: esperando, pestanas: pestanas, leer: leer, guardar: guardar,
     animo: function () { return uno(ANIMOS); }, calma: function () { return uno(CALMA); },
     nivel: function () { return nivel; }, alCambiarNivel: function (f) { oyentes.push(f); },
     sinMovimiento: function () { return html.classList.contains("calma") || matchMedia("(prefers-reduced-motion: reduce)").matches; }
