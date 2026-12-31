@@ -225,3 +225,12 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - «Escuchar esta página» no lee lo que está escondido. La página del cuento va en la dirección (`#cuento/medico/4`).
 - **Sin internet**: si al actualizar falta una página, un programa o los estilos, el service worker nuevo no se instala y sigue el anterior completo. El buscador marca lo que necesita internet.
 - En el buscador la ñ no es n, «letra a» busca la letra y las frases de `sinonimos` cuentan como una palabra. `accesos` son los botones con dibujo.
+
+## Aspecto pintado (2026-12-30)
+- **Reemplaza lo dicho en «Presentación» y «Celular y mascota»** sobre logo arcoíris, cielo con nubes, tarjetas de colores sólidos, ojitos y colinas. Idea única: plantas del semidesierto de Zacatecas, cada una a su ritmo. Fondo de papel, colores de gouache y pocas sombras.
+- Estilos en `estaticos/visual.css` (se carga después de `estilos.css`; ahí se cambian los colores y las letras). Títulos en Grandstander, texto en Andika.
+- Pinturas en `estaticos/visual/`, hechas con Codex: `herramientas/visual/estilo.txt` y `prompts/` (qué se pide), `generar.sh` (las hace, con una ya hecha como referencia) y `preparar.py` (las recorta y las pasa a webp). Los originales no van al repositorio.
+- En `build.py`: `OBJETO` (dibujo de cada tarjeta), `OBJETO_CABEZA`, `ESCENA_ANCHA` y `ESCENA_LADO` (encabezado según el título). Una página nueva sin dibujo asignado recibe una planta. Iconos del menú: `ICONO_MENU` y `estaticos/iconos/` (Phosphor).
+- Los emojis se quedan en juegos, tableros y botones de alumnos porque sirven de pictograma; los títulos (`h2`) ya no empiezan con emoji.
+- No pintar manos haciendo señas con IA, ni a la maestra, ni alumnos reales. Las pinturas se declaran en `creditos.md` y en el pie.
+- Con letra enorme, letra fácil o alto contraste el texto va debajo de la pintura, nunca encima.

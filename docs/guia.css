@@ -1,6 +1,6 @@
 /* Guía de estudio USICAMM (usicamm-guia.html y usicamm-NN.html). Mismo estilo que el PDF: naranja, carbón y beige. */
 @font-face { font-family: "Bebas Neue"; src: url("guia/bebas.ttf") format("truetype"); font-display: swap; }
-.gu { --gu-n: #F28C28; --gu-no: #B85A12; --gu-c: #2B2B2B; --gu-b: #EDE6DA; --gu-g: #F1F1F1; --gu-tit: "Bebas Neue", "Oswald", Impact, sans-serif; }
+.gu { --gu-n: #F28C28; --gu-no: #A34E0E; --gu-c: #2B2B2B; --gu-b: #EDE6DA; --gu-g: #F1F1F1; --gu-tit: "Bebas Neue", "Oswald", Impact, sans-serif; }
 html.contraste .gu { --gu-n: #000; --gu-no: #000; --gu-c: #000; --gu-b: #fff; --gu-g: #fff; }
 html.facil .gu { --gu-tit: var(--letra); }
 .gu h1, .gu h2, .gu h3, .gu h4, .gu-n, .gu-numero, .gu-tema, .gu-etq, .gu-gran, .gu-num, .gu-clave, .gu-tit, .gu-area-n, .gu-oficial summary { font-family: var(--gu-tit); font-weight: 400; letter-spacing: .02em; }

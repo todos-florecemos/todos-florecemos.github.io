@@ -9,8 +9,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#fffaf5",
- "theme_color": "#ffd9e4",
+ "background_color": "#fbefe2",
+ "theme_color": "#fbefe2",
  "categories": [
   "education",
   "kids"

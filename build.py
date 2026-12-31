@@ -141,11 +141,11 @@ def tarjeta_puerta(t):
     if t[0] == "tema":
         _, e, titulo, x, c, paginas = t
         i = "tema-" + slug(titulo)
-        enlaces = "".join(f'<li><a href="{h}"><span aria-hidden="true">{pe}</span> {esc(n)}</a></li>' for h, pe, n in paginas)
-        return (f'<div class="seccion tema {c}" role="group" aria-labelledby="{i}"><span class="emoji" aria-hidden="true">{e}</span>'
+        enlaces = "".join(f'<li><a href="{h}">{esc(n)}</a></li>' for h, pe, n in paginas)
+        return (f'<div class="seccion tema {c}" role="group" aria-labelledby="{i}">{pintura(OBJETO.get(titulo) or planta_de(titulo))}'
                 f'<strong id="{i}">{esc(titulo)}</strong><small>{esc(x)}</small><ul class="tema-enlaces">{enlaces}</ul></div>')
     h, e, titulo, x, c = t
-    return (f'<a class="seccion {c}" href="{h}"><span class="emoji" aria-hidden="true">{e}</span>'
+    return (f'<a class="seccion {c}" href="{h}">{pintura(OBJETO.get(h) or OBJETO.get(titulo) or planta_de(titulo))}'
             f'<strong>{esc(titulo)}</strong><small>{esc(x)}</small></a>')
 
 
@@ -221,7 +221,8 @@ def clase_js():
 
 
 # Va en la cabecera: en el celular queda arriba y no tapa el contenido; en computadora flota abajo a la derecha.
-BOTON_ACC = '<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>'
+BOTON_ACC = ('<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">'
+             + (ESTATICOS / "iconos/person-arms-spread.svg").read_text(encoding="utf-8").replace("<svg ", '<svg width="28" height="28" aria-hidden="true" ', 1) + "</button>")
 LUPA = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">'
         '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>')
 COMPARTIR = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -279,21 +280,52 @@ CUBIERTA = ('<section class="cubierta-proyectar tarjeta"><p class="cubierta-emoj
             '<div class="botones centro">'
             '<button type="button" class="boton sec" data-proyectar-salir>Salir del modo proyectar</button></div></section>')
 
-COLORES_LOGO = ["#d93d73", "#e07018", "#b88a00", "#3a8f2e", "#2b74c0", "#7a4fd0"]
+# ===== Pinturas e iconos =====
+# Las pinturas salen de herramientas/visual (estaticos/visual); los iconos de línea son de Phosphor (estaticos/iconos).
+def icono(nombre, px=24):
+    svg = (ESTATICOS / "iconos" / f"{nombre}.svg").read_text(encoding="utf-8")
+    return svg.replace("<svg ", f'<svg width="{px}" height="{px}" aria-hidden="true" ', 1)
+
+
+ICONO_MENU = {"index.html": "house", "alumnos.html": "student", "familias.html": "house-line", "docentes.html": "chalkboard-teacher", "avisos.html": "megaphone",
+              "material.html": "books", "acerca.html": "flower-tulip", "app.html": "device-mobile"}
+# Pintura de cada tarjeta: por dirección o, en los temas, por título. Lo que falte recibe una planta.
+OBJETO = {"actividades.html": "regadera", "juegos.html": "trompo", "Leer y escribir": "libro", "Comunicarnos": "telefono", "Estar tranquilo": "taza",
+          "vida-diaria.html": "cepillo", "galeria.html": "pintura", "perfil.html": "mochila", "Aprende jugando": "lupa", "aprende.html": "lupa", "buzon.html": "sobre",
+          "diario.html": "cuaderno", "Apoyos para la casa": "casa", "dua.html#familias": "retazos", "apps.html": "celular", "control-parental.html": "abaco",
+          "tiempo-juntos.html": "bloques", "planear.html": "tabla", "panel.html": "llave", "Planear para todos": "retazos", "material.html": "tijeras",
+          "usicamm.html": "birrete", "lsm.html": "salvia", "silencio.html": "audifonos", "caja.html": "caja", "ajustes.html": "regadera", "formatos.html": "cuaderno", "condiciones.html": "lupa", "fechas.html": "campana", "rubricas.html": "tabla", "barreras.html": "bloques",
+          "alumnos.html": "mochila", "familias.html": "casa", "docentes.html": "tabla",
+          "familias-primeros-pasos.html": "brote", "familias-en-casa.html": "taza", "familias-hablar-con-la-escuela.html": "tabla",
+          "familias-jugar-es-aprender.html": "papalote", "familias-derechos.html": "campana"}
+# Encabezados: escena ancha con lugar para el texto, o escena a un lado. Lo demás lleva un objeto o una planta.
+ESCENA_ANCHA = {"Juegos": "juegos", "¡Leo y escribo!": "leer", "Rincón de calma": "calma"}
+ESCENA_LADO = {"Para alumnos": "alumnos", "Para familias": "familias", "Para maestros": "maestros", "Material": "material"}
+OBJETO_CABEZA = {"Mis actividades": "regadera", "Cuentos sociales": "libro", "Buscar": "lupa", "Buzón de dudas": "sobre", "Diario de logros": "cuaderno",
+                 "Planeación rápida": "tabla", "Caja de herramientas": "caja", "Galería de trabajos": "pintura", "Vida diaria": "cepillo", "Guardar silencio": "audifonos",
+                 "Aprende jugando": "lupa", "Prepárate para USICAMM": "birrete", "Control parental": "abaco", "Tiempo juntos": "bloques", "Mi perfil": "mochila",
+                 "Tecnología que incluye": "celular", "Leer para comprender": "libro", "Glosario": "lupa", "Avisos": "campana", "Instala la app": "celular",
+                 "Comunicación y lenguaje": "telefono", "Análisis del contexto": "casa", "Encuesta sobre la escuela": "tabla", "Sin internet": "telefono", "Banco de ajustes razonables": "regadera", "Formatos editables": "cuaderno", "Guías rápidas por condición": "lupa",
+                 "Calendario de fechas inclusivas": "campana", "Rúbricas DUA": "tabla", "Clasificar las barreras para el aprendizaje y la participación": "bloques", "Manos que hablan": "salvia"}
+PLANTAS = ["nopal", "girasol", "biznaga", "cempasuchil", "dalia", "brote", "maguey", "salvia"]
+
+
+def pintura(nombre, clase="pintura", carga="lazy"):
+    return f'<img class="{clase}" src="visual/{nombre}.webp" alt="" loading="{carga}" decoding="{"sync" if carga == "eager" else "async"}">'
+
+
+def planta_de(texto):
+    """Siempre la misma planta para el mismo texto."""
+    return PLANTAS[int(hashlib.md5(texto.encode()).hexdigest(), 16) % len(PLANTAS)]
+
+
+# Los títulos ya no abren con emoji (los de juegos y pictogramas sí se quedan).
+EMOJI_H2 = re.compile("(<h2[^>]*>)\\s*(?:<span aria-hidden=\"true\">[^<]{1,12}</span>|[\U0001F000-\U0001FAFF\u2190-\u2BFF\uFE0F\u200D]+)\\s*(?=[^<\\s])")
 
 
 def logo():
-    """Nombre del sitio con letras de colores. El lector de pantalla lee el nombre normal."""
-    letras, i = [], 0
-    for ch in SITIO["nombre"]:
-        if ch == " ":
-            letras.append(" ")
-        else:
-            letras.append(f'<span style="color:{COLORES_LOGO[i % len(COLORES_LOGO)]}">{esc(ch)}</span>')
-            i += 1
-    return (f'<img src="favicon.svg" alt="" width="52" height="52"><span class="marca-txt">'
-            f'<span class="sr">{esc(SITIO["nombre"])}</span><span class="marca-nombre" aria-hidden="true">{"".join(letras)}</span>'
-            f'<small>{esc(SITIO["lema"])}</small></span>')
+    return (f'<img src="visual/marca.webp" alt="" width="52" height="40"><span class="marca-txt">'
+            f'<span class="marca-nombre">{esc(SITIO["nombre"])}</span><small>{esc(SITIO["lema"])}</small></span>')
 
 
 def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pagina_id="", ancho=False):
@@ -302,17 +334,17 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     actual = ' aria-current="page"'
     padre = PADRE.get(archivo, "familias.html" if archivo.startswith("familias-") else "lsm.html" if archivo.startswith("lsm-") else "leo.html" if archivo.startswith("leo-") else "")
     hub = PADRE.get(padre, padre) if padre not in HUBS and padre != "index.html" else padre
-    menu = "".join(f'<li{dp(h)}><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{t.split(" ", 1)[0]}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU) + (
-        '<li><button type="button" class="menu-perfil" data-perfil-cambiar><span class="ico" aria-hidden="true">👥</span><span>¿Quién soy?</span></button></li>')
-    barra = "".join(f'<a href="{h}"{dp(h)}{actual if h in (archivo, padre, hub) else ""}><span class="ico" aria-hidden="true">{e}</span><span>{t}</span></a>'
+    menu = "".join(f'<li{dp(h)}><a href="{h}"{actual if h in (archivo, padre, hub) else ""}><span class="ico">{icono(ICONO_MENU[h])}</span><span>{esc(t.split(" ", 1)[1])}</span></a></li>' for h, t in MENU) + (
+        f'<li><button type="button" class="menu-perfil" data-perfil-cambiar><span class="ico">{icono("user-switch")}</span><span>¿Quién soy?</span></button></li>')
+    barra = "".join(f'<a href="{h}"{dp(h)}{actual if h in (archivo, padre, hub) else ""}><span class="ico">{icono(ICONO_MENU[h], 26)}</span><span>{t}</span></a>'
                     for h, e, t in BARRA) + ('<button class="menu-boton mas" type="button" aria-expanded="false" aria-controls="menu">'
-                                             '<span class="ico" aria-hidden="true">☰</span><span>Más</span></button>')
+                                             f'<span class="ico">{icono("list", 26)}</span><span>Más</span></button>')
     volver = ""
     if padre and padre != "index.html":
         volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
         if indexar and archivo not in PRIVADAS and "alumnos.html" not in (padre, hub):
             volver = f'<div class="volver-fila">{volver}<button type="button" class="compartir" data-compartir hidden>{COMPARTIR} Compartir</button></div>'
-    cuerpo = volver + cuerpo
+    cuerpo = EMOJI_H2.sub(r"\1", volver + cuerpo)
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
     robots = "" if indexar else '<meta name="robots" content="noindex, nofollow">\n'
@@ -341,8 +373,8 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">{ld}
-<meta name="theme-color" content="#ffd9e4">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fbefe2">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -350,8 +382,10 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta name="apple-mobile-web-app-title" content="Florecemos">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 {PRE}
-<link rel="preload" href="letras/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letras/andika-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css?v={v('estilos.css')}">
+<link rel="stylesheet" href="visual.css?v={v('visual.css')}">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -361,7 +395,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     <a class="marca" href="index.html" aria-label="Todos Florecemos, inicio">{logo()}</a>
     <a class="boton-buscar" href="buscar.html" data-buscar aria-label="Buscar en el sitio">{LUPA}<span>Buscar</span></a>
     {BOTON_ACC}
-    <a class="boton boton-cab" href="buzon.html"{dp("buzon.html")}>📬 Buzón de dudas</a>
+    <a class="boton boton-cab" href="buzon.html"{dp("buzon.html")}>{icono("envelope-simple", 22)} Buzón de dudas</a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
   <nav class="contenedor nav-iconos" aria-label="Menú principal">
@@ -372,7 +406,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 {CUBIERTA if archivo in PRIVADAS else ''}{cuerpo}
 </main>
 <footer class="pie">
-  <div class="pie-paisaje" aria-hidden="true"><span>🌳</span><span>🌷</span><span>🌼</span><span>🌷</span><span>🌳</span></div>
+  <div class="pie-paisaje" aria-hidden="true"></div>
   <div class="pie-verde">
     <div class="contenedor pie-rejilla">
       <div class="pie-marca">
@@ -381,17 +415,17 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
       </div>
       <div>
         <h2>Para entrar rápido</h2>
-        <ul><li{dp("alumnos.html")}><a href="alumnos.html">Alumnos</a></li><li{dp("familias.html")}><a href="familias.html">Familias</a></li><li{dp("docentes.html")}><a href="docentes.html">Maestros</a></li><li{dp("material.html")}><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><button type="button" class="enlace-boton" data-perfil-cambiar>👥 Cambiar quién soy</button></li></ul>
+        <ul><li{dp("alumnos.html")}><a href="alumnos.html">Alumnos</a></li><li{dp("familias.html")}><a href="familias.html">Familias</a></li><li{dp("docentes.html")}><a href="docentes.html">Maestros</a></li><li{dp("material.html")}><a href="material.html">Material</a></li><li><a href="avisos.html">Avisos</a></li><li><button type="button" class="enlace-boton" data-perfil-cambiar>Cambiar quién soy</button></li></ul>
       </div>
       <div>
         <h2>Contacto</h2>
-        <ul><li>📍 {esc(DOCENTE['lugar'])}</li><li><a href="buzon.html">📬 Buzón de dudas</a></li>{f'<li><a href="mailto:{esc(SITIO["contacto"])}">✉️ {esc(SITIO["contacto"])}</a></li>' if SITIO.get("contacto") else ""}<li><a href="acerca.html">🌷 Conoce a la maestra</a></li></ul>
+        <ul><li>{esc(DOCENTE['lugar'])}</li><li><a href="buzon.html">Buzón de dudas</a></li>{f'<li><a href="mailto:{esc(SITIO["contacto"])}">{esc(SITIO["contacto"])}</a></li>' if SITIO.get("contacto") else ""}<li><a href="acerca.html">Conoce a la maestra</a></li></ul>
       </div>
     </div>
     <div class="contenedor pie-abajo">
       <p>© {date.today().year} {esc(SITIO['nombre'])} · {esc(DOCENTE['nombre'])}</p>
       <p><a href="privacidad.html">Aviso de privacidad</a> · <a href="panel.html" rel="nofollow">Panel de la maestra</a></p>
-      <p class="creditos">Dibujos: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA. <a href="creditos.html">Fuentes y licencias</a></p>
+      <p class="creditos">Emoji: <a href="https://github.com/jdecked/twemoji" rel="noopener">Twemoji</a>, licencia CC BY 4.0. Pictogramas: Sergio Palao, <a href="https://arasaac.org" rel="noopener">ARASAAC</a> (Gobierno de Aragón), CC BY-NC-SA. Pinturas hechas con ayuda de inteligencia artificial. <a href="creditos.html">Fuentes y licencias</a></p>
     </div>
   </div>
 </footer>
@@ -456,8 +490,14 @@ def scripts_nube(*extra):
 
 
 def cabeza(emoji, titulo, texto, color="lavanda"):
-    return (f'<section class="tarjeta {color} cabeza-seccion"><span class="emoji" aria-hidden="true">{emoji}</span>'
-            f'<div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div></section>')
+    """Encabezado de cada página. La pintura sale del título (ver OBJETO_CABEZA); emoji y color ya no se dibujan aquí."""
+    if titulo in ESCENA_ANCHA:
+        n = ESCENA_ANCHA[titulo]
+        return (f'<section class="escena e-{n}">{pintura(n, "escena-foto", "eager")}'
+                f'<div class="contenedor"><div class="escena-txt"><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div></div></section>')
+    if titulo in ESCENA_LADO:
+        return f'<section class="cabeza-lado"><div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div>{pintura(ESCENA_LADO[titulo], "lado-foto", "eager")}</section>'
+    return f'<section class="cabeza-simple"><div><h1>{esc(titulo)}</h1><p>{esc(texto)}</p></div>{pintura(OBJETO_CABEZA.get(titulo) or planta_de(titulo), "pintura", "eager")}</section>'
 
 
 TIPO_JUEGO = {"memorama": ("🃏", "Memorama", "rosa"), "trivia": ("❓", "Trivia", "cielo"), "sopa": ("🔤", "Sopa de letras", "amarillo"),
@@ -530,33 +570,30 @@ def portada():
     noticias = "".join(
         f'<a class="noticia" href="avisos.html"><span class="noticia-ico" aria-hidden="true">{a.get("emoji", "📣")}</span>'
         f'<span><strong>{esc(a["titulo"])}</strong><small>{esc(fecha_larga(a["fecha"]))} · {esc(a.get("grupo", "Todos"))}</small>'
-        f'<span class="mas">Leer más →</span></span></a>' for a in AVISOS[:2]) or '<p class="suave">Todavía no hay avisos.</p>'
-    tarjetas = [("alumnos.html", "c-azul", "🧒", "Soy alumno", "🎲", "Juegos, cuentos, señas y mis actividades."),
-                ("familias.html", "c-rosa", "🏡", "Soy familia", "💗", "Ideas, guías y herramientas para la casa."),
-                ("docentes.html", "c-verde", "👩‍🏫", "Soy maestro", "🧩", "DUA, estrategias, glosario y panel."),
-                ("material.html", "c-naranja", "📚", "Material", "🖨️", "Fichas y cuadernillos para imprimir.")]
+        f'<span class="mas">Leer más</span></span></a>' for a in AVISOS[:2]) or '<p class="suave">Todavía no hay avisos.</p>'
+    tarjetas = [("alumnos.html", "alumnos", "Soy alumno", "Juegos, cuentos, señas y mis actividades."),
+                ("familias.html", "familias", "Soy familia", "Ideas, guías y herramientas para la casa."),
+                ("docentes.html", "maestros", "Soy maestro", "DUA, estrategias, glosario y panel."),
+                ("material.html", "material", "Material", "Fichas y cuadernillos para imprimir.")]
     tarjetas_html = "".join(
-        f'<a class="tarjeta-color {c}" href="{h}"{dp(h)}><span class="tc-titulo"><span aria-hidden="true">{e}</span> {esc(t)}</span>'
-        f'<span class="tc-ojos" aria-hidden="true"></span><span class="tc-circulo" aria-hidden="true">{g}</span><span class="tc-texto">{esc(x)}</span>'
-        f'<span class="tc-boton">Entrar ›</span></a>' for h, c, e, t, g, x in tarjetas)
-    porque = [("🧩", "Pensado para todos", "Cada quien aprende a su ritmo"),
-              ("🔒", "Seguro y privado", "Sin nombres de alumnos en internet"),
-              ("🤟", "Con señas y lectura fácil", "Letra grande, voz y alto contraste"),
-              ("💸", "Gratis", "Sin instalar nada")]
-    porque_html = "".join(f'<li><span class="pq-ico" aria-hidden="true">{e}</span><strong>{esc(t)}</strong><small>{esc(x)}</small></li>'
-                          for e, t, x in porque)
+        f'<a class="camino" href="{h}"{dp(h)}><img src="visual/{g}.webp" alt="" width="960" height="640" decoding="async">'
+        f'<strong>{esc(t)}</strong><span>{esc(x)}</span></a>' for h, g, t, x in tarjetas)
+    porque = [("brote", "Pensado para todos", "Cada quien aprende a su ritmo"),
+              ("biznaga", "Seguro y privado", "Sin nombres de alumnos en internet"),
+              ("salvia", "Con señas y lectura fácil", "Letra grande, voz y alto contraste"),
+              ("nopal", "Gratis", "Sin instalar nada")]
+    porque_html = "".join(f'<li>{pintura(g)}<div><strong>{esc(t)}</strong><small>{esc(x)}</small></div></li>' for g, t, x in porque)
     cuerpo = f"""
 <section class="heroe">
-  <div class="heroe-cielo" aria-hidden="true"><span class="nube n1"></span><span class="nube n2"></span><span class="nube n3"></span><span class="arcoiris"></span></div>
-  <div class="contenedor heroe-rejilla">
+  <picture><source media="(max-width: 820px)" srcset="visual/portada-cel.webp"><img class="heroe-pintura" src="visual/portada.webp" width="1672" height="941" fetchpriority="high"
+    alt="Cinco niñas y niños cuidan un jardín del semidesierto: una riega desde su silla de ruedas, uno siembra, una mira una biznaga en flor, otra carga una maceta y otro toca la hoja de un girasol"></picture>
+  <div class="contenedor">
     <div class="heroe-texto">
-      <h1>Aquí todos <span>florecemos</span></h1>
-      <p class="heroe-lema">Un lugar para <b class="t-azul">aprender</b>, <b class="t-verde">crecer</b> y <b class="t-naranja">brillar</b>, cada quien a su ritmo.</p>
-      <div class="heroe-botones"><a class="boton b-rosa" href="alumnos.html" data-perfil="alumno">Soy alumno ›</a><a class="boton b-borde" href="acerca.html">Conoce a la maestra ›</a></div>
+      <h1>Aquí todos florecemos</h1>
+      <p class="heroe-lema">Un lugar para aprender, crecer y brillar, cada quien a su ritmo.</p>
+      <div class="heroe-botones"><a class="boton b-rosa" href="alumnos.html" data-perfil="alumno">Soy alumno</a><a class="boton b-borde" href="acerca.html">Conoce a la maestra</a></div>
     </div>
-    <img class="heroe-ilustracion" src="ilustracion-portada.svg" alt="Tulipanes de colores creciendo bajo un sol sonriente" width="400" height="300">
   </div>
-  <svg class="heroe-ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q60 10 120 45 T240 45 T360 40 T480 48 T600 38 T720 46 T840 40 T960 48 T1080 38 T1200 46 T1320 40 T1440 46 V80 H0Z" fill="currentColor"/></svg>
 </section>
 <div class="contenedor">
   <section class="movil-hola">
@@ -567,35 +604,27 @@ def portada():
   <section class="seguir" id="seguir" data-privado hidden><a href="index.html"><span class="seguir-ico" aria-hidden="true"></span><span><small>Sigue donde te quedaste</small><strong></strong></span><span class="seguir-flecha" aria-hidden="true">→</span></a><button type="button" aria-label="Quitar «Sigue donde te quedaste»">✕</button></section>
   {atajos()}
   <h2 class="sr">¿Quién eres?</h2>
-  <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
-  <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>👥 Cambiar quién soy</button></p>
+  <nav class="tarjetas-color caminos" aria-label="Elige tu camino">{tarjetas_html}</nav>
+  <p class="perfil-aviso"><span class="perfil-solo">Estás viendo solo lo tuyo. </span><button type="button" class="enlace-boton" data-perfil-cambiar>Cambiar quién soy</button></p>
   <section class="porque" aria-labelledby="porque-t">
-    <h2 id="porque-t">¿Por qué <span>Todos Florecemos?</span></h2>
+    <h2 id="porque-t">¿Por qué Todos Florecemos?</h2>
     <ul>{porque_html}</ul>
   </section>
   <div class="bienvenida-rejilla">
     <section class="bienvenida">
-      <h2>Bienvenidos a Todos Florecemos <span aria-hidden="true">💗</span></h2>
-      <div class="bienvenida-cuerpo">{foto()}<div><p>{esc(DOCENTE['saludo'])}</p><a class="boton b-azul" href="acerca.html">Conóceme ›</a></div></div>
+      <h2>Bienvenidos a Todos Florecemos</h2>
+      <div class="bienvenida-cuerpo">{foto()}<div><p>{esc(DOCENTE['saludo'])}</p><a class="boton b-azul" href="acerca.html">Conóceme</a></div></div>
     </section>
     <section class="noticias">
       <h2>Últimos avisos</h2>
       {noticias}
-      <a class="ver-todos" href="avisos.html">Ver todos los avisos →</a>
+      <a class="ver-todos" href="avisos.html">Ver todos los avisos</a>
     </section>
   </div>
   {juego_del_dia()}
   {sena_del_dia()}
 </div>
-<section class="banda-paisaje">
-  <div class="contenedor banda-rejilla">
-    <div>
-      <h2>Cada quien a su ritmo, <span>todos juntos</span></h2>
-      <a class="boton b-rosa" href="galeria.html">Ver la galería ›</a>
-    </div>
-    <div class="banda-circulo" aria-hidden="true"><span>🌻</span></div>
-  </div>
-</section>
+<section class="banda-galeria"><div class="contenedor">{pintura("dalia")}<div><h2>Cada quien a su ritmo, todos juntos</h2><a class="boton b-borde" href="galeria.html">Ver la galería</a></div></div></section>
 """
     return pagina("index.html", "", cuerpo, ancho=True)
 
@@ -1556,7 +1585,7 @@ def dua():
 def familias():
     guias = FAMILIAS.get("guias", [])
     tarjetas = "".join(
-        f'<a class="seccion {esc(g["color"])}" href="familias-{esc(g["id"])}.html"><span class="emoji" aria-hidden="true">{g["emoji"]}</span>'
+        f'<a class="seccion {esc(g["color"])}" href="familias-{esc(g["id"])}.html">{pintura(OBJETO.get(f"familias-{g['id']}.html") or planta_de(g["titulo"]))}'
         f'<strong>{esc(g["titulo"])}</strong><small>{esc(g["resumen"])}</small></a>' for g in guias)
     necesidades = "".join(
         f'<details class="tarjeta necesidad" id="n-{esc(n["id"])}"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
@@ -1619,7 +1648,7 @@ def manifiesto():
               ("Panel de la maestra", "panel.html", "Alumnos, avance y metas")]
     m = {"id": "./", "name": SITIO["nombre"], "short_name": "Florecemos", "description": " ".join(SITIO["descripcion"].split()),
          "lang": "es-MX", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone",
-         "orientation": "any", "background_color": "#fffaf5", "theme_color": "#ffd9e4",
+         "orientation": "any", "background_color": "#fbefe2", "theme_color": "#fbefe2",
          "categories": ["education", "kids"],
          "icons": [{"src": "app/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
                    {"src": "app/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
@@ -1674,8 +1703,9 @@ def service_worker(paginas):
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
+        recursos.update(re.findall(r'(?:src|srcset)="(visual/[a-z0-9-]+\.webp)"', paginas[n]))
     recursos.update(re.findall(r'data-indice="(buscar\.json\?v=[0-9a-f]+)"', paginas["index.html"]))
-    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg", "letras/nunito.woff2", "letras/atkinson-400.woff2", "letras/atkinson-700.woff2"}
+    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.png", "visual/pie.webp", "letras/grandstander.woff2", "letras/andika-400.woff2", "letras/andika-700.woff2", "letras/atkinson-400.woff2", "letras/atkinson-700.woff2"}
                   | {f"arasaac/{a}.png" for a in sorted(ARASAAC)}
                   | {f'cuentos/{p["img"]}.webp' for c in CUENTOS for p in c["paginas"] if p.get("img")})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
@@ -1701,6 +1731,7 @@ def main():
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
     shutil.copytree(ESTATICOS / "letras", SALIDA / "letras")
+    shutil.copytree(ESTATICOS / "visual", SALIDA / "visual")
     (SALIDA / "miniaturas").mkdir()
     for m in MATERIAL:  # solo lo público: el material de la maestra no enseña ni su portada
         f = ESTATICOS / "miniaturas" / (m["archivo"].rsplit(".", 1)[0] + ".webp")

@@ -9,6 +9,8 @@ descripcion: De dónde salen los dibujos, videos, letras y documentos de Todos F
 
 ## Dibujos y fotos
 
+- **Pinturas del jardín, las escenas y los objetos:** hechas para este sitio con ayuda de inteligencia artificial. No muestran personas reales.
+- **Iconos del menú:** [Phosphor](https://phosphoricons.com), licencia MIT.
 - **Emoji:** [Twemoji](https://github.com/jdecked/twemoji), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
 - **Pictogramas:** Sergio Palao para [ARASAAC](https://arasaac.org), propiedad del Gobierno de Aragón, licencia [CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es). Se pueden usar en clase, pero no en algo que se venda.
 - **Lluvi, los paisajes, Zacatecas y los esquemas de la guía:** dibujos hechos para este sitio.
@@ -24,7 +26,7 @@ descripcion: De dónde salen los dibujos, videos, letras y documentos de Todos F
 
 ## Letras y programas
 
-- Nunito, Atkinson Hyperlegible (del Braille Institute, para «Letra fácil de leer»), Bebas Neue y Noto Sans, licencia SIL Open Font License.
+- Andika (de SIL, pensada para quienes aprenden a leer), Grandstander, Nunito, Atkinson Hyperlegible (del Braille Institute, para «Letra fácil de leer»), Bebas Neue y Noto Sans, licencia SIL Open Font License.
 - Firebase, de Google, para los códigos y el panel. Licencia Apache 2.0.
 
 ## Documentos
