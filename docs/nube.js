@@ -159,7 +159,7 @@ window.TFNube = (function () {
      El jardín, las letras, las señas y el avatar viven en el celular. Al cambiar de código se guardan
      aparte (tf-guardado-<CÓDIGO>, o tf-guardado-sin para quien juega sin código) y se ponen los del otro,
      para que no se mezclen dos hermanos. */
-  var PERSONALES = ["tf-progreso", "tf-lsm", "tf-leo", "tf-aprende", "tf-elige", "tf-trazos", "tf-ciencia", "tf-sentir",
+  var PERSONALES = ["tf-progreso", "tf-ultimo", "tf-lsm", "tf-leo", "tf-aprende", "tf-elige", "tf-trazos", "tf-ciencia", "tf-sentir",
     "tf-avatar", "tf-mi-nombre", "tf-fichas-hechas", "tf-animo"];
   function caja(c) { return "tf-guardado-" + (c || "sin"); }
   function cambiaDueno(de, a) {

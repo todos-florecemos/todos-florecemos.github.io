@@ -10,6 +10,7 @@ Registro interno de lo que se revisó, cómo y qué falta. Se actualiza cada vez
 | Código cambiado, alumno borrado y clase vencida | el mismo script y `herramientas/revisar/flujos.js` | sin rastro en la base |
 | Hermanos en un aparato, aparato sin espacio, modo proyectar (13 páginas), tablero, agenda, filtros | `herramientas/revisar/flujos.js` con alumnos inventados | bien |
 | Contraste AA, etiquetas y roles, 320 px con letra muy grande, alto contraste | `herramientas/revisar/accesibilidad.js` en 59 páginas | sin fallas de axe |
+| Buscador, compartir, «Sigue donde te quedaste», portadas de material y página no encontrada (2026-12-30) | `herramientas/revisar/flujos.js buscar`; accesibilidad en 61 páginas: normal, alto contraste y letra muy grande a 320 px | bien |
 
 Las pruebas usan datos inventados. El contenedor de Claude no llega al Firebase real.
 

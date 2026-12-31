@@ -1,7 +1,8 @@
 /* Recorre los flujos delicados con alumnos inventados y sin internet (modo ?local=1, todo en el navegador):
    entrar con código, hermanos en un mismo aparato, cambio de código, metas, borrado completo, clase en vivo,
-   modo proyectar, tablero, agenda, «¿Quién eres?», buzón y filtros de material.
-   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles] */
+   modo proyectar, tablero, agenda, «¿Quién eres?», buzón, filtros de material,
+   buscador, compartir, «Sigue donde te quedaste» y página no encontrada.
+   Preparación y servidor: ver accesibilidad.js. Uso: node herramientas/revisar/flujos.js [hermanos panel codigoViejo clase proyectar tablero roles buscar] */
 const { chromium } = require("playwright");
 const U = "http://localhost:8123/";
 let bien = 0, mal = 0;
@@ -125,7 +126,29 @@ const ok = (n, x) => { if (x) bien++; else { mal++; console.log("✗", n); } };
     await q.goto(U + "buzon.html?local=1#sitio"); await q.fill("#mensaje", "Una prueba"); await q.click("text=Enviar"); await q.waitForSelector("text=ya está en el buzón"); ok("el buzón confirma", (Object.values((await q.lee("tf-local-db")).buzon)[0]).tema === "sitio");
     await q.goto(U + "planear.html#p/primaria/emociones/45"); await q.waitForSelector("#pl-word"); const [d] = await Promise.all([q.waitForEvent("download"), q.click("#pl-word")]); ok("la planeación baja en Word", d.suggestedFilename().endsWith(".doc"));
   }
-  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles };
+  async function buscar() {
+    const p = await ctx(); await p.goto(U + "juegos.html"); await p.keyboard.press("/"); await p.waitForSelector(".b-dialogo[open] .b-sug button");
+    ok("la tecla / abre el buscador y se puede escribir", await p.evaluate(() => document.activeElement.id === "b-dlg"));
+    const primeros = (q, n = 5) => p.evaluate(([q, n]) => TFBuscar.busca(q).then((x) => x.r.slice(0, n).map((y) => y.u)), [q, n]);
+    for (const [q, u] of [["autismo", "condiciones.html#tea"], ["matemticas", "mates.html"], ["temblor", "cuentos.html#cuento/simulacro"], ["ajustes para tdah", "ajustes.html"], ["mi hijo no habla", "familias.html#n-lenguaje"],
+      ["guia dua", "dua.html"], ["berrinches", "calma.html"], ["LAVARSE LAS MANOS", "vida-diaria.html#manos"], ["letra m", "leo-m.html"]]) { const r = await primeros(q); ok(`«${q}» encuentra ${u} (${r})`, r.includes(u)); }
+    ok("lo que no existe no inventa resultados", !(await primeros("xyzxyz")).length);
+    ok("no salen páginas privadas", await p.evaluate(() => fetch(TF_INDICE).then((r) => r.json()).then((d) => !d.f.some((f) => /panel|presentacion|examen-|maestra\//.test(f[1])))));
+    await p.fill("#b-dlg", "fracciones"); await p.waitForSelector(".b-lista a"); await p.keyboard.press("ArrowDown"); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
+    ok("con flecha y Enter se abre el primero", !(await p.isVisible(".b-dialogo[open]")));
+    await p.goto(U + "buscar.html?q=sumas"); await p.waitForSelector(".b-lista a"); ok("buscar.html abre con la búsqueda hecha", (await p.innerText(".b-estado")).includes("resultado"));
+    ok("no se guarda lo que se busca", !(await p.evaluate(() => JSON.stringify(localStorage))).includes("sumas"));
+    await p.goto(U + "leo-m.html"); await p.goto(U); ok("la portada ofrece seguir con la última letra", (await p.getAttribute("#seguir a", "href")) === "leo-m.html" && await p.isVisible("#seguir"));
+    await p.click("#seguir button"); await p.reload(); ok("la ✕ lo quita", !(await p.isVisible("#seguir")) && !(await p.lee("tf-ultimo")));
+    await p.goto(U + "condiciones.html"); await p.goto(U); ok("no recuerda guías de condiciones", !(await p.isVisible("#seguir")));
+    await p.goto(U + "material.html"); await p.fill("#mat-busca", "NÚMEROS"); ok("Material se busca por palabra", (await p.locator(".material:visible").count()) > 0 && (await p.locator(".material:visible").count()) < 15);
+    await p.fill("#mat-busca", ""); ok("al borrar vuelve todo", (await p.locator(".material:visible").count()) > 30);
+    ok("cada material tiene su portada", (await p.locator(".material .material-hoja img").count()) === (await p.locator(".material").count()));
+    const c = await ctx({ permissions: ["clipboard-read", "clipboard-write"] }); await c.addInitScript(() => { Object.defineProperty(navigator, "share", { value: undefined }); }); await c.goto(U + "material.html"); await c.click(".material .compartir >> nth=0");
+    await c.waitForSelector("text=Enlace copiado"); ok("compartir copia el enlace del material", /material\.html#m-/.test(await c.evaluate(() => navigator.clipboard.readText())));
+    await p.goto(U + "404.html"); ok("la página no encontrada ofrece buscar", await p.isVisible(".perdida input"));
+  }
+  const pruebas = { hermanos, panel, codigoViejo, clase, proyectar, tablero, roles, buscar };
   const solo = process.argv.slice(2);
   await Promise.all(Object.entries(pruebas).filter(([n]) => !solo.length || solo.includes(n)).map(([n, f]) => f().catch((e) => { mal++; console.log("✗", n, "se detuvo:", e.message.split("\n").slice(0, 3).join(" ")); })));
   console.log(`${bien} bien, ${mal} mal`);

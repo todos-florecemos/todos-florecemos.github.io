@@ -207,3 +207,13 @@ Etapas 1 a 7 hechas (diciembre de 2026). Pendiente: conectar Firebase, foto y da
 - Material: filtros nivel + tipo combinados (`data-filtrable="nivel tipo"`). Al cambiar un PDF: `python3 herramientas/material/datos.py`.
 - Metas: además `b` (punto de partida), `ap` (apoyos) y `ev/<push>` {v: sin|apoyo|solo, x, t}.
 - creditos.html (`contenido/creditos.md`): fuentes y licencias. Se reportan errores en buzon.html#sitio.
+
+## Mejora general: buscador, material con portada y celular más despejado (2026-12-30)
+- **Buscador**: `buscar.py` arma `docs/buscar.json` con lo público (páginas, juegos, material, letras, cuentos, señas, guías y glosario) y `estaticos/buscar.js` busca en el aparato: sin acentos, con sinónimos, letras cambiadas y frases («mi hijo no habla»). Sinónimos, palabras de más y sugerencias en `contenido/buscar.yaml`. No guarda ni manda lo que se escribe. La construcción se detiene si un resultado apunta a algo que no existe. Las páginas privadas y con noindex no entran (excepción: buzón, diario, perfil, control parental y tiempo juntos, que sí se ofrecen por su nombre).
+- Se abre con la lupa de la cabecera o la tecla `/`; `buscar.html?q=` sirve de enlace. `buscar.js` y el índice se bajan hasta que se usan y quedan guardados para usarse sin internet.
+- **Material**: portada de cada PDF (`estaticos/miniaturas/`). Al agregar o cambiar un PDF: `python3 herramientas/material/miniaturas.py`. Los de la maestra (`privado: true`) no llevan. Cada material tiene ancla `material.html#m-…`, botón Ver y Compartir.
+- **«Sigue donde te quedaste»** (`tf-ultimo`, solo en el aparato): letras, señas y cuentos. No recuerda guías de condiciones ni de familias a propósito: el celular puede ser de varios.
+- **Compartir**: `[data-compartir]` en `sitio.js`. No sale en páginas privadas ni en las de alumnos.
+- **Letras**: Nunito y Atkinson Hyperlegible (esta para «Letra fácil de leer») van en `estaticos/letras/` con su licencia; no se piden a otro sitio.
+- En el celular, buscar y ♿ van en la cabecera; los filtros largos son una fila que se desliza (`.en-fila` o `[data-filtros]`). Las palabras solo se parten con letra enorme.
+- `404.html` usa `<base href="/">` porque GitHub Pages la sirve desde cualquier dirección.

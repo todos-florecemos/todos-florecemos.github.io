@@ -5,7 +5,7 @@ descripcion: Qué datos guarda Todos Florecemos, para qué los usa, quién los p
 
 # 🔒 Aviso de privacidad
 
-**Última actualización:** 28 de diciembre de 2026
+**Última actualización:** 30 de diciembre de 2026
 
 Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}. Aquí se explica qué datos guarda el sitio, para qué, quién los puede ver y cómo borrarlos.
 
@@ -38,9 +38,12 @@ Todos Florecemos es el sitio de la maestra {{docente}}, {{titulo}} en {{lugar}}.
 Esto no se manda a internet. Lo puede ver quien use el mismo celular o la misma computadora:
 
 - El jardín, las estrellas, las insignias y los ajustes de letra, color, sonido y voz.
+- La última lección, unidad de señas o cuento que se abrió, para el botón «Sigue donde te quedaste». Se quita con la ✕.
 - El nombre que el alumno escriba en «Mi perfil» y el que la familia escriba en «Control parental».
 - El diario de logros, el cuestionario «Tiempo juntos», la agenda del día y las palabras propias del tablero de comunicación.
 - Los nombres que la maestra ponga en su panel para reconocer cada código. Solo existen en el aparato de ella.
+
+Lo que se escribe en el buscador no se guarda ni se manda: la búsqueda se hace en el propio aparato.
 
 Si varios niños usan el mismo aparato, cada código guarda su propio jardín. Para borrar todo esto, borre los datos del sitio en su navegador.
 

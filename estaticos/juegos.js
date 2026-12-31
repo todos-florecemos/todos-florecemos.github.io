@@ -181,6 +181,9 @@
     opciones.forEach(function (o) {
       c.appendChild(el("button", { type: "button", "aria-pressed": String(o[0] === actual), onclick: function () { alElegir(o[0]); } }, [o[1]]));
     });
+    c.classList.add("en-fila");
+    // Al repintar, la fila vuelve a enseñar el filtro elegido.
+    requestAnimationFrame(function () { var on = c.querySelector('[aria-pressed="true"]'); if (on) c.scrollLeft = on.offsetLeft - c.offsetLeft - 24; });
     return c;
   }
 
