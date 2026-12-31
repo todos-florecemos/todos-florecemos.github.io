@@ -1,0 +1,77 @@
+# Buscador del sitio (buscar.py). Palabras que la gente escribe y que no siempre salen en los títulos.
+# sinonimos: si alguien escribe una palabra del grupo, también se buscan las demás.
+sinonimos:
+  - [autismo, autista, tea, asperger, espectro]
+  - [tdah, hiperactividad, hiperactivo, inquieto, distraido, atencion]
+  - [down, intelectual]
+  - [sordo, sorda, sordera, auditiva, hipoacusia]
+  - [ciego, ciega, ceguera, visual, vista]
+  - [motriz, motora, silla de ruedas]
+  - [lsm, señas, seña, sordos]
+  - [berrinche, crisis, enojo, desregulacion, calma, rabieta]
+  - [ansiedad, nervios, nervioso, miedo, calma]
+  - [respirar, respiracion, relajar, calma]
+  - [matematicas, mates, numeros, sumas, cuentas]
+  - [leer, lectura, lectoescritura, letras, silabas, abecedario]
+  - [escribir, trazos, trazar, escritura]
+  - [habla, hablar, lenguaje, comunicacion]
+  - [no habla, no hablan, no dice palabras, lenguaje, comunicacion, tablero]
+  - [platica, comunicacion, pictogramas, caa, saac, dibujos]
+  - [hoja, ficha, imprimir, pdf, cuadernillo]
+  - [planeacion, planear, sesion, clase]
+  - [adecuacion, adecuaciones, adaptacion, ajuste, ajustes]
+  - [diagnostico, señales, evaluacion]
+  - [examen, usicamm, admision, plaza]
+  - [doctor, medico, hospital, consulta]
+  - [temblor, sismo, simulacro]
+  - [ruido, sonido, silencio]
+  - [baño, higiene, manos, dientes]
+  - [papa, mama, padres, familia, familias, tutor]
+  - [permiso, consentimiento, autorizacion]
+  - [tarea, tareas, actividades]
+  - [acoso, bullying, burlas, molestan]
+# paginas: palabras de más para una página.
+paginas:
+  actividades.html: tarea código entrar jardín estrellas
+  ajustes.html: tdah autismo tea sordo ciego motriz discapacidad adecuaciones salón maestro
+  app.html: descargar instalar celular sin internet
+  avisos.html: noticias recordatorios
+  buzon.html: contacto escribir mensaje pregunta duda maestra
+  calma.html: respirar relajarse crisis enojo ansiedad temporizador
+  comunicacion.html: tablero pictogramas pedir ayuda baño agenda rutina
+  control-parental.html: avance calificaciones código hijo hija
+  docentes.html: profesor profesora docente
+  dua.html: diseño universal para el aprendizaje
+  familias.html: papá mamá padres tutores
+  formatos.html: word registro entrevista plan de intervención
+  juegos.html: jugar memorama trivia sopa de letras
+  lsm.html: señas sordos abecedario
+  material.html: imprimir pdf fichas cuadernillo hojas
+  mates.html: matemáticas sumas restas fracciones dinero tiendita
+  planear.html: planeación sesión clase
+  privacidad.html: datos personales
+  silencio.html: ruido salón micrófono
+  tiempo.html: reloj hora calendario
+  usicamm.html: examen admisión plaza guía simulador
+# sugerencias: lo que se ofrece antes de escribir, según «¿Quién eres?».
+sugerencias:
+  alumno: [animales, sumas, cuentos, vocales, señas]
+  familia: [autismo, tareas, calma, derechos, lavarse las manos]
+  maestra: [autismo, ajustes, sumas, emociones, rúbrica]
+# accesos: botones con dibujo para quien no sabe qué escribir o todavía no escribe.
+accesos:
+  alumno:
+    - ["💬", Quiero comunicarme, comunicacion.html]
+    - ["🍃", Necesito calmarme, calma.html]
+    - ["🔤", Aprendo a leer, leo.html]
+    - ["🎲", Quiero jugar, juegos.html]
+  familia:
+    - ["🌱", Primeros pasos, familias-primeros-pasos.html]
+    - ["💬", Comunicarnos, comunicacion.html]
+    - ["🍃", Calmarnos, calma.html]
+    - ["⭐", Tareas y actividades, actividades.html]
+  maestra:
+    - ["⚡", Planear una clase, planear.html]
+    - ["🧩", Guías por condición, condiciones.html]
+    - ["🧰", Ajustes para copiar, ajustes.html]
+    - ["📚", Material para imprimir, material.html]

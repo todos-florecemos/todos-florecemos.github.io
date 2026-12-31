@@ -5,7 +5,7 @@ descripcion: De dónde salen los dibujos, videos, letras y documentos de Todos F
 
 # 📎 Fuentes y licencias
 
-**Última revisión:** 28 de diciembre de 2026
+**Última revisión:** 30 de diciembre de 2026
 
 ## Dibujos y fotos
 
@@ -24,7 +24,7 @@ descripcion: De dónde salen los dibujos, videos, letras y documentos de Todos F
 
 ## Letras y programas
 
-- Bebas Neue y Noto Sans, licencia SIL Open Font License.
+- Nunito, Atkinson Hyperlegible (del Braille Institute, para «Letra fácil de leer»), Bebas Neue y Noto Sans, licencia SIL Open Font License.
 - Firebase, de Google, para los códigos y el panel. Licencia Apache 2.0.
 
 ## Documentos

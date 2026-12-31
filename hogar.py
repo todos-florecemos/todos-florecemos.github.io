@@ -85,6 +85,7 @@ def control_parental():
               + '<details class="tarjeta"><summary><strong>🔒 ¿Qué se guarda y quién lo ve?</strong></summary><ul>'
               '<li>El nombre que escriban se queda solo en este celular. No se sube a internet y la maestra no lo ve.</li>'
               '<li>Con el código se leen las actividades que su hijo o hija terminó en el sitio: cuál, cuándo y cuántos aciertos tuvo.</li>'
+              '<li>Aquí no salen las calificaciones de la escuela. Esas se piden a su maestra o maestro.</li>'
               '<li>Las notas de la maestra sobre su aprendizaje no salen aquí. Para eso, platiquen con ella.</li>'
               '<li>Si cambian de celular o le prestan este a alguien más, toquen «Quitar de este celular».</li></ul></details>'
               + '<section class="tarjeta lavanda hogar-enlace"><span class="emoji" aria-hidden="true">🧸</span><div>'

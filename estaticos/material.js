@@ -31,9 +31,10 @@
       if (m.oculto) return;
       var btn = el("button", { type: "button", class: "boton", onclick: function () { descarga(id, m.titulo, btn); } }, ["⬇️ Descargar PDF"]);
       lista.insertBefore(el("article", { class: "tarjeta material", id: id, "data-nivel": m.nivel || "todos" }, [
+        el("span", { class: "material-hoja", "aria-hidden": "true", texto: "📄" }), el("div", { class: "material-txt" }, [
         el("div", { class: "etiquetas" }, [el("span", { class: "pastilla", texto: NIV[m.nivel] || m.nivel || "" }), el("span", { class: "pastilla", texto: m.materia || "" }), el("span", { class: "pastilla", texto: "Nuevo de la maestra" })]),
-        el("h2", { texto: "📄 " + m.titulo }), m.descripcion ? el("p", { texto: m.descripcion }) : null, btn
-      ]), lista.firstChild);
+        el("h2", { texto: m.titulo }), m.descripcion ? el("p", { texto: m.descripcion }) : null, btn
+      ])]), lista.firstChild);
     });
     var vacio = document.querySelector(".material-vacio");
     if (vacio && lista.children.length) vacio.remove();

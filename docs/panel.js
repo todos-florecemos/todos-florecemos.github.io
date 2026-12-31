@@ -105,6 +105,20 @@
       b
     ]));
   }
+  // Juegos para «Para ti»: el perfil que abre el código lleva la lista ya hecha, no los gustos del alumno.
+  function recomendadas(gus, nivel) {
+    var A = window.TF_ACTIVIDADES || {};
+    return Object.keys(A).filter(function (id) { return (gus || []).indexOf(A[id].g) >= 0 && (!nivel || nivel === "todos" || A[id].n === "todos" || A[id].n === nivel); }).slice(0, 6);
+  }
+  // Perfiles de antes: cambia los gustos por la lista. Solo si la parte privada (alumnos/<C>) ya los tiene guardados.
+  function quitaGustos() {
+    Object.keys(datos.perfiles || {}).forEach(function (c) {
+      var p = datos.perfiles[c], a = (datos.alumnos || {})[c];
+      if (!p || !p.gus || !a || !a.gus) return;
+      var rec = recomendadas(a.gus, p.nivel);
+      N.panel.guardar(c, {}, { gus: null, rec: rec }).then(function () { delete p.gus; p.rec = rec; }).catch(function () {});
+    });
+  }
   function cargar() {
     raiz.innerHTML = "";
     raiz.appendChild(el("p", { class: "suave", texto: "Cargando…" }));
@@ -116,6 +130,7 @@
       datos.alumnos = r[0]; datos.perfiles = r[1]; datos.progreso = r[2]; misJuegos = r[3] || {}; registraJuegos(misJuegos);
       datos.alertas = r[4] || {}; datos.material = r[5] || {}; registraMaterial();
       N.panel.limpiarClases().catch(function () {});
+      quitaGustos();
       ruta();
     }).catch(function (e) {
       raiz.innerHTML = "";
@@ -308,7 +323,7 @@
       ev.preventDefault();
       var privado = { e: emojiSel, nivel: nivel.value, grupo: grupo.value.trim(), ctx: marcados(ctx), gus: marcados(gus), nota: nota.value.trim(), ap: apodo.value.trim(), ajr: ajr.value.trim() };
       if (!editar) privado.creado = Date.now();
-      var publico = { nivel: privado.nivel, gus: privado.gus, ajustes: { corta: corta.checked, voz: voz.checked } };
+      var publico = { nivel: privado.nivel, gus: null, rec: recomendadas(privado.gus, privado.nivel), ajustes: { corta: corta.checked, voz: voz.checked } };
       if (emojiSel) publico.e = emojiSel;
       (editar ? Promise.resolve(false) : N.panel.existe(codigo)).then(function (ya) {
         if (ya) codigo = N.nuevoCodigo();

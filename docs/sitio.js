@@ -49,9 +49,9 @@
     var lista = document.querySelector('[data-filtrable~="' + campo + '"]');
     if (!lista) return;
     var campos = lista.getAttribute("data-filtrable").split(" "), cuenta = document.querySelector("[data-filtro-cuenta]");
-    grupo.querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        grupo.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    var texto = document.querySelector('[data-filtro-texto="' + campo + '"]');
+    function filtra() {
+        var palabras = texto || document.querySelector("[data-filtro-texto]"); palabras = palabras ? sinAcentos(palabras.value).split(/\s+/).filter(Boolean) : [];
         var pide = campos.map(function (c) {
           var on = document.querySelector('[data-filtros="' + c + '"] [aria-pressed="true"]');
           return [c, on ? on.getAttribute("data-valor") : ""];
@@ -61,12 +61,24 @@
             var mio = n.getAttribute("data-" + p[0]) || "";
             return !p[1] || mio === p[1] || mio === "todos" || mio === "Todos";
           });
+          if (!n.hidden && palabras.length) { var t = sinAcentos(n.textContent); n.hidden = !palabras.every(function (w) { return t.indexOf(w) >= 0; }); }
           if (!n.hidden) hay++;
         });
-        if (cuenta) cuenta.textContent = hay ? (hay === 1 ? "1 resultado" : hay + " resultados") : "No hay nada con esa combinación. Prueba con otro filtro.";
+        if (cuenta) cuenta.textContent = hay ? (hay === 1 ? "1 resultado" : hay + " resultados") : "No hay nada con esa combinación. Prueba con otro filtro u otra palabra.";
+    }
+    grupo.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        grupo.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        filtra();
       });
     });
+    if (texto) { texto.addEventListener("input", filtra); if (texto.value) filtra(); }
   });
+  // La fila de filtros se difumina a la derecha solo mientras queda algo por ver.
+  document.addEventListener("scroll", function (e) {
+    var f = e.target; if (f.classList && f.classList.contains("chips-filtro")) f.classList.toggle("al-final", f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+  }, true);
+  function sinAcentos(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
 
   // Panel de accesibilidad
   var accBoton = document.querySelector(".acc-boton");
@@ -113,7 +125,8 @@
     limpiar();
     if (!hablando || i >= bloques.length) { parar(); return; }
     var n = bloques[i++];
-    var texto = (n.innerText || "").trim();
+    // innerText de algo escondido sí trae su texto: lo que no se ve (cuento cerrado, privado al proyectar) no se lee.
+    var texto = n.getClientRects().length && !n.closest("[aria-hidden=true]") ? (n.innerText || "").trim() : "";
     if (!texto) { siguiente(); return; }
     n.classList.add("leyendo");
     n.scrollIntoView({ block: "center", behavior: html.classList.contains("calma") ? "auto" : "smooth" });
@@ -128,7 +141,7 @@
     leerBoton.addEventListener("click", function () {
       if (hablando) { parar(); return; }
       bloques = Array.prototype.slice.call(document.querySelectorAll("main h1, main h2, main p, main li, main .seccion"))
-        .filter(function (n) { return !n.closest(".seccion") || n.classList.contains("seccion"); });
+        .filter(function (n) { return (!n.closest(".seccion") || n.classList.contains("seccion")) && !n.parentElement.closest("li, p"); });
       i = 0; hablando = true;
       leerBoton.textContent = "⏹️ Detener lectura"; leerBoton.setAttribute("aria-pressed", "true");
       cerrar(); siguiente();
@@ -352,4 +365,92 @@
     if (e.target.tagName !== "VIDEO") return;
     document.querySelectorAll(".sena-video video").forEach(function (o) { if (o !== e.target && !o.paused) o.pause(); });
   }, true);
+})();
+
+/* Buscador: el enlace de la cabecera (o la tecla /) abre la búsqueda sin salir de la página.
+   buscar.js y el índice se bajan hasta que hacen falta. Sin JavaScript, el enlace lleva a buscar.html. */
+(function () {
+  // Página 404: la palabra va después de #, que no se manda al servidor.
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.classList.contains("b-forma") || window.TFBuscar) return;
+    e.preventDefault(); location.href = "buscar.html#q=" + encodeURIComponent(f.querySelector("input").value.trim());
+  });
+  var yo = document.currentScript || document.querySelector("script[data-buscar-js]"), pide = null;
+  window.TF_INDICE = yo && yo.getAttribute("data-indice");
+  function carga() {
+    if (window.TFBuscar) return Promise.resolve();
+    return pide || (pide = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = yo.getAttribute("data-buscar-js"); s.onload = ok;
+      s.onerror = function () { pide = null; s.remove(); no(); }; document.head.appendChild(s);
+    }));
+  }
+  function abre() { carga().then(function () { window.TFBuscar.abrir(); }).catch(function () { location.href = "buscar.html"; }); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-buscar]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var enPagina = document.querySelector("#buscar-pagina input");
+    e.preventDefault(); if (enPagina) enPagina.focus(); else abre();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    var b = document.querySelector("[data-buscar]"); if (b) { e.preventDefault(); b.click(); }
+  });
+})();
+
+/* Compartir una página o un material: el menú del celular (WhatsApp y demás) o copiar el enlace. */
+(function () {
+  var puede = !!navigator.share || !!(navigator.clipboard && window.isSecureContext);
+  if (!puede) return;
+  document.querySelectorAll("[data-compartir]").forEach(function (b) { b.hidden = false; });
+  function aviso(t) {
+    var v = document.querySelector(".aviso-breve"); if (v) v.remove();
+    v = document.createElement("p"); v.className = "aviso-breve"; v.setAttribute("role", "status"); document.body.appendChild(v);
+    setTimeout(function () { v.textContent = t; }, 30); setTimeout(function () { v.remove(); }, 3500);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-compartir]"); if (!b) return;
+    var url = location.origin + location.pathname + (b.getAttribute("data-compartir") || "");
+    var titulo = b.getAttribute("data-titulo") || document.title;
+    function copia() { return navigator.clipboard.writeText(url).then(function () { aviso("✅ Enlace copiado"); }); }
+    (navigator.share ? navigator.share({ title: titulo, text: titulo, url: url }) : copia())
+      .catch(function (x) { if (x && x.name === "AbortError") return; if (navigator.clipboard) copia().catch(function () { aviso("No se pudo compartir. Copia la dirección de arriba."); }); });
+  });
+})();
+
+/* «Sigue donde te quedaste» en la portada: última letra, unidad de señas o cuento. Solo en el aparato (tf-ultimo).
+   No recuerda guías para familias ni nada que hable de una condición: el celular puede ser de varios. */
+(function () {
+  var K = "tf-ultimo", pag = location.pathname.split("/").pop();
+  function anota() {
+    if (document.documentElement.classList.contains("proyectando")) return;
+    var m = location.hash.match(/^#cuento\/([a-z0-9-]+)(\/\d+)?/), u = "", e = "", t = "", h;
+    if (/^leo-/.test(pag)) { u = pag; e = "🔤"; h = document.querySelector("main h1"); }
+    else if (/^lsm-\d+\.html$/.test(pag)) { u = pag; e = "🤟"; h = document.querySelector("main h1"); }
+    else if (pag === "cuentos.html" && m) { u = pag + "#cuento/" + m[1] + (m[2] || ""); e = "📖"; h = document.querySelector("#cuento-" + m[1] + " h1"); }
+    if (!u || !h) return;
+    t = document.title.split(" · ")[0]; if (m) { var c = document.querySelector('#cuentos-lista a[href="#cuento/' + m[1] + '"] strong'); t = c ? c.textContent : t; }
+    try { localStorage.setItem(K, JSON.stringify({ u: u, e: e, t: t })); } catch (x) {}
+  }
+  function pinta() {
+    var s = document.getElementById("seguir"), d = null; if (!s) return;
+    try { d = JSON.parse(localStorage.getItem(K) || "null"); } catch (x) {}
+    if (!d || !/^(leo-[a-z-]+\.html|lsm-\d+\.html|cuentos\.html#cuento\/[a-z0-9-]+(\/\d+)?)$/.test(d.u || "")) return;
+    s.querySelector("a").href = d.u; s.querySelector(".seguir-ico").textContent = d.e || "🌷"; s.querySelector("strong").textContent = d.t || "";
+    s.hidden = false;
+    s.querySelector("button").addEventListener("click", function () { try { localStorage.removeItem(K); } catch (x) {} s.hidden = true; });
+  }
+  function listo() { anota(); pinta(); }
+  window.addEventListener("hashchange", anota); window.addEventListener("tf-pagina", anota);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo); else listo();
+})();
+
+/* Un enlace a algo plegado (una condición, una necesidad) lo abre. */
+(function () {
+  function abre() {
+    var n = null; try { n = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (!n || n.tagName !== "DETAILS") return;
+    n.open = true; n.scrollIntoView();
+  }
+  window.addEventListener("hashchange", abre); window.addEventListener("load", abre);
 })();

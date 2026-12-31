@@ -220,8 +220,14 @@ def clase_js():
     return f'\n{cfg}<script src="clase.js?v={v("clase.js")}" data-nube="nube.js?v={v("nube.js")}" defer></script>'
 
 
+# Va en la cabecera: en el celular queda arriba y no tapa el contenido; en computadora flota abajo a la derecha.
+BOTON_ACC = '<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>'
+LUPA = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">'
+        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>')
+COMPARTIR = ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.7 7.2-4.2M8.4 13.3l7.2 4.2"/></svg>')
+
 PANEL_ACC = """
-<button class="acc-boton" type="button" aria-label="Ajustes para ver y escuchar mejor" aria-expanded="false" aria-controls="acc-panel">♿</button>
 <div class="acc-panel" id="acc-panel" role="dialog" aria-label="Ajustes para ver y escuchar mejor" hidden>
   <h2>Ajustes para ver y escuchar mejor</h2>
   <div class="acc-tam" role="group" aria-label="Tamaño de letra">
@@ -304,6 +310,8 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
     volver = ""
     if padre and padre != "index.html":
         volver = f'<a class="volver" href="{padre}">← {esc(HUBS[padre][1] if padre in HUBS else NOMBRE_PAGINA.get(padre, "Volver"))}</a>'
+        if indexar and archivo not in PRIVADAS and "alumnos.html" not in (padre, hub):
+            volver = f'<div class="volver-fila">{volver}<button type="button" class="compartir" data-compartir hidden>{COMPARTIR} Compartir</button></div>'
     cuerpo = volver + cuerpo
     franja = f'<div class="franja">{esc(SITIO["aviso"])}</div>' if SITIO.get("aviso") and archivo == "index.html" else ""
     ruta = "" if archivo == "index.html" else archivo
@@ -342,6 +350,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <meta name="apple-mobile-web-app-title" content="Florecemos">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 {PRE}
+<link rel="preload" href="letras/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css?v={v('estilos.css')}">
 </head>
 <body>
@@ -349,7 +358,9 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 {franja}
 <header class="cabecera">
   <div class="contenedor cab-arriba">
-    <a class="marca" href="index.html">{logo()}</a>
+    <a class="marca" href="index.html" aria-label="Todos Florecemos, inicio">{logo()}</a>
+    <a class="boton-buscar" href="buscar.html" data-buscar aria-label="Buscar en el sitio">{LUPA}<span>Buscar</span></a>
+    {BOTON_ACC}
     <a class="boton boton-cab" href="buzon.html"{dp("buzon.html")}>📬 Buzón de dudas</a>
     <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
   </div>
@@ -387,7 +398,7 @@ def pagina(archivo, titulo, cuerpo, descripcion="", indexar=True, scripts="", pa
 <nav class="barra-abajo" aria-label="Accesos rápidos">{barra}</nav>
 {PANEL_ACC}
 <script>window.TF_TW="{TW}";</script>
-<script src="sitio.js?v={v('sitio.js')}" defer></script>{clase_js()}
+<script src="sitio.js?v={v('sitio.js')}" data-buscar-js="buscar.js?v={v('buscar.js')}" data-indice="buscar.json?v=__INDICE__" defer></script>{clase_js()}
 {scripts}
 </body>
 </html>
@@ -418,7 +429,7 @@ def datos_js(con_juegos=False, con_panel=False, con_contexto=False):
         act = {}
         for tipo, bancos in JUEGOS.items():
             for b in bancos:
-                act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo}
+                act[f"{tipo}:{b['id']}"] = {"t": b["titulo"], "n": b.get("nivel", "todos"), "k": tipo, **({"g": b["gusto"]} if b.get("gusto") else {})}
         partes.append(f"window.TF_ACTIVIDADES={j(act)};")
         for l in LEO["lecciones"]:
             act[f"leo:{l['id']}"] = {"t": l["titulo"], "n": "todos", "k": "leo", "u": f"leo-{l['id']}.html"}
@@ -553,6 +564,7 @@ def portada():
     <div><p class="movil-hola-t" id="lluvi-hola">¡Hola! Soy Lluvi</p><p id="lluvi-hola-sub">¿Qué quieres hacer hoy?</p>
     <p class="lluvi-sena" hidden>🤟 La seña de hoy: <a id="lluvi-sena-a" href="lsm.html"></a></p></div>
   </section>
+  <section class="seguir" id="seguir" data-privado hidden><a href="index.html"><span class="seguir-ico" aria-hidden="true"></span><span><small>Sigue donde te quedaste</small><strong></strong></span><span class="seguir-flecha" aria-hidden="true">→</span></a><button type="button" aria-label="Quitar «Sigue donde te quedaste»">✕</button></section>
   {atajos()}
   <h2 class="sr">¿Quién eres?</h2>
   <nav class="tarjetas-color" aria-label="Elige tu camino">{tarjetas_html}</nav>
@@ -924,10 +936,18 @@ def dibujo_cuento(p):
             'width="1080" height="720" loading="lazy" decoding="async"></span>')
 
 
+def portada_cuento(c):
+    """Dibujo de la tarjeta de un cuento: su primera ilustración. El título ya dice de qué trata, así que no lleva descripción."""
+    img = next((p["img"] for p in c["paginas"] if p.get("img")), "")
+    if not img:
+        return f'<span class="emoji" aria-hidden="true">{c["emoji"]}</span>'
+    return f'<img class="seccion-foto" src="cuentos/{img}.webp" alt="" width="1080" height="720" loading="lazy" decoding="async">'
+
+
 def cuentos():
     colores = ["rosa", "menta", "cielo", "lavanda", "amarillo", "durazno"]
     tarjetas = "".join(
-        f'<a class="seccion {colores[k % len(colores)]}" href="#cuento/{esc(c["id"])}"><span class="emoji" aria-hidden="true">{c["emoji"]}</span>'
+        f'<a class="seccion con-foto {colores[k % len(colores)]}" href="#cuento/{esc(c["id"])}">{portada_cuento(c)}'
         f'<strong>{esc(c["titulo"])}</strong><small>{esc(c["resumen"])}</small></a>' for k, c in enumerate(CUENTOS))
     lectores = []
     for c in CUENTOS:
@@ -1463,22 +1483,39 @@ def peso_material(archivo):
     return f'<p class="suave">{d["p"]} {"página" if d["p"] == 1 else "páginas"} · {d["hoja"]} · {peso}</p>'
 
 
+def ancla_material(m):
+    return "m-" + slug(m["archivo"].rsplit(".", 1)[0])
+
+
+def miniatura(m):
+    """Primera hoja del PDF (herramientas/material/miniaturas.py)."""
+    n = m["archivo"].rsplit(".", 1)[0] + ".webp"
+    if not (ESTATICOS / "miniaturas" / n).exists():
+        return '<span class="material-hoja" aria-hidden="true">📄</span>'
+    return (f'<a class="material-hoja" href="material/{esc(m["archivo"])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'
+            f'<img src="miniaturas/{esc(n)}" alt="" loading="lazy" decoding="async"></a>')
+
+
 def material():
     niveles = [k for k in NIVELES if k != "todos" and any(m.get("nivel") == k for m in MATERIAL)]
     tarjetas = []
     for m in MATERIAL:
         nivel = m.get("nivel", "todos")
         tarjetas.append(
-            f'<article class="tarjeta material" data-nivel="{esc(nivel)}" data-tipo="{esc(m.get("tipo", ""))}" data-mat="{esc(m["archivo"].replace(".", "_"))}">'
+            f'<article class="tarjeta material" id="{ancla_material(m)}" data-nivel="{esc(nivel)}" data-tipo="{esc(m.get("tipo", ""))}" data-mat="{esc(m["archivo"].replace(".", "_"))}">{miniatura(m)}<div class="material-txt">'
             f'<div class="etiquetas"><span class="pastilla">{esc(NIVELES.get(nivel, nivel))}</span>'
             f'<span class="pastilla">{esc(m.get("materia", ""))}</span>'
             f'<span class="pastilla">{esc(TIPOS_MATERIAL.get(m.get("tipo"), m.get("tipo", "")))}</span></div>'
-            f'<h2>📄 {esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>{peso_material(m["archivo"])}'
-            f'<a class="boton" href="material/{esc(m["archivo"])}" download>⬇️ Descargar PDF</a></article>')
+            f'<h2>{esc(m["titulo"])}</h2><p>{esc(m.get("descripcion", ""))}</p>{peso_material(m["archivo"])}'
+            f'<div class="botones"><a class="boton" href="material/{esc(m["archivo"])}" download aria-label="Descargar {esc(m["titulo"])}">⬇️ Descargar</a>'
+            f'<a class="boton sec" href="material/{esc(m["archivo"])}" target="_blank" rel="noopener" aria-label="Ver {esc(m["titulo"])} en otra pestaña">👁️ Ver</a>'
+            f'<button type="button" class="compartir solo-icono" data-compartir="#{ancla_material(m)}" data-titulo="{esc(m["titulo"])}" aria-label="Compartir {esc(m["titulo"])}" hidden>{COMPARTIR}</button></div></div></article>')
     vacio = '<p class="tarjeta material-vacio">Muy pronto habrá material aquí.</p>' if not MATERIAL else ""
     cuerpo = (cabeza("📚", "Material", "Fichas, cuadernillos y formatos para descargar e imprimir.", "menta")
               + '<p class="tarjeta amarillo pl-aviso-material" data-perfil="maestra">⚡ <strong>¿Vas a planear una clase?</strong> '
               'En <a href="planear.html">Planeación rápida</a> eliges nivel y tema, y te sugiere qué fichas de aquí usar, con juegos y opciones DUA.</p>'
+              + '<div class="busca-lista"><label class="sr" for="mat-busca">Buscar en Material</label>'
+              f'<span aria-hidden="true">{LUPA}</span><input id="mat-busca" type="search" data-filtro-texto="nivel" placeholder="Busca por tema o título" autocomplete="off" enterkeyhint="search"></div>'
               + filtros("nivel", [(k, NIVELES[k]) for k in niveles])
               + filtros("tipo", [(k, t) for k, t in TIPOS_MATERIAL.items() if any(m.get("tipo") == k for m in MATERIAL)])
               + f'<p class="suave" data-filtro-cuenta role="status">{len(MATERIAL)} materiales</p>'
@@ -1522,7 +1559,7 @@ def familias():
         f'<a class="seccion {esc(g["color"])}" href="familias-{esc(g["id"])}.html"><span class="emoji" aria-hidden="true">{g["emoji"]}</span>'
         f'<strong>{esc(g["titulo"])}</strong><small>{esc(g["resumen"])}</small></a>' for g in guias)
     necesidades = "".join(
-        f'<details class="tarjeta necesidad"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
+        f'<details class="tarjeta necesidad" id="n-{esc(n["id"])}"><summary><span aria-hidden="true">{n["emoji"]}</span> {esc(n["titulo"])}</summary>'
         f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in n["ideas"])}</ul></details>' for n in FAMILIAS.get("necesidades", []))
     cuerpo = (cabeza("🏡", "Para familias", "Herramientas y guías para apoyar en casa.", "durazno")
               + '<section class="tarjeta empezar" id="empezar"><h2>🌱 ¿Por dónde empiezo?</h2><ol>'
@@ -1609,22 +1646,36 @@ def app_pagina():
               '<p class="suave" data-instalar-espera>Si no ves el botón, sigue los pasos de tu aparato.</p></div></section>'
               '<h2>¿Qué tiene de bueno?</h2><ul class="app-ventajas">'
               '<li>🌷 Se abre con un toque, en pantalla completa y sin la barra del navegador.</li>'
-              '<li>📡 Los juegos, cuentos, el rincón de calma y ¡Leo y escribo! funcionan <b>sin internet</b>.</li>'
+              '<li>📡 Casi todos los juegos, los cuentos, el rincón de calma y ¡Leo y escribo! funcionan <b>sin internet</b>. Los videos de señas y los PDF sí lo necesitan.</li>'
               '<li>🔄 Se actualiza sola cada vez que la maestra agrega algo.</li>'
-              '<li>🔒 No pide permisos, no tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta.</li></ul>'
+              '<li>🔒 No tiene anuncios y casi no ocupa espacio. No hace falta tienda de apps ni cuenta. Solo pide el micrófono si usas «Guardar silencio», para medir el ruido.</li></ul>'
               '<h2>Cómo instalarla</h2><div class="rejilla app-rejilla">' + tarjetas + "</div>"
               '<p class="suave">Para quitarla, se borra como cualquier otra app (deja presionado el ícono). Tu avance en los juegos se queda guardado en el celular.</p>')
     return pagina("app.html", "Instala la app", cuerpo, f"Instala {SITIO['nombre']} como app en tu celular o computadora. Funciona sin internet.")
 
 
+def no_encontrada():
+    """Página para direcciones que no existen. GitHub Pages la sirve desde cualquier ruta: por eso lleva <base>."""
+    cuerpo = ('<section class="tarjeta perdida centro"><img src="mascota/lluvi-aturdido.svg" alt="" width="120" height="116">'
+              '<h1>No encontramos esa página</h1><p>Puede que la dirección esté mal escrita o que la página haya cambiado de lugar.</p>'
+              + buscar.caja() + '</section><h2 class="centro">¿A dónde quieres ir?</h2><div class="rejilla">'
+              + "".join(tarjeta_puerta((h, HUBS[h][0], HUBS[h][1], x, HUBS[h][2])) for h, x in (
+                  ("alumnos.html", "Juegos, cuentos y actividades."), ("familias.html", "Guías y apoyos para la casa."), ("docentes.html", "Planeación, ajustes y material.")))
+              + "</div>")
+    x = pagina("404.html", "Página no encontrada", cuerpo, "Esa página no existe.", indexar=False)
+    return (x.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/">', 1)
+            .replace('<a class="saltar" href="#contenido">', '<a class="saltar" href="#contenido" onclick="document.getElementById(\'contenido\').scrollIntoView();document.querySelector(\'main a, main input\').focus();return false">', 1))
+
+
 def service_worker(paginas):
     """Guarda en el celular las páginas de alumnos para jugar sin internet (también la usa la app instalada)."""
     base = ["index.html", "app.html", "alumnos.html", "juegos.html", "actividades.html", "cuentos.html", "calma.html", "comunicacion.html",
-            "vida-diaria.html", "leo.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA + hogar.PRECARGA
+            "vida-diaria.html", "leo.html", "buscar.html", "sin-internet.html"] + [n for n in paginas if n.startswith("leo-")] + aprender.PRECARGA + hogar.PRECARGA
     recursos = set()
     for n in base:
         recursos.update(re.findall(r'(?:src|href)="([a-z0-9-]+\.(?:js|css|svg)\?v=[0-9a-f]+)"', paginas[n]))
-    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg"}
+    recursos.update(re.findall(r'data-indice="(buscar\.json\?v=[0-9a-f]+)"', paginas["index.html"]))
+    lista = sorted(set(base) | recursos | {"./", "manifest.webmanifest", "app/icono-192.png", "app/apple-180.png", "favicon.svg", "letras/nunito.woff2", "letras/atkinson-400.woff2", "letras/atkinson-700.woff2"}
                   | {f"arasaac/{a}.png" for a in sorted(ARASAAC)}
                   | {f'cuentos/{p["img"]}.webp' for c in CUENTOS for p in c["paginas"] if p.get("img")})
     version = hashlib.md5("".join(lista).encode() + b"".join(paginas[n].encode() for n in base)).hexdigest()[:10]
@@ -1649,6 +1700,12 @@ def main():
     shutil.copytree(ESTATICOS / "cuentos", SALIDA / "cuentos")
     shutil.copytree(ESTATICOS / "app", SALIDA / "app")
     shutil.copytree(ESTATICOS / "guia", SALIDA / "guia")
+    shutil.copytree(ESTATICOS / "letras", SALIDA / "letras")
+    (SALIDA / "miniaturas").mkdir()
+    for m in MATERIAL:  # solo lo público: el material de la maestra no enseña ni su portada
+        f = ESTATICOS / "miniaturas" / (m["archivo"].rsplit(".", 1)[0] + ".webp")
+        if f.exists():
+            shutil.copy(f, SALIDA / "miniaturas" / f.name)
     shutil.copytree(ESTATICOS / "senas", SALIDA / "senas")
     (SALIDA / "material").mkdir()
     privados = {m["archivo"] for m in MATERIAL_MAESTRA}
@@ -1684,12 +1741,18 @@ def main():
         cabeza("📡", "Sin internet", "Esta página todavía no estaba guardada en tu celular.", "amarillo")
         + '<p>Mientras vuelve la señal, puedes usar lo que ya se guardó:</p>' + puertas("alumnos.html")
         + '<p class="suave">Las páginas que abres con internet se guardan solas para la próxima vez.</p>', indexar=False)
+    paginas.update(buscar.paginas())  # Buscador (buscar.py)
+    paginas["404.html"] = no_encontrada()
+    datos = buscar.indice(paginas)
+    (SALIDA / "buscar.json").write_text(datos, encoding="utf-8")
+    huella = hashlib.md5(datos.encode()).hexdigest()[:8]
+    paginas = {n: x.replace("__INDICE__", huella) for n, x in paginas.items()}
     for nombre, contenido in paginas.items():
         (SALIDA / nombre).write_text(contenido, encoding="utf-8")
     service_worker(paginas)
     manifiesto()
     hoy = date.today().isoformat()
-    publicas = [n for n in paginas if n not in ("panel.html", "guia.html", "encuesta.html", "sin-internet.html")]
+    publicas = [n for n in paginas if n not in ("panel.html", "guia.html", "encuesta.html", "sin-internet.html", "buscar.html", "404.html")]
     urls = "".join(f"<url><loc>{SITIO['url']}/{'' if n == 'index.html' else n}</loc><lastmod>{hoy}</lastmod></url>" for n in publicas)
     (SALIDA / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
@@ -1707,6 +1770,8 @@ import guia  # noqa: E402  (Guía de estudio USICAMM: páginas en guia.py)
 guia.registrar(__import__(__name__))
 import planear  # noqa: E402  (Planeación rápida: páginas en planear.py)
 planear.registrar(__import__(__name__))
+import buscar  # noqa: E402  (Buscador: página e índice en buscar.py)
+buscar.registrar(__import__(__name__))
 import hogar  # noqa: E402  (Mi perfil, control parental y tiempo juntos: páginas en hogar.py)
 hogar.registrar(__import__(__name__))
 
